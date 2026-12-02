@@ -1,0 +1,9 @@
+digraph g {
+  rankdir=LR; margin=0; nodesep=0.3;
+  node [shape=box, fontname="Helvetica", fontsize=14, style=filled, fillcolor="#e8eef8"];
+  edge [dir=none, fontname="Helvetica", fontsize=13];
+  A [label="A\n111.111.111.111\n74-29-9C-E8-FF-55"];
+  R [label="R\n111.111.111.110 | E6-E9-00-17-BB-4B\n222.222.222.220 | 1A-23-F9-CD-06-9B", fillcolor="#f6e3e1"];
+  B [label="B\n222.222.222.222\n49-BD-D2-C7-56-2A"];
+  A -> R [label="LAN 1"]; R -> B [label="LAN 2"];
+}

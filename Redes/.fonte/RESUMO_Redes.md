@@ -1,11 +1,11 @@
 ---
 title: "Redes de Comunicação --- Resumo Teórico"
 author: "Gonçalo Sousa"
-date: "Atualizado: Semana 9 (Cap. 3 Transporte e Cap. 4 Rede até à fragmentação: 2.º teste)"
+date: "Atualizado: Semana 12 (Cap. 4 completo e Cap. 5 Ligação de Dados: 3.º teste)"
 ---
 
-<!-- processado: Teoricas/Aula_01.pdf, Teoricas/Aula_02.pdf, Teoricas/Aula_03.pdf, Teoricas/Aula_04.pdf, Teoricas/Aula_05.pdf -->
-<!-- práticas usadas nas caixas "Pratica agora": Praticas/Semana_1/exercicios_redes.pdf, Praticas/Semana_2/ficha_2.pdf, Praticas/Semana_3/ficha_3_protocolos_aplicacionais.pdf, Praticas/Semana_4/ficha_4_sockets_smtp.pdf, Praticas/Semana_6/ficha_6_camada_transporte.pdf, Praticas/Semana_7/ficha_7.pdf, Praticas/Semana_8/ficha_8.pdf -->
+<!-- processado: Teoricas/Aula_01.pdf, Teoricas/Aula_02.pdf, Teoricas/Aula_03.pdf, Teoricas/Aula_04.pdf, Teoricas/Aula_05.pdf, Teoricas/Aula_06.pdf -->
+<!-- práticas usadas nas caixas "Pratica agora": Praticas/Semana_1/exercicios_redes.pdf, Praticas/Semana_2/ficha_2.pdf, Praticas/Semana_3/ficha_3_protocolos_aplicacionais.pdf, Praticas/Semana_4/ficha_4_sockets_smtp.pdf, Praticas/Semana_6/ficha_6_camada_transporte.pdf, Praticas/Semana_7/ficha_7.pdf, Praticas/Semana_8/ficha_8.pdf, Praticas/Semana_9/ficha_9.pdf, Praticas/Semana_10/ficha_10.pdf -->
 
 *O sinal † marca matéria que não está nos slides mas faz falta para as
 práticas.*
@@ -3155,7 +3155,7 @@ $W/2$ e $W$, quando uma perda a reduz outra vez a metade.
 A Ficha 7, Ex. 6 (procurar outras versões do TCP) é pesquisa livre: fica
 de fora.
 
-# Aula 4 --- Camada de rede (até à fragmentação IP)
+# Aula 4 --- Camada de rede
 
 ## Reenvio, encaminhamento e modelos de serviço
 
@@ -3441,10 +3441,6 @@ MTU de 620 bytes.
 - **(c)** No destino, como se sabe que a remontagem está completa?
 :::
 
-A Ficha 8, Ex. 3e (fragmentação e NAT) e Ex. 4 (máscaras e tabela de um
-*router* Linux) e a Ficha 9 usam endereçamento IPv4, que é matéria do 3.º
-teste.
-
 ::: {.pratica title="Escolha múltipla de exames antigos (transporte e rede)"}
 Perguntas dos exames antigos de RC (pasta da universidade 2), só as da
 matéria deste teste. No teste, cada resposta errada desconta um terço.
@@ -3512,4 +3508,1665 @@ matéria deste teste. No teste, cada resposta errada desconta um terço.
     destino; (b) os *routers* guardam informação sobre fluxos individuais;
     (c) pacotes do mesmo fluxo podem seguir caminhos distintos; (d) os
     pacotes podem chegar fora de ordem.
+:::
+
+## Endereçamento IPv4
+
+### Endereços, sub-redes e máscaras
+
+Um **endereço IP** identifica uma **interface** (a ligação de um terminal
+ou *router* a uma ligação física), não uma máquina: um *router* tem um
+endereço por interface; um terminal também pode ter várias, mas não
+reenvia pacotes entre elas. São 32 bits, escritos byte a byte em decimal:
+`223.1.1.1` = `11011111 00000001 00000001 00000001`.
+
+O endereço divide-se em **parte de sub-rede** (os bits mais
+significativos, o **prefixo**) e **parte de máquina** (*host*, os
+restantes). Uma **sub-rede** é um conjunto de interfaces com o mesmo
+prefixo, que comunicam diretamente, sem passar por um *router*.
+
+**Contar as sub-redes:** separa cada interface do terminal ou *router* a
+que pertence; cada "ilha" de interfaces ligadas entre si é uma sub-rede.
+As ligações entre dois *routers* também contam. *Três routers em
+triângulo, cada um com uma LAN: 6 sub-redes (3 LANs e as 3 ligações
+entre routers).*
+
+::: {.definicao title="--- Prefixo, máscara e CIDR"}
+- **`a.b.c.d/n`** (CIDR, *Classless Inter-Domain Routing*): os primeiros
+  $n$ bits são o prefixo, os $32-n$ restantes são a parte de máquina. $n$
+  é arbitrário.
+- **Máscara**: $n$ bits a 1 encostados à esquerda e o resto a 0. /24 =
+  `255.255.255.0`; /23 = `255.255.254.0` (`200.23.16.0/23` = `200.23.16.0`
+  com máscara `255.255.254.0`).
+- **Endereço da sub-rede** = (qualquer endereço da sub-rede) AND
+  (máscara), bit a bit. É a operação do encaixe do prefixo mais longo.
+- **Endereços de um prefixo:** o mais baixo tem a parte de máquina a 0
+  (é o próprio prefixo); o mais alto tem-na a 1 e é o **endereço de
+  *broadcast* dirigido** (chega a todas as máquinas da sub-rede). Os dois
+  estão **reservados** e não se atribuem a interfaces (o primeiro por
+  razões históricas: sistemas antigos usavam-no como *broadcast*).
+  Atribuíveis: $2^{32-n}-2$.
+- **Calcular o *broadcast*:** prefixo OR (máscara invertida). Em
+  decimal: $255.255.255.255 - \text{máscara} + \text{prefixo}$, byte a
+  byte.
+:::
+
+::: {.exemplo title="--- Broadcast de 192.168.8.0/22 (slides)"}
+Máscara /22: `11111111.11111111.11111100.00000000` = `255.255.252.0`.
+Invertida: `00000000.00000000.00000011.11111111` = `0.0.3.255`.
+
+Prefixo OR invertida: `11000000.10101000.00001011.11111111` =
+**`192.168.11.255`**. Em decimal: $255.255.255.255 - 255.255.252.0 =
+0.0.3.255$ e $192.168.8.0 + 0.0.3.255 = 192.168.11.255$.
+
+A sub-rede vai de `192.168.8.0` (reservado) a `192.168.11.255`
+(reservado): $2^{10} - 2 = 1022$ endereços atribuíveis.
+:::
+
+**Classes (o esquema antigo, antes do CIDR).** O prefixo tinha só 8, 16
+ou 24 bits, decididos pelos primeiros bits do endereço:
+
+| classe | 1.^os^ bits | bits rede/máquina | redes | endereços por rede | gama |
+|:--|:--:|:--:|--:|--:|:--|
+| A | `0` | 8 / 24 | $2^7=128$ | $2^{24}$ | 0.0.0.0 -- 127.255.255.255 |
+| B | `10` | 16 / 16 | $2^{14}$ | $2^{16}$ | 128.0.0.0 -- 191.255.255.255 |
+| C | `110` | 24 / 8 | $2^{21}$ | $2^8=256$ | 192.0.0.0 -- 223.255.255.255 |
+| D (*multicast*) | `1110` | --- | --- | --- | 224.0.0.0 -- 239.255.255.255 |
+| E (reservada) | `1111` | --- | --- | --- | 240.0.0.0 -- 255.255.255.255 |
+
+::: {.definicao title="--- Endereços especiais †"}
+- **`0.0.0.0`**: "esta máquina, ainda sem endereço". Só como origem.
+- **`255.255.255.255`**: *broadcast* local, a todos os nós da ligação.
+  Não passa *routers*.
+- **`127.0.0.0/8`** (*loopback*): interface lógica para programas na
+  mesma máquina comunicarem por TCP/IP, mesmo sem rede.
+- **Blocos privados** (RFC 1918): `10.0.0.0/8`, `172.16.0.0/12`,
+  `192.168.0.0/16` (e `169.254.0.0/16`, só para autoconfiguração). Nunca
+  circulam na Internet pública. Usam-se em redes isoladas ou atrás de um
+  NAT, sem gastar endereços públicos e sem conflitos.
+- **Rota /32** (máscara `255.255.255.255`): uma rota para uma só
+  máquina. **Rota *default*** `0.0.0.0/0`: encaixa em tudo, mas é a menos
+  específica. Só se usa quando nenhuma outra encaixa.
+:::
+
+### Subnetting e sub-redes de comprimento variável
+
+Uma sub-rede /$n$ divide-se em $2^{m-n}$ sub-redes /$m$ ($m>n$):
+"rouba-se" $m-n$ bits à parte de máquina para as distinguir. Com
+`192.228.17.0/24` (só o último byte muda):
+
+| divisão | sub-redes (último byte) |
+|:--|:--|
+| 2 × /25 | .0 (`0`), .128 (`1`) |
+| 4 × /26 | .0 (`00`), .64 (`01`), .128 (`10`), .192 (`11`) |
+| 8 × /27 | .0, .32, .64, .96, .128, .160, .192, .224 (`000` a `111`) |
+
+As sub-redes **não têm de ter o mesmo comprimento**: `192.228.17.0/24`
+pode dar `.0/25` (LAN 1) e partir a outra metade, `.128/25`, em
+`.128/26` (LAN 2) e `.192/26` (LAN 3). Poupa endereços. O custo: mais
+sub-redes, menos endereços em cada uma.
+
+::: {.definicao title="--- Receita: dividir um bloco por várias redes †"}
+1. Para cada rede: máquinas + interfaces de *router* + 2 (rede e
+   *broadcast*).
+2. Arredonda para cima até uma potência de 2: $2^k$ endereços, ou seja
+   /$(32-k)$.
+3. Ordena da maior para a menor e atribui-as seguidas desde o início do
+   bloco. Assim cada bloco de $2^k$ começa num múltiplo de $2^k$, como
+   tem de ser.
+4. Para cada uma: endereço de rede, máscara, gama atribuível,
+   *broadcast*.
+:::
+
+::: {.exemplo title="--- Dividir 200.10.5.0/24 (inventado)"}
+Três LANs com 100, 50 e 20 máquinas, cada uma ligada a um *router*, e
+uma ligação entre dois *routers*.
+
+1. Necessidades: $100+1+2=103$; $50+1+2=53$; $20+1+2=23$; ligação: $2+2=4$.
+2. Potências de 2: 128 (/25), 64 (/26), 32 (/27), 4 (/30).
+3. Já estão por ordem decrescente:
+
+| rede | prefixo | máscara | gama atribuível | *broadcast* |
+|:--|:--|:--|:--|:--|
+| LAN 100 | 200.10.5.0/25 | 255.255.255.128 | .1 -- .126 | .127 |
+| LAN 50 | 200.10.5.128/26 | 255.255.255.192 | .129 -- .190 | .191 |
+| LAN 20 | 200.10.5.192/27 | 255.255.255.224 | .193 -- .222 | .223 |
+| ligação | 200.10.5.224/30 | 255.255.255.252 | .225 -- .226 | .227 |
+
+Sobram `.228` a `.255` para o futuro. Confirmação da 2.ª linha: $128 =
+64\times2$ é múltiplo de 64; o *broadcast* é $128 + 64 - 1 = 191$.
+:::
+
+### Reenvio: o encaixe do prefixo mais longo, passo a passo
+
+Uma implementação simples (ineficiente): a tabela está **ordenada por
+comprimento de prefixo decrescente**, por isso a primeira entrada que
+encaixa é também a mais longa. Para cada pacote:
+
+1. tira o endereço de destino do cabeçalho;
+2. para cada entrada, faz destino AND máscara e compara com o prefixo da
+   entrada;
+3. se forem iguais, o próximo salto é a *gateway* da entrada, ou o próprio
+   destino, se a *gateway* for `0.0.0.0` (ligação direta à rede de
+   destino); se não, passa à entrada seguinte.
+
+Na tabela do Linux (`netstat -nr`), as *flags* dizem: **U** a rota está
+ativa; **G** usa *gateway* (sem G, é ligação direta); **H** a rota é para
+uma máquina (/32) †.
+
+::: {.exemplo title="--- Próximo salto para 192.168.1.234 (slides)"}
+| Destination | Gateway | Genmask | Flags | Iface |
+|:--|:--|:--|:--:|:--:|
+| 192.168.5.20 | 192.168.10.7 | 255.255.255.255 | UGH | eth1 |
+| 192.168.1.0 | 192.168.10.5 | 255.255.255.128 | UG | eth1 |
+| 192.168.10.0 | 0.0.0.0 | 255.255.255.0 | U | eth1 |
+| 192.168.0.0 | 192.168.10.7 | 255.255.254.0 | UG | eth1 |
+| 192.168.18.0 | 0.0.0.0 | 255.255.254.0 | U | eth0 |
+| 192.168.64.0 | 192.168.10.5 | 255.255.192.0 | UG | eth1 |
+| 10.0.0.0 | 0.0.0.0 | 255.0.0.0 | U | ppp0 |
+| 127.0.0.0 | 0.0.0.0 | 255.0.0.0 | U | lo |
+| 0.0.0.0 | 192.168.10.20 | 0.0.0.0 | UG | eth1 |
+
+Destino: `192.168.1.234` = `11000000.10101000.00000001.11101010`. Os
+dois primeiros bytes passam iguais em todas as máscaras abaixo; só mudam
+o 3.º e o 4.º.
+
+1. Máscara `255.255.255.255`: o AND dá `192.168.1.234` $\neq$
+   `192.168.5.20`. Não encaixa.
+2. Máscara `255.255.255.128`: 4.º byte `11101010` AND `10000000` =
+   `10000000` = 128, logo `192.168.1.128` $\neq$ `192.168.1.0`. Não
+   encaixa.
+3. Máscara `255.255.255.0`: `192.168.1.0` $\neq$ `192.168.10.0`. Não
+   encaixa.
+4. Máscara `255.255.254.0`: 3.º byte `00000001` AND `11111110` =
+   `00000000`, logo `192.168.0.0` = `192.168.0.0`. **Encaixa.**
+
+Como a tabela está ordenada, este é o prefixo mais longo: o próximo salto
+é **`192.168.10.7`**, pela `eth1`. Se a *gateway* fosse `0.0.0.0`, o
+próximo salto seria o próprio `192.168.1.234`.
+:::
+
+### Obter endereços: DHCP e blocos hierárquicos
+
+Um terminal obtém o endereço de duas maneiras. Na primeira, o
+administrador configura-o à mão: num ficheiro, no painel de controlo do
+Windows ou com o `nmtui` no Linux. Na segunda, usa o **DHCP** (*Dynamic
+Host Configuration Protocol*): o terminal recebe o endereço de um
+servidor quando se junta à rede ("*plug-and-play*").
+
+O endereço é **"alugado"** por um tempo (*lifetime*) e o aluguer pode
+renovar-se. Assim o endereço só está ocupado enquanto o terminal está
+ligado, e os endereços reutilizam-se. Serve bem utilizadores móveis que
+entram na rede por pouco tempo. Além do endereço, o servidor costuma dar
+a máscara, a *gateway* e o servidor de DNS †.
+
+| mensagem | origem | destino | `yiaddr` (o endereço) |
+|:--|:--|:--|:--|
+| 1. *DHCP discover* (cliente difunde) | 0.0.0.0:68 | 255.255.255.255:67 | 0.0.0.0 |
+| 2. *DHCP offer* (servidor oferece) | 223.1.2.5:67 | 255.255.255.255:68 | 223.1.2.4, *lifetime* 3600 s |
+| 3. *DHCP request* (cliente pede) | 0.0.0.0:68 | 255.255.255.255:67 | 223.1.2.4 |
+| 4. *DHCP ACK* (servidor concede) | 223.1.2.5:67 | 255.255.255.255:68 | 223.1.2.4, *lifetime* 3600 s |
+
+Todas levam o mesmo ***transaction ID*** (654 no exemplo), para o cliente
+saber a que pedido corresponde cada resposta. O DHCP corre sobre **UDP**:
+o servidor ouve na porta 67 e o cliente na 68. O cliente ainda não tem
+endereço, por isso usa a origem `0.0.0.0`. Também não sabe onde está o
+servidor, por isso envia para `255.255.255.255`. O *request* também vai
+em *broadcast* † porque pode ter havido várias ofertas: assim todos os
+servidores sabem qual foi a escolhida.
+
+**De onde vem o prefixo de uma organização.** O ISP dá-lhe um pedaço do
+seu bloco, com um prefixo mais longo. O bloco `200.23.16.0/20` do ISP dá
+8 blocos /23: Organização 0 = `200.23.16.0/23`, 1 = `200.23.18.0/23`, 2
+= `200.23.20.0/23`, ..., 7 = `200.23.30.0/23`. Os 3 bits a seguir aos 20
+do ISP numeram as organizações.
+
+**Agregação de rotas.** O endereçamento hierárquico permite ao ISP
+anunciar só um prefixo para todas as organizações: "envia-me tudo o que
+se destine a `200.23.16.0/20`". Se a Organização 1 mudar para outro ISP
+(ISPs-R-Us) sem mudar de endereços, esse ISP anuncia a **rota mais
+específica** `200.23.18.0/23`, além do seu `199.31.0.0/16`. Funciona por
+causa do encaixe do prefixo mais longo: um destino em `200.23.18.0/23`
+encaixa nos dois anúncios, e ganha o /23.
+
+Os ISPs recebem os blocos da **ICANN** (*Internet Corporation for
+Assigned Names and Numbers*), que também gere o DNS: atribui nomes de
+domínio e resolve conflitos sobre eles.
+
+::: {.pratica title="Endereçamento IPv4 (Ficha 8, Ex. 4, Ficha 9, Ex. 1, 2 e 6, e inventado)"}
+**F8.4** A tabela de encaminhamento de um *router* Linux (`netstat -nr`) é
+a do exemplo acima.
+
+- **(a)** Porque se chama "máscara" à máscara de rede? Para que serve e
+  como se usa?
+- **(b)** Escreve em CIDR as redes a que o *router* está diretamente
+  ligado.
+- **(c)** Qual é o próximo salto para 194.117.24.32, 10.0.3.5,
+  192.168.72.4 e 192.168.1.214?
+- **(d)** Como se chama a última entrada (`0.0.0.0` com máscara
+  `0.0.0.0`) e para que serve?
+- **(e)** Como se chama e para que serve a rede `127.0.0.0/8`?
+
+**F9.1** O *DHCP discover* vai num datagrama com origem `0.0.0.0` e
+destino `255.255.255.255`. O que significam estes endereços e porque se
+usam aqui?
+
+**F9.2** Endereçamento e sub-redes.
+
+- **(a)** Uma empresa tem 4 departamentos: A com 10 máquinas, B com 19, C
+  com 71 e D com 37. Tem a rede `193.136.37.0/24` para dividir. Atribui
+  endereços e máscaras às sub-redes (receita acima).
+- **(b)** O que significa uma entrada /32 numa tabela de encaminhamento?
+- **(c)** Quantos bits, no mínimo, para a parte de máquina numa sub-rede
+  de acesso múltiplo? Porquê?
+
+**F9.6** Em casa, o DHCP do *router* dá endereços de `192.168.1.0/24`.
+
+- **(a)** O que são e para que servem os blocos de endereços privados?
+- **(b)** Quais são os blocos privados do IPv4?
+- **(c)** Como se ligam à Internet redes com endereços privados?
+- **(d)** O que significa o sufixo /24?
+
+**C4.3** Para `172.16.40.0/21`:
+
+- **(a)** Qual é a máscara em decimal?
+- **(b)** Qual é o endereço de *broadcast*? (Máscara invertida.)
+- **(c)** Quantos endereços se podem atribuir e qual é a gama?
+- **(d)** O `172.16.47.200` pertence a esta sub-rede? (Faz o AND.)
+
+**C4.4** O ISP do exemplo tem `200.23.16.0/20`, dividido em 8 blocos /23.
+
+- **(a)** Qual é o bloco da Organização 5? Escreve-o em binário.
+- **(b)** A Organização 1 mudou-se para o ISPs-R-Us e manteve o bloco. Um
+  *router* na Internet recebe um pacote para `200.23.19.7`. Para que ISP
+  o envia? Justifica com os dois anúncios.
+:::
+
+## NAT
+
+O **NAT** (*Network Address Translation*) liga uma rede local com
+endereços privados (ex.: `10.0.0.0/24`, em casa) ao resto da Internet com
+**um só endereço público** (ex.: `138.76.29.7`). Todos os datagramas que
+saem da rede local têm a origem `138.76.29.7`, com portas de origem
+diferentes. Dentro da rede, os datagramas têm origem ou destino em
+`10.0.0.0/24`.
+
+**Vantagens.** Basta um endereço do ISP, não uma gama. Os endereços
+internos podem mudar sem avisar ninguém lá fora. Pode mudar-se de ISP sem
+mexer nos endereços internos. E os nós internos não são endereçáveis de
+fora, o que ajuda na segurança.
+
+**Implementação (NAT com tradução de portas, o mais comum).**
+
+1. **Datagrama que sai:** o *router* NAT troca (IP~origem~, porta~origem~)
+   por (IP~NAT~, porta~NAT~) e guarda a tradução na **tabela de NAT**. O
+   terminal remoto julga que fala com (IP~NAT~, porta~NAT~) e responde
+   para lá.
+2. **Datagrama que entra:** o *router* troca o destino (IP~NAT~,
+   porta~NAT~) pelo (IP, porta) interno que está na tabela.
+
+::: {.exemplo title="--- Os quatro passos do NAT (slides)"}
+Tabela: `138.76.29.7, 5001` (lado WAN) ↔ `10.0.0.1, 3345` (lado LAN).
+
+| passo | onde | origem | destino |
+|:--|:--|:--|:--|
+| 1. `10.0.0.1` envia | LAN | 10.0.0.1:3345 | 128.119.40.186:80 |
+| 2. o NAT traduz a origem e guarda a entrada | Internet | 138.76.29.7:5001 | 128.119.40.186:80 |
+| 3. chega a resposta | Internet | 128.119.40.186:80 | 138.76.29.7:5001 |
+| 4. o NAT traduz o destino (pela tabela) | LAN | 128.119.40.186:80 | 10.0.0.1:3345 |
+
+Só muda o lado privado de cada datagrama: a origem quando sai, o destino
+quando entra. O servidor (`128.119.40.186:80`) nunca muda.
+:::
+
+As portas têm 16 bits: um só endereço WAN aguenta **mais de 60 000
+conexões** em simultâneo.
+
+**O NAT é controverso.** Viola as camadas: um *router* só devia processar
+até à camada de rede, e o NAT mexe nas portas, que são de transporte.
+Viola o princípio extremo-a-extremo: quem escreve aplicações (ex.: P2P)
+tem de contar com ele. E o problema da falta de endereços devia
+resolver-se com o IPv6.
+
+**Travessia do NAT.** Um cliente de fora quer ligar-se a um servidor em
+`10.0.0.1`. Não pode usar esse endereço, porque é local à LAN; de fora só
+se vê `138.76.29.7`. Há três soluções:
+
+1. **Configuração estática (*port forwarding*):** o NAT reenvia as
+   conexões que chegam a uma porta para um servidor interno. Ex.:
+   `(138.76.29.7, 2500)` vai sempre para `(10.0.0.1, 25000)`.
+2. **UPnP** (*Universal Plug and Play*): o terminal fala com o *router*
+   (*Internet Gateway Device*). Fica a saber o endereço público, lista os
+   mapeamentos de portas e acrescenta ou remove mapeamentos por um tempo
+   dado. Automatiza o *port forwarding*.
+3. ***Relaying*** (ex.: TURN, usado pelo Zoom): o servidor atrás do NAT
+   abre uma conexão para um intermediário na rede pública; o cliente
+   externo liga-se ao intermediário; este retransmite os pacotes entre as
+   duas conexões.
+
+::: {.pratica title="NAT (Ficha 9, Ex. 3 e 5, e Ficha 8, Ex. 3e)"}
+**F9.3** Um computador de casa, atrás de um NAT, envia um pedido HTTP a um
+servidor *web*. O pacote foi capturado antes e depois de atravessar o
+NAT:
+
+| | IP origem | IP destino | porta origem | porta destino |
+|:--|:--|:--|--:|--:|
+| na rede doméstica | 192.168.1.23 | 193.136.39.12 | 33516 | 80 |
+| na Internet | 89.155.236.7 | 193.136.39.12 | 62318 | 80 |
+
+- **(a)** É possível saber o endereço de cada um destes? Do computador
+  de casa, da interface interna do NAT, da interface externa do NAT e do
+  servidor.
+- **(b)** Que endereços e portas teria a resposta, capturada na Internet?
+  E capturada na rede doméstica?
+- **(c)** Para pôr um servidor *web* no computador de casa, o que se
+  configura no NAT?
+- **(d)** Que limitações tem essa solução face a um servidor normal?
+  Como as reduzir?
+- **(e)** Dá para ter um segundo servidor *web* noutro computador de
+  casa, também visível de fora? Com que limitações?
+
+**F9.5** O NAT com tradução de portas é comum em casa, mas menos nas
+empresas.
+
+- **(a)** Porque é fácil ter clientes atrás de um NAT e difícil ter
+  servidores?
+- **(b)** Porque têm as aplicações P2P mais dificuldade atrás de um NAT?
+  Que soluções há?
+
+**F8.3e** Porque é a fragmentação, em geral, incompatível com o NAT com
+tradução de portas? Como se podem compatibilizar? (Pensa em que
+fragmento leva o cabeçalho TCP.)
+:::
+
+## ICMP e IPv6
+
+### ICMP
+
+O **ICMP** (*Internet Control Message Protocol*) serve aos terminais e
+*routers* para trocarem informação da camada de rede. Relata erros (nó,
+rede, porta ou protocolo inatingíveis) e faz o *echo request*/*reply* do
+`ping`. Está "por cima" do IP: as mensagens ICMP vão dentro de datagramas
+IP (campo protocolo = 1 †). Uma mensagem leva **tipo**, **código** e os
+**primeiros 8 bytes do datagrama que causou o erro**, para a origem saber
+qual foi.
+
+| tipo | código | significado |
+|:--:|:--:|:--|
+| 0 | 0 | *echo reply* (`ping`) |
+| 3 | 0 / 1 / 2 / 3 | rede / máquina / protocolo / **porta** de destino inatingível |
+| 3 | 6 / 7 | rede / máquina de destino desconhecida |
+| 4 | 0 | *source quench* (controlo de congestionamento; não se usa) |
+| 8 | 0 | *echo request* (`ping`) |
+| 9 / 10 | 0 | anúncio / descoberta de *router* |
+| 11 | 0 | **TTL expirado** |
+| 12 | 0 | cabeçalho IP inválido |
+
+**`ping`**: envia *echo request* e espera *echo reply*. Opções: `-b`
+(necessária para endereços de *broadcast*), `-f` (*flood*: intervalo 0
+entre pedidos, só para *root*), `-n` (sem resolução de nomes), `-s`
+(tamanho do pacote). Na saída, cada linha tem o número de sequência, o
+TTL com que a resposta chegou e o RTT. No fim vêm as perdas e o RTT
+mínimo/médio/máximo/desvio. `100% packet loss`: ninguém respondeu (a
+máquina não existe, está desligada, ou um *firewall* filtra o ICMP).
+
+**`traceroute`** (o que se vê está na secção "Atrasos reais: traceroute"):
+
+1. A origem envia **segmentos UDP** para o destino, para uma porta
+   aleatória (é pouco provável que esteja aberta). O 1.º vai com TTL = 1,
+   o seguinte com TTL = 2, e assim por diante. Faz cada um 3 vezes.
+2. Cada *router* decrementa o TTL. O $n$-ésimo datagrama chega com TTL 0
+   ao $n$-ésimo *router*, que o elimina e envia à origem um **ICMP "TTL
+   expirado"** (tipo 11) com o seu endereço. A origem mede o RTT.
+3. **Paragem:** o segmento UDP chega ao destino, que responde com **ICMP
+   "porta inatingível"** (tipo 3, código 3). A origem para.
+
+Opções aconselhadas: `-n` (sem resolução de nomes, mais rápido) e `-N 1`
+(um segmento de cada vez).
+
+*Exemplo (slides): T1 → R1 → R2 → R3 → T2. UDP com TTL=1 → R1 responde
+TTL expirado; TTL=2 → R2; TTL=3 → R3; TTL=4 → T2 responde porta
+inatingível.*
+
+### IPv6
+
+O IPv6 nasceu porque os 32 bits do IPv4 se estavam a esgotar. Aproveitou
+para simplificar o cabeçalho (processamento e reenvio mais rápidos) e
+facilitar a QoS. Os endereços têm **128 bits** (escritos em 8 grupos de 4
+dígitos hexadecimais separados por `:`; `::` abrevia uma sequência de
+grupos a 0 †). O **cabeçalho tem tamanho fixo de 40 bytes** e **não tem
+campos de fragmentação**.
+
+::: {.definicao title="--- Cabeçalho IPv6 (40 bytes)"}
+- **versão** (6) · ***traffic class***: identifica pacotes para tratamento
+  diferenciado · ***flow label***: identifica datagramas do mesmo
+  "fluxo" (definição flexível).
+- ***payload length*** · ***next header***: o protocolo acima (TCP, UDP)
+  ou o primeiro cabeçalho de extensão · ***hop limit***.
+- **endereço de origem** (128 bits) · **endereço de destino** (128 bits).
+- Depois, os dados (tipicamente um segmento TCP ou UDP).
+:::
+
+**O que mudou face ao IPv4:**
+
+- **Sem *checksum***: menos tempo de processamento em cada nó (o
+  transporte e a ligação já verificam erros †).
+- ***Hop limit*** em vez do TTL: conta só saltos.
+- ***Options*** substituídas por **cabeçalhos de extensão**, encadeados
+  pelo *next header*.
+- **Fragmentação só no emissor**, e desencorajada. Um *router* com um
+  pacote maior do que a MTU descarta-o e avisa a origem.
+- **ICMPv6**: tipos novos (ex.: "*Packet Too Big*", o aviso acima) e
+  gestão de grupos *multicast* (MLD).
+
+**Transição IPv4 → IPv6.** Não se pode atualizar todos os *routers* ao
+mesmo tempo (não há um "dia D"), por isso a rede tem de funcionar com uma
+mistura. Usam-se **túneis**: nas zonas só IPv4, o datagrama IPv6 vai
+**dentro de um datagrama IPv4** (no campo de dados), criado à mão ou
+automaticamente. Hoje usa-se mais o inverso: IPv4 encapsulado (ou
+traduzido) em IPv6.
+
+::: {.exemplo title="--- Túnel de B a E (slides)"}
+A, B, E e F falam IPv6; C e D só IPv4. Visão lógica: A -- B == túnel == E
+-- F.
+
+| ligação | o que viaja |
+|:--|:--|
+| A → B (IPv6) | IPv6: origem A, destino F, *flow* X, dados |
+| B → C → D → E (IPv4) | IPv4 com origem B e destino E; nos dados vai o datagrama IPv6 inteiro (origem A, destino F) |
+| E → F (IPv6) | IPv6: origem A, destino F, *flow* X, dados |
+
+B encapsula e E desencapsula. Para o IPv6, o túnel é uma "ligação"
+entre B e E.
+:::
+
+::: {.pratica title="ICMP e IPv6 (Ficha 9, Ex. 4, e inventado)"}
+**F9.4** Diz-se que, num túnel, o IPv6 trata o IPv4 como se fosse um
+protocolo de ligação de dados. Concordas? Porquê? (Onde fica o datagrama
+IPv6 numa trama normal, e onde fica no túnel?)
+
+**C4.5** Os exemplos de `traceroute` dos slides, todos a partir da mesma
+máquina:
+
+- **(a)** Para `193.137.55.1` responde até ao salto 4 (`193.136.54.25`)
+  e depois só há `* * *` até ao 15. O `ping` à mesma máquina dá `100%
+  packet loss`. O que se pode concluir?
+- **(b)** Para `193.137.55.111`, do salto 5 em diante alternam
+  `193.136.4.37` e `193.136.4.38` até ao 15. O que se passa? (Que
+  tabelas têm estes dois *routers* para este destino?)
+- **(c)** Porque pára o `traceroute` quando chega ao destino, e que
+  mensagem ICMP o diz?
+
+**C4.6** IPv6.
+
+- **(a)** Que campos do cabeçalho IPv4 desaparecem no IPv6, e porquê?
+- **(b)** Um *router* IPv6 recebe um datagrama de 2000 bytes para uma
+  ligação com MTU de 1280. O que faz? E o IPv4, no mesmo caso?
+- **(c)** No túnel do exemplo, que endereços de origem e destino tem o
+  cabeçalho IPv4 entre C e D? E o cabeçalho IPv6 lá dentro?
+:::
+
+## Algoritmos de encaminhamento
+
+### Grafos, custos e classificação
+
+O **algoritmo de encaminhamento** (plano de controlo) preenche a tabela
+local de cada *router*. O reenvio (plano de dados) consulta-a com o
+valor do cabeçalho de cada pacote que chega.
+
+A rede modela-se como um **grafo** $G=(V,E)$: $V$ são os *routers* (nós),
+$E$ as ligações. Cada ligação tem um **custo** $c(x,y)$: pode ser sempre
+1, inversamente proporcional à capacidade, ou crescer com o
+congestionamento. O **custo de um caminho** $(x_1,\dots,x_p)$ é
+$c(x_1,x_2) + c(x_2,x_3) + \dots + c(x_{p-1},x_p)$. O algoritmo encontra
+o **caminho de menor custo** para a métrica escolhida. (Os grafos
+servem noutros contextos: numa rede P2P, $V$ são os pares e $E$ as
+conexões TCP.)
+
+| critério | uma classe | a outra |
+|:--|:--|:--|
+| informação | **global**: todos conhecem a topologia e os custos (***link state***) | **descentralizada**: cada um só conhece os vizinhos e os custos até eles, e troca estimativas com eles (***distance vector***) |
+| ritmo | **estático**: as rotas mudam devagar (ex.: falha de uma ligação) | **dinâmico**: mudam mais vezes, periodicamente ou quando mudam os custos; pode ficar instável |
+
+![](figuras/grafo_dijkstra.pdf){width=42%}
+
+*Grafo dos slides. A negrito, a árvore de caminhos mais curtos a partir
+de u (calculada abaixo).*
+
+### Link state: algoritmo de Dijkstra
+
+Todos os nós conhecem a topologia e os custos, por **inundação** da rede
+(todos ficam com a mesma informação). Cada nó calcula os caminhos de
+menor custo **de si para todos os outros**, e daí tira a sua tabela.
+Após $k$ iterações conhece o caminho de menor custo para $k$ destinos.
+
+Notação: $c(x,y)$ é o custo da ligação ($\infty$ se não existir); $D(v)$
+é o custo do melhor caminho já descoberto da origem até $v$; $p(v)$ é o
+**predecessor** de $v$ nesse caminho; $N'$ é o conjunto dos nós cujo
+caminho mínimo já está decidido.
+
+```
+Inicialização:
+  N' = {u}                          (u é o próprio nó)
+  para todo o nó v:
+    se v é vizinho de u: D(v) = c(u,v)   senão: D(v) = ∞
+Ciclo:
+  encontrar w fora de N' com D(w) mínimo
+  acrescentar w a N'
+  para todo o v vizinho de w e fora de N':
+    D(v) = min( D(v), D(w) + c(w,v) )
+  até todos os nós estarem em N'
+```
+
+O novo custo para $v$ é o antigo, ou o caminho mais curto até $w$ mais o
+custo de $w$ a $v$. Quando $D(v)$ melhora, $p(v)$ passa a ser $w$.
+
+::: {.exemplo title="--- Dijkstra a partir de u (slides), 1/2"}
+| passo | $N'$ | D(v),p(v) | D(w),p(w) | D(x),p(x) | D(y),p(y) | D(z),p(z) |
+|:--:|:--|:--:|:--:|:--:|:--:|:--:|
+| 0 | u | 2,u | 5,u | **1,u** | $\infty$ | $\infty$ |
+| 1 | ux | 2,u | 4,x | | **2,x** | $\infty$ |
+| 2 | uxy | **2,u** | 3,y | | | 4,y |
+| 3 | uxyv | | **3,y** | | | 4,y |
+| 4 | uxyvw | | | | | **4,y** |
+| 5 | uxyvwz | | | | | |
+
+A negrito, o nó que entra em $N'$ no passo seguinte.
+
+- **Passo 0.** Vizinhos de u: $D(v)=2$, $D(w)=5$, $D(x)=1$; y e z não são
+  vizinhos: $\infty$.
+- **Passo 1.** O menor fora de $N'$ é x (1). Entra. Vizinhos de x fora de
+  $N'$: v, w, y.
+  - v: $\min(2,\ 1+2) = 2$, fica (p = u).
+  - w: $\min(5,\ 1+3) = 4$, p(w) = x.
+  - y: $\min(\infty,\ 1+1) = 2$, p(y) = x.
+- **Passo 2.** Empate entre v e y (2). Os slides escolhem y (dá o mesmo
+  resultado). Vizinhos de y fora de $N'$: w, z.
+  - w: $\min(4,\ 2+1) = 3$, p(w) = y.
+  - z: $\min(\infty,\ 2+2) = 4$, p(z) = y.
+:::
+
+::: {.exemplo title="--- Dijkstra a partir de u (slides), 2/2"}
+- **Passo 3.** Entra v (2). Vizinho de v fora de $N'$: w, com $\min(3,\
+  2+3) = 3$, fica.
+- **Passo 4.** Entra w (3). Vizinho fora de $N'$: z, com $\min(4,\ 3+5)
+  = 4$, fica.
+- **Passo 5.** Entra z (4). Todos estão em $N'$.
+
+**Ler um caminho da tabela:** na coluna do destino, o predecessor (o
+penúltimo nó); depois, na coluna desse, o predecessor dele; até chegar à
+origem. Para z: p(z) = y, p(y) = x, p(x) = u. Caminho **u → x → y → z**,
+custo 4.
+
+**Tabela de encaminhamento de u:** o próximo salto é o primeiro nó do
+caminho. Só há uma possibilidade, porque o resultado é uma árvore.
+
+| destino | v | x | y | w | z |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| próximo salto | v | x | x | x | x |
+:::
+
+### Distance vector: Bellman-Ford
+
+Seja $d_x(y)$ o custo do caminho de menor custo de $x$ a $y$. A
+**equação de Bellman-Ford** (programação dinâmica) diz:
+
+$$d_x(y) = \min_v \{\, c(x,v) + d_v(y) \,\}$$
+
+com o mínimo sobre **todos os vizinhos** $v$ de $x$. Para ir a $y$, vai-se
+primeiro a um vizinho e daí pelo melhor caminho dele. O vizinho que dá o
+mínimo é o **próximo salto**.
+
+*Exemplo (grafo acima): $d_v(z)=5$, $d_x(z)=3$, $d_w(z)=3$, e $d_u(z) =
+\min\{2+5,\ 1+3,\ 5+3\} = 4$, com próximo salto x.*
+
+**O algoritmo.** $D_x(y)$ é a **estimativa** do menor custo de $x$ a
+$y$. O nó $x$ conhece $c(x,v)$ para cada vizinho, mantém o seu vetor de
+distâncias $D_x = [D_x(y) : y\in N]$ e guarda o último vetor $D_v$
+recebido de cada vizinho.
+
+- Periodicamente, ou quando o vetor muda, cada nó envia o seu vetor aos
+  vizinhos.
+- Quando $x$ recebe um vetor novo de um vizinho, recalcula $D_x(y)
+  \leftarrow \min_v\{c(x,v) + D_v(y)\}$ para cada $y$. Se o seu vetor
+  mudou, avisa os vizinhos.
+- Em condições normais, $D_x(y)$ converge para o custo real $d_x(y)$.
+
+É **iterativo e assíncrono**: cada iteração é causada por uma mudança no
+custo de uma ligação local ou por uma mensagem de um vizinho. É
+**distribuído**: cada nó só avisa os vizinhos quando o seu vetor muda, e
+estes só avisam os seus se for preciso.
+
+::: {.exemplo title="--- Vetores de distância com x, y, z (slides)"}
+Custos: $c(x,y)=2$, $c(y,z)=1$, $c(x,z)=7$. A tabela de x tem uma linha
+por vizinho, "através de": a linha y é $c(x,y) + D_y$.
+
+**t0.** Cada nó só sabe os seus custos: $D_x = [0, 2, 7]$, $D_y = [2, 0,
+1]$, $D_z = [7, 1, 0]$ (ordem x, y, z). Todos enviam os vetores.
+
+**t1.** Tabela de x: através de y, $2 + [2,0,1] = [4,2,3]$; através de z,
+$7 + [7,1,0] = [14,8,7]$. Mínimo por destino: $D_x(y) = \min(2,8) = 2$ e
+$D_x(z) = \min(3,7) = 3$, logo $D_x = [0,2,3]$. Mudou: x avisa os
+vizinhos.
+
+- y: $D_y(x) = \min(2+0,\ 1+7) = 2$ e $D_y(z) = \min(1+0,\ 2+7) = 1$.
+  Fica $[2,0,1]$, não muda.
+- z: $D_z(x) = \min(7+0,\ 1+2) = 3$ e $D_z(y) = \min(1+0,\ 7+2) = 1$.
+  Fica $[3,1,0]$. Mudou: z avisa.
+
+**t2.** x recebe o novo $D_z$: através de z, $7 + [3,1,0] = [10,8,7]$;
+não melhora nada. y e z também não mudam. **Convergiu.** De x para z o
+caminho é por y (custo 3), não pela ligação direta (7).
+:::
+
+**Alterações de custo.** O nó que deteta a alteração numa ligação local
+atualiza a tabela e recalcula o vetor; se mudou, avisa os vizinhos.
+
+- **As boas notícias chegam depressa.** $c(x,y)=4$, $c(y,z)=1$,
+  $c(x,z)=50$; $c(x,y)$ desce para 1. Em t0, y deteta, $D_y(x) = 1$, e
+  avisa. Em t1, z recebe: $D_z(x) = \min(50,\ 1+1) = 2$, e avisa. Em t2,
+  y recebe; nada muda, não envia nada. Convergiu.
+- **As más demoram a chegar** (***contagem até ao infinito***). Agora
+  $c(x,y)$ sobe de 4 para 60. Antes, $D_y(x) = 4$ e $D_z(x) = 5$ (por y).
+  y recalcula com o vetor **antigo** de z: $D_y(x) = \min(60,\ 1+5) = 6$,
+  por z. Mas o caminho de z passava por y! z recebe: $D_z(x) = \min(50,\
+  1+6) = 7$; y: $\min(60,\ 1+7) = 8$; z: 9; ... Cada troca soma 2.
+  Pára quando z prefere a ligação direta: y chega a 50, z calcula
+  $\min(50,\ 51) = 50$, e y fica $\min(60,\ 51) = 51$, por z. São **44
+  iterações** nos slides. Durante esse tempo há um **ciclo de
+  encaminhamento**: os pacotes para x andam entre y e z.
+
+**Poisoned reverse.** Se z chega a x através de y, z diz a y que a sua
+distância a x é **infinita**, para y nunca usar z para chegar a x. No
+exemplo:
+
+1. y deteta 60: $D_y(x) = \min(60,\ 1+\infty) = 60$, direta. Avisa z.
+2. z: $D_z(x) = \min(50,\ 1+60) = 50$, direta. Como já não usa y, diz a
+   y o valor verdadeiro, 50.
+3. y: $D_y(x) = \min(60,\ 1+50) = 51$, por z. Agora é y que envenena: diz
+   a z $\infty$. z fica com 50. Convergiu em 3 trocas.
+
+Não resolve tudo: só evita ciclos de **dois** nós. Com ciclos de três ou
+mais, a contagem até ao infinito volta (exercício C4.7).
+
+| | *link state* (LS) | *distance vector* (DV) |
+|:--|:--|:--|
+| mensagens | com $n$ nós e $E$ ligações, $O(nE)$ | só entre vizinhos |
+| convergência | algoritmo $O(n^2)$ e $O(nE)$ mensagens; pode haver oscilações | tempo variável; pode haver ciclos e contagem até ao infinito |
+| robustez (*router* avariado) | anuncia um custo de **ligação** errado; cada nó calcula só a sua tabela | anuncia um custo de **caminho** errado; a tabela de cada nó é usada pelos outros, por isso o erro propaga-se |
+
+::: {.pratica title="Algoritmos de encaminhamento (Ficha 10, Ex. 1 e 2, e slides)"}
+![](figuras/ficha10_redes.pdf){width=62%}
+
+**F10.1** Algoritmos com informação global.
+
+- **(a)** Dá uma vantagem e uma desvantagem de um protocolo baseado no
+  algoritmo de Dijkstra.
+- **(b)** Com o Dijkstra, calcula os caminhos mais curtos de A para todos
+  os outros na Rede 1 (tabela passo a passo e árvore com raiz em A).
+- **(c)** Calcula a tabela de encaminhamento de A.
+- **(d)** Dá um exemplo de um protocolo de encaminhamento que use o
+  Dijkstra.
+
+**F10.2** Algoritmos descentralizados.
+
+- **(a)** Dá uma vantagem e uma desvantagem dos algoritmos que só usam
+  informação local.
+- **(b)** Com o Bellman-Ford, calcula os caminhos mais curtos de A para
+  todos os outros na Rede 2. (Faz as trocas de vetores em rondas: todos
+  enviam, todos recalculam.)
+
+**C4.7** (exercício dos slides) Grafo: $c(x,y) = c(y,z) = c(x,z) = 1$ e
+$c(z,w) = 1$. O destino é w. Todos usam *poisoned reverse*. $c(z,w)$
+passa a 60. Mostra, em rondas (todos enviam, todos recalculam), que a
+contagem até ao infinito continua. Pista: x e y chegam a w através de z;
+a quem envenenam eles?
+:::
+
+A Ficha 10, Ex. 3 (ler o RFC 2328 do OSPF) é pesquisa: fica de fora.
+
+## Encaminhamento hierárquico na Internet
+
+### Sistemas autónomos
+
+Até aqui a rede era plana e os *routers* todos iguais. Na prática não
+pode ser. Primeiro, pela **escala**: com 200 milhões de destinos, as
+tabelas não cabiam, e o tráfego de encaminhamento entupia as ligações.
+Segundo, pela **autonomia administrativa**: a Internet é uma rede de
+redes, e cada administrador quer controlar o encaminhamento na sua.
+
+Por isso os *routers* agrupam-se em **sistemas autónomos (AS)**. Dentro
+de um AS, todos correm o mesmo **protocolo intra-AS**; AS diferentes
+podem correr protocolos intra-AS diferentes. Um ***router* de
+fronteira** (*gateway*) tem uma ligação direta a um *router* de outro AS.
+
+![](figuras/as_bgp.pdf){width=55%}
+
+*Três AS. A rosa, os routers de fronteira; a sessão iBGP liga 1c e 1b
+dentro do AS1.*
+
+**Tarefas inter-AS.** Um *router* do AS1 recebe um datagrama para fora do
+AS e tem de o mandar para um *router* de fronteira. Qual? Para isso o AS1
+tem de (1) aprender que destinos se alcançam pelo AS2 e pelo AS3 e (2)
+propagar essa informação a todos os seus *routers*. Isto é o trabalho do
+protocolo **inter-AS**.
+
+::: {.exemplo title="--- Tabela do router 1d (slides)"}
+**Um só caminho.** O AS1 aprende, pelo protocolo inter-AS, que a sub-rede
+x se alcança pelo AS3 (*gateway* 1c), mas não pelo AS2. Propaga isso a
+todos os seus *routers*. O 1d descobre, pelo protocolo intra-AS, que o
+caminho de menor custo até 1c passa pelo vizinho 1a. Instala a entrada
+"prefixo x → próximo salto 1a".
+
+**Dois caminhos** (x alcança-se pelo AS3 e pelo AS2): 1d tem de escolher
+o *router* de fronteira. Com a **"batata quente"** (*hot potato*), escolhe
+o de **menor custo intra-AS**, para se livrar do pacote o mais depressa
+possível. Os passos:
+
+1. pelo inter-AS, sabe que x se alcança por mais do que uma *gateway*;
+2. pelo intra-AS, calcula o custo até cada uma;
+3. escolhe a de menor custo;
+4. na tabela, procura o próximo salto para essa *gateway* e usa-o para x.
+:::
+
+### Intra-AS: RIP e OSPF
+
+Os protocolos intra-AS chamam-se ***Interior Gateway Protocols* (IGP)**:
+
+| tipo | protocolos |
+|:--|:--|
+| *link state* | **OSPF** (*Open Shortest Path First*), IS-IS (*Intermediate System to Intermediate System*) |
+| *distance vector* | **RIP** (*Routing Information Protocol*), IGRP e EIGRP (da Cisco) |
+
+**RIP.** *Distance vector*, com métrica = **número de saltos** (máximo
+15; **16 = $\infty$**). Os destinos são **sub-redes**, não *routers*.
+
+- **Anúncios** (*Response Message*): os vetores trocam-se entre vizinhos
+  **a cada 30 s**. Cada anúncio leva até 25 sub-redes de destino do AS.
+  Vão sobre **UDP, porta 520**.
+- As tabelas gere-as um processo de aplicação, o **`routed`** (*daemon*):
+  é um protocolo da camada de rede implementado como aplicação, sobre
+  UDP.
+- **Falha de uma ligação:** sem anúncios de um vizinho durante **180 s**,
+  ele é dado como "morto". As rotas através dele ficam inválidas e o nó
+  envia anúncios novos. Os vizinhos reanunciam se as tabelas mudarem, e a
+  falha propaga-se a toda a rede. Usa ***poisoned reverse*** (distância
+  16) contra os ciclos "pingue-pongue".
+
+::: {.exemplo title="--- Atualização RIP no router D (slides)"}
+Tabela de D: w por A (2 saltos), y por B (2), z por B (7), x direto (1).
+
+C descobre um caminho de custo 3 para z e avisa A. A recalcula: z por C,
+$1 + 3 = 4$ saltos. A envia o seu anúncio a D, com "z: 4". D recalcula
+z: por A, $1 + 4 = 5 < 7$. A entrada de z passa a **próximo *router* A, 5
+saltos**. As outras não mudam.
+:::
+
+**OSPF.** Aberto (domínio público). Usa *link state*:
+
+- cada *router* gera **LSAs** (*LS Advertisements*) com as suas ligações e
+  custos;
+- os LSAs inundam o AS e chegam a todos os *routers*;
+- cada *router* constrói o grafo e corre o Dijkstra para todos os
+  destinos.
+
+As mensagens OSPF vão **diretamente sobre IP**, sem TCP nem UDP (campo
+protocolo = **89**). Funções avançadas:
+
+- mensagens **autenticadas**, contra intrusões;
+- **vários caminhos de custo igual** (*equal cost multipath*);
+- **várias métricas por ligação**, uma por TOS. Ex.: satélite barato para
+  *best effort* e caro para "*low delay*".
+- **OSPF hierárquico**, para AS grandes.
+
+**OSPF hierárquico.** Tem dois níveis: **áreas locais** e o
+***backbone*** (área 0). Os LSAs só circulam dentro da área. Cada nó
+conhece em detalhe a topologia da sua área. Para as sub-redes de outras
+áreas, só sabe a direção (o caminho mais curto).
+
+| *router* | papel |
+|:--|:--|
+| *internal router* | só na sua área |
+| *area border router* | liga uma área ao *backbone*; resume as rotas da área e anuncia-as para fora (e vice-versa) |
+| *backbone router* | corre OSPF no *backbone* |
+| *AS boundary router* | liga a outros AS (importação de rotas) |
+
+### Inter-AS: BGP
+
+O **BGP** (*Border Gateway Protocol*) é o padrão *de facto* entre AS.
+Permite a cada AS (1) obter a acessibilidade de sub-redes dos AS
+vizinhos, (2) propagá-la aos seus *routers* e (3) escolher rotas com base
+nela e em **políticas**. Também permite a uma sub-rede anunciar-se ao
+resto da Internet.
+
+**Sessões.** Pares de *routers* (*BGP peers*) trocam informação por
+**conexões TCP semi-permanentes** (porta 179 †): as **sessões BGP**.
+Uma sessão entre AS diferentes é **eBGP**; uma dentro do mesmo AS é
+**iBGP**. As sessões não correspondem forçosamente a ligações físicas.
+Quando o AS2 anuncia um prefixo ao AS1, **compromete-se** a encaminhar
+datagramas para esse prefixo, venham de onde vierem. Pode **agregar**
+prefixos nos anúncios.
+
+| mensagem | função |
+|:--|:--|
+| OPEN | abre a conexão TCP com o par e autentica o emissor |
+| UPDATE | anuncia um caminho novo ou retira um anterior |
+| KEEPALIVE | mantém a conexão sem UPDATEs; confirma o OPEN |
+| NOTIFICATION | relata erros da mensagem anterior; também fecha a conexão |
+
+**Distribuição (figura).**
+
+1. Pela sessão eBGP 3a--1c, o AS3 envia ao AS1 a acessibilidade dos seus
+   prefixos.
+2. O 1c distribui-a por iBGP aos outros *routers* do AS1 (ex.: 1b).
+3. O 1b pode reanunciá-la ao AS2, pela sessão eBGP 1b--2a.
+4. O 1c "importa" a rota para o protocolo intra-AS.
+
+**Rotas e atributos.** Uma "rota" BGP é um **prefixo + atributos**.
+
+- **AS-PATH**: os AS por onde o anúncio passou (ex.: AS 67, AS 17).
+  Deteta ciclos facilmente: um AS que se vê no caminho rejeita o
+  anúncio.
+- **NEXT-HOP**: o endereço (externo) do *router* de fronteira do AS
+  vizinho. Pode haver mais do que uma ligação entre dois AS.
+
+A *gateway* que recebe um anúncio usa **políticas de importação** para o
+aceitar ou rejeitar.
+
+**Seleção de rotas.** Um *router* com várias rotas para o mesmo prefixo
+escolhe pela ordem:
+
+1. o atributo **preferência local** (decisão política);
+2. o **AS-PATH mais curto**;
+3. o NEXT-HOP mais próximo (**batata quente**);
+4. outros critérios de desempate.
+
+::: {.exemplo title="--- Políticas BGP (slides)"}
+A, B e C são redes de **fornecedor**; W, X e Y são **clientes**. X é
+**dual-homed**: é cliente de B e de C.
+
+- **X não quer encaminhar tráfego de B para C.** Por isso não anuncia a B
+  a rota para C. Sem o anúncio, B não envia por X o que vai para C.
+- **A anuncia AW a B, e B anuncia BAW a X.** B deve anunciar BAW a C?
+  **Não.** B não ganha nada em levar tráfego de C para W: nem C nem W são
+  clientes seus. B só quer encaminhar tráfego de ou para si e os seus
+  clientes.
+:::
+
+**Porque são diferentes os protocolos intra-AS e inter-AS?**
+
+| | intra-AS | inter-AS |
+|:--|:--|:--|
+| política | um só domínio: não há decisões políticas | cada administrador controla por onde vai o seu tráfego e quem passa pela sua rede |
+| escala | --- | a hierarquia reduz muito as tabelas e o tráfego de encaminhamento. Um cliente com um só fornecedor pode ter uma única rota *default* para fora |
+| desempenho | centrado no desempenho | a política (contratos) vem antes do desempenho |
+
+::: {.pratica title="Encaminhamento na Internet (inventado)"}
+**C4.8** Na rede do exemplo RIP, D já tem z por A com 5 saltos.
+
+- **(a)** B anuncia a D "z: 3". Como fica a entrada de z em D?
+- **(b)** Mais tarde, A anuncia a D "w: 15". D usa A para chegar a w.
+  Como fica a entrada de w? (No DV, a atualização do próximo salto atual
+  aceita-se mesmo que piore.)
+- **(c)** A deixa de enviar anúncios. Quanto tempo até D o dar como
+  morto, e o que acontece às rotas por A?
+
+**C4.9** Na figura dos AS, o AS1 aprende que x se alcança pelo AS3
+(*gateway* 1c, AS-PATH "AS3") e pelo AS2 (*gateway* 1b, AS-PATH "AS2
+AS3"). No AS1, os custos intra-AS são 1d--1a = 1, 1a--1c = 2 e 1a--1b =
+1.
+
+- **(a)** Com a batata quente, que *gateway* escolhe 1d, e que próximo
+  salto instala para x?
+- **(b)** Com as regras de seleção do BGP, sem preferência local, que
+  rota escolhe o AS1? Porquê não a da alínea (a)?
+- **(c)** Que mensagem BGP leva o anúncio de x de 3a para 1c? Sobre que
+  protocolo de transporte?
+:::
+
+## Encaminhamento para difusão (*broadcast*)
+
+O ***broadcast*** entrega um pacote de uma origem a **todos** os outros
+nós. **Duplicar na origem** (uma cópia por destino) é ineficiente: a
+mesma ligação leva várias cópias, e a origem tem de conhecer todos os
+destinos. Por isso **duplica-se na rede**, nos *routers*:
+
+- **Inundação simples:** cada nó envia uma cópia a todos os vizinhos.
+  Não funciona: com ciclos na rede, os pacotes nunca param (**tempestade
+  de *broadcast***).
+- **Inundação controlada:** o nó só reenvia se ainda não tiver recebido o
+  mesmo pacote. Há duas formas:
+  - guardar os **números de sequência** dos pacotes já difundidos;
+  - ***reverse path forwarding* (RPF)**: o nó usa o caminho *unicast* mais
+    curto que já conhece **até à origem**. Se o *broadcast* chegou pela
+    interface desse caminho, reenvia-o por todas as outras; senão,
+    ignora-o. Ainda há cópias inúteis: todas as que chegam por outra
+    interface e são ignoradas.
+- **Árvore de cobertura** (*spanning tree*): primeiro constrói-se uma
+  árvore que liga todos os nós. Depois, os nós só enviam cópias pelas
+  ligações da árvore. **Nenhum nó recebe cópias redundantes.** A mesma
+  árvore serve qualquer origem: um *broadcast* iniciado em A ou em D usa
+  as mesmas ligações.
+
+::: {.pratica title="Broadcast (inventado)"}
+**C4.10** Difusão na rede.
+
+- **(a)** Porque não funciona a inundação simples numa rede com ciclos?
+- **(b)** Com RPF, o *router* R recebe um *broadcast* da origem S pela
+  interface 2, mas o seu caminho mais curto para S sai pela interface 1.
+  O que faz R? E se o recebesse pela 1?
+- **(c)** Que vantagem tem a árvore de cobertura sobre o RPF? Que custo
+  tem?
+:::
+
+# Aula 5 --- Camada de ligação de dados
+
+## Serviços da camada de ligação
+
+Os terminais e *routers* são **nós**. Os canais que ligam nós adjacentes
+são **ligações**: com fios, sem fios, LANs. A unidade de dados é a
+**trama** (*frame*), que encapsula um datagrama. A camada de ligação de
+dados **transfere tramas entre nós adjacentes**.
+
+Num percurso, o datagrama atravessa ligações de protocolos diferentes
+(ex.: Ethernet na primeira, *frame relay* nas intermédias, 802.11 na
+última). Cada protocolo dá serviços diferentes: por exemplo, pode haver
+fiabilidade numa ligação e noutra não.
+
+::: {.definicao title="--- Serviços possíveis"}
+- **Encapsulamento** num cabeçalho e, às vezes, um ***trailer*** no fim.
+- **Delineação de tramas** (*framing*): descobrir onde começa uma trama
+  numa sequência de bits ou bytes. Usa-se um padrão de sincronização; se
+  o padrão aparecer nos dados, faz-se *escape*.
+- **Controlo de fluxo** entre nós adjacentes.
+- **Deteção de erros** (atenuação, ruído, interferências), com **CRC** em
+  vez de *checksum*.
+- **Correção de erros**: o recetor deteta e corrige bits errados sem
+  retransmissões.
+- **Fiabilidade** (ARQ, *Automatic Repeat reQuest*: confirmações e
+  retransmissões). É rara em meios com poucos erros (fibra, algum par
+  entrançado). É muito usada sem fios, onde há muitos erros.
+- **Controlo de acesso ao meio** (MAC): decidir que nó transmite em cada
+  instante num canal partilhado. Há tecnologias *full duplex* (os dois
+  sentidos ao mesmo tempo) e *half duplex* (um de cada vez).
+- **Endereçamento**: numa ligação de acesso múltiplo, dizer a que vizinho
+  se destina a trama. Usa **endereços MAC** (físicos), diferentes em cada
+  ligação do percurso.
+:::
+
+**Onde se implementa:** em **todos** os nós, no **controlador de rede**
+(placa de rede: Ethernet, 802.11). A placa implementa as camadas de
+ligação e física e liga-se ao barramento do sistema (ex.: PCI). É uma
+mistura de *hardware*, *firmware* e *software*. O emissor encapsula o
+datagrama numa trama e acrescenta os bits de controlo de erros,
+fiabilidade, fluxo, etc. O recetor trata os erros, a fiabilidade e o
+fluxo, extrai o datagrama e passa-o à camada de rede.
+
+## Deteção e correção de erros
+
+O emissor junta aos dados protegidos $D$ (que podem incluir campos do
+cabeçalho) bits de redundância **EDC** (*Error Detection and
+Correction*). O recetor recebe $D'$ e $EDC'$ e verifica se $EDC'$
+corresponde a $D'$. **A deteção nunca é 100 % fiável**: alguns erros
+podem passar sem ser detetados (raramente). Um campo EDC maior deteta e
+corrige melhor.
+
+**Paridade com um bit.** Junta-se um bit para que o número de 1s
+(incluindo o bit de paridade) seja par (**paridade par**) ou ímpar
+(**paridade ímpar**). Deteta erros num só bit (em geral, num número
+ímpar de bits †). Não sabe qual foi o bit.
+
+**Paridade bidimensional.** Os dados vão numa matriz, com um bit de
+paridade por linha e por coluna. Um erro num só bit faz falhar **uma
+linha e uma coluna**; o bit errado está no cruzamento, e corrige-se
+invertendo-o. **Deteta e corrige** erros de um bit.
+
+::: {.exemplo title="--- Paridade par bidimensional (slides)"}
+Dados `0111` / `0001` / `1010` / `1011`; a última coluna e a última linha
+são a paridade.
+
+| enviado | recebido |
+|:--|:--|
+| `0111 1` | `0111 1` |
+| `0001 1` | `0`**`1`**`01 1` ← a linha falha: tem três 1s |
+| `1010 0` | `1010 0` |
+| `1011 1` | `1011 1` |
+| `0111 1` | `0111 1` |
+
+No recebido, a 2.ª linha tem paridade ímpar e a 2.ª coluna também
+($1+0+0+0+1 = 2$ passa a $1+1+0+0+1 = 3$). O bit errado é o do cruzamento: linha 2,
+coluna 2. Invertê-lo dá `0001`.
+:::
+
+**CRC (verificação de redundância cíclica).** Os bits de dados $D$ ($d$
+bits) são os coeficientes de um polinómio em GF(2). Escolhe-se um padrão
+de $r+1$ bits, o **gerador** $G$, que emissor e recetor conhecem. O
+emissor escolhe $r$ bits de CRC, $R$, tais que $\langle D, R\rangle$ ($D$
+seguido de $R$, ou seja, $D\cdot 2^r \oplus R$) seja **divisível por $G$**
+(módulo 2). O recetor divide o que recebe por $G$: se o resto não for
+zero, houve erro.
+
+::: {.definicao title="--- Receita: calcular o CRC"}
+1. Em GF(2), soma = subtração = **XOR**, sem transportes.
+2. Queremos $D\cdot2^r \oplus R = nG$, ou seja, $D\cdot 2^r = nG \oplus
+   R$. Portanto **$R$ = resto da divisão de $D\cdot 2^r$ por $G$**.
+3. Acrescenta $r$ zeros a $D$ ($r$ = número de bits de $G$ menos 1).
+4. Divisão longa: sempre que o bit à esquerda é 1, faz XOR com $G$; se é
+   0, desce (XOR com zeros). O resto são os últimos $r$ bits.
+5. Envia $D$ seguido de $R$. **Verificação:** o recetor divide a trama
+   toda por $G$; resto 0 = sem erros detetados.
+:::
+
+Deteta **todos os erros em rajada até $r$ bits seguidos**. É simples em
+*hardware* e muito usado (Ethernet, 802.11, ATM).
+
+::: {.exemplo title="--- CRC de D = 101110 com G = 1001 (slides)"}
+$r = 3$: dividendo `101110` + `000` = `101110000`.
+
+| passo | bits em cima | operação | resultado |
+|:--|:--|:--|:--|
+| 1 | `1011` | XOR `1001` | `0010` |
+| 2 | `0101` (desce o 1) | XOR `0000` | `0101` |
+| 3 | `1010` (desce o 0) | XOR `1001` | `0011` |
+| 4 | `0110` (desce o 0) | XOR `0000` | `0110` |
+| 5 | `1100` (desce o 0) | XOR `1001` | `0101` |
+| 6 | `1010` (desce o 0) | XOR `1001` | `0011` |
+
+Resto: **R = `011`**. Envia-se `101110` `011` = `101110011`.
+Verificação: dividir `101110011` por `1001` dá os mesmos passos 1 a 4 e
+depois `1101` XOR `1001` = `0100` e `1001` XOR `1001` = `0000`. Resto `000`: sem
+erro.
+:::
+
+**CRC em *hardware*.** Faz-se com *shift registers*, à medida que a trama
+é transmitida. Por isso o CRC vai no **fim** (*trailer*). Há um XOR por
+cada termo não nulo do polinómio, exceto o de grau mais alto. Para $G =
+$ `1001` ($x^3+1$), há 3 registos C2 C1 C0 e um só XOR, à entrada de C0.
+A cada passo: C0 ← C2 XOR entrada, C1 ← C0, C2 ← C1. Entram os 6 bits de
+dados e depois 3 zeros:
+
+| passo | C2 C1 C0 | entrada | C2 XOR entrada |
+|:--|:--:|:--:|:--:|
+| início | 000 | 1 | 1 |
+| 1 | 001 | 0 | 0 |
+| 2 | 010 | 1 | 1 |
+| 3 | 101 | 1 | 0 |
+| 4 | 010 | 1 | 1 |
+| 5 | 101 | 0 | 1 |
+| 6 | 011 | 0 (1.º zero) | 0 |
+| 7 | 110 | 0 | 1 |
+| 8 | 101 | 0 | 1 |
+| 9 | **011** | --- | --- |
+
+No fim, os registos têm o CRC, **`011`**. Para verificar, em vez dos 3
+zeros entram os 3 bits de CRC recebidos; no fim os registos ficam a
+**000** se não houve erro.
+
+::: {.pratica title="Deteção de erros (inventado)"}
+**C5.1** CRC com $D$ = `1101011011` e $G$ = `10011`.
+
+- **(a)** Quantos bits tem o CRC? Calcula-o pela divisão longa.
+- **(b)** Que bits se enviam? Verifica que o recetor obtém resto 0.
+- **(c)** O 5.º bit a contar da esquerda chega trocado. O recetor deteta
+  o erro? (Calcula o resto.)
+- **(d)** Que erros em rajada são sempre detetados com este $G$?
+
+**C5.2** Paridade par bidimensional. Recebe-se (a última coluna e a
+última linha são a paridade):
+
+`1011 1` / `0100 0` / `1100 0` / `0011 0` / `0010 1`
+
+- **(a)** Há erro? Em que bit? Corrige-o.
+- **(b)** Porque não chega um só bit de paridade para corrigir?
+:::
+
+## Protocolos de acesso múltiplo
+
+### Ligações de difusão e o protocolo ideal
+
+Há dois tipos de "ligações". As **ponto-a-ponto** são uma linha dedicada
+ou a Ethernet comutada. As de **difusão** partilham o meio: a Ethernet
+original (um cabo partilhado), as redes 802.11 e o satélite. No canal de
+difusão, se dois ou mais nós transmitem ao mesmo tempo há
+**interferência**: há **colisão** quando um nó recebe dois ou mais
+sinais em simultâneo.
+
+Um **protocolo de acesso múltiplo** (MAC) é um algoritmo distribuído que
+decide quem transmite. A dificuldade: a coordenação usa o **próprio
+canal**; não há outro canal "fora de banda" para isso.
+
+**O ideal** (canal de $R$ bps):
+
+1. com um só nó a transmitir, ele transmite a $R$;
+2. com $M$ nós, cada um transmite em média a $R/M$ (justo);
+3. completamente descentralizado: sem nó coordenador, sem sincronização
+   de relógios nem *slots*;
+4. simples.
+
+**Três classes.** **Partição do canal**: divide-o em "pedaços" (*time
+slots*, frequências, códigos), um para cada nó. **Acesso aleatório**: não
+divide o canal; aceita colisões e recupera delas. **Por turnos**: os nós
+transmitem à vez, e quem tem mais para enviar pode ter turnos mais
+longos.
+
+### Partição do canal: TDMA e FDMA
+
+- **TDMA** (*time division multiple access*): o acesso faz-se em
+  **rondas**. Cada estação tem uma *slot* de tamanho fixo em cada ronda.
+  As *slots* não usadas desperdiçam capacidade, e exige relógios
+  sincronizados. *Ex.: 6 estações, só 1, 3 e 4 têm pacotes; em cada ronda
+  de 6 slots, só 3 se usam.*
+- **FDMA** (*frequency division multiple access*): o espectro divide-se
+  em **bandas** de frequência, uma fixa para cada estação. O tempo em que
+  uma banda não é usada perde-se.
+
+*Multiple Access* quer dizer **vários nós** a transmitir. No TDM e no FDM
+(camada física, Aula 1) é **um só nó** que transmite vários fluxos na
+ligação.
+
+### Acesso aleatório: ALOHA e CSMA
+
+Quem quer transmitir transmite à capacidade total $R$, sem coordenação
+prévia. Se dois transmitem, há colisão. O protocolo diz **como detetar
+colisões** e **como recuperar** delas (ex.: retransmitir mais tarde).
+Exemplos: *slotted* ALOHA, ALOHA, CSMA, CSMA/CD, CSMA/CA.
+
+**Slotted ALOHA.** Pressupostos: tramas do mesmo tamanho; o tempo é
+dividido em *slots* do tamanho de uma trama; os nós estão sincronizados
+e só começam a transmitir no início de uma *slot*; se 2 ou mais
+transmitem na mesma *slot*, todos detetam a colisão.
+
+- Com uma trama nova, o nó transmite-a na **próxima *slot***.
+- Sem colisão, pode enviar outra trama na *slot* seguinte.
+- Com colisão, retransmite em **cada *slot* seguinte com probabilidade
+  $p$**, até conseguir.
+
+Vantagens: um nó sozinho transmite sempre à taxa total; é descentralizado
+(só as *slots* são sincronizadas); é simples. Desvantagens: as colisões
+e as *slots* vazias desperdiçam capacidade; os nós podiam detetar a
+colisão antes do fim da trama; exige relógios sincronizados.
+
+::: {.exemplo title="--- Eficiência do slotted ALOHA (slides)"}
+**Eficiência** = fração, a longo prazo, de *slots* com uma transmissão
+bem-sucedida. Supõe $N$ nós, todos sempre com tramas (*backlog*
+permanente), cada um a transmitir numa *slot* com probabilidade $p$.
+
+1. Um dado nó tem sucesso se transmite e os outros $N-1$ não:
+   $p(1-p)^{N-1}$.
+2. **Algum** nó tem sucesso (são $N$ casos disjuntos): $E(p) =
+   Np(1-p)^{N-1}$.
+3. Máximo: derivada nula. $E'(p) = N(1-p)^{N-1} - Np(N-1)(1-p)^{N-2} =
+   N(1-p)^{N-2}\big((1-p) - p(N-1)\big) = N(1-p)^{N-2}(1-Np)$. É zero em
+   $p^* = 1/N$.
+4. $E(p^*) = N\cdot\frac1N(1-\frac1N)^{N-1} = (1-\frac1N)^{N-1} =
+   (1-\frac1N)^N / (1-\frac1N)$.
+5. $N\to\infty$: $(1-\frac1N)\to 1$ e $(1-\frac1N)^N \to 1/e$, logo
+   $E \to 1/e \approx$ **0,37**.
+
+Com muitos nós, no melhor caso só **37 %** das *slots* são úteis.
+:::
+
+**ALOHA puro** (sem *slots*). É mais simples (não precisa de relógios
+sincronizados): uma trama nova é transmitida **logo**. Mas colide mais.
+Com o tempo medido em tramas, uma trama enviada em $t_0$ colide com
+qualquer outra que comece em $[t_0-1,\ t_0+1]$. Uma que comece em
+$[t_0-1, t_0]$ apanha-lhe o início; uma em $[t_0, t_0+1]$ apanha-lhe o
+fim.
+
+::: {.exemplo title="--- Eficiência do ALOHA puro (slides)"}
+1. $P(\text{sucesso de um nó}) = P(\text{transmite})\cdot P(\text{nenhum
+   outro começa em }[t_0-1,t_0])\cdot P(\text{nenhum outro começa em
+   }[t_0,t_0+1]) = p(1-p)^{N-1}(1-p)^{N-1} = p(1-p)^{2(N-1)}$.
+2. $E(p) = Np(1-p)^{2(N-1)}$.
+3. $E'(p) = N(1-p)^{2N-2} - Np\cdot2(N-1)(1-p)^{2N-3} =
+   N(1-p)^{2N-3}\big(1-p(2N-1)\big)$, zero em $p^* = 1/(2N-1)$.
+4. $N\to\infty$: $E(p^*) \to \frac12\cdot\frac1e = \frac1{2e} \approx$
+   **0,18**. É metade do *slotted*.
+
+Num gráfico da eficiência em função da **carga oferecida** $G = Np$, o
+*slotted* tem o máximo 0,37 em $G=1$ e o puro tem 0,18 em $G=0{,}5$ †.
+:::
+
+**CSMA** (*Carrier Sense Multiple Access*): **escuta antes de
+transmitir**. Se o canal está livre, transmite a trama inteira; se está
+ocupado, adia. Mesmo assim há colisões: por causa do **atraso de
+propagação**, dois nós podem não se ouvir a tempo. Numa colisão perde-se
+**todo o tempo de transmissão** das tramas. A distância entre os nós e a
+velocidade de propagação influem na probabilidade de colisão.
+
+**CSMA/CD** (*Collision Detection*): CSMA, e além disso as colisões
+**detetam-se em pouco tempo** e as transmissões que colidem **abortam**.
+Assim desperdiça-se menos. Detetar é **fácil em LANs cabladas** (mede-se
+a intensidade do sinal, compara-se o transmitido com o recebido) e
+**difícil sem fios** (o sinal recebido é muito mais fraco do que o que o
+próprio nó transmite).
+
+**Comprimento mínimo de trama no CSMA/CD.** O emissor só sabe que houve
+colisão se ainda estiver a transmitir quando o sinal da colisão lhe
+chega. Seja $d_{prop,max}$ o atraso de propagação entre os nós mais
+afastados. No pior caso, A transmite; o sinal chega quase ao fim da rede
+($d_{prop}$); ali começa outra transmissão; esta volta até A
+($d_{prop}$). Se a trama de A já tiver acabado, a colisão é invisível
+para A (mas acontece em C). Por isso é preciso:
+
+$$d_{trans} > 2\,d_{prop,max}$$
+
+*Ex. †: na Ethernet a 10 Mbps, a trama mínima é de 64 bytes = 512 bits =
+51,2 µs.*
+
+### Por turnos: polling e passagem de testemunho
+
+| classe | carga alta | carga baixa |
+|:--|:--|:--|
+| partição do canal | eficiente e justa | ineficiente: atraso no acesso, e um nó só usa $1/N$ mesmo sozinho |
+| acesso aleatório | *overhead* das colisões | eficiente: um nó usa o canal todo |
+| por turnos | quer o melhor dos dois mundos | |
+
+- ***Polling***: um nó **mestre** convida cada **escravo**, à vez, a
+  transmitir. Usa-se com escravos "estúpidos". Problemas: o *overhead* do
+  *polling*, a latência e um **ponto único de falha** (o mestre).
+- **Passagem de testemunho** (*token*): uma mensagem de controlo, o
+  testemunho, passa de nó em nó, por ordem. Só quem o tem transmite; quem
+  não tem nada a enviar passa-o logo. Problemas: o *overhead* do
+  testemunho, a latência e um ponto único de falha (perder o testemunho).
+
+| classe | exemplos |
+|:--|:--|
+| partição do canal (tempo, frequência, código) | TDMA, FDMA, CDMA |
+| acesso aleatório | ALOHA, *slotted* ALOHA, CSMA, **CSMA/CD (Ethernet)**, **CSMA/CA (802.11)** |
+| por turnos | *polling* (de um nó central), passagem de testemunho: Bluetooth, FDDI, IBM Token Ring |
+
+::: {.pratica title="Acesso múltiplo (inventado)"}
+**C5.3** *Slotted* ALOHA com $N = 4$ nós, todos sempre com tramas.
+
+- **(a)** Que $p$ maximiza a eficiência? Qual é a eficiência máxima?
+- **(b)** Com esse $p$, qual é a probabilidade de o nó A ter sucesso numa
+  *slot*?
+- **(c)** E no ALOHA puro com $N = 4$: qual é o $p^*$ e a eficiência?
+
+**C5.4** Comprimento mínimo de trama, com propagação a $2\times10^8$
+m/s.
+
+- **(a)** Numa LAN CSMA/CD a 10 Mbps com 2,5 km entre os nós mais
+  afastados, qual é a trama mínima, em bits?
+- **(b)** A 1 Gbps, com tramas mínimas de 512 bits, qual seria a
+  distância máxima?
+
+**C5.5** Diz que classe de protocolo MAC escolherias, e porquê:
+
+- **(a)** muitas estações, quase todas sempre com tráfego constante;
+- **(b)** muitas estações, cada uma quase sempre calada, com rajadas
+  curtas;
+- **(c)** um computador com vários periféricos simples (teclado, rato).
+:::
+
+## Endereços MAC e ARP
+
+O **endereço IP** (32 bits) é da camada de rede: leva o datagrama até à
+**sub-rede de destino**. O **endereço MAC** (físico) leva a trama de uma
+interface a outra **fisicamente ligada** a ela, na mesma sub-rede.
+
+- Tem **48 bits** na maioria das LANs, escritos em hexadecimal:
+  `1A-2F-BB-76-09-AD`. Está gravado na ROM da placa (em geral pode
+  mudar-se por *software*).
+- **Cada interface tem um MAC único.** O IEEE coordena a atribuição: cada
+  fabricante compra uma parte do espaço de endereços.
+- **Endereço de difusão:** `FF-FF-FF-FF-FF-FF`.
+- **MAC plano, IP hierárquico.** O MAC é como o número do Cartão de
+  Cidadão: não muda quando a placa muda de LAN (**portável**). O IP é
+  como a morada: depende da sub-rede a que o nó está ligado.
+
+**ARP** (*Address Resolution Protocol*): conhecido o IP de um nó **na
+mesma LAN**, descobre o seu MAC. Cada nó IP (terminal ou *router*) tem
+uma **tabela de ARP** com entradas `<IP; MAC; TTL>`, para alguns nós. O
+TTL é o tempo ao fim do qual a entrada é esquecida.
+
+::: {.definicao title="--- ARP na mesma LAN"}
+A quer enviar a B, e o MAC de B não está na tabela de A.
+
+1. A **difunde** um pedido ARP com o IP de B (MAC de destino
+   `FF-FF-FF-FF-FF-FF`). Todos os nós da LAN o recebem.
+2. B responde a A com o seu MAC, numa trama **unicast** para o MAC de A.
+3. A guarda em *cache* a tradução IP → MAC de B. É **estado volátil**:
+   expira se não for refrescado.
+
+O ARP é *plug-and-play*: a tabela preenche-se sozinha.
+:::
+
+**Enviar para outra LAN.** A envia um datagrama a B através do *router*
+R, e A já sabe o IP de B. R tem **duas tabelas de ARP**, uma por cada
+sub-rede a que está ligado.
+
+![](figuras/lan_arp.pdf){width=85%}
+
+::: {.exemplo title="--- De A a B através de R (slides)"}
+1. A cria o datagrama: IP origem `111.111.111.111`, IP destino
+   `222.222.222.222`.
+2. Pela tabela de encaminhamento, o próximo salto é a *gateway*
+   `111.111.111.110`, que é R.
+3. Por ARP, A descobre o MAC dessa interface de R: `E6-E9-00-17-BB-4B`.
+4. A encapsula o datagrama numa trama com MAC origem `74-29-9C-E8-FF-55`
+   e MAC destino `E6-E9-00-17-BB-4B`, e envia-a; R recebe-a.
+5. R extrai o datagrama e vê que é para B. Pela tabela, tem ligação
+   direta a B (*gateway* `0.0.0.0`).
+6. Por ARP, R descobre o MAC de B: `49-BD-D2-C7-56-2A`.
+7. R encapsula o datagrama numa trama com MAC origem `1A-23-F9-CD-06-9B`
+   (a sua interface na LAN 2) e MAC destino `49-BD-D2-C7-56-2A`; B
+   recebe-a.
+
+| ligação | IP origem → destino | MAC origem → destino |
+|:--|:--|:--|
+| A → R | 111.111.111.111 → 222.222.222.222 | 74-29-9C-E8-FF-55 → E6-E9-00-17-BB-4B |
+| R → B | 111.111.111.111 → 222.222.222.222 | 1A-23-F9-CD-06-9B → 49-BD-D2-C7-56-2A |
+:::
+
+**Os endereços IP mantêm-se ao longo do percurso; os MAC mudam em cada
+salto.** O IP é da camada de rede, que entrega ao destino final. O MAC é
+da camada de ligação, que entrega entre máquinas adjacentes, e só vale
+numa ligação.
+
+::: {.pratica title="Endereços MAC e ARP (inventado)"}
+**C5.6** Na figura, B responde a A.
+
+- **(a)** Que endereços IP e MAC (origem e destino) tem a resposta em
+  cada ligação?
+- **(b)** Que pedidos ARP são precisos, se as tabelas de ARP estiverem
+  vazias? Quem os difunde e em que LAN?
+- **(c)** Se A quisesse falar com `111.111.111.112`, de que MAC
+  precisaria?
+
+**C5.7** ARP.
+
+- **(a)** Porque vai o pedido ARP em difusão e a resposta em unicast?
+- **(b)** Para que serve o TTL das entradas da tabela de ARP?
+- **(c)** A pede o MAC de B (`222.222.222.222`) por ARP? Porquê?
+:::
+
+## Ethernet
+
+A Ethernet é a tecnologia dominante nas LANs cabladas. Foi a primeira
+usada em larga escala, é mais simples e barata do que Token Ring ou ATM,
+e acompanhou os débitos: de 10 Mbps a 100 Gbps. Os meios evoluíram do
+cabo coaxial grosso (conector AUI) e fino (BNC), que já não se usam, para
+o **par entrançado** com conectores 8P8C (RJ45) e a fibra.
+
+**Topologia.** Até meados dos anos 90 usava-se o **barramento** (cabo
+coaxial): todos os nós num só domínio de colisão. Depois vieram os
+**concentradores** (*hubs*): estrela a nível físico, barramento a nível
+lógico. Hoje usa-se a **estrela com um comutador** (*switch*) ao centro:
+cada ligação terminal--comutador corre uma instância separada do
+protocolo. Fica **um só domínio de difusão** e **vários domínios de
+colisão**.
+
+::: {.definicao title="--- Trama Ethernet (bytes)"}
+| preâmbulo | SFD | destino | origem | tipo | dados (+ enchimento) | CRC |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 7 | 1 | 6 | 6 | 2 | 46 -- 1500 | 4 |
+
+- **Preâmbulo**: sincroniza o relógio do recetor com o do emissor. São 7
+  bytes `10101010` e um byte `10101011` (o SFD). O último bit, a 1, quebra
+  o padrão e diz que a trama vai começar.
+- **Endereços** MAC (6 bytes cada). Se a placa recebe uma trama com o
+  seu MAC ou com o de difusão, passa-a à camada de rede; senão, ignora-a.
+- **Tipo**: o protocolo da camada acima (normalmente IP).
+- **CRC**: verificado no recetor; com erro, a trama é descartada. Vai no
+  fim porque o *hardware* o calcula durante a transmissão.
+- O mínimo de 46 bytes de dados dá a trama mínima de $6+6+2+46+4 = 64$
+  bytes = 512 bits, a do CSMA/CD †.
+:::
+
+**Sem conexões e não fiável.** Não há *handshaking* entre as placas, e a
+recetora não envia confirmações (nem positivas nem negativas). O fluxo de
+datagramas que chega à camada de rede pode ter "buracos". Com TCP, os
+buracos recuperam-se; sem TCP, a aplicação recebe-os.
+
+::: {.definicao title="--- CSMA/CD da Ethernet"}
+1. Encapsula o datagrama numa trama.
+2. **CSMA:** escuta. Se o canal está ocupado, espera até ficar livre.
+3. Transmite. Se acabar sem detetar colisão, terminou.
+4. **CD:** se deteta colisão, aborta e envia um **sinal de
+   empastelamento** (*jamming*, 48 bits), para todos os que transmitem
+   darem pela colisão.
+5. ***Backoff* exponencial:** depois da $m$-ésima colisão desta trama,
+   escolhe $K$ ao acaso em $\{0, 1, \dots, 2^m-1\}$ (com $m$ no máximo 10)
+   e espera $K\cdot512$ tempos de bit ($K$ tempos de *slot*). Volta ao
+   passo 2.
+:::
+
+O *backoff* adapta as tentativas à carga estimada: com mais colisões,
+esperas maiores. 1.ª colisão: $K\in\{0,1\}$; 2.ª: $K\in\{0,1,2,3\}$; da
+10.ª em diante: $K\in\{0,\dots,1023\}$. A 10 Mbps, o tempo de bit é 0,1
+µs; com $K = 1023$ espera $1023\times512\times0{,}1$ µs $\approx$ 52 ms.
+
+**Eficiência do CSMA/CD.** Sejam $t_{prop}$ o tempo máximo de propagação
+na LAN (entre os nós mais afastados) e $t_{trans}$ o tempo de transmissão
+de uma trama de tamanho máximo:
+
+$$\text{eficiência} = \frac{1}{1 + 5\,t_{prop}/t_{trans}}$$
+
+Tende para 1 quando $t_{prop}\to0$ (distâncias curtas) ou
+$t_{trans}\to\infty$ (tramas longas). Só no início da trama (numa janela da
+ordem de $2t_{prop}$) pode haver colisão; depois, todos já a ouviram e o
+CSMA torna-a impossível. É melhor do que o ALOHA, e simples, barato e descentralizado:
+por isso a Ethernet se impôs.
+
+**Normas 802.3.** Há muitas, com o protocolo MAC e o formato da trama em
+comum. Mudam a velocidade (2 Mbps, 10 Mbps, 100 Mbps, 1 Gbps, 10 Gbps;
+40 e 100 Gbps raras) e o meio físico. Ex.: 100BASE-TX, -T2 e -T4 em
+cobre (par entrançado); 100BASE-FX, -SX e -BX em fibra.
+
+::: {.pratica title="Ethernet (inventado)"}
+**C5.8** *Backoff* exponencial numa Ethernet a 100 Mbps.
+
+- **(a)** Depois da 3.ª colisão de uma trama, de que conjunto se escolhe
+  $K$? Qual é a probabilidade de $K = 0$?
+- **(b)** Quanto tempo se espera, no máximo e em média, nesse caso?
+- **(c)** Dois nós colidem pela 1.ª vez. Qual é a probabilidade de
+  voltarem a colidir na tentativa seguinte?
+
+**C5.9** Eficiência do CSMA/CD a 10 Mbps, com $t_{prop} = 12{,}5$ µs.
+
+- **(a)** Com tramas de 1500 bytes?
+- **(b)** Com tramas de 64 bytes? O que explica a diferença?
+:::
+
+## Comutadores e VLANs
+
+**Concentradores** (*hubs*): repetidores "estúpidos" da **camada
+física**. Os bits que entram por uma ligação saem por todas as outras, ao
+mesmo débito, sem *buffers*. Todos os nós ligados ao *hub* podem colidir
+entre si (um **domínio de colisão**: barramento a nível lógico). O *hub*
+não faz CSMA/CD; são as placas dos nós que detetam as colisões.
+
+**Comutadores** (*switches*): da **camada de ligação**, com papel ativo.
+
+- **Armazenam e reenviam** tramas Ethernet. Olham para o MAC de destino
+  e reenviam **seletivamente** para uma ou mais ligações.
+- Usam CSMA/CD para aceder a cada segmento.
+- **Um só domínio de difusão** (uma trama de difusão vai para todos os
+  segmentos) e **um domínio de colisão por porta**.
+- **Transparentes**: os nós não sabem que eles existem. São
+  *plug-and-play*: aprendem sozinhos e não precisam de configuração.
+
+**Transmissões simultâneas.** Cada nó tem uma ligação dedicada ao
+comutador, que guarda as tramas em *buffer*. Em cada ligação corre o
+protocolo Ethernet, **sem colisões e em *full duplex***. Cada ligação é
+um domínio de colisão independente. Num comutador de 6 portas podem ir
+A→A' e B→B' ao mesmo tempo. Com um *hub* seria impossível.
+
+**Tabela de comutação.** Tem entradas (MAC do nó, porta, *timestamp*),
+parecidas com uma tabela de encaminhamento. Preenche-se por
+**auto-aprendizagem**: quando chega uma trama, o comutador aprende que o
+**emissor** se alcança pela porta de entrada e guarda (MAC de origem,
+porta, TTL).
+
+::: {.definicao title="--- Filtragem e reenvio de uma trama"}
+1. Regista a porta do emissor (MAC de origem).
+2. Procura na tabela o MAC de destino.
+3. Se encontrar: se o destino está no segmento por onde a trama chegou,
+   **descarta-a** (filtragem); senão, **reenvia-a** só pela porta
+   indicada.
+4. Se não encontrar: **inunda** (reenvia por todas as portas, exceto a de
+   entrada).
+:::
+
+::: {.exemplo title="--- Auto-aprendizagem (slides)"}
+Comutador de 6 portas; A na porta 1, A' na 4. Tabela vazia.
+
+1. **A → A'** chega pela porta 1. Aprende **(A, 1, 60)**. A' não está na
+   tabela: **inunda** pelas portas 2 a 6.
+2. **A' → A** (resposta) chega pela porta 4. Aprende **(A', 4, 60)**. A
+   está na tabela (porta 1): reenvia **só pela porta 1**.
+:::
+
+**Vários comutadores** interligam-se. Para S1 saber que G (ligado a S4)
+se alcança pela porta de S4, usa a mesma auto-aprendizagem: a tabela tem
+várias entradas para a mesma porta de saída. Numa **rede institucional**
+típica, os comutadores ligam os terminais e os servidores (*web*, *email*)
+de uma sub-rede IP, e um *router* liga-a à rede externa.
+
+| | *routers* | comutadores |
+|:--|:--|:--|
+| tipo | *store-and-forward* | *store-and-forward* |
+| camada | rede (cabeçalhos IP) | ligação de dados (cabeçalhos de trama) |
+| tabelas | de encaminhamento, por algoritmos de encaminhamento | de comutação, por filtragem e aprendizagem |
+
+**VLANs (LANs virtuais).** Um comutador **simula várias LANs**, ou seja,
+vários comutadores lógicos isolados. Cada VLAN é um domínio de difusão.
+As portas em **modo acesso** pertencem a uma VLAN. Uma VLAN estende-se a
+outros comutadores por **interfaces em modo *trunk***. As tramas
+enviadas num *trunk* levam o **ID da VLAN**, na norma **802.1Q**.
+
+| porta | preâmbulo | SFD | destino | origem | *tag* 802.1Q | tipo | dados | CRC |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| acesso | 7 | 1 | 6 | 6 | --- | 2 | 46..1500 | 4 |
+| *trunk* | 7 | 1 | 6 | 6 | 4 | 2 | 42..1500 | 4 |
+
+A *tag* tem um **tipo `0x8100`** (2 bytes): diz que é uma trama 802.1Q e
+que o tipo verdadeiro vem depois. Depois vêm a prioridade (3 bits), o
+DEI (1 bit) e o **VLAN ID** (12 bits: **4096 VLANs**).
+
+::: {.pratica title="Comutadores e VLANs (inventado)"}
+**C5.10** Um comutador de 4 portas, com a tabela vazia, tem A na porta
+1, B na 2, C na 3 e D na 4. Chegam, por esta ordem: A → D, D → A, B → A,
+C → D, A → B.
+
+- **(a)** Para cada trama, diz o que o comutador aprende e por que
+  portas a envia.
+- **(b)** E se fosse um *hub*?
+
+**C5.11** Um *router* R tem duas interfaces. A 1.ª liga ao comutador S1,
+com os terminais H1, H2 e H3. A 2.ª liga ao comutador S2, com o terminal
+H4 e um *hub* onde estão H5, H6 e H7.
+
+- **(a)** Quantos domínios de colisão há?
+- **(b)** Quantos domínios de difusão? E sub-redes IP?
+
+**C5.12** Uma trama de difusão de um nó da VLAN 10 chega a um comutador.
+Por que portas sai? Como sabe o comutador do outro lado do *trunk* a que
+VLAN ela pertence?
+:::
+
+## Redes sem fios e 802.11
+
+**Componentes.** Os **terminais** (portáteis, telefones VoIP, etc.)
+correm aplicações e podem ser fixos ou móveis: **sem fios não é o mesmo
+que mobilidade**. As **estações-base** (torres de telemóvel, pontos de
+acesso 802.11), em geral ligadas à rede cablada, levam os pacotes entre
+essa rede e os nós sem fios da sua "área". A **ligação sem fios** liga em
+geral os nós à estação-base, mas também pode servir de *backbone*. O
+acesso ao meio é controlado por um protocolo, e a taxa depende da
+distância e do ruído.
+
+| norma | taxa | alcance |
+|:--|:--|:--|
+| Bluetooth | 2 Mbps | interior, 10--30 m |
+| 802.11b / g / n | 11 Mbps / 54 Mbps / 600 Mbps | interior--exterior, até ~200 m |
+| 802.11ac / ax | 3,5 / 14 Gbps | interior |
+| 802.11af, ah | --- | média distância, 200 m -- 4 km |
+| 4G LTE, 5G | até 10 Gbps (5G) | longa distância, 5--20 km |
+| satélites LEO | --- | espaço, > 100 km |
+
+**O que torna o sem fios mais difícil**, mesmo ponto-a-ponto:
+
+- **sinal mais fraco**: a intensidade cai com o quadrado da distância;
+- **interferência** de outras fontes: as mesmas frequências usadas por
+  outros aparelhos (telefones sem fios), ou ruído de motores e
+  micro-ondas;
+- **propagação multi-caminho**: reflexões em objetos e no solo chegam
+  com atrasos ligeiramente diferentes.
+
+Com vários emissores, há problemas além do acesso múltiplo:
+
+- **Terminal escondido:** A e B ouvem-se, B e C ouvem-se, mas um
+  obstáculo impede A e C de se ouvirem. A e C não detetam a interferência
+  que causam em B.
+- **Atenuação do sinal:** o mesmo, sem obstáculo. A e C estão demasiado
+  longe um do outro.
+
+**802.11 (Wi-Fi).** No **modo infra-estruturado**, os terminais comunicam
+através do **ponto de acesso** (AP, a estação-base). No **modo
+*ad-hoc***, comunicam diretamente entre si. Um ***Basic Service Set***
+(BSS, "célula") tem os terminais sem fios e, no modo infra-estruturado,
+um AP.
+
+**Acesso múltiplo no 802.11.** Usa CSMA: escuta antes de transmitir,
+para não colidir com uma transmissão em curso. **Não deteta colisões**:
+é muito difícil receber enquanto se transmite (o sinal próprio é muito
+mais forte), e às vezes impossível (terminal escondido, sinal fraco).
+Por isso **evita-as**: **CSMA/CA** (*Collision Avoidance*).
+
+::: {.definicao title="--- CSMA/CA do 802.11"}
+**Emissor:**
+
+1. Se o canal está livre durante um tempo **DIFS**, transmite a trama
+   inteira (sem deteção de colisão).
+2. Se o canal está ocupado, escolhe um **tempo de espera aleatório**. O
+   temporizador só conta quando o canal está livre. Quando chega a zero,
+   transmite.
+3. Se não receber o ACK, **aumenta exponencialmente** o intervalo de onde
+   escolhe o tempo aleatório e volta ao passo 2.
+
+**Recetor:** se recebe a trama corretamente, envia um **ACK** depois de
+um tempo **SIFS** (mais curto do que o DIFS, para o ACK passar à frente
+†). O ACK é preciso porque o emissor não consegue detetar colisões.
+:::
+
+**Refinamento: RTS/CTS.** O emissor pode **reservar o canal** antes de
+uma trama longa:
+
+1. envia ao AP uma trama curta **RTS** (*request to send*), com CSMA. Os
+   RTS podem colidir, mas são curtos;
+2. o AP difunde um **CTS** (*clear to send*). Todos os nós ouvem o CTS
+   (incluindo os escondidos do emissor) e ficam a saber que o canal está
+   reservado durante a trama de dados;
+3. o emissor transmite os dados, e os outros adiam como se ouvissem o
+   canal ocupado.
+
+As colisões passam a ser só entre as pequenas tramas de reserva. *Ex.
+(slides): A e B enviam RTS ao mesmo tempo e colidem; depois o RTS de A
+passa, o AP responde CTS(A), A envia os dados e B adia.*
+
+**Canais no 802.11b.** Frequência central do canal $n$: $2412 + 5(n-1)$
+MHz (canal 14: 2484 MHz). Na Europa há os canais 1 a 13, nos EUA 1 a 11,
+no Japão 1 a 14. Cada canal ocupa **22 MHz**, mas os centros distam só 5
+MHz: canais próximos sobrepõem-se. Os **não sobrepostos** no 802.11b são
+**1, 6 e 11** (e 14). No 802.11g/n, com canais de 20 MHz: 1, 5, 9 e 13.
+No 802.11n com 40 MHz: 3 e 11.
+
+::: {.pratica title="Redes sem fios (inventado)"}
+**C5.13** A e C estão escondidos um do outro, os dois ao alcance do AP
+B.
+
+- **(a)** Porque falha aqui o CSMA?
+- **(b)** Porque não usa o 802.11 deteção de colisões, como a Ethernet?
+- **(c)** Descreve a troca RTS/CTS que A faz para enviar uma trama longa.
+  Como fica C a saber que deve esperar?
+- **(d)** Porque é o ACK obrigatório no 802.11 e não existe na Ethernet?
+
+**C5.14** Canais 802.11b na Europa.
+
+- **(a)** Qual é a frequência central do canal 6?
+- **(b)** Três APs vizinhos: que canais lhes dás? Há outra escolha
+  possível na Europa?
 :::

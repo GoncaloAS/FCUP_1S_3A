@@ -1,6 +1,6 @@
 ---
 title: "Redes de Comunicação --- Soluções dos exercícios \"Pratica agora\""
-subtitle: "Ficha 1 (Praticas/Semana_1/exercicios_redes.pdf), Ficha 2 (Praticas/Semana_2/ficha_2.pdf, exercícios F2.x), Ficha 3 (Praticas/Semana_3/ficha_3_protocolos_aplicacionais.pdf, exercícios F3.x), Ficha 4 (Praticas/Semana_4/ficha_4_sockets_smtp.pdf, exercícios F4.x) o Teste modelo 1 (Testes/Teste_Modelo_1.pdf, M1.x), Fichas 6, 7 e 8 (Praticas/Semana_6 a 8, F6.x, F7.x, F8.x; soluções oficiais no Moodle), escolha múltipla de exames antigos (EA.x) e exercícios inventados (C2.x, C3.x, C4.x). As fichas 1 a 3 e o teste modelo têm soluções oficiais; as diferenças estão assinaladas. Tenta primeiro sozinho; abre uma alínea só depois de a teres feito. Convenções: 1 MB = 10⁶ bytes, 1 Mbps = 10⁶ bit/s, 1 byte = 8 bits."
+subtitle: "Ficha 1 (Praticas/Semana_1/exercicios_redes.pdf), Ficha 2 (Praticas/Semana_2/ficha_2.pdf, exercícios F2.x), Ficha 3 (Praticas/Semana_3/ficha_3_protocolos_aplicacionais.pdf, exercícios F3.x), Ficha 4 (Praticas/Semana_4/ficha_4_sockets_smtp.pdf, exercícios F4.x) o Teste modelo 1 (Testes/Teste_Modelo_1.pdf, M1.x), Fichas 6, 7 e 8 (Praticas/Semana_6 a 8, F6.x, F7.x, F8.x; soluções oficiais no Moodle), Fichas 9 e 10 (Praticas/Semana_9 e 10, F9.x, F10.x), escolha múltipla de exames antigos (EA.x) e exercícios inventados (C2.x, C3.x, C4.x, C5.x). As fichas 1 a 3 e o teste modelo têm soluções oficiais; as diferenças estão assinaladas. Tenta primeiro sozinho; abre uma alínea só depois de a teres feito. Convenções: 1 MB = 10⁶ bytes, 1 Mbps = 10⁶ bit/s, 1 byte = 8 bits."
 ---
 
 ## Comutação de pacotes --- multiplexagem estatística
@@ -3179,3 +3179,980 @@ $$\text{timeout} = E + 4D = 19 + 4\cdot 6 = \mathbf{43\ ms}$$
 
 A amostra veio mais rápida do que o esperado e o *timeout* ainda assim subiu
 (era $20 + 4\cdot 5 = 40$): o desvio aumentou, e pesa 4 vezes.
+
+## Aula 4 --- Endereçamento IPv4
+
+### F8.4 --- É por aqui! (Ficha 8)
+
+A tabela é a do exemplo "Próximo salto para 192.168.1.234". Está ordenada
+por prefixo decrescente: /32, /25, /24, /23, /23, /18, /8, /8, /0.
+
+#### (a) Porque se chama máscara? Para que serve e como se usa?
+
+Faz-se o **AND bit a bit** da máscara com o endereço de destino. Os bits a
+0 da máscara "tapam" (mascaram) a parte de máquina do endereço e deixam só
+o prefixo. Compara-se esse resultado com o prefixo da entrada: se for
+igual, o destino pertence àquela rede.
+
+#### (b) Redes diretamente ligadas, em CIDR
+
+São as entradas com *gateway* `0.0.0.0` (*flag* U sem G). O comprimento
+do prefixo é o número de bits a 1 na máscara.
+
+| rede | máscara | bits a 1 | CIDR | interface |
+|:--|:--|:--:|:--|:--|
+| 192.168.10.0 | 255.255.255.0 | 8+8+8 = 24 | **192.168.10.0/24** | eth1 |
+| 192.168.18.0 | 255.255.254.0 | 8+8+7 = 23 | **192.168.18.0/23** | eth0 |
+| 10.0.0.0 | 255.0.0.0 | 8 | **10.0.0.0/8** | ppp0 |
+| 127.0.0.0 | 255.0.0.0 | 8 | **127.0.0.0/8** | lo (*loopback*) |
+
+Igual à solução oficial.
+
+#### (c) Próximo salto para 194.117.24.32, 10.0.3.5, 192.168.72.4 e 192.168.1.214
+
+Percorre-se a tabela de cima para baixo; a primeira que encaixa é a de
+prefixo mais longo.
+
+**194.117.24.32.** O 1.º byte é 194. As entradas 1 a 6 exigem 192 no
+1.º byte (as máscaras têm 255 aí), e as 7 e 8 exigem 10 e 127. Nenhuma
+encaixa. Só a *default* (máscara `0.0.0.0`: o AND dá `0.0.0.0` =
+prefixo). → **192.168.10.20**.
+
+**10.0.3.5.** As entradas 1 a 6 exigem 192 no 1.º byte: não. Entrada 7:
+`10.0.3.5` AND `255.0.0.0` = `10.0.0.0` = prefixo. Encaixa, com *gateway*
+`0.0.0.0` (ligação direta, pela ppp0). → o próximo salto é o **próprio
+10.0.3.5**.
+
+**192.168.72.4.** 3.º byte 72 = `01001000`.
+
+1. /32: `192.168.72.4` $\neq$ `192.168.5.20`.
+2. /25: `192.168.72.0` $\neq$ `192.168.1.0`.
+3. /24: `192.168.72.0` $\neq$ `192.168.10.0`.
+4. `255.255.254.0`: `01001000` AND `11111110` = `01001000` = 72;
+   `192.168.72.0` $\neq$ `192.168.0.0`.
+5. `255.255.254.0`: `192.168.72.0` $\neq$ `192.168.18.0`.
+6. `255.255.192.0`: `01001000` AND `11000000` = `01000000` = 64;
+   `192.168.64.0` = `192.168.64.0`. **Encaixa.** → **192.168.10.5**.
+
+**192.168.1.214.** 4.º byte 214 = `11010110`.
+
+1. /32: $\neq$ `192.168.5.20`.
+2. /25: `11010110` AND `10000000` = `10000000` = 128: `192.168.1.128`
+   $\neq$ `192.168.1.0`. Não encaixa: a entrada /25 só cobre `.1.0` a
+   `.1.127`.
+3. /24: `192.168.1.0` $\neq$ `192.168.10.0`.
+4. `255.255.254.0`: `00000001` AND `11111110` = 0: `192.168.0.0` =
+   `192.168.0.0`. **Encaixa.** → **192.168.10.7**.
+
+Iguais à solução oficial.
+
+#### (d) A entrada 0.0.0.0 com máscara 0.0.0.0
+
+É a **rota *default*** (por omissão). O AND com a máscara `0.0.0.0` dá
+sempre `0.0.0.0`, por isso encaixa em todos os endereços. Mas tem o
+prefixo mais curto de todos (/0): só se usa se o destino não encaixar em
+mais nenhuma entrada. Manda para a *gateway* `192.168.10.20` tudo o que o
+*router* não conhece.
+
+#### (e) A rede 127.0.0.0/8
+
+É a rede de ***loopback***, na interface lógica `lo`. Permite a programas
+na mesma máquina comunicarem por TCP/IP, mesmo com a máquina desligada da
+rede (ex.: `127.0.0.1`).
+
+### F9.1 --- Especial, especialíssimo (Ficha 9)
+
+#### Resposta
+
+- **`0.0.0.0`** é um endereço inválido que só se usa como **origem**: diz
+  "ainda não tenho endereço IP". É o caso do cliente DHCP, que está
+  precisamente a pedir um.
+- **`255.255.255.255`** é o ***broadcast* local**: o datagrama chega a
+  todos os nós da ligação (LAN). O cliente não sabe o endereço do
+  servidor DHCP, nem sequer o da sua sub-rede, por isso envia para todos.
+  O servidor, que ouve na porta 67, recebe-o.
+
+Igual à solução oficial.
+
+### F9.2 --- Endereçamento IP e sub-redes (Ficha 9)
+
+#### (a) Dividir 193.136.37.0/24 por A (10), B (19), C (71) e D (37)
+
+**1. Necessidades** (máquinas + 1 interface do *router* + 2 reservados):
+
+| dep. | conta | potência de 2 | prefixo |
+|:--|:--|:--:|:--:|
+| C | $71+1+2 = 74$ | 128 | /25 |
+| D | $37+1+2 = 40$ | 64 | /26 |
+| B | $19+1+2 = 22$ | 32 | /27 |
+| A | $10+1+2 = 13$ | 16 | /28 |
+
+**2. Ordem decrescente e blocos seguidos:**
+
+| dep. | rede | máscara | gama atribuível | *broadcast* |
+|:--|:--|:--|:--|:--|
+| C | 193.136.37.0/25 | 255.255.255.128 | .1 -- .126 | .127 |
+| D | 193.136.37.128/26 | 255.255.255.192 | .129 -- .190 | .191 |
+| B | 193.136.37.192/27 | 255.255.255.224 | .193 -- .222 | .223 |
+| A | 193.136.37.224/28 | 255.255.255.240 | .225 -- .238 | .239 |
+
+Confirmação: cada bloco começa num múltiplo do seu tamanho (0, 128 =
+2×64, 192 = 6×32, 224 = 14×16). Sobra `193.136.37.240/28` (para
+ligações entre *routers* ou crescer).
+
+**Comparação com a solução oficial.** A oficial dá a mesma divisão para
+C, D e B, mas dá ao A um /27 (`193.136.37.224/27`, máscara
+`255.255.255.224`, gama `.225` a `.254`, *broadcast* `.255`). Também
+está certa: o A precisa de 13 endereços e um /28 tem 16, por isso
+qualquer dos dois chega. O /28 poupa 16 endereços. A oficial não conta a
+interface do *router*; aqui não muda nada, porque todas as redes têm
+folga. As duas soluções não são únicas.
+
+#### (b) Entrada /32 numa tabela de encaminhamento
+
+É uma **rota para uma só máquina** (*host-specific*): os 32 bits todos
+são prefixo, por isso só encaixa naquele endereço. Na tabela do Linux
+leva a *flag* **H** (ex.: `192.168.5.20` na F8.4).
+
+#### (c) Bits mínimos para a parte de máquina numa sub-rede de acesso múltiplo
+
+**2 bits.** Dão $2^2 = 4$ endereços. Dois são reservados (rede e
+*broadcast*); sobram 2 para terminais ou *routers*. Com 1 bit só havia 2
+endereços, os dois reservados, e não sobrava nenhum. Uma ligação com 2
+*routers* precisa então de um /30.
+
+### F9.6 --- Eu quero uma rede só para mim! (Ficha 9)
+
+#### (a) O que são e para que servem os blocos privados
+
+São endereços que **nunca podem circular na Internet pública**. Por isso
+qualquer rede privada pode usá-los (isolada ou atrás de um NAT) sem
+gastar endereços públicos, que são escassos, e sem conflitos: a mesma
+gama pode repetir-se em muitas casas.
+
+#### (b) Os blocos privados do IPv4
+
+| bloco | gama | equivale a |
+|:--|:--|:--|
+| 10.0.0.0/8 | 10.0.0.0 -- 10.255.255.255 | 1 rede classe A |
+| 172.16.0.0/12 | 172.16.0.0 -- 172.31.255.255 | 16 redes classe B |
+| 192.168.0.0/16 | 192.168.0.0 -- 192.168.255.255 | 256 redes classe C |
+| 169.254.0.0/16 | 169.254.0.0 -- 169.254.255.255 | 1 classe B, só para autoconfiguração (APIPA) |
+
+Igual à solução oficial.
+
+#### (c) Como se ligam à Internet
+
+Através de um ***router* NAT**, que traduz o endereço privado de origem
+para o seu endereço público (e a porta, no NAT com tradução de portas).
+As respostas chegam ao endereço público, e o NAT traduz o destino de
+volta pela sua tabela.
+
+#### (d) O sufixo /24
+
+O prefixo tem **24 bits**: os 3 primeiros bytes (`192.168.1`)
+identificam a rede. Os restantes 8 bits identificam a máquina: 256
+endereços, 254 atribuíveis. Máscara `255.255.255.0`.
+
+### C4.3 --- A sub-rede 172.16.40.0/21 (exercício inventado)
+
+#### (a) Máscara em decimal
+
+21 bits a 1: `11111111.11111111.11111000.00000000`. O 3.º byte é
+`11111000` = $128+64+32+16+8 = 248$. Máscara **`255.255.248.0`**.
+
+#### (b) Endereço de broadcast
+
+Máscara invertida: `0.0.7.255` (3.º byte `00000111` = 7). Prefixo OR
+invertida: 3.º byte $40$ = `00101000`, OR `00000111` = `00101111` = 47;
+4.º byte $0$ OR $255$ = 255. *Broadcast* **`172.16.47.255`**. Em decimal:
+$255.255.255.255 - 255.255.248.0 = 0.0.7.255$ e $172.16.40.0 +
+0.0.7.255 = 172.16.47.255$.
+
+#### (c) Endereços atribuíveis e gama
+
+Parte de máquina: $32 - 21 = 11$ bits, $2^{11} = 2048$ endereços. Menos
+os 2 reservados: **2046**. Gama: **`172.16.40.1` a `172.16.47.254`**.
+
+#### (d) 172.16.47.200 pertence?
+
+AND com a máscara: 3.º byte $47$ = `00101111` AND `11111000` =
+`00101000` = 40; 4.º byte $200$ AND $0$ = 0. Dá `172.16.40.0`, igual ao
+prefixo. **Pertence.**
+
+### C4.4 --- Blocos de um ISP (exercício inventado)
+
+#### (a) Bloco da Organização 5
+
+O ISP tem 20 bits; os 3 bits seguintes (bits 21 a 23) numeram as
+organizações. No 3.º byte, `0001` são os 4 últimos bits do ISP e vêm
+depois os 3 da organização: Organização $k$ tem 3.º byte $16 + 2k$.
+Organização 5: $16 + 10 = 26$ = `00011010`. Bloco **`200.23.26.0/23`** =
+`11001000 00010111 00011010 00000000`. Confirmação: Org. 0 = 16, Org. 1
+= 18, Org. 7 = 30, como nos slides.
+
+#### (b) Para onde vai 200.23.19.7?
+
+Na Internet há dois anúncios que encaixam: o do Fly-By-Night-ISP,
+`200.23.16.0/20`, e o do ISPs-R-Us, `200.23.18.0/23`.
+
+- /20: 3.º byte $19$ = `00010011` AND `11110000` = `00010000` = 16. Dá
+  `200.23.16.0`: encaixa.
+- /23: `00010011` AND `11111110` = `00010010` = 18. Dá `200.23.18.0`:
+  encaixa.
+
+Pelo encaixe do prefixo mais longo ganha o /23: o pacote vai para o
+**ISPs-R-Us**, onde está agora a Organização 1.
+
+## Aula 4 --- NAT
+
+### F9.3 --- NATuralmente... (Ficha 9)
+
+#### (a) Que endereços se conseguem saber?
+
+- **Computador de casa:** **192.168.1.23** (origem na rede doméstica).
+- **Interface interna do NAT:** **não se sabe**. O pacote vai do
+  computador ao servidor; o endereço interno do *router* não aparece em
+  nenhum cabeçalho IP (só seria o MAC de destino da trama, na camada de
+  ligação).
+- **Interface externa do NAT:** **89.155.236.7**: é a origem depois da
+  tradução.
+- **Servidor *web*:** **193.136.39.12** (destino, que não muda).
+
+Igual à solução oficial.
+
+#### (b) Resposta capturada na Internet e na rede doméstica
+
+A resposta troca origem com destino. O NAT só mexe no lado privado.
+
+| onde | origem | destino |
+|:--|:--|:--|
+| Internet | 193.136.39.12:80 | 89.155.236.7:62318 |
+| rede doméstica | 193.136.39.12:80 | 192.168.1.23:33516 |
+
+Igual à solução oficial.
+
+#### (c) Servidor web em casa: o que configurar no NAT
+
+***Port forwarding***: uma entrada estática na tabela de NAT que reenvia
+o que chega à porta 80 do endereço público (`89.155.236.7:80`) para a
+porta 80 do endereço privado do servidor (ex.: `192.168.1.23:80`).
+
+#### (d) Limitações face a um servidor normal, e como as reduzir
+
+Cada serviço precisa da sua entrada. Para correr mais serviços no mesmo
+servidor (ssh, *email*, ...) é preciso uma entrada de *port forwarding*
+para cada porta. Cada porta pública só serve um computador interno. †
+Se o ISP mudar o endereço público, os clientes deixam de encontrar o
+servidor; resolve-se com DNS dinâmico. Para reduzir o trabalho de
+configuração, pode usar-se UPnP, que cria as entradas automaticamente.
+
+#### (e) Segundo servidor web noutro computador
+
+**Sim, mas visto de fora numa porta diferente.** A porta 80 pública já
+vai para o primeiro. Ex.: `89.155.236.7:8080` → `192.168.1.24:80`. Os
+clientes têm de indicar a porta no URL (`http://89.155.236.7:8080/`).
+
+### F9.5 --- To NAT or not to NAT (Ficha 9)
+
+#### (a) Clientes fáceis, servidores difíceis
+
+Com o **cliente** dentro, o primeiro pacote **sai**: o NAT cria nessa
+altura a entrada (dinâmica) na tabela, e as respostas usam-na. Com o
+**servidor** dentro, o primeiro pacote **entra**: o NAT não sabe para que
+máquina interna o reenviar, porque não há entrada. Só funciona se alguém
+tiver criado antes uma entrada estática (*port forwarding*).
+
+#### (b) P2P atrás de NAT
+
+Os pares P2P são **clientes e servidores ao mesmo tempo**: outros pares
+precisam de abrir conexões para eles, e isso esbarra no problema da
+alínea (a). Soluções: entradas de *port forwarding* feitas à mão; **UPnP**
+(ou semelhante) para as criar automaticamente; ou um **intermediário** na
+Internet pública (*relaying*, ex.: TURN), a que os dois pares se ligam
+de dentro para fora.
+
+### F8.3e --- Fragmentação e NAT (Ficha 8)
+
+#### Resposta
+
+O NAT com tradução de portas precisa das **portas**, que estão no
+cabeçalho TCP (ou UDP). Esse cabeçalho está no início do campo de dados
+do datagrama, por isso, depois de fragmentar, **só o primeiro fragmento
+o tem**. O NAT não sabe que porta trocar nos outros fragmentos, nem a que
+máquina interna os entregar quando chegam de fora.
+
+Para compatibilizar, o **router NAT remonta** os fragmentos (ou guarda,
+pelo ID, a tradução do primeiro e aplica-a aos outros †). Assim vê as
+portas, traduz e, se for preciso, volta a fragmentar.
+
+## Aula 4 --- ICMP e IPv6
+
+### F9.4 --- Ao fundo do túnel... (Ficha 9)
+
+#### Resposta
+
+**Concordo.** Normalmente o datagrama IPv6 vai no **campo de dados de uma
+trama** da camada de ligação, que o leva de um nó ao vizinho. No túnel,
+vai no **campo de dados de um datagrama IPv4**, que o leva da entrada do
+túnel (B) à saída (E). Para o IPv6, o túnel é uma "ligação" virtual
+entre B e E: os nós IPv4 do meio são invisíveis, e B e E parecem
+vizinhos (o *hop limit* do IPv6 só desce 1 no túnel †).
+
+### C4.5 --- Ler traceroutes (exercício inventado)
+
+#### (a) Só estrelas a partir do salto 5 e ping sem resposta
+
+Até ao salto 4 (`193.136.54.25`) o caminho funciona. Depois, ninguém
+responde: nem *routers* com "TTL expirado", nem o destino com "porta
+inatingível". O `ping` também não tem resposta. O mais provável é a
+máquina `193.137.55.1` não existir ou estar desligada (o último *router*
+não lhe consegue entregar), ou haver um *firewall* que deita fora estes
+pacotes. Não se pode distinguir só com isto. O `traceroute` só pára no
+limite de saltos (30).
+
+#### (b) Alternância entre 193.136.4.37 e 193.136.4.38
+
+É um **ciclo de encaminhamento** para este destino. O `.37` tem como
+próximo salto o `.38`, e o `.38` tem como próximo salto o `.37`. Os
+pacotes andam de um para o outro até o TTL acabar. A sonda com TTL $n$
+expira no `.37` se $n$ for ímpar (a partir de 5) e no `.38` se for par.
+Os pacotes nunca chegam ao destino. Pode ser uma rota mal configurada, ou
+um algoritmo DV a convergir (contagem até ao infinito).
+
+#### (c) Porque pára no destino
+
+O `traceroute` envia UDP para uma porta aleatória, que muito
+provavelmente está fechada no destino. Quando o segmento finalmente chega
+ao destino (com TTL ainda > 0), este responde com **ICMP tipo 3, código 3
+("porta inatingível")**. A origem vê que a resposta não é um "TTL
+expirado" e pára.
+
+### C4.6 --- IPv6 (exercício inventado)
+
+#### (a) Campos que desaparecem
+
+- **Identificação, *flags* e *offset* de fragmentação**: os *routers* já
+  não fragmentam (só o emissor, num cabeçalho de extensão).
+- ***Checksum* do cabeçalho**: tirado para reduzir o processamento em
+  cada nó (cada *router* tinha de o recalcular, porque o TTL muda).
+- **Opções** (e o tamanho do cabeçalho): passaram para cabeçalhos de
+  extensão, e o cabeçalho tem tamanho fixo de 40 bytes.
+- O TTL passa a *hop limit* e o "protocolo" passa a *next header*; o tipo
+  de serviço passa a *traffic class*.
+
+#### (b) Datagrama de 2000 bytes para MTU de 1280
+
+**IPv6:** o *router* não fragmenta. Descarta o datagrama e envia à origem
+um **ICMPv6 "Packet Too Big"** com a MTU. A origem passa a enviar
+pacotes menores (ou fragmenta ela própria). **IPv4:** o *router*
+fragmenta-o (se DF = 0), e os fragmentos são remontados no destino.
+
+#### (c) Cabeçalhos entre C e D
+
+O cabeçalho **IPv4** tem **origem B e destino E** (as pontas do túnel).
+Lá dentro, o cabeçalho **IPv6** tem **origem A e destino F**, como na
+ligação A--B.
+
+## Aula 4 --- Algoritmos de encaminhamento
+
+### F10.1 --- Algoritmos com informação global (Ficha 10)
+
+#### (a) Uma vantagem e uma desvantagem do Dijkstra
+
+**Vantagem:** cada nó calcula os seus caminhos com a topologia completa.
+Converge depressa, sem a contagem até ao infinito do DV. E um nó com
+erro só estraga o custo de uma ligação, não as tabelas dos outros.
+
+**Desvantagem:** cada nó precisa da informação **global**. A inundação
+custa $O(nE)$ mensagens, o cálculo é $O(n^2)$, e cada nó guarda a
+topologia inteira. Com custos que dependem da carga, as rotas podem
+oscilar.
+
+#### (b) Dijkstra a partir de A na Rede 1
+
+Ligações: A--B 3, A--C 2, A--D 5, B--C 2, B--F 5, C--F 3, C--D 2, D--G 4,
+F--G 2, F--E 7, G--E 8.
+
+| passo | $N'$ | B | C | D | F | G | E |
+|:--:|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| 0 | A | 3,A | **2,A** | 5,A | $\infty$ | $\infty$ | $\infty$ |
+| 1 | AC | **3,A** | | 4,C | 5,C | $\infty$ | $\infty$ |
+| 2 | ACB | | | **4,C** | 5,C | $\infty$ | $\infty$ |
+| 3 | ACBD | | | | **5,C** | 8,D | $\infty$ |
+| 4 | ACBDF | | | | | **7,F** | 12,F |
+| 5 | ACBDFG | | | | | | **12,F** |
+| 6 | ACBDFGE | | | | | | |
+
+- **Passo 0.** Vizinhos de A: B 3, C 2, D 5. Os outros, $\infty$.
+- **Passo 1.** Entra C (2). Vizinhos de C fora de $N'$:
+  - B: $\min(3,\ 2+2) = 3$, fica;
+  - D: $\min(5,\ 2+2) = 4$, p(D) = C;
+  - F: $\min(\infty,\ 2+3) = 5$, p(F) = C.
+- **Passo 2.** Entra B (3). Vizinho fora de $N'$: F, com $\min(5,\ 3+5)
+  = 5$, fica.
+- **Passo 3.** Entra D (4). Vizinho fora de $N'$: G, com $\min(\infty,\
+  4+4) = 8$, p(G) = D.
+- **Passo 4.** Entra F (5). Vizinhos fora de $N'$:
+  - G: $\min(8,\ 5+2) = 7$, p(G) = F;
+  - E: $\min(\infty,\ 5+7) = 12$, p(E) = F.
+- **Passo 5.** Entra G (7). Vizinho fora de $N'$: E, com $\min(12,\ 7+8)
+  = 12$, fica.
+- **Passo 6.** Entra E (12). Terminou.
+
+**Árvore com raiz em A** (ligação de cada nó ao seu predecessor): A--B,
+A--C, C--D, C--F, F--G, F--E.
+
+| destino | custo | caminho |
+|:--|:--:|:--|
+| B | 3 | A → B |
+| C | 2 | A → C |
+| D | 4 | A → C → D |
+| F | 5 | A → C → F |
+| G | 7 | A → C → F → G |
+| E | 12 | A → C → F → E |
+
+#### (c) Tabela de encaminhamento de A
+
+O próximo salto é o primeiro nó depois de A em cada caminho:
+
+| destino | B | C | D | E | F | G |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| próximo salto | B | C | C | C | C | C |
+
+#### (d) Protocolo que usa o Dijkstra
+
+**OSPF** (*Open Shortest Path First*). O IS-IS também.
+
+### F10.2 --- Algoritmos descentralizados (Ficha 10)
+
+#### (a) Uma vantagem e uma desvantagem dos algoritmos com informação local
+
+**Vantagem:** cada nó só precisa dos custos até aos vizinhos e só troca
+mensagens com eles; não há inundação da rede nem topologia global.
+
+**Desvantagem:** a convergência pode ser lenta. Uma subida de custo
+pode causar ciclos de encaminhamento e contagem até ao infinito. E um
+erro num nó propaga-se, porque os outros usam a tabela dele.
+
+#### (b) Bellman-Ford a partir de A na Rede 2
+
+Ligações: A--B 2, A--C 4, B--C 1, B--D 5, C--D 3. Vetores na ordem (A, B,
+C, D).
+
+**Ronda 0** (cada nó só conhece as suas ligações):
+
+| nó | vetor |
+|:--|:--|
+| A | [0, 2, 4, $\infty$] |
+| B | [2, 0, 1, 5] |
+| C | [4, 1, 0, 3] |
+| D | [$\infty$, 5, 3, 0] |
+
+**Ronda 1** (todos recebem os vetores da ronda 0). Para A, os vizinhos
+são B (custo 2) e C (custo 4):
+
+- $D_A(B) = \min(2 + D_B(B),\ 4 + D_C(B)) = \min(2+0,\ 4+1) = 2$, por B;
+- $D_A(C) = \min(2 + D_B(C),\ 4 + D_C(C)) = \min(2+1,\ 4+0) = 3$, por B;
+- $D_A(D) = \min(2 + D_B(D),\ 4 + D_C(D)) = \min(2+5,\ 4+3) = 7$ (empate
+  entre B e C).
+
+Os outros também recalculam:
+
+- B: $D_B(D) = \min(5+0,\ 1+3,\ 2+\infty) = 4$, por C (os outros não
+  mudam).
+- C: $D_C(A) = \min(4+0,\ 1+2,\ 3+\infty) = 3$, por B.
+- D: $D_D(A) = \min(5+2,\ 3+4) = 7$ e $D_D(B) = \min(5+0,\ 3+1) = 4$,
+  por C.
+
+| nó | vetor na ronda 1 |
+|:--|:--|
+| A | [0, 2, 3, 7] |
+| B | [2, 0, 1, 4] |
+| C | [3, 1, 0, 3] |
+| D | [7, 4, 3, 0] |
+
+**Ronda 2.** A recebe $D_B = [2,0,1,4]$ e $D_C = [3,1,0,3]$:
+
+- $D_A(B) = \min(2+0,\ 4+1) = 2$;
+- $D_A(C) = \min(2+1,\ 4+0) = 3$;
+- $D_A(D) = \min(2+4,\ 4+3) = 6$, **por B**. Melhorou.
+
+D também passa a $D_D(A) = \min(5+2,\ 3+3) = 6$. Os outros não mudam.
+
+**Ronda 3.** Ninguém muda: convergiu.
+
+| destino | custo | próximo salto de A | caminho |
+|:--|:--:|:--:|:--|
+| B | 2 | B | A → B |
+| C | 3 | B | A → B → C |
+| D | 6 | B | A → B → C → D |
+
+Verificação direta: para D há A--B--D (7), A--C--D (7), A--B--C--D
+($2+1+3 = 6$) e A--C--B--D ($4+1+5 = 10$). O mínimo é 6.
+
+### C4.7 --- Poisoned reverse não é panaceia (slides)
+
+#### Resposta
+
+**Antes da mudança** (destino w, vetores convergidos): z chega a w
+diretamente (1); x e y chegam por z (custo $1+1 = 2$). Com *poisoned
+reverse*, x e y dizem a **z** que a sua distância a w é $\infty$ (porque
+passam por z). Mas x diz a **y** o valor verdadeiro, 2, e y diz a x 2:
+nenhum dos dois passa pelo outro.
+
+Em cada ronda, todos enviam os vetores da ronda anterior e todos
+recalculam. $c(z,w)$ passa a 60.
+
+| ronda | x: custo, próximo | y: custo, próximo | z: custo, próximo |
+|:--:|:--|:--|:--|
+| 0 | 2, z | 2, z | 1, w |
+| 1 | 2, z | 2, z | **60, w** |
+| 2 | **3, y** | **3, x** | 60, w |
+| 3 | 61, z | 61, z | **4, x** |
+| 4 | 62, y | **5, z** | 60, w |
+| 5 | **6, y** | 61, z | 60, w |
+| 6 | 61, z | 61, z | **7, x** |
+
+- **Ronda 1.** z: $\min(60,\ 1+\infty,\ 1+\infty) = 60$ (x e y
+  envenenaram). x e y ainda usam o 1 antigo de z: ficam 2.
+- **Ronda 2.** x recebe de z 60 e de y **2** (y passa por z, não por x,
+  logo não envenena para x): $\min(1+60,\ 1+2) = 3$, por y. O mesmo para
+  y: 3, por x. **Ciclo x ↔ y**: cada um julga que o outro ainda chega a
+  w por 2.
+- **Ronda 3.** x passa por y, por isso diz a y $\infty$; y diz a x
+  $\infty$. x: $\min(1+60,\ 1+\infty) = 61$, por z. y: 61, por z. Mas z
+  recebeu de x e de y o valor 3 (eles não passavam por z na ronda 2, não
+  envenenaram): $\min(60,\ 1+3,\ 1+3) = 4$, por x. **Novo ciclo z → x →
+  y**.
+- **Ronda 4.** z passa por x: envenena para x e diz a y 4. y: $\min(1+4,\
+  1+61) = 5$, por z. x: z diz-lhe $\infty$ e y diz-lhe 61, logo $1+61 =
+  62$, por y. z: x e y passam por z e envenenam-no, logo 60.
+
+A cada 3 rondas os custos sobem 3 (2 → 3, 4, 5 → 6, 7, ...). O ciclo
+**x → y → z → x** dá a volta com 3 nós, e o *poisoned reverse* só
+envenena o vizinho **diretamente** a seguir. A contagem continua até o
+caminho falso passar de 60: no fim, x e y ficam com 61 por z e z com 60
+direto (60 rondas na simulação). O *poisoned reverse* só resolve ciclos de
+2 nós.
+
+## Aula 4 --- Encaminhamento na Internet
+
+### C4.8 --- RIP no router D (exercício inventado)
+
+#### (a) B anuncia "z: 3"
+
+Por B: $1 + 3 = 4 < 5$ (o atual, por A). A entrada passa a **z: próximo
+*router* B, 4 saltos**.
+
+#### (b) A anuncia "w: 15"
+
+D chega a w por A. O anúncio novo vem do **próximo salto atual**, por
+isso aceita-se mesmo que piore (a rota por A mudou mesmo). Por A: $1 +
+15 = 16$. Em RIP, 16 = $\infty$: **w fica inalcançável** (até alguém
+anunciar uma rota melhor).
+
+#### (c) A deixa de enviar anúncios
+
+Ao fim de **180 s** sem anúncios, D dá A como "morto". As rotas por A
+(w, e x se também passasse por A) ficam **inválidas** (distância 16). D
+envia anúncios novos aos vizinhos, e estes reanunciam se as tabelas
+mudarem: a falha propaga-se à rede.
+
+### C4.9 --- Batata quente e BGP (exercício inventado)
+
+#### (a) Batata quente em 1d
+
+Custos intra-AS a partir de 1d: até 1c, 1d--1a--1c = $1 + 2 = 3$; até
+1b, 1d--1a--1b = $1 + 1 = 2$. A *gateway* mais próxima é **1b**. O
+caminho para 1b começa em 1a: 1d instala **x → próximo salto 1a** (que
+depois o envia para 1b e o AS2).
+
+#### (b) Regras de seleção do BGP
+
+Sem preferência local, a regra 1 não decide. A regra 2 (**AS-PATH mais
+curto**) já decide: "AS3" (1 AS) ganha a "AS2 AS3" (2 AS). O AS1 escolhe
+a rota **pelo AS3, *gateway* 1c**. 1d instala x → 1a, que agora envia
+para 1c. A batata quente é só a **regra 3**: só se usa se as duas
+primeiras empatarem.
+
+#### (c) Mensagem e transporte
+
+Uma mensagem **UPDATE** (anuncia o caminho novo), na sessão eBGP 3a--1c,
+sobre **TCP**.
+
+## Aula 4 --- Broadcast
+
+### C4.10 --- Difusão na rede (exercício inventado)
+
+#### (a) Inundação simples com ciclos
+
+Cada nó reenvia tudo o que recebe para todos os vizinhos. Num ciclo, a
+cópia volta a um nó por onde já passou, que a reenvia outra vez, e assim
+sem fim. O número de cópias cresce sem parar: é a **tempestade de
+*broadcast***, que entope a rede.
+
+#### (b) RPF com o pacote a chegar pela interface 2
+
+A interface 2 **não** é a do caminho mais curto de R para S (é a 1), por
+isso R **ignora** o pacote. Se chegasse pela 1, R reenviava-o por
+**todas as outras interfaces** (todas menos a 1).
+
+#### (c) Árvore de cobertura face ao RPF
+
+Na árvore, cada nó recebe **exatamente uma cópia**: não há cópias
+redundantes. No RPF, as cópias que chegam pela interface errada são
+enviadas e depois ignoradas: gastam capacidade. O custo da árvore: é
+preciso **construí-la primeiro** (e mantê-la quando a topologia muda).
+
+## Aula 5 --- Deteção de erros
+
+### C5.1 --- CRC com G = 10011 (exercício inventado)
+
+$D$ = `1101011011`, $G$ = `10011`.
+
+#### (a) Número de bits e cálculo do CRC
+
+$G$ tem 5 bits, logo $r = 4$ bits de CRC. Dividendo: $D$ seguido de 4
+zeros, `1101011011` `0000`. Em cada passo, onde o bit mais à esquerda
+ainda não anulado é 1, faz-se XOR de $G$ com os 5 bits a partir dele
+(posições contadas da esquerda, a partir de 1):
+
+| posição | 5 bits | ⊕ `10011` | dividendo depois |
+|:--:|:--|:--|:--|
+| --- | --- | --- | `11010110110000` |
+| 1 | `11010` | `01001` | `01001110110000` |
+| 2 | `10011` | `00000` | `00000010110000` |
+| 7 | `10110` | `00101` | `00000000101000` |
+| 9 | `10100` | `00111` | `00000000001110` |
+
+Só restam os últimos 4 bits: **R = `1110`**.
+
+#### (b) Bits enviados e verificação
+
+Envia-se $D$ seguido de $R$: **`1101011011` `1110`** =
+`11010110111110`. O recetor divide tudo por $G$:
+
+| posição | 5 bits | ⊕ `10011` | depois |
+|:--:|:--|:--|:--|
+| --- | --- | --- | `11010110111110` |
+| 1 | `11010` | `01001` | `01001110111110` |
+| 2 | `10011` | `00000` | `00000010111110` |
+| 7 | `10111` | `00100` | `00000000100110` |
+| 9 | `10011` | `00000` | `00000000000000` |
+
+Resto **`0000`**: sem erros detetados.
+
+#### (c) O 5.º bit chega trocado
+
+Recebe-se `11011110111110` (o 5.º bit, `0`, passou a `1`):
+
+| posição | 5 bits | ⊕ `10011` | depois |
+|:--:|:--|:--|:--|
+| --- | --- | --- | `11011110111110` |
+| 1 | `11011` | `01000` | `01000110111110` |
+| 2 | `10001` | `00010` | `00001010111110` |
+| 5 | `10101` | `00110` | `00000011011110` |
+| 7 | `11011` | `01000` | `00000001000110` |
+| 8 | `10001` | `00010` | `00000000001010` |
+
+Resto **`1010`** $\neq 0$: **o erro é detetado** e a trama descartada.
+
+#### (d) Rajadas detetadas
+
+Todos os erros em rajada com **até $r = 4$ bits seguidos**.
+
+### C5.2 --- Paridade bidimensional (exercício inventado)
+
+#### (a) Há erro? Onde?
+
+Paridade **par**: cada linha e cada coluna, com o seu bit de paridade,
+têm de ter um número par de 1s.
+
+| linha | bits | n.º de 1s | |
+|:--|:--|:--:|:--|
+| 1 | `1011 1` | 4 | ok |
+| 2 | `0100 0` | 1 | **falha** |
+| 3 | `1100 0` | 2 | ok |
+| 4 | `0011 0` | 2 | ok |
+| paridade | `0010 1` | 2 | ok |
+
+Colunas (de cima para baixo, com a linha de paridade):
+
+- 1.ª: $1+0+1+0+0 = 2$, ok;
+- 2.ª: $0+1+1+0+0 = 2$, ok;
+- 3.ª: $1+0+0+1+1 = 3$, **falha**;
+- 4.ª: $1+0+0+1+0 = 2$, ok;
+- paridades: $1+0+0+0+1 = 2$, ok.
+
+Falham a **linha 2** e a **coluna 3**: o bit errado é o do cruzamento, o
+3.º da linha 2. Chegou `0`; corrige-se para **`1`**. A linha 2 fica
+`0110 0`, e a linha e a coluna passam a ter 2 uns.
+
+#### (b) Porque não chega um bit de paridade
+
+Um só bit de paridade diz que **algum** bit (ou um número ímpar deles)
+mudou, mas não **qual**. Para corrigir é preciso saber a posição. Na
+paridade bidimensional, a linha e a coluna que falham dão-na.
+
+## Aula 5 --- Acesso múltiplo
+
+### C5.3 --- Slotted ALOHA com 4 nós (exercício inventado)
+
+#### (a) p ótimo e eficiência máxima
+
+$p^* = 1/N = $ **1/4**. $E(p^*) = (1 - 1/N)^{N-1} = (3/4)^3 = 27/64
+\approx$ **0,42**. (Com poucos nós é melhor do que o limite 0,37.)
+
+#### (b) Sucesso do nó A numa slot
+
+A transmite e os outros 3 não: $p(1-p)^{N-1} = \frac14\cdot(\frac34)^3 =
+\frac{27}{256} \approx$ **0,105**. (É $E/N$: os 4 nós repartem a
+eficiência por igual.)
+
+#### (c) ALOHA puro com N = 4
+
+$p^* = 1/(2N-1) = $ **1/7**. $E(p^*) = Np(1-p)^{2(N-1)} =
+4\cdot\frac17\cdot(\frac67)^6$. $(6/7)^6 \approx 0{,}397$, logo $E
+\approx 4\times0{,}1429\times0{,}397 \approx$ **0,227**. (Limite para
+$N\to\infty$: 0,18.)
+
+### C5.4 --- Trama mínima no CSMA/CD (exercício inventado)
+
+#### (a) 10 Mbps e 2,5 km
+
+$d_{prop,max} = 2500 / (2\times10^8) = 12{,}5$ µs. Condição: $d_{trans}
+> 2\times12{,}5 = 25$ µs. $d_{trans} = L/R$, logo $L > 25\times10^{-6}
+\times 10\times10^6 = $ **250 bits**. (A Ethernet usa 512 bits, com
+folga para repetidores e o sinal de empastelamento.)
+
+#### (b) 1 Gbps e 512 bits
+
+$d_{trans} = 512 / 10^9 = 0{,}512$ µs. Condição: $2\,d_{prop} < 0{,}512$
+µs, ou seja $d_{prop} < 0{,}256$ µs. Distância $< 0{,}256\times10^{-6}
+\times 2\times10^8 = $ **51,2 m**. Mais débito com a mesma trama mínima
+exige uma rede 100 vezes mais pequena.
+
+### C5.5 --- Que classe de protocolo MAC? (exercício inventado)
+
+#### (a) Muitas estações, tráfego constante
+
+**Partição do canal** (TDMA, FDMA). Com carga alta é eficiente e justa:
+cada estação usa sempre o seu pedaço, e não há colisões. No acesso
+aleatório, as colisões desperdiçariam muito.
+
+#### (b) Muitas estações quase sempre caladas, rajadas curtas
+
+**Acesso aleatório** (ex.: CSMA/CD). Com carga baixa, quem transmite usa
+o canal todo, e as colisões são raras. Na partição, cada estação só teria
+$1/N$, mesmo com as outras caladas.
+
+#### (c) Computador com periféricos simples
+
+**Por turnos, *polling***: o computador é o mestre e pergunta a cada
+periférico ("escravo estúpido") se tem algo a enviar. O mestre ser um
+ponto único de falha não importa: sem ele, os periféricos não servem para
+nada.
+
+## Aula 5 --- Endereços MAC e ARP
+
+### C5.6 --- A resposta de B para A (exercício inventado)
+
+#### (a) Endereços em cada ligação
+
+| ligação | IP origem → destino | MAC origem → destino |
+|:--|:--|:--|
+| B → R | 222.222.222.222 → 111.111.111.111 | 49-BD-D2-C7-56-2A → 1A-23-F9-CD-06-9B |
+| R → A | 222.222.222.222 → 111.111.111.111 | E6-E9-00-17-BB-4B → 74-29-9C-E8-FF-55 |
+
+Os IP são os mesmos nas duas ligações; os MAC são os das interfaces de
+cada ligação (na LAN 2, a interface de R é `1A-23-...`; na LAN 1, é
+`E6-E9-...`).
+
+#### (b) Pedidos ARP com as tabelas vazias
+
+1. Na **LAN 1**, A difunde "quem tem `111.111.111.110`?" (a sua
+   *gateway*); R responde com `E6-E9-00-17-BB-4B`.
+2. Na **LAN 2**, R difunde "quem tem `222.222.222.222`?"; B responde com
+   `49-BD-D2-C7-56-2A`.
+
+Na resposta de B para A não há mais pedidos se as entradas ainda não
+expiraram: R aprendeu o MAC de A com o pedido 1 † (quem recebe um pedido
+ARP guarda o par IP→MAC do emissor), e B aprendeu o de R com o pedido 2.
+
+#### (c) Para 111.111.111.112
+
+Está na mesma sub-rede de A (`111.111.111.0/24`), por isso A envia
+**diretamente**: precisa do MAC **dessa máquina** (por ARP na LAN 1), não
+do de R.
+
+### C5.7 --- ARP (exercício inventado)
+
+#### (a) Pedido em difusão, resposta em unicast
+
+A não sabe o MAC de B (é isso que pergunta), por isso só pode enviar
+para `FF-FF-FF-FF-FF-FF`: todos recebem, e só quem tem aquele IP
+responde. B já sabe o MAC de A (vem no pedido), por isso responde só a
+ele.
+
+#### (b) O TTL das entradas
+
+Faz a entrada **expirar** se não for refrescada. Se uma máquina mudar de
+placa (outro MAC) ou o IP passar para outra máquina, a tradução velha
+desaparece sozinha e um novo pedido ARP obtém a certa.
+
+#### (c) A pede o MAC de B?
+
+**Não.** O ARP só resolve endereços **na mesma LAN**: o pedido de A, em
+difusão, não sai da LAN 1, e B nem o recebe. A pede o MAC do **próximo
+salto**, a *gateway* R (`111.111.111.110`). É R quem depois pede o MAC de
+B, na LAN 2.
+
+## Aula 5 --- Ethernet
+
+### C5.8 --- Backoff exponencial a 100 Mbps (exercício inventado)
+
+#### (a) Depois da 3.ª colisão
+
+$m = 3$: $K \in \{0, 1, \dots, 2^3-1\} = \{0, \dots, 7\}$, 8 valores
+igualmente prováveis. $P(K=0) = $ **1/8**.
+
+#### (b) Espera máxima e média
+
+Tempo de bit a 100 Mbps: $1/10^8 = 10$ ns. Uma *slot* = 512 tempos de
+bit = $512\times10$ ns = 5,12 µs.
+
+- Máximo: $K = 7$, $7\times5{,}12 = $ **35,84 µs**.
+- Média: $K$ médio $= (0+1+\dots+7)/8 = 28/8 = 3{,}5$, logo
+  $3{,}5\times5{,}12 = $ **17,92 µs**.
+
+#### (c) Dois nós voltam a colidir
+
+Depois da 1.ª colisão, cada um escolhe $K\in\{0,1\}$ ao acaso. Colidem
+outra vez se escolherem o mesmo: (0,0) ou (1,1), 2 dos 4 casos
+igualmente prováveis. Probabilidade **1/2**.
+
+### C5.9 --- Eficiência do CSMA/CD (exercício inventado)
+
+#### (a) Tramas de 1500 bytes
+
+$t_{trans} = 1500\times8 / 10^7 = 1{,}2$ ms $= 1200$ µs.
+$5\,t_{prop}/t_{trans} = 5\times12{,}5/1200 = 0{,}052$. Eficiência $=
+1/1{,}052 \approx$ **0,95**.
+
+#### (b) Tramas de 64 bytes
+
+$t_{trans} = 512 / 10^7 = 51{,}2$ µs. $5\times12{,}5/51{,}2 = 1{,}22$.
+Eficiência $= 1/2{,}22 \approx$ **0,45**.
+
+A propagação é a mesma, mas a trama curta passa uma fração muito maior
+do seu tempo exposta a colisões. Com tramas longas, o canal fica mais
+tempo a transmitir dados úteis por cada colisão.
+
+## Aula 5 --- Comutadores e VLANs
+
+### C5.10 --- Auto-aprendizagem num comutador de 4 portas (exercício inventado)
+
+#### (a) O que aprende e por onde envia
+
+| trama | aprende | destino na tabela? | envia pelas portas |
+|:--|:--|:--|:--|
+| A → D | (A, 1) | não | **2, 3, 4** (inunda) |
+| D → A | (D, 4) | sim, porta 1 | **1** |
+| B → A | (B, 2) | sim, porta 1 | **1** |
+| C → D | (C, 3) | sim, porta 4 | **4** |
+| A → B | (A, 1), refresca | sim, porta 2 | **2** |
+
+Depois da 1.ª trama, nenhuma é inundada: cada destino já foi emissor de
+uma trama anterior.
+
+#### (b) Com um hub
+
+O *hub* não aprende nem olha para endereços: **cada trama sai pelas 3
+portas** que não são a de entrada. Todos os nós veem todas as tramas, e
+duas transmissões ao mesmo tempo colidem.
+
+### C5.11 --- Domínios de colisão e de difusão (exercício inventado)
+
+#### (a) Domínios de colisão
+
+Cada porta de um comutador (e cada porta do *router*) é um domínio
+próprio; o *hub* junta tudo o que lhe está ligado num só.
+
+1. R--S1;
+2. S1--H1;
+3. S1--H2;
+4. S1--H3;
+5. R--S2;
+6. S2--H4;
+7. S2--*hub*, com H5, H6 e H7: um só domínio.
+
+**7 domínios de colisão.**
+
+#### (b) Domínios de difusão e sub-redes
+
+Os comutadores e o *hub* deixam passar a difusão; o *router* não. Há
+**2 domínios de difusão**: o lado de S1 e o lado de S2. Cada um é uma
+sub-rede IP: **2 sub-redes**.
+
+### C5.12 --- Difusão numa VLAN (exercício inventado)
+
+#### Resposta
+
+A trama sai por **todas as portas de acesso da VLAN 10** (exceto a de
+entrada) e pelas portas ***trunk*** que levam a VLAN 10. Não sai pelas
+portas de outras VLANs: cada VLAN é um domínio de difusão próprio. No
+*trunk*, a trama leva a ***tag* 802.1Q** (tipo `0x8100`) com o **VLAN
+ID = 10**. O comutador do outro lado lê o ID, tira a *tag* e entrega a
+trama só nas portas da VLAN 10.
+
+## Aula 5 --- Redes sem fios
+
+### C5.13 --- Terminal escondido e RTS/CTS (exercício inventado)
+
+#### (a) Porque falha o CSMA
+
+A escuta o canal antes de transmitir, mas **não ouve C**. Se C estiver a
+transmitir para B, A julga o canal livre e transmite também. As duas
+tramas colidem em B, onde as duas se ouvem.
+
+#### (b) Porque não há deteção de colisões
+
+Para detetar, A teria de receber enquanto transmite. O sinal que A
+emite é muitíssimo mais forte do que o que recebe de longe, e abafa-o. E
+mesmo que conseguisse, **não ouviria a colisão**: ela acontece em B, e o
+sinal de C nem chega a A.
+
+#### (c) A troca RTS/CTS
+
+1. A espera o canal livre (DIFS e o *backoff*) e envia um **RTS** curto
+   ao AP B.
+2. B difunde um **CTS**, com a duração da reserva. **C ouve o CTS** (está
+   ao alcance de B), apesar de não ouvir A.
+3. C (e todos os outros) adiam as transmissões durante essa duração,
+   como se ouvissem o canal ocupado.
+4. A envia a trama de dados; B responde com ACK depois de SIFS.
+
+Se dois RTS colidirem, perde-se só uma trama curta.
+
+#### (d) ACK obrigatório no 802.11
+
+Sem deteção de colisões, o emissor **não sabe** se a trama chegou: o ACK
+é a única maneira de o saber, e a falta dele dispara a retransmissão.
+Além disso, os erros sem fios são muito mais frequentes. Na Ethernet
+cablada há deteção de colisões e poucos erros: a camada de ligação não
+confirma, e as perdas raras ficam para o TCP.
+
+### C5.14 --- Canais 802.11b (exercício inventado)
+
+#### (a) Frequência central do canal 6
+
+$2412 + 5\times(6-1) = 2412 + 25 = $ **2437 MHz**.
+
+#### (b) Canais para três APs vizinhos
+
+Cada canal ocupa 22 MHz e os centros distam $5 \times$ (diferença de
+canal) MHz. Para não se sobreporem, os centros têm de distar mais de 22
+MHz: diferença de pelo menos **5 canais** (25 MHz). Escolha clássica:
+**1, 6 e 11**. Na Europa (canais 1 a 13) também servem **2, 7 e 12** ou
+**3, 8 e 13**.

@@ -267,3 +267,72 @@ filas na entrada (bloqueio HOL) e na saída (escalonamento, perdas).
 de 8; *length* = dados + 20; mesmo ID; MF = 1 exceto o último; *offset* =
 bytes antes/8. Remonta só no destino. Fragmento de fragmento: *offsets*
 relativos ao original, MF do último = MF do pai.
+
+## Endereçamento IPv4, NAT, ICMP, IPv6
+
+**/n**: máscara com $n$ uns; rede = IP AND máscara; *broadcast* = rede OR
+máscara invertida ($255.255.255.255 - $ máscara $+$ rede); atribuíveis
+$2^{32-n}-2$. **Dividir um bloco**: máquinas + *router* + 2 → potência de
+2 → da maior para a menor, seguidas. **Prefixo mais longo**: tabela por
+prefixo decrescente, 1.º AND que bate; *gateway* 0.0.0.0 = direto (o
+salto é o destino); /32 = máquina; 0.0.0.0/0 = *default*; 127/8
+*loopback*. Privados 10/8, 172.16/12, 192.168/16. Sub-redes: contar as
+"ilhas", ligações entre *routers* incluídas.
+
+**DHCP** (UDP 67/68): *discover* → *offer* → *request* → ACK, de
+0.0.0.0 para 255.255.255.255, *transaction ID*, *lifetime*.
+**Agregação**: o ISP anuncia o bloco; uma rota mais específica ganha.
+**NAT**: sai (IP~int~, porta) → (IP~NAT~, porta nova), entra o inverso
+pela tabela; servidor dentro = *port forwarding*, UPnP ou *relay*;
+fragmentos sem porta → remontar no NAT.
+
+**ICMP** (sobre IP): 0/8 *echo*, 3/3 porta inatingível, 11 TTL expirado.
+**traceroute**: UDP, TTL 1, 2, ...; 3 sondas; pára no 3/3. Estrelas =
+sem resposta; IPs a alternar = ciclo. **IPv6**: 128 bits, cabeçalho fixo
+de 40 B, sem *checksum* nem fragmentação nos *routers* (*Packet Too Big*),
+extensões via *next header*; túnel = IPv6 nos dados de IPv4 (origem e
+destino = pontas do túnel).
+
+## Encaminhamento
+
+**Dijkstra (LS)**: tabela passo, N', D(v),p(v); entra o menor $D$;
+atualiza $D(v)=\min(D(v), D(w)+c(w,v))$ dos vizinhos fora de N'; caminho
+= predecessores de trás para a frente; próximo salto = 1.º nó.
+**Bellman-Ford (DV)**: $D_x(y)=\min_v\{c(x,v)+D_v(y)\}$; em rondas,
+todos enviam e todos recalculam até nada mudar. Boas notícias rápidas;
+más = contagem até ao infinito; ***poisoned reverse*** (digo $\infty$ a
+quem uso como próximo salto) só resolve ciclos de 2.
+
+**AS**: intra (IGP) e inter. **RIP**: DV, saltos, 16 = $\infty$, 30 s,
+UDP 520, morto aos 180 s; o próximo salto atual aceita-se mesmo que
+piore. **OSPF**: LS + Dijkstra, sobre IP (89), áreas + *backbone*.
+**BGP**: TCP, eBGP/iBGP, OPEN/UPDATE/KEEPALIVE/NOTIFICATION; rota =
+prefixo + AS-PATH + NEXT-HOP; escolha: preferência local → AS-PATH mais
+curto → batata quente (*gateway* mais próxima) → desempate; um
+fornecedor não anuncia caminhos entre quem não é seu cliente.
+**Broadcast**: inundação controlada (n.º de sequência ou RPF: aceita só
+pela interface do caminho mais curto para a origem) ou árvore de
+cobertura (zero duplicados).
+
+## Ligação de dados
+
+**CRC**: $r$ = bits de $G$ − 1; juntar $r$ zeros, divisão por XOR; resto
+= CRC; recetor: resto 0. Deteta rajadas $\le r$. **Paridade 2D**: a
+linha e a coluna que falham dão o bit a inverter.
+
+**MAC**: partição (TDMA/FDMA), aleatório, turnos (*polling*, *token*).
+*Slotted* ALOHA $E=Np(1-p)^{N-1}$, $p^*=1/N$, $\to 1/e\approx0{,}37$;
+puro $Np(1-p)^{2(N-1)}$, $p^*=1/(2N-1)$, $\to 1/(2e)\approx0{,}18$.
+CSMA/CD: trama mínima $d_{trans}>2d_{prop}$; *backoff* $K\in\{0..2^m-1\}$
+($m\le10$) × 512 tempos de bit; eficiência $1/(1+5t_{prop}/t_{trans})$.
+
+**ARP**: pedido em difusão (FF-...), resposta unicast, *cache* com TTL;
+só na LAN: pede-se o MAC do próximo salto. IP fixo, MAC muda a cada
+salto. **Trama Ethernet**: 8 + 6 + 6 + 2 + 46..1500 + 4 (CRC no fim);
+mínimo 64 B. **Comutador**: aprende (origem, porta); destino conhecido →
+essa porta (ou descarta se for a de entrada); desconhecido → inunda.
+Colisão: 1 domínio por porta (hub = 1 para todos); difusão: até ao
+*router*. VLAN: *tag* 802.1Q (0x8100, ID de 12 bits) nos *trunks*.
+**802.11**: CSMA/CA (DIFS, *backoff* só com canal livre, ACK após SIFS),
+sem CD (terminal escondido); RTS/CTS reserva o canal. 802.11b: $2412 +
+5(n-1)$ MHz, não sobrepostos 1, 6, 11.

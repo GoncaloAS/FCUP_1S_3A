@@ -37,6 +37,15 @@ e a Ficha 9 são do 3.º teste. Não há teste modelo do 2.º teste; há o
 recurso de 2025/26, parte do 2.º teste (`EX25.x`; fotos em `~/Downloads/testes.zip`,
 falta o Ex. 11 e o gráfico do 12, que foi reconstruído; sem respostas oficiais).
 
+**3.º teste (18/01/2027, 17:00, FC2 009, época normal).** Matéria: Camada
+de Rede depois da fragmentação (`Aula_05`, slides 37--154: endereçamento,
+DHCP, NAT, ICMP, IPv6, Dijkstra, DV, RIP/OSPF/BGP, *broadcast*) e Camada
+de Ligação de Dados (Cap. 5, `Aula_06`). No RESUMO: fim da `# Aula 4`
+(depois da caixa EA) e `# Aula 5`. Fichas 9 e 10 (`F9.x`, `F10.x`; a
+F10.3, ler o RFC do OSPF, fica de fora); Cap. 5 ainda sem ficha:
+exercícios inventados `C5.x`. Contagens DV nas soluções: em rondas
+síncronas (todos enviam, todos recalculam).
+
 **Convenções dos Cap. 3--4.** Exercícios inventados `C3.x`/`C4.x`;
 escolha múltipla de exames antigos `EA.x` (fonte: `~/Desktop/universidade 2/3ºano/Redes de Comunicação/Testes e Exames/.../RC - múltiplas.pdf`,
 sem respostas oficiais). RTT/timeout: o DevRTT usa o EstimatedRTT

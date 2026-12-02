@@ -1,0 +1,16 @@
+graph g {
+  layout=neato; margin=0; outputorder=edgesfirst;
+  node [shape=circle, fontname="Helvetica", fontsize=16, style=filled, fillcolor="#e8eef8", width=0.42, fixedsize=true];
+  edge [fontname="Helvetica", fontsize=16, color="#888888"];
+  u [pos="0,1!", fillcolor="#f6e3e1"]; v [pos="1.3,2!"]; w [pos="3.2,2!"]; x [pos="1.3,0!"]; y [pos="3.2,0!"]; z [pos="4.5,1!"];
+  u -- v [label="2", penwidth=3, color=black];
+  u -- x [label="1", penwidth=3, color=black];
+  u -- w [label="5"];
+  v -- x [label="2"];
+  v -- w [label="3"];
+  x -- w [label="3"];
+  x -- y [label="1", penwidth=3, color=black];
+  w -- y [label="1", penwidth=3, color=black];
+  w -- z [label="5"];
+  y -- z [label="2", penwidth=3, color=black];
+}
