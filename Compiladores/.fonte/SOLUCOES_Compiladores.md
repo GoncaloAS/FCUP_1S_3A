@@ -1,6 +1,6 @@
 ---
 title: "Compiladores --- Soluções dos exercícios \"Pratica agora\""
-subtitle: "Folha laboratorial 2 (Praticas/Semana_1/scanner-c), Folha laboratorial 3 (Praticas/Semana_2/gramatica) Folha laboratorial 4 (Praticas/Semana_3/Parsing) lab. ASTs (Praticas/Semana_4/Abstract_Syntax_Trees) e exercícios das Aulas 7 a 9 (slides e inventados). Tenta primeiro sozinho; abre uma alínea só depois de a teres feito."
+subtitle: "Folha laboratorial 2 (Praticas/Semana_1/scanner-c), Folha laboratorial 3 (Praticas/Semana_2/gramatica) Folha laboratorial 4 (Praticas/Semana_3/Parsing) lab. ASTs (Praticas/Semana_4/Abstract_Syntax_Trees), Folha laboratorial 5 e Ficha 5 (Praticas/Semana_5) e exercícios das Aulas 7 a 15 (slides e inventados). Tenta primeiro sozinho; abre uma alínea só depois de a teres feito."
 ---
 
 ## Aula 2 --- Expressões regulares
@@ -2073,3 +2073,845 @@ FunDef "sum" [("n",TyInt)] TyInt
 
 A chamada recursiva é aceite no passo 2: `env'` já tem `sum` com o seu
 tipo **antes** de se verificar o corpo.
+
+## Aula 10 --- Tradução de comandos
+
+Todas as traduções desta aula foram geradas por uma implementação dos
+esquemas dos slides (a mesma ordem de `newTemp`/`newLabel`) e conferidas
+à mão. Tabela: `x ↦ t0`, `y ↦ t1`, `z ↦ t2`; temporários novos a partir
+de `t3`, etiquetas a partir de `L1`.
+
+### Ex. 1 --- Traduzir para código de três endereços (Folha lab. 5)
+
+#### (a) `y = 1+x+3*x*x;`
+
+Com a associatividade à esquerda, a árvore é `(1+x) + ((3*x)*x)`, e a
+atribuição é `transExpr(..., table, t1)` (o temporário de `y`).
+
+1. Raiz `+`, destino `t1`: `t3`, `t4` novos.
+2. `1+x` com destino `t3`: `t5`, `t6`; `[t5 := 1, t6 := t0, t3 := t5 + t6]`.
+3. `(3*x)*x` com destino `t4`: `t7`, `t8`.
+4. `3*x` com destino `t7`: `t9`, `t10`; `[t9 := 3, t10 := t0, t7 := t9 * t10]`.
+5. `x` com destino `t8`: `[t8 := t0]`; junta `[t4 := t7 * t8]`.
+6. Junta `[t1 := t3 + t4]`.
+
+```
+t5 := 1
+t6 := t0
+t3 := t5 + t6
+t9 := 3
+t10 := t0
+t7 := t9 * t10
+t8 := t0
+t4 := t7 * t8
+t1 := t3 + t4
+```
+
+#### (c) `if(x<0) x = -1*x;`
+
+1. `if` sem `else`: `L1`, `L2`.
+2. `transCond(x < 0, L1, L2)`: `t3`, `t4`; `[t3 := t0, t4 := 0,
+   COND t3 < t4 L1 L2]`.
+3. `[LABEL L1]`; `x = -1*x` → `transExpr(-1*x, table, t0)`: `t5`, `t6`;
+   `[t5 := -1, t6 := t0, t0 := t5 * t6]`.
+4. `[LABEL L2]`.
+
+```
+t3 := t0
+t4 := 0
+COND t3 < t4 L1 L2
+LABEL L1
+t5 := -1
+t6 := t0
+t0 := t5 * t6
+LABEL L2
+```
+
+### Ex. 4 --- Regras para outros ciclos (Folha lab. 5)
+
+#### (a) Regra para `do s while (c);`
+
+O corpo vem primeiro e a condição volta ao início se for verdadeira:
+
+```
+transStm(do stm1 while (cond), table) =
+    L1 = newLabel();  L2 = newLabel()
+    code1 = transStm(stm1, table)
+    code2 = transCond(cond, table, L1, L2)
+    return [LABEL L1] ++ code1 ++ code2 ++ [LABEL L2]
+```
+
+Com `loop = L1` e `end = L2`, dá exatamente o exemplo do enunciado:
+`LABEL loop; i := i + 1; COND i < 10 loop end; LABEL end`.
+
+#### (b) Regra para o `while` com a condição no fim
+
+```
+transStm(while (cond) stm1, table) =
+    L1 = newLabel();  L2 = newLabel();  L3 = newLabel()     -- loop, cond, end
+    code1 = transStm(stm1, table)
+    code2 = transCond(cond, table, L1, L3)
+    return [JUMP L2, LABEL L1] ++ code1 ++ [LABEL L2] ++ code2 ++ [LABEL L3]
+```
+
+Faz **um** salto por iteração (o `COND`, que volta a `L1` enquanto a
+condição for verdadeira), mais um `JUMP L2` só à entrada. A regra das
+aulas faz dois por iteração (o `COND` e o `JUMP L1`).
+
+## Aula 10 --- Funções
+
+### Ex. 1 --- Chamada de função (Folha lab. 5)
+
+#### (b) `z = 3+f(x+y,x*y);`
+
+1. Raiz `+`, destino `t2` (o de `z`): `t3`, `t4`; `3` → `[t3 := 3]`.
+2. `f(x+y, x*y)` com destino `t4`: `transArgs` dá `t5`, `t6`.
+3. `x+y` com destino `t5`: `t7`, `t8`; `[t7 := t0, t8 := t1, t5 := t7 + t8]`.
+4. `x*y` com destino `t6`: `t9`, `t10`; `[t9 := t0, t10 := t1, t6 := t9 * t10]`.
+5. `[t4 := CALL f(t5, t6)]`; depois `[t2 := t3 + t4]`.
+
+```
+t3 := 3
+t7 := t0
+t8 := t1
+t5 := t7 + t8
+t9 := t0
+t10 := t1
+t6 := t9 * t10
+t4 := CALL f(t5, t6)
+t2 := t3 + t4
+```
+
+### Ex. 2 --- Definições de funções (Folha lab. 5)
+
+#### (a) `fact` iterativo
+
+Parâmetro `n ↦ t0`; locais `i ↦ t1`, `r ↦ t2`; intermédios a partir de
+`t3`. `int i = 1;` é `i = 1;` (o mesmo para `r`).
+
+1. `i = 1` → `[t1 := 1]`; `r = 1` → `[t2 := 1]`.
+2. `while`: `L1`, `L2`, `L3`; `[LABEL L1]`; `transCond(i <= n, L2, L3)`:
+   `t3`, `t4`; `[t3 := t1, t4 := t0, COND t3 <= t4 L2 L3]`; `[LABEL L2]`.
+3. `r = r*i` → `t5`, `t6`: `[t5 := t2, t6 := t1, t2 := t5 * t6]`.
+4. `i = i+1` → `t7`, `t8`: `[t7 := t1, t8 := 1, t1 := t7 + t8]`.
+5. `[JUMP L1, LABEL L3]`.
+6. `return r` → `t9`: `[t9 := t2, RETURN t9]`.
+
+```
+fact(t0) [
+  t1 := 1                 t6 := t1
+  t2 := 1                 t2 := t5 * t6
+  LABEL L1                t7 := t1
+  t3 := t1                t8 := 1
+  t4 := t0                t1 := t7 + t8
+  COND t3 <= t4 L2 L3     JUMP L1
+  LABEL L2                LABEL L3
+  t5 := t2                t9 := t2
+                          RETURN t9
+]
+```
+
+(Lê-se a coluna da esquerda e depois a da direita.)
+
+#### (b) `fact` recursivo
+
+`n ↦ t0`; intermédios a partir de `t1`.
+
+1. `if/else`: `L1`, `L2`, `L3`; `transCond(n > 1, L1, L2)`: `t1`, `t2`;
+   `[t1 := t0, t2 := 1, COND t1 > t2 L1 L2]`.
+2. `[LABEL L1]`; `return n * fact(n-1)` → `t3` novo;
+   `transExpr(n * fact(n-1), table, t3)`: `t4`, `t5`; `n` → `[t4 := t0]`.
+3. `fact(n-1)` com destino `t5`: `transArgs` dá `t6`; `n-1` com destino
+   `t6`: `t7`, `t8`; `[t7 := t0, t8 := 1, t6 := t7 - t8]`;
+   `[t5 := CALL fact(t6)]`.
+4. `[t3 := t4 * t5, RETURN t3]`; depois `[JUMP L3, LABEL L2]`.
+5. `return 1` → `t9`: `[t9 := 1, RETURN t9]`; `[LABEL L3]`.
+
+```
+fact(t0) [
+  t1 := t0                t6 := t7 - t8
+  t2 := 1                 t5 := CALL fact(t6)
+  COND t1 > t2 L1 L2      t3 := t4 * t5
+  LABEL L1                RETURN t3
+  t4 := t0                JUMP L3
+  t7 := t0                LABEL L2
+  t8 := 1                 t9 := 1
+                          RETURN t9
+                          LABEL L3
+]
+```
+
+O `JUMP L3` a seguir a `RETURN t3` nunca executa: o esquema gera-o
+porque não sabe que o ramo acaba num `return`.
+
+## Aula 10 --- Operadores lógicos
+
+### Ex. 1 --- Condições e operadores lógicos (Folha lab. 5)
+
+#### (d) `y = (x == 1) || (x == 2);`
+
+A expressão é uma condição usada como valor (caso `cond` de `transExpr`),
+com destino `t1`.
+
+1. `L1`, `L2`, `L3` novas; `transCond(c, L1, L2)`.
+2. `||`: `L4` nova; `transCond(x == 1, L1, L4)`: `t3`, `t4`;
+   `[t3 := t0, t4 := 1, COND t3 == t4 L1 L4]`; `[LABEL L4]`.
+3. `transCond(x == 2, L1, L2)`: `t5`, `t6`;
+   `[t5 := t0, t6 := 2, COND t5 == t6 L1 L2]`.
+4. `[LABEL L1, t1 := 1, JUMP L3, LABEL L2, t1 := 0, LABEL L3]`.
+
+```
+t3 := t0                  LABEL L1
+t4 := 1                   t1 := 1
+COND t3 == t4 L1 L4       JUMP L3
+LABEL L4                  LABEL L2
+t5 := t0                  t1 := 0
+t6 := 2                   LABEL L3
+COND t5 == t6 L1 L2
+```
+
+Com `x = 1`, o primeiro `COND` salta logo para `L1` (`y = 1`), sem
+testar `x == 2`.
+
+#### (e) `if (x<=y && !(x==y || x==1)) x=3; else x=5;`
+
+1. `if/else`: `L1`, `L2`, `L3`; `transCond(c, L1, L2)`.
+2. `&&`: `L4` nova; `transCond(x <= y, L4, L2)`: `t3`, `t4`;
+   `[t3 := t0, t4 := t1, COND t3 <= t4 L4 L2]`; `[LABEL L4]`.
+3. `!(x==y || x==1)` com `L1`, `L2` → `transCond(x==y || x==1, L2, L1)`
+   (trocadas).
+4. `||`: `L5` nova; `transCond(x == y, L2, L5)`: `t5`, `t6`;
+   `[t5 := t0, t6 := t1, COND t5 == t6 L2 L5]`; `[LABEL L5]`.
+5. `transCond(x == 1, L2, L1)`: `t7`, `t8`;
+   `[t7 := t0, t8 := 1, COND t7 == t8 L2 L1]`.
+6. `[LABEL L1, t0 := 3, JUMP L3, LABEL L2, t0 := 5, LABEL L3]`.
+
+```
+t3 := t0                  t7 := t0
+t4 := t1                  t8 := 1
+COND t3 <= t4 L4 L2       COND t7 == t8 L2 L1
+LABEL L4                  LABEL L1
+t5 := t0                  t0 := 3
+t6 := t1                  JUMP L3
+COND t5 == t6 L2 L5       LABEL L2
+LABEL L5                  t0 := 5
+                          LABEL L3
+```
+
+Se `x == y` é verdade, a disjunção é verdade e a negação é falsa: salta
+para `L2` (o `else`), como deve.
+
+### Ex. 3 --- De Morgan com `transCond` (Folha lab. 5)
+
+#### Resposta
+
+Desenrola-se cada uma com etiquetas `lt`, `lf` quaisquer.
+
+**`!(p || q)`**: a negação troca as etiquetas,
+`transCond(!(p||q), lt, lf) = transCond(p || q, lf, lt)`. A disjunção
+pede `L` nova:
+
+```
+transCond(p, lf, L) ++ [LABEL L] ++ transCond(q, lf, lt)
+```
+
+**`(!p) && (!q)`**: a conjunção pede `L` nova:
+
+```
+transCond(!p, L, lf) ++ [LABEL L] ++ transCond(!q, lt, lf)
+```
+
+e cada negação troca as suas etiquetas: `transCond(!p, L, lf) =
+transCond(p, lf, L)` e `transCond(!q, lt, lf) = transCond(q, lf, lt)`.
+Fica
+
+```
+transCond(p, lf, L) ++ [LABEL L] ++ transCond(q, lf, lt)
+```
+
+**igual** à primeira. Com `p = x < y`, `q = x == 1` e a tabela de cima,
+as duas dão (gerado e comparado):
+
+```
+t3 := t0
+t4 := t1
+COND t3 < t4 Lf L1
+LABEL L1
+t5 := t0
+t6 := 1
+COND t5 == t6 Lf Lt
+```
+
+## Aula 10 --- Arrays
+
+### Ex. R --- `a[i] = a[i+1] + x;` (inventado)
+
+#### Resposta
+
+Tabela `[a ↦ t0 (base), i ↦ t1, x ↦ t2]`, próximo livre `t3`.
+
+1. `transIndex(a[i])`: `addr = t3`; `[t3 := t1, t3 := t3 * 4,
+   t3 := t3 + t0]`.
+2. `t = t4` novo; `transExpr(a[i+1] + x, table, t4)`: `t5`, `t6`.
+3. `a[i+1]` com destino `t5`: `transIndex` dá `addr = t7`;
+   `transExpr(i+1, table, t7)`: `t8`, `t9`; `[t8 := t1, t9 := 1,
+   t7 := t8 + t9]`; depois `[t7 := t7 * 4, t7 := t7 + t0]`;
+   `[t5 := M[t7]]`.
+4. `x` com destino `t6`: `[t6 := t2]`; `[t4 := t5 + t6]`.
+5. `[M[t3] := t4]`.
+
+```
+t3 := t1                  t7 := t7 * 4
+t3 := t3 * 4              t7 := t7 + t0
+t3 := t3 + t0             t5 := M[t7]
+t8 := t1                  t6 := t2
+t9 := 1                   t4 := t5 + t6
+t7 := t8 + t9             M[t3] := t4
+```
+
+## Aula 11 --- Gerador de código intermédio
+
+Feito em Haskell, com a mónada `State` da Aula 11 (a versão em C é
+igual, com `emit` e contadores globais). O ficheiro foi compilado com o
+GHC 9.4 e corrido; abaixo está só o que cada alínea acrescenta.
+
+### Ficha 5, Ex. 2 --- Tipo das instruções e impressão
+
+#### Resposta
+
+```haskell
+data BinOp = Plus | Minus | Mult | Div deriving (Eq, Show)
+type Temp  = String
+data Atom  = AVar String | ANum Int deriving Show
+data Instr = Move Temp Atom                  -- VAR := atom
+           | Bin Temp Atom BinOp Atom        -- VAR := atom binop atom
+           deriving Show
+
+showAtom (AVar v) = v
+showAtom (ANum n) = show n
+showOp o = case o of Plus -> "+"; Minus -> "-"; Mult -> "*"; Div -> "/"
+
+printInstr :: Instr -> String
+printInstr (Move t a)    = t ++ " := " ++ showAtom a
+printInstr (Bin t a o b) = t ++ " := " ++ showAtom a ++ " " ++ showOp o
+                           ++ " " ++ showAtom b
+printListInstrs :: [Instr] -> String
+printListInstrs = unlines . map printInstr
+```
+
+### Ficha 5, Ex. 3 --- compileExpr
+
+#### Resposta
+
+Aqui o temporário do resultado é **sintetizado** (devolvido), como a
+ficha sugere, em vez de herdado: cada folha ganha o seu temporário e cada
+operação um novo, **depois** dos filhos (é isso que dá a numeração da
+ficha).
+
+```haskell
+import Control.Monad.State
+data Expr = Num Int | Var String | Op BinOp Expr Expr
+
+type Count = (Int, Int)                        -- temporários, etiquetas
+newTemp :: State Count Temp
+newTemp = do (t, l) <- get; put (t+1, l); return ("t" ++ show t)
+
+compileExpr :: Expr -> State Count ([Instr], Temp)
+compileExpr (Num n) = do t <- newTemp; return ([Move t (ANum n)], t)
+compileExpr (Var x) = do t <- newTemp; return ([Move t (AVar x)], t)
+compileExpr (Op o e1 e2) = do
+  (c1, r1) <- compileExpr e1
+  (c2, r2) <- compileExpr e2
+  t <- newTemp
+  return (c1 ++ c2 ++ [Bin t (AVar r1) o (AVar r2)], t)
+```
+
+`evalState (compileExpr (Op Minus (Var "x") (Op Mult (Num 2) (Num 5)))) (1,1)`:
+
+```
+t1 := x
+t2 := 2
+t3 := 5
+t4 := t2 * t3
+t5 := t1 - t4
+resultado em t5
+```
+
+(A ficha escreve `t4 := t1*t2`, mas o produto é `2*5`, ou seja `t2 * t3`.)
+
+### Ficha 5, Ex. 5 --- Condições e comandos
+
+#### Resposta
+
+Instruções novas e impressão:
+
+```haskell
+type Label = String
+data RelOp = Equal | Dif | Less | Gt | Le | Ge deriving (Eq, Show)
+data Instr = ...
+           | Goto Label                          -- GOTO label
+           | IfI Temp RelOp Atom Label Label     -- IF VAR relop atom THEN l1 ELSE l2
+           | Lab Label                           -- LAB label
+printInstr (Goto l)          = "GOTO " ++ l
+printInstr (IfI t r a l1 l2) = "IF " ++ t ++ " " ++ showRel r ++ " " ++ showAtom a
+                               ++ " THEN " ++ l1 ++ " ELSE " ++ l2
+printInstr (Lab l)           = "LAB " ++ l
+
+newLabel :: State Count Label
+newLabel = do (t, l) <- get; put (t, l+1); return ("L" ++ show l)
+```
+
+`compileBool` recebe as duas etiquetas (herdadas), como o `transCond` das
+aulas; o enunciado em Haskell sugere devolvê-las, mas quem chama
+(`if`, `while`) é que sabe para onde se salta:
+
+```haskell
+data ExprBool = Rel RelOp Expr Expr | And ExprBool ExprBool
+              | Or ExprBool ExprBool | Not ExprBool | BTrue | BFalse
+
+compileBool :: ExprBool -> Label -> Label -> State Count [Instr]
+compileBool (Rel r e1 e2) lt lf = do
+  (c1, r1) <- compileExpr e1
+  (c2, r2) <- compileExpr e2
+  return (c1 ++ c2 ++ [IfI r1 r (AVar r2) lt lf])
+compileBool BTrue  lt _   = return [Goto lt]
+compileBool BFalse _  lf  = return [Goto lf]
+compileBool (Not b) lt lf = compileBool b lf lt
+compileBool (And b1 b2) lt lf = do
+  l <- newLabel
+  c1 <- compileBool b1 l lf
+  c2 <- compileBool b2 lt lf
+  return (c1 ++ [Lab l] ++ c2)
+compileBool (Or b1 b2) lt lf = do
+  l <- newLabel
+  c1 <- compileBool b1 lt l
+  c2 <- compileBool b2 lt lf
+  return (c1 ++ [Lab l] ++ c2)
+```
+
+```haskell
+data Cmd = Assign String Expr | If ExprBool Cmd | IfElse ExprBool Cmd Cmd
+         | While ExprBool Cmd | Seq [Cmd]
+
+compileCmd :: Cmd -> State Count [Instr]
+compileCmd (Assign x e) = do (c, r) <- compileExpr e
+                             return (c ++ [Move x (AVar r)])
+compileCmd (Seq cs) = fmap concat (mapM compileCmd cs)
+compileCmd (If b c) = do
+  l1 <- newLabel; l2 <- newLabel
+  cb <- compileBool b l1 l2
+  cc <- compileCmd c
+  return (cb ++ [Lab l1] ++ cc ++ [Lab l2])
+compileCmd (IfElse b c1 c2) = do
+  l1 <- newLabel; l2 <- newLabel; l3 <- newLabel
+  cb <- compileBool b l1 l2
+  cc1 <- compileCmd c1
+  cc2 <- compileCmd c2
+  return (cb ++ [Lab l1] ++ cc1 ++ [Goto l3, Lab l2] ++ cc2 ++ [Lab l3])
+compileCmd (While b c) = do
+  l1 <- newLabel; l2 <- newLabel; l3 <- newLabel
+  cb <- compileBool b l2 l3
+  cc <- compileCmd c
+  return ([Lab l1] ++ cb ++ [Lab l2] ++ cc ++ [Goto l1, Lab l3])
+```
+
+Saída para `n = 5; r = 1; while (n > 0 && !(n == 2)) { r = r*n; n = n-1; }`:
+
+```
+t1 := 5                              LAB L2
+n := t1                              t7 := r
+t2 := 1                              t8 := n
+r := t2                              t9 := t7 * t8
+LAB L1                               r := t9
+t3 := n                              t10 := n
+t4 := 0                              t11 := 1
+IF t3 > t4 THEN L4 ELSE L3           t12 := t10 - t11
+LAB L4                               n := t12
+t5 := n                              GOTO L1
+t6 := 2                              LAB L3
+IF t5 == t6 THEN L3 ELSE L2
+```
+
+## Aula 12 --- Código MIPS
+
+### Ex. S --- `fact` iterativo em MIPS (inventado)
+
+#### Resposta
+
+Padrão a padrão (o maior que encaixa), com `tN ↦ $tN`:
+
+| Código intermédio | Padrão | MIPS |
+|:--|:--|:--|
+| `t1 := 1`, `t2 := 1` | `rd := k` | `li $t1, 1`, `li $t2, 1` |
+| `LABEL L1` | `LABEL l` | `L1:` |
+| `t3 := t1`, `t4 := t0` | `rd := rt` | `move $t3, $t1`, `move $t4, $t0` |
+| `COND t3 <= t4 L2 L3` + `LABEL L2` | `≤` seguido de `LABEL lt` | `bgt $t3, $t4, L3` + `L2:` |
+| `t5 := t2`, `t6 := t1` | `rd := rt` | `move $t5, $t2`, `move $t6, $t1` |
+| `t2 := t5 * t6` | `rd := rs * rt` | `mul $t2, $t5, $t6` |
+| `t7 := t1`, `t8 := 1` | `rd := rt`, `rd := k` | `move $t7, $t1`, `li $t8, 1` |
+| `t1 := t7 + t8` | `rd := rs + rt` | `add $t1, $t7, $t8` |
+| `JUMP L1` / `LABEL L3` | | `j L1` / `L3:` |
+| `t9 := t2` | `rd := rt` | `move $t9, $t2` |
+| `RETURN t9` | (dado) | `move $v0, $t9`, `jr $ra` |
+
+O `COND` com `<=` seguido do ramo verdadeiro salta com a condição
+**negada** (`>`) para o falso: `bgt`. Corrido num simulador de um
+subconjunto do MIPS (o MARS não está instalado aqui) com `$t0` = 0, 1 e
+5: `$v0` = 1, 1 e 120.
+
+### Ficha 5, Ex. 4 --- printMIPS
+
+#### Resposta
+
+A forma mais simples (a do documento do Debray que a ficha indica): cada
+variável e cada temporário é uma palavra no segmento `.data`; cada
+instrução lê os operandos para `$t0`/`$t1`, calcula em `$t2` e guarda.
+No fim imprime uma variável (*syscall* 1) e termina (*syscall* 10).
+
+```haskell
+loadAtom r (ANum n) = ["li " ++ r ++ ", " ++ show n]
+loadAtom r (AVar v) = ["lw " ++ r ++ ", " ++ v]
+mipsOp o  = case o of Plus -> "add"; Minus -> "sub"; Mult -> "mul"; Div -> "div"
+mipsRel r = case r of Equal -> "beq"; Dif -> "bne"; Less -> "blt"
+                      Gt -> "bgt"; Le -> "ble"; Ge -> "bge"
+
+mipsInstr :: Instr -> [String]
+mipsInstr (Move t a)    = loadAtom "$t0" a ++ ["sw $t0, " ++ t]
+mipsInstr (Bin t a o b) = loadAtom "$t0" a ++ loadAtom "$t1" b
+                          ++ [mipsOp o ++ " $t2, $t0, $t1", "sw $t2, " ++ t]
+mipsInstr (Goto l)      = ["j " ++ l]
+mipsInstr (IfI t r a l1 l2) = ["lw $t0, " ++ t] ++ loadAtom "$t1" a
+                              ++ [mipsRel r ++ " $t0, $t1, " ++ l1, "j " ++ l2]
+mipsInstr (Lab l)       = [l ++ ":"]
+```
+
+```haskell
+names (Move t a)      = t : atomV a           -- variáveis de cada instrução
+names (Bin t a _ b)   = t : atomV a ++ atomV b
+names (IfI t _ a _ _) = t : atomV a
+names _               = []
+atomV (AVar v) = [v]
+atomV _        = []
+
+printMIPS :: FilePath -> String -> [Instr] -> IO ()
+printMIPS file out code = writeFile file (unlines (dataSeg ++ textSeg))
+  where vars    = nub (concatMap names code)                -- Data.List
+        dataSeg = ".data" : [v ++ ": .word 0" | v <- vars]
+        textSeg = [".text", "main:"] ++ map ("  " ++) (concatMap mipsInstr code
+                  ++ ["lw $a0, " ++ out, "li $v0, 1", "syscall", "li $v0, 10", "syscall"])
+```
+
+Saída para `x = 20; y = x - 2*5` (impressão de `y`; o `.data` tem
+`t1`, `x`, `t2`, ..., `t6`, `y`, todos `.word 0`):
+
+```
+main:                     lw $t0, t3
+  li $t0, 20              lw $t1, t4
+  sw $t0, t1              mul $t2, $t0, $t1
+  lw $t0, t1              sw $t2, t5
+  sw $t0, x               lw $t0, t2
+  lw $t0, x               lw $t1, t5
+  sw $t0, t2              sub $t2, $t0, $t1
+  li $t0, 2               sw $t2, t6
+  sw $t0, t3              lw $t0, t6
+  li $t0, 5               sw $t0, y
+  sw $t0, t4              (imprimir y e terminar)
+```
+
+No simulador imprime `10`; o `while` do Ex. 5 imprime `r = 60`
+(5·4·3, porque para quando `n == 2`).
+
+## Aula 13 --- Chamadas em MIPS
+
+### Ex. T --- `max3` com duas chamadas a `max` (inventado)
+
+#### Resposta
+
+Argumentos de `max3` em `0($fp)`, `4($fp)`, `8($fp)` (`x`, `y`, `z`, que
+ficam em `$t0`, `$t1`, `$t2`). O `max` (Aula 10) traduzido com a mesma
+convenção usa `$t0` e `$t1` (*caller-saved*), por isso **estraga** o
+`$t0` de `max3`. Depois da primeira chamada, `t0` (`x`) ainda faz falta
+(é argumento da segunda): `max3` tem de o guardar antes e repor depois.
+`t1`, `t2` já não fazem falta. O prelúdio reserva 12 bytes: `$fp`, `$ra`
+(o `max3` chama outra função) e o lugar para `$t0`, em `-12($fp)`.
+
+```
+max3: sw    $fp, -4($sp)       # prelúdio
+      sw    $ra, -8($sp)
+      move  $fp, $sp
+      addiu $sp, $sp, -12
+      lw    $t0, 0($fp)        # x
+      lw    $t1, 4($fp)        # y
+      lw    $t2, 8($fp)        # z
+      sw    $t0, -12($fp)      # guardar t0 (vivo depois da chamada)
+      sw    $t2, -4($sp)       # arg 2
+      sw    $t1, -8($sp)       # arg 1
+      addiu $sp, $sp, -8
+      jal   max                # t3 := CALL max(t1, t2)
+      addiu $sp, $sp, 8
+      lw    $t0, -12($fp)      # repor t0
+      move  $t3, $v0
+```
+
+```
+      sw    $t3, -4($sp)       # arg 2
+      sw    $t0, -8($sp)       # arg 1
+      addiu $sp, $sp, -8
+      jal   max                # t4 := CALL max(t0, t3)
+      addiu $sp, $sp, 8
+      move  $t4, $v0           # (nada vivo a guardar)
+      move  $v0, $t4           # RETURN t4
+      move  $sp, $fp           # epílogo
+      lw    $ra, -8($sp)
+      lw    $fp, -4($sp)
+      jr    $ra
+```
+
+```
+max:  sw    $fp, -4($sp)       # prelúdio
+      sw    $ra, -8($sp)
+      move  $fp, $sp
+      addiu $sp, $sp, -8
+      lw    $t0, 0($fp)        # x
+      lw    $t1, 4($fp)        # y
+      bge   $t0, $t1, lfalse   # COND t0 < t1 ltrue lfalse; LABEL ltrue
+ltrue:  move $v0, $t1          # RETURN t1
+      j     return_max
+lfalse: move $v0, $t0          # RETURN t0
+return_max:
+      move  $sp, $fp
+      lw    $ra, -8($sp)
+      lw    $fp, -4($sp)
+      jr    $ra
+```
+
+Corrido num simulador (com um `main` que empilha os 3 argumentos):
+`max3(3,9,4)`, `(9,3,4)`, `(3,4,9)` dão 9 e `(7,7,1)` dá 7; o `$sp`
+volta ao valor inicial. **Sem** guardar `$t0`, `max3(9,3,4)` dá **4**: o
+primeiro `max(3,4)` deixa `$t0 = 3` e a segunda chamada compara 3 com 4.
+
+## Aula 14 --- Liveness
+
+### Ex. U --- Liveness do `fact` iterativo (inventado)
+
+#### (a) $succ$, $gen$ e $kill$
+
+| $i$ | Instrução | $succ$ | $gen$ | $kill$ |
+|:-:|:--|:-:|:-:|:-:|
+| 1 | `i := 1` | 2 | | i |
+| 2 | `r := 1` | 3 | | r |
+| 3 | `LABEL L1` | 4 | | |
+| 4 | `COND i <= n L2 L3` | 5, 9 | i, n | |
+| 5 | `LABEL L2` | 6 | | |
+| 6 | `r := r * i` | 7 | r, i | r |
+| 7 | `i := i + 1` | 8 | i | i |
+| 8 | `JUMP L1` | 3 | | |
+| 9 | `LABEL L3` | 10 | | |
+| 10 | `RETURN r` | | r | |
+
+#### (b) Iterações
+
+**Iteração 1** (de 10 para 1, tudo começa em $\emptyset$):
+
+- $out[10] = \emptyset$, $in[10] = \{r\}$; $out[9] = in[9] = \{r\}$.
+- $out[8] = in[3] = \emptyset$ (ainda não calculado), $in[8] = \emptyset$.
+- $out[7] = \emptyset$, $in[7] = \{i\}$.
+- $out[6] = \{i\}$, $in[6] = \{r, i\} \cup (\{i\} \setminus \{r\}) = \{i, r\}$.
+- $out[5] = in[5] = \{i, r\}$.
+- $out[4] = in[5] \cup in[9] = \{i, r\} \cup \{r\} = \{i, r\}$;
+  $in[4] = \{i, n\} \cup \{i, r\} = \{i, n, r\}$.
+- $out[3] = in[3] = \{i, n, r\}$; $out[2] = \{i, n, r\}$,
+  $in[2] = \{i, n\}$; $out[1] = \{i, n\}$, $in[1] = \{n\}$.
+
+**Iteração 2**: $out[8] = in[3] = \{i, n, r\}$, $in[8] = \{i, n, r\}$;
+$out[7] = \{i,n,r\}$, $in[7] = \{i\} \cup (\{i,n,r\} \setminus \{i\}) =
+\{i, n, r\}$; $out[6] = \{i,n,r\}$, $in[6] = \{i, r\} \cup (\{i,n,r\}
+\setminus \{r\}) = \{i, n, r\}$; $in[5] = out[5] = \{i, n, r\}$;
+$out[4] = \{i,n,r\} \cup \{r\} = \{i, n, r\}$; de 3 a 1 nada muda.
+**Iteração 3**: nada muda; parou. São precisas **3** iterações (a última
+só confirma).
+
+| $i$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $in$ | n | i,n | i,n,r | i,n,r | i,n,r | i,n,r | i,n,r | i,n,r | r | r |
+| $out$ | i,n | i,n,r | i,n,r | i,n,r | i,n,r | i,n,r | i,n,r | i,n,r | r | |
+
+(Verificado com um programa que itera as equações.)
+
+## Aula 14 --- Interferência
+
+### Ex. V --- Interferência do `fact` iterativo (inventado)
+
+#### Resposta
+
+| $i$ | Escreve | $out[i]$ | Interfere com |
+|:-:|:-:|:-:|:--|
+| 1 | i | i, n | n |
+| 2 | r | i, n, r | i, n |
+| 6 | r | i, n, r | i, n |
+| 7 | i | i, n, r | n, r |
+
+(Os $out$ são os finais do Ex. U.) O grafo é
+um **triângulo** `i`–`n`–`r`. Com 3 cores, todos têm 2 vizinhos (< 3):
+empilha-se `i` (vizinhos n, r), `n` (r), `r` (nenhum); a seleção dá
+`r` = 1, `n` = 2, `i` = 3.
+
+Não há interferências "extra": cada aresta liga duas variáveis vivas ao
+mesmo tempo (por exemplo, à saída de 4 estão as três), e não há
+nenhuma instrução `x := y`.
+
+## Aula 14 --- Coloração e spilling
+
+### Ex. W --- Coloração e spill num programa sem saltos (inventado)
+
+#### (a) Liveness e grafo de interferência
+
+Sem saltos, uma passagem de trás para a frente já dá o resultado (cada
+$out[i]$ só depende de $in[i+1]$, que já foi calculado); a 2.ª só
+confirma.
+
+| $i$ | Instrução | $in$ | $out$ | Interfere |
+|:-:|:--|:-:|:-:|:--|
+| 1 | `a := 1` | | a | --- |
+| 2 | `b := a + 2` | a | a, b | b–a |
+| 3 | `c := b * 3` | a, b | a, b, c | c–a, c–b |
+| 4 | `d := c + b` | a, b, c | a, d | d–a |
+| 5 | `e := d + a` | a, d | e | --- |
+| 6 | `RETURN e` | e | | |
+
+Arestas: `a`–`b`, `a`–`c`, `b`–`c`, `a`–`d`; `e` fica sozinho.
+
+#### (b) K = 3
+
+Têm < 3 vizinhos `b` (2), `c` (2), `d` (1), `e` (0). Empilha `e`, `d`
+(vizinho a), `b` (a, c), `c` (a), `a` (nenhum). Seleção: `a` = 1;
+`c` = 2 (a = 1); `b` = 3 (a = 1, c = 2); `d` = 2 (a = 1); `e` = 1.
+Três cores chegam.
+
+#### (c) K = 2
+
+1. `e` (0 vizinhos) e `d` (1: a) saem.
+2. Sobram `a`, `b`, `c`, cada um com 2 vizinhos: nenhum tem < 2. Escolhe
+   `a` (tinha 3 no grafo inicial) e empilha-o com `b`, `c`.
+3. `b` (vizinho c) e `c` (nenhum) saem.
+
+Seleção: `c` = 1; `b` = 2 (c = 1); `a`: vizinhos `b` = 2, `c` = 1, sem
+cor livre ⇒ **spill**; `d` = 1 (o vizinho `a` não tem cor); `e` = 1.
+
+#### (d) Spill de `a` e nova coloração
+
+`a` é escrita em 1 e lida em 2 e 5 (regras 2--4; `a` não está viva no
+início nem no fim):
+
+```
+1 a1 := 1
+  M[addr_a] := a1          -- depois de escrever
+  a2 := M[addr_a]          -- antes de ler
+2 b := a2 + 2
+3 c := b * 3
+4 d := c + b
+  a5 := M[addr_a]          -- antes de ler
+5 e := d + a5
+6 RETURN e
+```
+
+Nova liveness: `a1` só vive até ao `M[...] :=`, `a2` até 2, `a5` até 5.
+Interferências: `c`–`b` (em 3) e `a5`–`d` (no `a5 := M[...]`, com `d`
+viva). Com 2 cores: `b` = 1, `c` = 2, `d` = 1, `a5` = 2, e `a1`, `a2`,
+`e` (sem vizinhos) = 1. **Duas cores chegam.** (Verificado por programa.)
+
+## Aula 15 --- Reaching definitions
+
+### Ex. X --- Propagação de constantes (inventado)
+
+#### Resposta
+
+| $i$ | Instrução | $pred$ | $gen$ | $kill$ |
+|:-:|:--|:-:|:-:|:-:|
+| 1 | `x := 2` | | 1 | |
+| 2 | `y := 3` | 1 | 2 | 7 |
+| 3 | `LABEL L1` | 2, 8 | | |
+| 4 | `COND y > 10 L2 L3` | 3 | | |
+| 5 | `LABEL L3` | 4 | | |
+| 6 | `z := x * y` | 5 | 6 | |
+| 7 | `y := y + z` | 6 | 7 | 2 |
+| 8 | `JUMP L1` | 7 | | |
+| 9 | `LABEL L2` | 4 | | |
+| 10 | `RETURN y` | 9 | | |
+
+(`x` e `z` só têm uma definição, por isso $kill[1] = kill[6] = \emptyset$.)
+
+**Iteração 1** (de 1 a 10): $out[1] = \{1\}$; $out[2] = \{1, 2\}$;
+$in[3] = out[2] \cup out[8] = \{1,2\} \cup \emptyset = \{1, 2\}$, igual
+em 4, 5, 9, 10; $out[6] = \{1, 2, 6\}$; $out[7] = \{7\} \cup (\{1,2,6\}
+\setminus \{2\}) = \{1, 6, 7\}$; $out[8] = \{1, 6, 7\}$.
+
+**Iteração 2**: $in[3] = \{1,2\} \cup \{1,6,7\} = \{1, 2, 6, 7\}$, que
+passa a 4, 5, 9, 10; $out[6] = \{1, 2, 6, 7\}$; $out[7] = \{7\} \cup
+(\{1,2,6,7\} \setminus \{2\}) = \{1, 6, 7\}$ (igual). **Iteração 3**
+igual: parou.
+
+| $i$ | 1 | 2 | 3--5 | 6 | 7 | 8 | 9--10 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $in$ | | 1 | 1,2,6,7 | 1,2,6,7 | 1,2,6,7 | 1,6,7 | 1,2,6,7 |
+| $out$ | 1 | 1,2 | 1,2,6,7 | 1,2,6,7 | 1,6,7 | 1,6,7 | 1,2,6,7 |
+
+**Simplificações**: em 6, das definições de `x` só chega a 1 (`x := 2`):
+`z := x * y` passa a **`z := 2 * y`**. De `y` chegam a 2 e a 7 em 4, 6,
+7 e 10, por isso `y` nunca se troca, e `z` (em 7) vem de uma conta. Não
+há *folding*: `2 * y` ainda tem uma variável. (Verificado por programa.)
+
+## Aula 15 --- Available assignments
+
+### Ex. Y --- CSE num programa sem saltos (inventado)
+
+#### Resposta
+
+Atribuições: 1 `a := x+y`, 2 `e := M[a]`, 3 `c := x+y`, 5 `f := M[a]`,
+6 `x := c+1`, 7 `g := x+y`; $A = \{1, 2, 3, 5, 6, 7\}$ (a 1 e a 3 têm a
+mesma expressão, mas variáveis diferentes: são pares diferentes).
+$loads = \{2, 5\}$.
+
+| $i$ | Instrução | $gen$ | $kill$ | $in$ | $out$ |
+|:-:|:--|:-:|:-:|:-:|:-:|
+| 1 | `a := x + y` | 1 | 1, 2, 5 ($assg(a)$) | | 1 |
+| 2 | `e := M[a]` | 2 | 2 | 1 | 1, 2 |
+| 3 | `c := x + y` | 3 | 3, 6 | 1, 2 | 1, 2, 3 |
+| 4 | `M[c] := e` | | 2, 5 ($loads$) | 1, 2, 3 | 1, 3 |
+| 5 | `f := M[a]` | 5 | 5 | 1, 3 | 1, 3, 5 |
+| 6 | `x := c + 1` | 6 | 1, 3, 6, 7 ($assg(x)$) | 1, 3, 5 | 5, 6 |
+| 7 | `g := x + y` | 7 | 7 | 5, 6 | 5, 6, 7 |
+| 8 | `RETURN g` | | | 5, 6, 7 | 5, 6, 7 |
+
+Sem saltos, cada $in[i]$ é o $out[i-1]$: a 1.ª iteração já dá isto (a
+2.ª confirma).
+
+**CSE**: em 3, $in[3]$ tem a 1 (`a := x+y`), a mesma expressão:
+**`c := a`**. A 5 (`f := M[a]`) não se troca por `f := e`: a escrita
+`M[c] := e` em 4 pode ter mudado `M[a]` (aqui `c` até tem o mesmo valor que `a`), por isso
+matou as leituras. A 7 (`g := x+y`) também não: `x` mudou em 6, que
+matou a 1 e a 3.
+
+## Aula 15 --- Código morto
+
+### Ex. Z --- Código morto num ciclo (inventado)
+
+#### Resposta
+
+A *liveness* estabiliza na 3.ª iteração (como no Ex. U). Valores finais:
+
+| $i$ | Instrução | $out$ | Escreve viva? |
+|:-:|:--|:-:|:--|
+| 1 | `s := 0` | n, s | sim |
+| 2 | `i := 0` | i, n, s | sim |
+| 6 | `t := i * 4` | i, n, s, t | sim (usada em 7) |
+| 7 | `u := M[t]` | i, n, s | **não**, mas lê da memória: fica |
+| 8 | `v := s * 2` | i, n, s | **não** e sem efeitos: **elimina-se** |
+| 9 | `s := s + i` | i, n, s | sim |
+| 10 | `i := i + 1` | i, n, s | sim |
+
+(As outras instruções não escrevem variáveis.) Só a **8** se elimina.
+Sem ela, repetir a análise não muda nada (`v` não era usada por
+ninguém), por isso acaba aqui. A 7 fica porque ler da memória conta como
+efeito colateral (e, como fica, `t` continua viva). (Verificado por
+programa.)

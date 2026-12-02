@@ -1,7 +1,7 @@
 ---
 title: "Compiladores --- Folha de revisão"
 author: "Gonçalo Sousa"
-date: "Aulas 1--9. As receitas do resumo, sem exemplos: para rever antes do exame."
+date: "Aulas 1--15. As receitas do resumo, sem exemplos: para rever antes do exame."
 ---
 
 ## Análise lexical
@@ -216,3 +216,70 @@ bem tipados; bloco = `extendEnv` com as declarações e `all`; `return e`
 `map (checkExpr env) args == [t1..tn]` ⇒ `tr`. **Definição**: `env'` =
 `env` + $f$ + parâmetros (por isso pode ser recursiva); corpo com
 `Just tr`; devolve `env` + $f$.
+
+## Código intermédio (três endereços)
+
+`t := a`, `t := t binop a`, `LABEL l`, `JUMP l`, `COND t relop a lt lf`,
+`t := M[a]`, `M[a] := t`, `t := CALL f(ts)`, `RETURN t` (`a` = temporário
+ou número). `newTemp`/`newLabel` **antes** das chamadas recursivas.
+
+| Fonte | Código |
+|:--|:--------|
+| `e1 op e2` → `d` | `t1,t2` novos; `e1→t1`; `e2→t2`; `d := t1 op t2` |
+| `x = e` | `e → lookup(x)` (direto no temporário de `x`) |
+| `e1 relop e2` (lt, lf) | `t1,t2`; `e1→t1`; `e2→t2`; `COND t1 relop t2 lt lf` |
+| `if (c) s` | `L1,L2`; `c(L1,L2)`; `LABEL L1`; `s`; `LABEL L2` |
+| `if (c) s1 else s2` | `L1,L2,L3`; `c(L1,L2)`; `LABEL L1`; `s1`; `JUMP L3`; `LABEL L2`; `s2`; `LABEL L3` |
+| `while (c) s` | `L1,L2,L3`; `LABEL L1`; `c(L2,L3)`; `LABEL L2`; `s`; `JUMP L1`; `LABEL L3` |
+| `c1 && c2` (lt, lf) | `L`; `c1(L, lf)`; `LABEL L`; `c2(lt, lf)` |
+| `c1` \|\| `c2` (lt, lf) | `L`; `c1(lt, L)`; `LABEL L`; `c2(lt, lf)` |
+| `!c` (lt, lf) / `true` / `false` | `c(lf, lt)` / `JUMP lt` / `JUMP lf` |
+| condição `c` como valor → `d` | `L1,L2,L3`; `c(L1,L2)`; `L1: d:=1; JUMP L3`; `L2: d:=0`; `LABEL L3` |
+| `f(e1..en)` → `d` | `t1..tn`; `ei→ti`; `d := CALL f(t1..tn)`; `return e`: `t`; `e→t`; `RETURN t` |
+| `a[e]` | `addr`; `e→addr`; `addr := addr*4`; `addr := addr+base`; ler `d := M[addr]` |
+
+Parâmetros em `t0, t1, ...`, depois locais, depois intermédios.
+Haskell: `State (Int,Int)` com `get`/`put`, `do`, `evalState m (0,0)`.
+
+## MIPS e funções
+
+Padrões: `COND` + `LABEL lt` → *branch* com a condição **negada** para
+`lf` (`<` → `bge`, `<=` → `bgt`, `=` → `bne`); sem etiqueta a seguir:
+*branch* para `lt` + `j lf`. `d := s op t` → `add/sub/mul`; `d := k` →
+`li`; `d := s` → `move`; `M[s]` → `lw/sw r, 0(s)`; `*2^k` → `sll`.
+Guloso: o maior padrão primeiro. `popTemp(2)` depois dos filhos ⇒
+temporários = profundidade da expressão.
+
+**Frame**: `arg i` em `4(i-1)($fp)`; `-4($fp)` = `$fp` antigo,
+`-8($fp)` = `$ra`; locais/guardados abaixo. **Chamada**: guardar os
+`$t` vivos; `sw rn,-4($sp)` … `sw r1,-4n($sp)`; `addiu $sp,$sp,-4n`;
+`jal F`; `addiu $sp,$sp,4n`; repor; `move t,$v0`. **Prelúdio**:
+`sw $fp,-4($sp)`; `sw $ra,-8($sp)`; `move $fp,$sp`;
+`addiu $sp,$sp,-n`. **Epílogo**: `move $v0,r`; `move $sp,$fp`;
+`lw $ra,-8($sp)`; `lw $fp,-4($sp)`; `jr $ra`. `$t` *caller-saved*,
+`$s` *callee-saved*; sem chamadas nem pilha, sem *frame*.
+
+## Liveness, registos e otimização
+
+| Análise | Dir. | Equações | Início |
+|:--|:-:|:--|:--|
+| *liveness* | ← | $in = gen \cup (out \setminus kill)$, $out = \bigcup_{succ} in$ | $\emptyset$ |
+| *reaching defs* | → | $in = \bigcup_{pred} out$, $out = gen \cup (in \setminus kill)$ | $\emptyset$ |
+| *available assg.* | → | $in = \bigcap_{pred} out$, $out = gen \cup (in \setminus kill)$ | $in[1]=\emptyset$, resto $A$ |
+
+*Liveness*: $gen$ = lidas, $kill$ = escritas (`M[x] := y` lê `x`, `y`);
+iterar de trás para a frente. *Reaching*: $gen=\{i\}$,
+$kill = defs(t)\setminus\{i\}$. *Available*: `x := y⊕z` gera-se e mata
+$assg(x)$ (onde `x` aparece); `x := x⊕z` não gera; `M[..] :=` mata as
+leituras; `CALL` mata $assg(x)$ e leituras.
+
+**Interferência**: $x \in kill[i]$, $y \in out[i]$, $x \neq y$, $i$ não
+é `x := y`. **Coloração K**: empilhar nós com < K vizinhos (senão um
+qualquer) com os vizinhos; desempilhar e dar cor livre, senão *spill*.
+**Spill** de $x$: renomear $x_i$; $x_i := M[addr_x]$ antes de ler,
+$M[addr_x] := x_i$ depois de escrever; refazer tudo.
+
+**Usos**: só uma definição constante chega ⇒ *constant propagation* (+
+*folding*); `y := e` disponível em `x := e` ⇒ `x := y` (CSE);
+$x \notin out[i]$ em `x := e` sem efeitos (não lê memória nem chama) ⇒
+eliminar; repetir.

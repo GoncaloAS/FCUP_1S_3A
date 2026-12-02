@@ -1,10 +1,10 @@
 ---
 title: "Compiladores (CC3001) --- Resumo Teórico"
 author: "Gonçalo Sousa"
-date: "Atualizado: Semana 7 (Aulas 1--9)"
+date: "Atualizado: Semana 12 (Aulas 1--15)"
 ---
 
-<!-- processado: Teoricas/Aula_01.pdf, Teoricas/Aula_02.pdf, Teoricas/Aula_03.pdf, Teoricas/Aula_04.pdf, Teoricas/Aula_05.pdf, Teoricas/Aula_06.pdf, Praticas/Semana_4/Abstract_Syntax_Trees, Teoricas/Aula_07.pdf, Teoricas/Aula_08.pdf, Teoricas/Aula_09.pdf -->
+<!-- processado: Teoricas/Aula_01.pdf, Teoricas/Aula_02.pdf, Teoricas/Aula_03.pdf, Teoricas/Aula_04.pdf, Teoricas/Aula_05.pdf, Teoricas/Aula_06.pdf, Praticas/Semana_4/Abstract_Syntax_Trees, Teoricas/Aula_07.pdf, Teoricas/Aula_08.pdf, Teoricas/Aula_09.pdf, Teoricas/Aula_10.pdf, Teoricas/Aula_11.pdf, Teoricas/Aula_12.pdf, Teoricas/Aula_13.pdf, Teoricas/Aula_14.pdf, Teoricas/Aula_15.pdf -->
 
 *O sinal † marca matéria que não está nos slides mas faz falta para as
 práticas.*
@@ -44,14 +44,17 @@ noutra linguagem compila a versão escrita na própria linguagem.
 :::
 
 A separação permite **reutilizar** metades: o mesmo *backend* serve várias
-linguagens (o LLVM serve Clang, Swift e Rust). A cadeira trata do
-**frontend**, uma fase por aula:
+linguagens (o LLVM serve Clang, Swift e Rust). A cadeira segue as fases
+por ordem:
 
 | Fase | Entra | Sai | Aulas |
 |:--|:--|:--|:-:|
 | Análise lexical | carateres | *tokens* | 2--3 |
 | Análise sintática | *tokens* | árvore (AST) | 4--7 |
 | Análise semântica | AST | AST + tabela de símbolos | 8--9 |
+| Geração de código intermédio | AST + tabela | código de três endereços | 10--11 |
+| Seleção de instruções | código intermédio | *assembly* MIPS simbólico | 12--13 |
+| Alocação de registos e otimização | código com temporários | *assembly* com registos | 14--15 |
 
 # Aula 2 --- Análise lexical
 
@@ -3290,3 +3293,1678 @@ e aplica `checkFunDef {}`. Que passo deixa a chamada recursiva
 - **Inferência**: em alguns sistemas os tipos **deduzem-se** em vez de
   só se verificarem as declarações; as linguagens funcionais usam o
   algoritmo **Damas-Milner** (com extensões).
+
+# Aula 10 --- Geração de código intermédio
+
+## Código de três endereços
+
+Um **código intermédio** é a linguagem das fases do meio do compilador, um
+compromisso entre a fonte e a máquina: mais alto nível facilita a tradução
+da fonte (e dificulta gerar código máquina); mais baixo nível faz o
+contrário. Também serve para implementar interpretadores. A linguagem
+fonte costuma ditar o seu (JVM para Java, LLVM para C/C++), mas é
+reutilizado (Scala e Clojure compilam para a JVM; Rust, Swift e Julia para
+o LLVM), e há compiladores com vários (o GHC usa três).
+
+::: {.definicao title="--- Código de três endereços"}
+Número **ilimitado de temporários**, operações com 2 ou 3 operandos e
+nenhuma instrução de um processador concreto; chega para uma linguagem
+imperativa simples (C, Pascal).
+
+```
+Instr → temp := Atom
+      | temp := temp binop Atom          binop: + - * / %
+      | LABEL label
+      | JUMP label
+      | COND temp relop Atom label label  relop: < > == != <= >=
+Atom  → temp | num
+```
+
+- `LABEL l` marca um ponto do programa; `JUMP l` salta sempre;
+  `COND t relop a lt lf` compara e salta para `lt` se for verdade, para
+  `lf` se for falso. São as **únicas** formas de controlo de fluxo, e a
+  condição é sempre uma comparação simples.
+- Não há declarações de variáveis nem de funções: só o corpo.
+:::
+
+**Porquê "três endereços":** cada nó de uma expressão ganha um temporário,
+e cada instrução refere no máximo três (dois operandos e o destino):
+
+```
+x = 3*(4+5)   ⇒   t1 := 3;  t2 := 4;  t3 := 5;
+                  t4 := t2 + t3;  t5 := t1 * t4;  x := t5
+```
+
+O ciclo `while (b != 0) { r = a%b; a = b; b = r; }` (Euclides) fica
+
+```
+LABEL loop
+COND b != 0 next end
+LABEL next
+r := a % b
+a := b
+b := r
+JUMP loop
+LABEL end
+```
+
+A tradução é **dirigida pela sintaxe**: uma função recursiva por
+categoria sintática (expressões, condições, comandos), com argumentos
+extra conforme o contexto (**atributos herdados**: o destino, as
+etiquetas) e uma lista de instruções como resultado. Escreve-se com a
+sintaxe concreta; implementa-se sobre a AST.
+
+## Tradução de expressões
+
+Uma **tabela de símbolos** liga cada variável do programa ao seu
+temporário. `newTemp()` e `newLabel()` dão um temporário ou uma etiqueta
+**novos a cada chamada** (não são funções puras: têm um contador). A
+função recebe o **destino** do resultado (atributo herdado):
+
+```
+transExpr : (Exp, Table, Temp) → [Instr]
+transExpr(exp, table, dest) = case exp of
+  num         → [dest := num]
+  id          → [dest := lookup(id, table)]
+  e1 binop e2 → t1 = newTemp();  t2 = newTemp()
+                code1 = transExpr(e1, table, t1)
+                code2 = transExpr(e2, table, t2)
+                return code1 ++ code2 ++ [dest := t1 binop t2]
+```
+
+Cada subexpressão calcula para o seu temporário e a última instrução
+combina-os. Os dois temporários pedem-se **antes** das chamadas
+recursivas, e é isso que fixa a numeração.
+
+::: {.exemplo title="--- x + (3*y), com [x → t1, y → t2], destino t0"}
+O próximo temporário livre é `t3`.
+
+1. Raiz `+`: `t3`, `t4` novos. `e1 = x` → `[t3 := t1]` (o temporário de `x`).
+2. `e2 = 3*y` com destino `t4`: `t5`, `t6` novos; `3` → `[t5 := 3]`;
+   `y` → `[t6 := t2]`; junta `[t4 := t5 * t6]`.
+3. Junta `[t0 := t3 + t4]`.
+
+```
+t3 := t1
+t5 := 3
+t6 := t2
+t4 := t5 * t6
+t0 := t3 + t4
+```
+:::
+
+## Tradução de comandos
+
+```
+Stm     → id = Exp;  |  if (Cond) Stm  |  if (Cond) Stm else Stm
+        | while (Cond) Stm  |  { StmList }
+Cond    → Exp relop Exp
+StmList → Stm StmList | ε
+```
+
+`transStm : (Stm, Table) → [Instr]`. Os casos simples:
+
+- `id = exp;` → `transExpr(exp, table, lookup(id, table))`: o resultado
+  vai **direto** para o temporário da variável.
+- `{ stm1 ... stmn }` → `transStm(stm1) ++ ... ++ transStm(stmn)`.
+
+As condições têm uma função própria, que recebe as etiquetas para onde
+saltar se a condição for verdadeira (`lt`) ou falsa (`lf`), herdadas:
+
+```
+transCond : (Cond, Table, Label, Label) → [Instr]
+transCond(e1 relop e2, table, lt, lf) =
+    t1 = newTemp();  t2 = newTemp()
+    code1 = transExpr(e1, table, t1);  code2 = transExpr(e2, table, t2)
+    return code1 ++ code2 ++ [COND t1 relop t2 lt lf]
+```
+
+Com ela, cada comando de controlo pede etiquetas novas (pela ordem
+`L1`, `L2`, `L3`), traduz as partes e cola-as nesta forma:
+
+```
+if (c) s1           if (c) s1 else s2       while (c) s1
+-----------------   ---------------------   -----------------
+transCond(c,L1,L2)  transCond(c,L1,L2)      LABEL L1
+LABEL L1            LABEL L1                transCond(c,L2,L3)
+transStm(s1)        transStm(s1)            LABEL L2
+LABEL L2            JUMP L3                 transStm(s1)
+                    LABEL L2                JUMP L1
+                    transStm(s2)            LABEL L3
+                    LABEL L3
+```
+
+- **if/else**: o `JUMP L3` impede que, acabado `s1`, se caia em `s2`.
+- **while**: `L1` fica antes da condição para a testar em cada volta;
+  cada iteração faz **dois** saltos (o `COND` e o `JUMP L1`).
+
+::: {.exemplo title="--- if/else, com [x → t0, y → t1, z → t2]"}
+`if (x < y) z = y; else z = x;` (próximo livre: `t3`, `L1`)
+
+1. `L1`, `L2`, `L3` novas.
+2. `transCond(x < y, L1, L2)`: `t3`, `t4` novos; `[t3 := t0]`,
+   `[t4 := t1]`, `[COND t3 < t4 L1 L2]`.
+3. `s1 = (z = y)` → `transExpr(y, table, t2)` = `[t2 := t1]`.
+4. `s2 = (z = x)` → `[t2 := t0]`.
+
+```
+t3 := t0
+t4 := t1
+COND t3 < t4 L1 L2
+LABEL L1
+t2 := t1
+JUMP L3
+LABEL L2
+t2 := t0
+LABEL L3
+```
+:::
+
+::: {.exemplo title="--- while, com [n → t0, r → t1]"}
+`{ n = 5; r = 1; while (n > 0) { r = r*n; n = n-1; } }`
+(próximo livre: `t2`, `L1`)
+
+1. `n = 5` → `[t0 := 5]`; `r = 1` → `[t1 := 1]`.
+2. `while`: `L1`, `L2`, `L3` novas; `[LABEL L1]`.
+3. `transCond(n > 0, L2, L3)`: `t2`, `t3`; `[t2 := t0, t3 := 0,
+   COND t2 > t3 L2 L3]`; depois `[LABEL L2]`.
+4. `r = r*n` → `transExpr(r*n, table, t1)`: `t4`, `t5`;
+   `[t4 := t1, t5 := t0, t1 := t4 * t5]`.
+5. `n = n-1` → `t6`, `t7`: `[t6 := t0, t7 := 1, t0 := t6 - t7]`.
+6. `[JUMP L1, LABEL L3]`.
+
+```
+t0 := 5             t4 := t1
+t1 := 1             t5 := t0
+LABEL L1            t1 := t4 * t5
+t2 := t0            t6 := t0
+t3 := 0             t7 := 1
+COND t2 > t3 L2 L3  t0 := t6 - t7
+LABEL L2            JUMP L1
+                    LABEL L3
+```
+(lê-se a coluna da esquerda e depois a da direita)
+:::
+
+::: {.pratica title="--- Tradução de comandos (Folha lab. 5)"}
+Usa uma tabela à tua escolha (`x ↦ t0`, `y ↦ t1`, `z ↦ t2`) e numera os
+temporários novos a partir de `t3`.
+
+**Ex. 1(a)** `y = 1+x+3*x*x;` (`+` e `*` associam à esquerda).
+
+**Ex. 1(c)** `if(x<0) x = -1*x;` (o `-1` é uma constante).
+
+**Ex. 4(a)** Escreve a regra geral para `do s while (c);` (a condição
+testa-se no fim), como no exemplo `i := 0; LABEL loop; i := i + 1;
+COND i < 10 loop end; LABEL end`.
+
+**Ex. 4(b)** Escreve a regra para um `while` que salta primeiro para a
+condição, posta no fim do ciclo (`JUMP cond; LABEL loop; corpo;
+LABEL cond; COND ... loop end; LABEL end`). Quantos saltos faz por
+iteração?
+:::
+
+## Funções
+
+O código intermédio ganha definições e chamadas. Restrições: os
+**argumentos têm de ser temporários** (uma expressão complexa calcula-se
+antes da chamada), a passagem real dos parâmetros (registos ou pilha)
+fica para o código máquina (Aula 13) e há um só tipo, `int`.
+
+```
+-- linguagem fonte
+Function → int id(Decls) {Decls; Stms}
+Decls    → int id, ..., id
+Stm      → ... | return Exp;
+Exp      → ... | id(Exp, ..., Exp)
+-- código intermédio
+Function → id(TempList) [ InstrList ]
+TempList → temp, ..., temp
+Instr    → ... | temp := CALL id(TempList) | RETURN temp
+```
+
+- **Chamada** `id(e1,...,en)` em `transExpr`: traduzir os argumentos com
+  `transArgs`, que dá o código **e** a lista dos temporários:
+
+  ```
+  id(exps) → (code, temps) = transArgs(exps, table)
+             return code ++ [dest := CALL id(temps)]
+  transArgs(e1,...,en, table) = t1..tn = newTemp() (n vezes)
+             codei = transExpr(ei, table, ti)   (i = 1..n)
+             return (code1 ++ ... ++ coden, [t1, ..., tn])
+  ```
+
+- **`return e;`** (em `transStm`): `t = newTemp()`;
+  `transExpr(e, table, t) ++ [RETURN t]`.
+- **Definição**: cada função traduz-se à parte e os temporários são
+  locais a ela. `t0, t1, ...` ficam para os **parâmetros**, pela ordem;
+  os seguintes para as variáveis locais e depois para os valores
+  intermédios (`int foo(int x, int y, int z) { int a, b; ... }` dá
+  `x ↦ t0, y ↦ t1, z ↦ t2, a ↦ t3, b ↦ t4` e intermédios a partir de
+  `t5`). Constrói-se a tabela e traduz-se o corpo com `transStm`.
+
+Os exemplos dos slides poupam as cópias quando uma expressão já é uma
+variável (`RETURN t1` em vez de `t5 := t1; RETURN t5`); o esquema à letra
+gera-as. Os dois são corretos.
+
+```
+int max(int x, int y) {             max(t0, t1) [
+  if (x<y) return y;                  COND t0 < t1 ltrue lfalse
+  else return x;                      LABEL ltrue
+}                                     RETURN t1
+                                      LABEL lfalse
+                                      RETURN t0
+                                    ]
+```
+
+::: {.exemplo title="--- return max(x, max(y,z)), pelo esquema à letra"}
+`int max3(int x, int y, int z) { return max(x, max(y,z)); }`:
+tabela `[x ↦ t0, y ↦ t1, z ↦ t2]`, próximo livre `t3`.
+
+1. `return`: `t3` novo; `transExpr(max(x, max(y,z)), table, t3)`.
+2. `transArgs([x, max(y,z)])`: `t4`, `t5` novos; `x` → `[t4 := t0]`.
+3. `max(y,z)` com destino `t5`: `transArgs([y, z])` dá `t6`, `t7` e
+   `[t6 := t1, t7 := t2]`; junta `[t5 := CALL max(t6, t7)]`.
+4. Junta `[t3 := CALL max(t4, t5)]` e `[RETURN t3]`.
+
+```
+max3(t0, t1, t2) [
+  t4 := t0
+  t6 := t1
+  t7 := t2
+  t5 := CALL max(t6, t7)
+  t3 := CALL max(t4, t5)
+  RETURN t3
+]
+```
+
+Sem as cópias: `t3 := CALL max(t1, t2); t4 := CALL max(t0, t3); RETURN t4`.
+:::
+
+::: {.pratica title="--- Funções (Folha lab. 5)"}
+**Ex. 1(b)** `z = 3+f(x+y,x*y);` com a tabela da caixa anterior.
+
+**Ex. 2(a)** Traduz a função (o `int i = 1;` é uma declaração seguida da
+atribuição):
+
+```c
+int fact(int n) {
+  int i = 1;  int r = 1;
+  while (i <= n) { r = r*i; i = i+1; }
+  return r;
+}
+```
+
+**Ex. 2(b)** Traduz
+`int fact(int n) { if (n > 1) return n * fact(n-1); else return 1; }`.
+:::
+
+## Operadores lógicos
+
+As condições ganham `&&`, `||` e `!`. Quase todas as linguagens usam
+**avaliação em curto-circuito**: o segundo operando não se avalia se o
+primeiro já decide o resultado. Assim, `if (k!=0 && n%k==0) {...}` é o
+mesmo que `if (k!=0) { if (n%k==0) {...} }` (nunca divide por zero).
+Também se passa a poder usar condições como expressões e vice-versa
+(`c = a==0 || b==0; if (c) {...}`):
+
+```
+Exp  → num | id | Exp binop Exp | id(Exps) | true | false | Cond
+Cond → Exp relop Exp | !Cond | Cond && Cond | Cond || Cond
+     | true | false | Exp
+```
+
+Os valores lógicos são os inteiros **0** (falso) e **1** (verdade).
+
+**Em `transExpr`** (condição usada como valor):
+
+```
+true  → [dest := 1]
+false → [dest := 0]
+cond  → L1, L2, L3 = newLabel() (3 vezes)
+        return transCond(cond, table, L1, L2)
+            ++ [LABEL L1, dest := 1, JUMP L3, LABEL L2, dest := 0, LABEL L3]
+```
+
+**Em `transCond`** (gera código que salta para `lt` ou para `lf`):
+
+```
+true      → [JUMP lt]
+false     → [JUMP lf]
+!c1       → transCond(c1, table, lf, lt)       -- troca as etiquetas
+c1 && c2  → L = newLabel()
+            return transCond(c1, table, L, lf) ++ [LABEL L]
+                ++ transCond(c2, table, lt, lf)
+c1 || c2  → L = newLabel()
+            return transCond(c1, table, lt, L) ++ [LABEL L]
+                ++ transCond(c2, table, lt, lf)
+exp       → t = newTemp()
+            return transExpr(exp, table, t) ++ [COND t != 0 lt lf]
+```
+
+- **`&&`**: se `c1` é falso, salta logo para `lf` (curto-circuito); se é
+  verdade, continua em `L`, onde se testa `c2`.
+- **`||`**: se `c1` é verdade, salta logo para `lt`; senão, testa `c2` em `L`.
+- **`!`** não gera código: só troca os destinos.
+- **expressão** como condição: é verdade se for diferente de 0.
+
+O código intermédio **não tem operadores lógicos**: tudo vira saltos.
+Tratá-los como os aritméticos obrigaria a avaliar sempre os dois lados.
+`Cond` e `Exp` sobrepõem-se (a gramática é ambígua); a alternativa é uma
+só categoria `Exp` com duas funções mutuamente recursivas,
+`transExpr : (Exp, Table, Temp)` e `transCond : (Exp, Table, Label,
+Label)`, usando a segunda nas condições de `if` e `while`.
+
+::: {.exemplo title="--- if (a != 0 e b > a) b = b - a;, com [a → t0, b → t1]"}
+1. `if` sem `else`: `L1`, `L2` novas; `transCond(c, L1, L2)`.
+2. `&&`: `L3` nova; `transCond(a != 0, L3, L2)`: `t2`, `t3`;
+   `[t2 := t0, t3 := 0, COND t2 != t3 L3 L2]`; depois `[LABEL L3]`.
+3. `transCond(b > a, L1, L2)`: `t4`, `t5`;
+   `[t4 := t1, t5 := t0, COND t4 > t5 L1 L2]`.
+4. `[LABEL L1]`; `b = b - a` → `t6`, `t7`: `[t6 := t1, t7 := t0,
+   t1 := t6 - t7]`; `[LABEL L2]`.
+
+```
+t2 := t0                  LABEL L1
+t3 := 0                   t6 := t1
+COND t2 != t3 L3 L2       t7 := t0
+LABEL L3                  t1 := t6 - t7
+t4 := t1                  LABEL L2
+t5 := t0
+COND t4 > t5 L1 L2
+```
+
+Com `a = 0`, o primeiro `COND` salta logo para `L2`: `b > a` nem se avalia.
+:::
+
+::: {.pratica title="--- Operadores lógicos (Folha lab. 5)"}
+**Ex. 1(d)** `y = (x == 1) || (x == 2);` (condição usada como valor).
+
+**Ex. 1(e)** `if (x<=y && !(x==y || x==1)) x=3; else x=5;`
+
+**Ex. 3** Mostra que `transCond` gera o mesmo código para `!(p || q)` e
+para `(!p) && (!q)` (leis de De Morgan). Pista: desenrola as duas com
+`lt`, `lf` genéricas.
+:::
+
+## Arrays
+
+```
+Exp   → ... | id[Exp]
+Stm   → ... | id[Exp] := Exp
+Instr → ... | temp := M[Atom]      -- ler da memória
+            | M[Atom] := temp      -- escrever na memória
+```
+
+A tabela de símbolos liga o nome do *array* ao seu **endereço base**. Com
+elementos de 4 bytes, o elemento `i` está em `base + 4*i`. Uma função
+auxiliar calcula esse endereço e devolve o código e o temporário onde ele
+fica:
+
+```
+transIndex(id[e1], table) = base = lookup(id, table);  addr = newTemp()
+    code1 = transExpr(e1, table, addr)
+    return (code1 ++ [addr := addr * 4, addr := addr + base], addr)
+transExpr:  id[e1]       → (code1, addr) = transIndex(id[e1], table)
+                           return code1 ++ [dest := M[addr]]
+transStm:   id[e1] := e2 → (code1, addr) = transIndex(id[e1], table)
+                           t = newTemp()
+                           code2 = transExpr(e2, table, t)
+                           return code1 ++ code2 ++ [M[addr] := t]
+```
+
+A memória dos *arrays* também se tem de **reservar**: estática (global),
+ou dinâmica, na pilha (Aula 13) ou no *heap*. A estática declara-se no
+segmento de dados: `int my_array[10];` dá, em MIPS,
+`.data` e `my_array: .space 40` (10 elementos × 4 bytes).
+
+::: {.exemplo title="--- x[i] = 5, com [x → t0 (base), i → t1]"}
+1. `transIndex(x[i])`: `addr = t2`; `transExpr(i, table, t2)` =
+   `[t2 := t1]`; junta `[t2 := t2 * 4, t2 := t2 + t0]`.
+2. `t3` novo; `transExpr(5, table, t3)` = `[t3 := 5]`.
+3. Junta `[M[t2] := t3]`.
+
+```
+t2 := t1
+t2 := t2 * 4
+t2 := t2 + t0
+t3 := 5
+M[t2] := t3
+```
+:::
+
+::: {.pratica title="--- Arrays (exercício inventado)"}
+**Ex. R** Traduz `a[i] = a[i+1] + x;` com a tabela
+`[a ↦ t0 (base), i ↦ t1, x ↦ t2]` (próximo livre `t3`). Pista: o `transIndex` do lado esquerdo
+corre antes de `t = newTemp()`.
+:::
+
+# Aula 11 --- Implementação do código intermédio
+
+## Representação das instruções
+
+**Em Haskell**, um tipo algébrico com um construtor por forma de
+instrução; os operadores são uma enumeração. Distingue-se o operando
+temporário do constante (`MOVE`/`MOVEI`, `OP`/`OPI`), que no esquema era o
+`Atom`:
+
+```haskell
+data Instr = MOVE Temp Temp               -- temp1 := temp2
+           | MOVEI Temp Int               -- temp1 := num
+           | OP BinOp Temp Temp Temp      -- temp1 := temp2 op temp3
+           | OPI BinOp Temp Temp Int      -- temp1 := temp2 op num
+           | LABEL Label
+           | JUMP Label
+           | COND Temp BinOp Temp Label Label
+type Temp  = String
+type Label = String
+data BinOp = Plus | Minus | ... | Lt | Lteq | Eq | ...
+```
+
+**Em C** "simula-se" o tipo algébrico com uma estrutura de campos fixos:
+um *opcode* por forma de instrução e os argumentos num tipo que cabe um
+inteiro ou um apontador. Os campos que uma instrução não usa ficam a `0`
+ou `NULL`; a maioria usa 2 ou 3 argumentos (o `COND` usa mais).
+
+```c
+#include <stdint.h>
+typedef enum { MOVE, MOVEI, OP, OPI, LABEL, JUMP, COND } Opcode;
+typedef intptr_t Addr;              // inteiro ou apontador
+typedef struct { Opcode opcode;
+                 Addr arg1, arg2, arg3, ...;  // argumentos
+} Instr;
+```
+
+## Geração de código em C
+
+As instruções acumulam-se num **vetor global**; o *instruction pointer*
+(`IP`) marca a primeira posição livre e `emit2(opc,a1,a2)`,
+`emit3(opc,a1,a2,a3)` escrevem aí e avançam-no. Como as chamadas
+recursivas emitem o seu código pela ordem certa, **não há concatenação de
+listas**: basta emitir a instrução final depois delas.
+
+```c
+void transExp(Exp exp, int dest) {
+  switch (exp->kind) {
+    case BINOP:
+      t1 = newTemp();  t2 = newTemp();
+      transExp(exp->binop.left, t1);               // lado esquerdo
+      transExp(exp->binop.right, t2);              // lado direito
+      emit3(opcode(exp->binop.op), dest, t1, t2);  // instrução final
+      break;
+    ...
+  }
+}
+```
+
+Os temporários e as etiquetas são inteiros, com **contadores globais**:
+
+```c
+int temp_count = 0, label_count = 0;
+int newTemp()  { return temp_count++; }
+int newLabel() { return label_count++; }
+```
+
+## Geração de código em Haskell
+
+Não há variáveis globais, por isso os contadores têm de passar de função
+em função. **1.ª solução: passá-los explicitamente**, como um par
+`Supply` que entra e sai de cada função:
+
+```haskell
+type Supply = (Int, Int)     -- contadores de temporários e de etiquetas
+newTemp :: Supply -> (Temp, Supply)
+newTemp (temps, labels) = ("t" ++ show temps, (temps+1, labels))
+
+transExpr :: Expr -> Table -> Temp -> Supply -> ([Instr], Supply)
+transExpr (Num n) table dest supply = ([MOVEI dest n], supply)
+transExpr (Op op e1 e2) table dest supply0
+  = let (t1, supply1)    = newTemp supply0
+        (t2, supply2)    = newTemp supply1
+        (code1, supply3) = transExpr e1 table t1 supply2
+        (code2, supply4) = transExpr e2 table t2 supply3
+    in (code1 ++ code2 ++ [OP op dest t1 t2], supply4)
+```
+
+É trabalhoso e dado a erros: usar `supply1` onde devia ir `supply2`
+**reutiliza um temporário** e gera código errado sem dar erro.
+
+**2.ª solução: a mónada `State`** (`import Control.Monad.State`), que
+passa o contador **implicitamente**. † `State s a` é, por dentro, uma
+função `s -> (a, s)`: recebe o estado, devolve um resultado e o estado
+novo. `get` lê o estado, `put` substitui-o, e a notação `do` encadeia os
+passos passando o estado de um para o seguinte (é o encadeamento
+`supply0 → supply1 → ...` acima, feito sem erros). O tipo muda para
+
+```haskell
+transExpr :: Expr -> Table -> Temp -> State Supply [Instr]
+```
+
+(um `Supply` inicial implícito na entrada e um final implícito na saída):
+
+- nos **casos terminais** tira-se o contador e usa-se `return`:
+  `transExpr (Num n) table dest = return [MOVEI dest n]`;
+- nos **casos recursivos** tira-se o contador e troca-se o `let` por `do`:
+
+```haskell
+transExpr (Op op e1 e2) table dest
+  = do t1 <- newTemp
+       t2 <- newTemp
+       code1 <- transExpr e1 table t1
+       code2 <- transExpr e2 table t2
+       return (code1 ++ code2 ++ [OP op dest t1 t2])
+
+newTemp :: State Supply Temp
+newTemp = do (temps, labels) <- get
+             put (temps+1, labels)
+             return ("t" ++ show temps)
+newLabel :: State Supply Label
+newLabel = do (temps, labels) <- get
+              put (temps, labels+1)
+              return ("L" ++ show labels)
+```
+
+Corre-se com o valor inicial dos contadores: `runState m s0` devolve o
+par (resultado, estado final); `evalState m s0` só o resultado.
+
+::: {.exemplo title="--- runState de 3*(4+5) com destino r"}
+`runState (transExpr (Op Mult (Num 3) (Op Plus (Num 4) (Num 5))) Map.empty "r") (0,0)`
+
+| Passo | Estado antes | Faz | Código |
+|:--|:-:|:--|:--|
+| `newTemp` | (0,0) | `t1 = "t0"` | |
+| `newTemp` | (1,0) | `t2 = "t1"` | |
+| `Num 3` em `t0` | (2,0) | `return` | `MOVEI "t0" 3` |
+| `Op Plus` em `t1`: `newTemp`, `newTemp` | (2,0) | `"t2"`, `"t3"` | |
+| `Num 4` em `t2`, `Num 5` em `t3` | (4,0) | `return` | `MOVEI "t2" 4`, `MOVEI "t3" 5` |
+| fim do `Op Plus` | (4,0) | | `OP Plus "t1" "t2" "t3"` |
+| fim do `Op Mult` | (4,0) | | `OP Mult "r" "t0" "t1"` |
+
+Resultado: `([MOVEI "t0" 3, MOVEI "t2" 4, MOVEI "t3" 5, OP Plus "t1" "t2"
+"t3", OP Mult "r" "t0" "t1"], (4,0))`; o `evalState` dá só a lista.
+:::
+
+::: {.pratica title="--- Gerador de código intermédio (Ficha 5, C ou Haskell)"}
+`Praticas/Semana_5/ficha_5_codigo_intermedio_{C,Haskell}.pdf`, com as
+expressões aritméticas do TP1 (sem a ficha, define um `Expr` mínimo).
+
+**Ficha 5, Ex. 2** Define o tipo das instruções
+`VAR := atom | VAR := atom binop atom` (`atom → VAR | NUMBER`,
+`binop → + - / *`) e uma função que imprime uma lista delas.
+
+**Ficha 5, Ex. 3** Escreve `compileExpr`, que devolve o código **e** o
+temporário do resultado (`x - 2*5` dá `t1 := x; t2 := 2; t3 := 5;
+t4 := t2 * t3; t5 := t1 - t4`, resultado em `t5`).
+
+**Ficha 5, Ex. 5** Acrescenta `GOTO`, `IF VAR relop atom THEN l1 ELSE
+l2` e `LAB`, e escreve `compileBool` (com `&&`, `||`, `!`) e
+`compileCmd` (atribuição, `if`, `if/else`, `while`, sequência).
+:::
+
+# Aula 12 --- Geração de código máquina
+
+## Código máquina simbólico e MIPS
+
+O **código máquina simbólico** (*assembly*) é a forma textual do código
+máquina: mais legível, com etiquetas simbólicas para endereços e
+constantes. Um **assemblador** transforma-o no executável.
+
+**MIPS**: arquitetura RISC com 32 registos inteiros de 32 bits, conjunto
+de instruções *load/store* (só `lw`/`sw` mexem na memória), instruções de
+tamanho fixo (32 bits) e operações entre 3 registos ou entre registos e
+uma constante (*immediate*).
+
+| Registo | Nome | Uso |
+|:--|:--|:--------|
+| `$0` | `$zero` | sempre zero |
+| `$1` | `$at` | temporário do assemblador |
+| `$2`--`$3` | `$v0`--`$v1` | valores de retorno |
+| `$4`--`$7` | `$a0`--`$a3` | argumentos |
+| `$8`--`$25` | `$t0`--`$t7`, `$s0`--`$s7`, `$t8`--`$t9` | temporários |
+| `$26`--`$27` | | reservados ao *kernel* |
+| `$28`, `$29`, `$30`, `$31` | `$gp`, `$sp`, `$fp`, `$ra` | *global*, *stack*, *frame pointer*; endereço de retorno |
+
+† As instruções que se usam nos exercícios (`off(r)` é o endereço
+`r + off`):
+
+| Instrução | Faz |
+|:--|:--------|
+| `lw rt, off(rs)` / `sw rt, off(rs)` | `rt := M[rs+off]` / `M[rs+off] := rt` |
+| `li rd, k` / `la rd, etiq` / `move rd, rs` | `rd := k` / endereço de `etiq` / `rd := rs` |
+| `add rd, rs, rt` / `addi rd, rs, k` | `rd := rs + rt` / `rd := rs + k` (`sub`, `mul` como `add`) |
+| `sll rd, rs, k` / `slt rd, rs, rt` | `rd := rs · 2^k` / `rd := 1` se `rs < rt`, senão `0` |
+| `beq rs, rt, L` / `bne rs, rt, L` | salta para `L` se `rs = rt` / `rs ≠ rt` |
+| `j L` / `jal L` / `jr rs` | salta / salta e guarda o regresso em `$ra` / salta para o endereço em `rs` |
+| `syscall` | serviço `$v0` (1: imprimir `$a0`; 5: ler inteiro para `$v0`; 10: terminar) |
+
+```
+.data                       # dados
+val:    .word 10, -14, 30   # array de constantes
+str:    .asciiz "Hello!"    # string terminada em zero
+_heap_: .space 10000        # reservar 10k bytes
+.text                       # instruções
+.global main                # main é visível do exterior
+        la   $gp, _heap_    # $28 = _heap_
+        jal  main           # chamar main ($31 = regresso)
+_stop_: li   $2, 10         # syscall 10: exit
+        syscall
+main:   la   $8, val        # $8 = val
+        lw   $9, 4($8)      # $9 = val[1] = -14
+        addi $9, $9, 4      # $9 = -10
+        sw   $9, 8($8)      # val[2] = -10
+        jr   $ra            # regressar
+```
+
+## Do código intermédio ao código máquina
+
+O código máquina difere do intermédio em cinco pontos:
+
+1. tem um número **finito de registos** (Aula 14);
+2. não tem `CALL`: faz-se com registos e a pilha (Aula 13);
+3. os saltos condicionais têm **um só destino**;
+4. pode ser preciso fazer a **comparação à parte** do salto;
+5. as arquiteturas RISC só aceitam **constantes pequenas**.
+
+**Saltos com dois destinos (3).** `COND c lt lf` traduz-se em
+`branch_if_c lt` seguido de `j lf`. Se a instrução seguinte for
+`LABEL lt`, poupa-se um salto: `branch_if_not_c lf` e depois `lt:` (a
+etiqueta fica, porque outra instrução pode saltar para ela). Se a
+seguinte for `LABEL lf`, basta `branch_if_c lt`.
+
+**Comparações (4).** Em MIPS, `=` e `≠` são diretas (`beq`, `bne`); `<`,
+`>`, ... calculam primeiro a condição num registo (`slt`, `sgt`, ...) e
+depois saltam. Em ARM e x86, as operações aritméticas marcam *flags*
+(zero, negativo, *overflow*, *carry*) que os saltos consultam.
+
+```
+beq $t1, $t2, ltrue        # =: salta se $t1 == $t2
+slt $1, $t1, $t2           # <: $1 = ($t1 < $t2)
+bne $1, $zero, ltrue       #    salta se $1 != 0
+```
+
+**Constantes (5).** MIPS só tem constantes de 16 bits (ARM, de 8 bits
+deslocáveis). Uma maior parte-se em várias instruções: `lui` carrega 16
+bits na metade de cima de um registo e `ori` junta a de baixo.
+`t0 := 0x87fe00` dá `lui $1, 0x87` (`$1 = 0x870000`) e
+`ori $t0, $1, 0xfe00` (`$t0 = 0x87fe00`).
+
+**Pseudo-instruções.** O assemblador MIPS aceita instruções que não
+existem no *hardware* e traduz cada uma numa sequência curta; facilitam
+a geração de código:
+
+| Pseudo-instrução | Tradução |
+|:--|:--|
+| `move $t1, $t2` | `addu $t1, $zero, $t2` |
+| `li $t0, 0x87fe00` | `lui $1, 0x87`; `ori $t0, $1, 0xfe00` |
+| `blt $t0, $t1, L` | `slt $1, $t0, $t1`; `bne $1, $zero, L` |
+
+(Também `bgt`, `ble`, `bge`.)
+
+## Padrões de instruções
+
+Traduzem-se **padrões** de instruções intermédias em instruções MIPS
+(`*` = pseudo-instrução):
+
+| Código intermédio | MIPS |
+|:--|:--|
+| `COND rs = rt lt lf` + `LABEL lf` | `beq rs, rt, lt` + `lf:` |
+| `COND rs = rt lt lf` + `LABEL lt` | `bne rs, rt, lf` + `lt:` |
+| `COND rs = rt lt lf` | `beq rs, rt, lt` + `j lf` |
+| `COND rs < rt lt lf` + `LABEL lf` | `blt* rs, rt, lt` + `lf:` |
+| `COND rs < rt lt lf` + `LABEL lt` | `bge* rs, rt, lf` + `lt:` |
+| `COND rs < rt lt lf` | `blt* rs, rt, lt` + `j lf` |
+| `LABEL l` / `JUMP l` | `l:` / `j l` |
+| `rd := rs + rt` / `rd := rs + k` | `add rd, rs, rt` / `addi rd, rs, k` |
+| `rd := rs * rt` | `mul rd, rs, rt` |
+| `rd := rt` / `rd := k` | `move rd, rt` / `li rd, k` |
+| `rt := M[rs]` / `M[rs] := rt` | `lw rt, 0(rs)` / `sw rt, 0(rs)` |
+
+Tem de haver padrão para **todas** as formas do código intermédio (as
+outras operações aritméticas e relações seguem o mesmo modelo: `≤` usa
+`ble`/`bgt`, ...). Uma sequência traduz-se com um algoritmo **guloso**:
+(1) traduzir o **maior** padrão que encaixa no início do código;
+(2) repetir para o resto. A alternativa é dar um custo a cada instrução
+máquina e escolher o encaixe de custo mínimo por programação dinâmica; o
+guloso é mais simples e funciona bem em RISC.
+
+::: {.exemplo title="--- max, padrão a padrão"}
+| Código intermédio | Padrão usado | MIPS |
+|:--|:--|:--|
+| `LABEL max` | `LABEL l` | `max:` |
+| `COND t1<t2 label1 label2` + `LABEL label1` | `<` seguido de `LABEL lt` | `bge $t1, $t2, label2` + `label1:` |
+| `t3 := t2` | `rd := rt` | `move $t3, $t2` |
+| `JUMP label3` | `JUMP l` | `j label3` |
+| `LABEL label2` | `LABEL l` | `label2:` |
+| `t3 := t1` | `rd := rt` | `move $t3, $t1` |
+| `LABEL label3` | `LABEL l` | `label3:` |
+
+O `COND` encaixou no padrão de **duas** instruções (o maior), por isso
+não precisou de `j`.
+:::
+
+**Índices de *arrays*.** Multiplicar por uma potência de 2 é um
+deslocamento à esquerda (mais rápido): `rd := rs * 2^k` traduz-se por
+`sll rd, rs, k` (`t1 := t1 * 8` dá `sll $t1, $t1, 3`).
+
+::: {.exemplo title="--- x[i] = 5 em MIPS (código da Aula 10)"}
+| Código intermédio | MIPS |
+|:--|:--|
+| `t2 := t1` | `move $t2, $t1` |
+| `t2 := t2 * 4` | `sll $t2, $t2, 2` (4 = 2²) |
+| `t2 := t2 + t0` | `add $t2, $t2, $t0` |
+| `t3 := 5` | `li $t3, 5` |
+| `M[t2] := t3` | `sw $t3, 0($t2)` |
+:::
+
+**Instruções complexas.** Muitas arquiteturas juntam várias operações
+numa instrução (*load/store* que calculam o endereço, somas com
+deslocamentos, transferir vários registos de uma vez), por isso várias
+instruções intermédias podem dar **uma** instrução máquina:
+`t2 := t1 + 8; t3 := M[t2]` dá `lw $t3, 8($t1)`, mas **só se `t2` não
+for usado depois** (senão perdia-se o seu valor). Isso sabe-se com a
+análise de *liveness* (Aula 14).
+
+## Temporários e registos
+
+Os padrões assumem que cada temporário **é** um registo. Atribuir
+registos a temporários de forma ótima é uma análise à parte (alocação de
+registos, Aula 14). Uma alternativa mais simples, que chega para o
+projeto (o MIPS tem bastantes registos), é:
+
+- **reutilizar temporários** durante a geração do código intermédio;
+- dar a cada temporário um registo MIPS diferente.
+
+Pode não compilar expressões muito longas. O esquema cria sempre
+temporários para as subexpressões, mas depois de usados já não fazem
+falta: `popTemp(k)` decrementa o contador e liberta os `k` últimos.
+
+```
+e1 binop e2 → t1 = newTemp();  t2 = newTemp()
+              code1 = transExp(e1, table, t1)
+              code2 = transExp(e2, table, t2)
+              popTemp(2)                      -- t1, t2 já não fazem falta
+              return code1 ++ code2 ++ [dest := t1 binop t2]
+```
+
+```c
+int temp_count = 0;
+int  newTemp()       { return temp_count++; }
+void popTemp(int k)  { temp_count -= k; }
+```
+
+O número de temporários de uma função passa a ser a **profundidade
+máxima** das expressões, e não o número de instruções.
+
+::: {.exemplo title="--- int f(int x, int y) { return 3*x + 2*y; }"}
+Os parâmetros ficam em `a0`, `a1`; o contador começa em 0.
+
+1. `return`: `t0 = newTemp()` (contador 1).
+2. `+` com destino `t0`: `t1`, `t2` (contador 3).
+3. `3*x` com destino `t1`: `t3`, `t4` (contador 5); `[t3 := 3, t4 := a0]`;
+   `popTemp(2)` (contador 3); `[t1 := t3 * t4]`.
+4. `2*y` com destino `t2`: outra vez `t3`, `t4` (contador 5);
+   `[t3 := 2, t4 := a1]`; `popTemp(2)` (3); `[t2 := t3 * t4]`.
+5. `popTemp(2)` (contador 1); `[t0 := t1 + t2]`; `[RETURN t0]`.
+
+```
+f(a0, a1) [
+  t3 := 3
+  t4 := a0
+  t1 := t3 * t4
+  t3 := 2
+  t4 := a1
+  t2 := t3 * t4
+  t0 := t1 + t2
+  RETURN t0
+]
+```
+
+Só se usam `t0`--`t4`, que vão para `$t0`--`$t4`.
+:::
+
+::: {.pratica title="--- Código MIPS (exercício inventado e Ficha 5)"}
+**Ex. S** Traduz para MIPS, com os padrões e `tN ↦ $tN`, o código do
+`fact` iterativo (Ex. 2, alínea a) (de `t1 := 1` até `RETURN t9`). Assume
+`n` em `$t0` e traduz `RETURN t9` por `move $v0, $t9` e `jr $ra`.
+Pista: o `COND ... <= ...` vem seguido do `LABEL` do ramo verdadeiro.
+
+**Ficha 5, Ex. 4** Escreve `printMIPS`, que escreve num ficheiro o MIPS
+da lista de instruções (testa no simulador MARS).
+:::
+
+# Aula 13 --- Geração de código para funções
+
+## Pilha de execução e convenções de chamada
+
+`r := CALL f(t1,...,tn)` e `RETURN t` não dizem **como** se transfere o
+controlo nem como passam os parâmetros. Isso faz-se com a **pilha de
+execução**, que liga quem chama (*caller*) à função chamada (*callee*) e
+guarda:
+
+- o endereço para onde voltar no fim;
+- o conteúdo dos registos antes da chamada, para os repor depois;
+- possivelmente os parâmetros e o valor de retorno;
+- as variáveis locais que não cabem em registos (por exemplo, *arrays*).
+
+A pilha **cresce para endereços mais baixos**; `$sp` (*stack pointer*)
+aponta para o topo e tudo abaixo dele está livre. Cada chamada reserva um
+bloco contíguo, o **registo de ativação** (*frame*), cujo início é
+apontado por `$fp` (*frame pointer*); no fim da função o bloco sai da
+pilha (o último a entrar é o primeiro a sair).
+
+Uma **convenção de chamada** fixa como se passam argumentos e
+resultados. Não é ditada pelo processador, mas por cada arquitetura ou
+sistema operativo, e permite juntar código de compiladores e linguagens
+diferentes (uma linguagem pode usar a sua própria, se lhe convier).
+
+- **Caller --- sequência de chamada**: (possivelmente) guardar registos
+  temporários na pilha; pôr os argumentos na pilha ou em registos;
+  guardar o endereço de retorno; saltar para o *callee*; repor os
+  registos guardados.
+- **Callee --- prelúdio**: atualizar `$sp`/`$fp`, tirar os argumentos da
+  pilha para registos e (possivelmente) guardar registos. **Epílogo**:
+  repor os registos, pôr o valor de retorno (em registo ou na pilha) e
+  voltar ao *caller*. `RETURN` só põe o resultado no registo certo e
+  salta para o epílogo.
+
+Se `g` chama `f`, quem guarda os registos? **Caller-saved**: `g` guarda
+os registos com variáveis **vivas** antes de chamar `f`.
+**Callee-saved**: `f` guarda os registos que **modifica**, e repõe-nos
+antes de voltar. Pode haver uma estratégia mista (uns registos de cada
+tipo).
+
+Passar tudo pela pilha obriga a muitas transferências entre registos e
+memória (lentas). Por isso as convenções passam os primeiros 4--8
+argumentos num subconjunto de registos *caller-saved* (o resto vai na
+pilha), o resultado em registos e, muitas vezes, o endereço de retorno
+também num registo.
+
+::: {.definicao title="--- Convenção de chamada MIPS"}
+- `$a0`--`$a3`: os primeiros 4 argumentos (os restantes na pilha);
+  `$v0`--`$v1`: o resultado; `$ra`: o endereço de retorno.
+- `$t0`--`$t9` são **caller-saved** (o *callee* pode escrevê-los);
+  `$s0`--`$s7` são **callee-saved** (se o *callee* os usar, guarda-os na
+  pilha e repõe-nos).
+
+**Simplificação da cadeira:** **todos** os argumentos vão na pilha (e o
+*callee* pode usar `$a0`--`$a3` como temporários).
+:::
+
+## Registo de ativação
+
+| Endereço | Conteúdo |
+|:--|:--|
+| `4(n-1)($fp)` | argumento *n* |
+| ... | ... |
+| `4($fp)` | argumento 2 |
+| `0($fp)` ← `$fp` | argumento 1 |
+| `-4($fp)` | `$fp` anterior |
+| `-8($fp)` | `$ra` anterior |
+| `-12($fp)`, `-16($fp)`, ... | registos guardados, variáveis locais e temporários |
+| ← `$sp` | (topo; abaixo está livre) |
+
+Argumentos com deslocamentos **não negativos** a partir de `$fp`; o resto
+com deslocamentos **negativos**.
+
+**Sequência de chamada** de `t := CALL F(r1,...,rn)` (`k = 4n`):
+
+```
+        ...                  # guardar $t0-$t9 (os que estão vivos)
+sw      rn, -4($sp)          # argumento n
+sw      rn-1, -8($sp)        # argumento n-1
+...
+sw      r1, -k($sp)          # argumento 1
+addiu   $sp, $sp, -k         # crescer a pilha: arg 1 fica em 0($sp)
+jal     labelF               # saltar; $ra = instrução seguinte
+addiu   $sp, $sp, k          # encolher a pilha
+        ...                  # repor $t0-$t9
+move    t, $v0               # guardar o resultado
+```
+
+**Prelúdio** da definição `F(...) [ ... ]` e **epílogo** (o `RETURN r`):
+
+```
+labelF:                      # etiqueta de entrada
+sw      $fp, -4($sp)         # guardar o $fp antigo
+sw      $ra, -8($sp)         # guardar o endereço de retorno
+move    $fp, $sp             # novo $fp: aponta para o argumento 1
+addiu   $sp, $sp, -n         # espaço para $fp, $ra, registos e locais
+        ...                  # guardar $s0-$s7 (se forem usados)
+        ...                  # código da função
+move    $v0, r               # RETURN r: pôr o resultado
+returnF:
+        ...                  # repor $s0-$s7
+move    $sp, $fp             # repor o stack pointer
+lw      $ra, -8($sp)         # repor o endereço de retorno
+lw      $fp, -4($sp)         # repor o frame pointer
+jr      $ra                  # voltar
+```
+
+Com vários `RETURN`, cada um faz `move $v0, r` e `j returnF`: o epílogo
+partilha-se.
+
+::: {.exemplo title="--- int add(int x, int y) { return x+y+3; }, com add(2, 5)"}
+O código, com `n = 8` (só `$fp` e `$ra` no registo de ativação):
+
+```
+add:  sw    $fp, -4($sp)     # prelúdio
+      sw    $ra, -8($sp)
+      move  $fp, $sp
+      addiu $sp, $sp, -8
+      lw    $a0, 0($fp)      # $a0 := x
+      lw    $a1, 4($fp)      # $a1 := y
+      add   $t0, $a0, $a1    # $t0 := $a0 + $a1
+      addi  $t0, $t0, 3      # $t0 := $t0 + 3
+      move  $v0, $t0         # RETURN $t0
+      move  $sp, $fp         # epílogo
+      lw    $ra, -8($sp)
+      lw    $fp, -4($sp)
+      jr    $ra
+```
+
+A correr, com `$sp = 1000` no *caller* antes da chamada:
+
+1. *Caller*: `sw 5, 996` (arg 2), `sw 2, 992` (arg 1); `$sp = 992`;
+   `jal add`.
+2. Prelúdio: `M[988] := $fp` antigo, `M[984] := $ra`; `$fp = 992`;
+   `$sp = 984`.
+3. `$a0 = M[992] = 2`, `$a1 = M[996] = 5`; `$t0 = 7`, depois `10`;
+   `$v0 = 10`.
+4. Epílogo: `$sp = 992`; `$ra = M[984]`, `$fp = M[988]`; `jr $ra`.
+5. *Caller*: `$sp = 992 + 8 = 1000` (como antes); `t := $v0 = 10`.
+:::
+
+## Extras: biblioteca, otimizações e *arrays* locais
+
+**Funções de biblioteca** usam a convenção normal, mas podem ser escritas
+diretamente em *assembly*; as de I/O usam *syscalls*:
+
+```
+print_int:  li $v0, 1         # syscall 1
+            lw $a0, 0($sp)    # argumento da pilha
+            syscall
+            jr $ra
+read_int:   li $v0, 5         # syscall 5: resultado em $v0
+            syscall
+            jr $ra
+```
+
+**Otimizações de chamada.** O *caller* só guarda os registos cujos
+valores ainda vão ser precisos (*liveness*, Aula 14). O *callee* só
+guarda `$ra` se chamar outras funções e, se não precisar de espaço na
+pilha, pode **nem criar o registo de ativação**. O `add` não chama
+ninguém e só usa temporários, por isso fica com 6 instruções (os
+argumentos leem-se de `$sp`, porque não há `$fp` novo):
+
+```
+add:  lw   $a0, 0($sp)
+      lw   $a1, 4($sp)
+      add  $t0, $a0, $a1
+      addi $t0, $t0, 3
+      move $v0, $t0
+      jr   $ra
+```
+
+**Arrays locais** reservam-se no registo de ativação. `int x[5];`:
+`addiu $sp, $sp, -20` (5 × 4 bytes) e `move $t1, $sp`; `x[k]` fica em
+`4k($t1)`. Com tamanho dinâmico, `int x[n];` (`n` em `$a0`):
+`sll $t0, $a0, 2` (`4n`), `sub $sp, $sp, $t0`, `move $t1, $sp`. O
+registo de ativação desaparece no retorno, por isso um *array* local
+**não sobrevive** à função: `int[] f(...) { int x[5]; ... return x; }`
+devolve um apontador para memória já libertada (*dangling pointer*).
+
+::: {.pratica title="--- Chamadas em MIPS (exercício inventado)"}
+**Ex. T** Traduz para MIPS, com a convenção da cadeira (argumentos na
+pilha), a versão sem cópias de `max3` da Aula 10
+(`t3 := CALL max(t1, t2); t4 := CALL max(t0, t3); RETURN t4`), com
+prelúdio e epílogo. Que registo tem de ser guardado à volta da
+primeira chamada, e porquê? Pista: o `max` também usa `$t0` e `$t1`.
+:::
+
+# Aula 14 --- Análise de *liveness* e alocação de registos
+
+## O problema
+
+Um programa pode usar quantas variáveis quiser, mas o processador tem
+poucos registos (x86: 8, ARM: 16, MIPS: 31). Solução: **reutilizar o
+mesmo registo** para várias variáveis sempre que possível e, se não
+chegarem, **guardar variáveis na memória** (*spilling*).
+
+- **Onde**: no código intermédio (independente da arquitetura,
+  parametrizado pelo número *K* de registos, mas menos preciso, porque a
+  tradução para máquina pode tirar ou pôr temporários) ou no código
+  máquina (mais preciso, mas refeito para cada arquitetura). A cadeira
+  faz no **código intermédio**; as técnicas são as mesmas.
+- **Âmbito**: por bloco sequencial (simples, mas guarda as variáveis na
+  memória a cada salto), por **função** (mantém-nas em registos nos
+  saltos; guarda-as antes das chamadas; é o mais comum e o da cadeira) ou
+  pelo programa todo (otimiza entre funções, mas é bem mais complexo).
+
+Em `a := 1; c := a + 1; a := c + 3; a := a + 2`, `a` e `c` **nunca são
+precisas ao mesmo tempo**, por isso podem partilhar um registo:
+`r := 1; r := r + 1; r := r + 3; r := r + 2` calcula o mesmo.
+
+## Análise de *liveness*
+
+::: {.definicao title="--- Variável viva"}
+Uma variável está **viva** num ponto do programa se o valor que tem
+nesse ponto **pode vir a ser usado** no futuro. Duas variáveis podem
+partilhar um registo se nunca estão vivas ao mesmo tempo (afinado mais
+abaixo pela interferência).
+:::
+
+O corpo da função vê-se como um **grafo de controlo de fluxo**: um nó
+por instrução e um arco $i \to j$ se $j$ pode executar logo a seguir a
+$i$. Quase todas as instruções têm um sucessor; um salto condicional tem
+dois, e `RETURN` ou a última instrução não têm nenhum.
+
+**Regras** (para cada instrução $i$ e variável $x$):
+
+1. se $i$ **usa** o valor de $x$, $x$ está viva à entrada de $i$;
+2. se $i$ **atribui** a $x$ (e a regra 1 não se aplica), $x$ está morta
+   à entrada de $i$;
+3. se $x$ está viva à saída de $i$ (e a regra 2 não se aplica), está
+   viva à entrada;
+4. $x$ está viva à saída de $i$ se e só se está viva à entrada de
+   **algum** sucessor de $i$.
+
+Os conjuntos, com as instruções numeradas de 1 a $n$:
+
+| Conjunto | O que é |
+|:-:|:--------|
+| $succ[i]$ | instruções que podem executar logo depois de $i$ |
+| $gen[i]$ | variáveis cujo valor $i$ **usa** |
+| $kill[i]$ | variáveis que $i$ **escreve** |
+| $in[i]$, $out[i]$ | variáveis vivas à entrada / à saída de $i$ |
+
+$succ$, $gen$ e $kill$ leem-se do programa; o objetivo é calcular $in$ e
+$out$. $succ[i] = \{i+1\}$, exceto: `JUMP l` → a instrução `LABEL l`;
+`COND c l1 l2` → as duas instruções `LABEL l1` e `LABEL l2`; `RETURN` ou
+a última instrução (se não for `JUMP` nem `COND`) → $\emptyset$.
+
+| Instrução $i$ | $gen[i]$ | $kill[i]$ |
+|:--|:-:|:-:|
+| `LABEL l`, `JUMP l` | $\emptyset$ | $\emptyset$ |
+| `x := y` | $\{y\}$ | $\{x\}$ |
+| `x := k` | $\emptyset$ | $\{x\}$ |
+| `x := y binop z` | $\{y, z\}$ | $\{x\}$ |
+| `x := y binop k` | $\{y\}$ | $\{x\}$ |
+| `x := M[y]` | $\{y\}$ | $\{x\}$ |
+| `M[x] := y` | $\{x, y\}$ | $\emptyset$ |
+| `COND x relop y lt lf` | $\{x, y\}$ | $\emptyset$ |
+| `x := CALL f(args)` | args | $\{x\}$ |
+| `RETURN x` | $\{x\}$ | $\emptyset$ |
+
+::: {.definicao title="--- Equações de fluxo de liveness"}
+$$in[i] = gen[i] \cup (out[i] \setminus kill[i]) \qquad\qquad out[i] = \bigcup_{j \in succ[i]} in[j]$$
+
+A primeira junta as regras 1--3; a segunda é a regra 4. São recursivas
+(o ciclo faz $out[i]$ depender de $in$ mais à frente), por isso
+resolvem-se **por iteração**:
+
+1. começar com $in[i] = out[i] = \emptyset$ para todo $i$;
+2. recalcular todos com as equações;
+3. repetir até **nenhum** conjunto mudar.
+
+Converge seja qual for a ordem, mas mais depressa **de trás para a
+frente**: $out[n], in[n], out[n-1], in[n-1], \dots, out[1], in[1]$ (a
+informação corre para trás).
+:::
+
+::: {.exemplo title="--- Liveness de um ciclo: conjuntos e 1.ª iteração"}
+| $i$ | Instrução | $succ$ | $gen$ | $kill$ |
+|:-:|:--|:-:|:-:|:-:|
+| 1 | `a := 0` | 2 | | a |
+| 2 | `LABEL L1` | 3 | | |
+| 3 | `b := a + 1` | 4 | a | b |
+| 4 | `c := c + b` | 5 | b, c | c |
+| 5 | `a := b * 2` | 6 | b | a |
+| 6 | `COND a < N L1 L2` | 2, 7 | a | |
+| 7 | `LABEL L2` | 8 | | |
+| 8 | `RETURN c` | | c | |
+
+(`N` é uma constante.) **Iteração 1**, de trás para a frente:
+
+- $out[8] = \emptyset$; $in[8] = \{c\}$.
+- $out[7] = in[8] = \{c\}$; $in[7] = \{c\}$.
+- $out[6] = in[2] \cup in[7] = \emptyset \cup \{c\} = \{c\}$ ($in[2]$
+  ainda é $\emptyset$); $in[6] = \{a\} \cup \{c\} = \{a, c\}$.
+- $out[5] = \{a, c\}$; $in[5] = \{b\} \cup (\{a,c\} \setminus \{a\}) = \{b, c\}$.
+- $out[4] = \{b, c\}$; $in[4] = \{b,c\} \cup (\{b,c\} \setminus \{c\}) = \{b, c\}$.
+- $out[3] = \{b, c\}$; $in[3] = \{a\} \cup (\{b,c\} \setminus \{b\}) = \{a, c\}$.
+- $out[2] = in[3] = \{a, c\}$; $in[2] = \{a, c\}$.
+- $out[1] = \{a, c\}$; $in[1] = \{a,c\} \setminus \{a\} = \{c\}$.
+:::
+
+::: {.exemplo title="--- Liveness de um ciclo: iterações 2 e 3"}
+**Iteração 2**: só muda $out[6] = in[2] \cup in[7] = \{a,c\} \cup \{c\}
+= \{a, c\}$ ($in[6]$ fica $\{a,c\}$). **Iteração 3**: nada muda; parou.
+
+| $i$ | $in$ (it. 1) | $out$ (it. 1) | $in$ (final) | $out$ (final) |
+|:-:|:-:|:-:|:-:|:-:|
+| 1 | c | a, c | c | a, c |
+| 2 | a, c | a, c | a, c | a, c |
+| 3 | a, c | b, c | a, c | b, c |
+| 4 | b, c | b, c | b, c | b, c |
+| 5 | b, c | a, c | b, c | a, c |
+| 6 | a, c | c | a, c | **a, c** |
+| 7 | c | c | c | c |
+| 8 | c | | c | |
+
+![](figuras/cfg_liveness.pdf){height=7cm}
+
+*Variáveis vivas em cada arco (sem as etiquetas).*
+
+- `a` e `b` **nunca** estão vivas ao mesmo tempo: podem partilhar um
+  registo.
+- `c` está viva **à entrada**: ou é um parâmetro, ou é uma variável
+  local usada sem inicialização (um erro).
+:::
+
+::: {.pratica title="--- Liveness (exercício inventado)"}
+**Ex. U** O `fact` iterativo, já com nomes de variáveis (`n` é o
+parâmetro):
+
+```
+1 i := 1            6 r := r * i
+2 r := 1            7 i := i + 1
+3 LABEL L1          8 JUMP L1
+4 COND i <= n L2 L3 9 LABEL L3
+5 LABEL L2         10 RETURN r
+```
+
+**(a)** Escreve $succ$, $gen$ e $kill$ de cada instrução.
+
+**(b)** Calcula $in$ e $out$ por iteração, de trás para a frente, até
+estabilizar. Quantas iterações são precisas?
+:::
+
+## Interferência e coloração
+
+::: {.definicao title="--- Interferência"}
+$x$ **interfere** com $y$ se $x \neq y$ e existe uma instrução $i$ com
+$x \in kill[i]$, $y \in out[i]$, e $i$ **não** é `x := y`. Duas
+variáveis podem partilhar um registo **se e só se não interferem**.
+:::
+
+Não é exatamente "estarem vivas ao mesmo tempo":
+
+- depois de `x := y`, mesmo com $x, y \in out[i]$, podem partilhar o
+  registo, porque têm o **mesmo valor**;
+- mesmo que $x$ **não** esteja viva depois de $i$ ($x \notin out[i]$), se
+  $i$ escreve $x$, essa escrita **estragaria** qualquer $y \in out[i]$
+  que estivesse no mesmo registo.
+
+As interferências formam um **grafo não dirigido** (nós = variáveis,
+arestas = interferências). Alocar registos é dar a cada variável um
+número $1..K$, com vizinhos diferentes e $K \le$ registos disponíveis: é
+**colorir o grafo com K cores**. É um problema NP-completo; uma
+heurística que funciona bem é tirar primeiro os nós com **menos de K
+vizinhos** (pinta-se cada um no fim, porque há sempre uma cor livre para
+ele) e resolver recursivamente o resto.
+
+::: {.exemplo title="--- Fibonacci: liveness"}
+`fib(n)` (`n` é o parâmetro):
+
+| $i$ | Instrução | $succ$ | $gen$ | $kill$ | $in$ | $out$ |
+|:-:|:--|:-:|:-:|:-:|:-:|:-:|
+| 1 | `a := 0` | 2 | | a | n | a, n |
+| 2 | `b := 1` | 3 | | b | a, n | a, b, n |
+| 3 | `z := 0` | 4 | | z | a, b, n | a, b, n, z |
+| 4 | `LABEL loop` | 5 | | | a, b, n, z | a, b, n, z |
+| 5 | `COND n == z end body` | 6, 13 | n, z | | a, b, n, z | a, b, n |
+| 6 | `LABEL body` | 7 | | | a, b, n | a, b, n |
+| 7 | `t := a + b` | 8 | a, b | t | a, b, n | b, n, t |
+| 8 | `a := b` | 9 | b | a | b, n, t | a, n, t |
+| 9 | `b := t` | 10 | t | b | a, n, t | a, b, n |
+| 10 | `n := n - 1` | 11 | n | n | a, b, n | a, b, n |
+| 11 | `z := 0` | 12 | | z | a, b, n | a, b, n, z |
+| 12 | `JUMP loop` | 4 | | | a, b, n, z | a, b, n, z |
+| 13 | `LABEL end` | 14 | | | a | a |
+| 14 | `RETURN a` | | a | | a | |
+
+São os valores finais. Na iteração 1, as linhas 8--12 ficam mais
+pequenas, porque o arco de volta $12 \to 4$ ainda não trouxe nada
+($in[4]$ era $\emptyset$ quando se calculou $out[12]$); a 2 dá a tabela,
+a 3 confirma.
+:::
+
+::: {.exemplo title="--- Fibonacci: interferência e 4 cores"}
+Para cada instrução que escreve ($kill$), a variável escrita contra o
+seu $out$:
+
+| $i$ | Escreve | Interfere com | Porquê |
+|:-:|:-:|:--|:--------|
+| 1 | a | n | $out = \{a, n\}$ |
+| 2 | b | a, n | |
+| 3 | z | a, b, n | |
+| 7 | t | b, n | |
+| 8 | a | n, t | `a := b`: `b` não conta |
+| 9 | b | a, n | |
+| 10 | n | a, b | |
+| 11 | z | a, b, n | |
+
+![](figuras/interf_fib.pdf){width=28%}
+
+**K = 4**: `z` e `t` têm 3 vizinhos (< 4), por isso ficam para o fim.
+Sobram `a`, `b`, `n`, ligados entre si: cores 1, 2, 3. Depois `z` e
+`t`, cujos vizinhos são `a`, `b`, `n`, levam a cor 4 (não se tocam, por
+isso podem ter a mesma).
+:::
+
+::: {.pratica title="--- Interferência (exercício inventado)"}
+**Ex. V** Com o resultado do Ex. U, escreve a tabela das interferências
+e o grafo. Colore-o com 3 cores. Há alguma interferência que não venha de
+as variáveis estarem vivas ao mesmo tempo?
+:::
+
+## Alocação com *spilling*
+
+E se houver só 3 cores? No grafo de Fibonacci nenhum nó tem menos de 3
+vizinhos. O algoritmo melhorado deixa escolher um nó mesmo assim e só
+desiste (marca *spill*) se, na altura de pintar, não houver cor:
+
+::: {.definicao title="--- Coloração com spilling"}
+**Simplificação** (com uma pilha, vazia no início):
+
+1. se há um nó com **menos de K vizinhos**, empilhá-lo **com a lista dos
+   vizinhos** e tirá-lo do grafo (com as arestas);
+2. senão, escolher **um nó qualquer** e fazer o mesmo;
+3. continuar até o grafo ficar vazio.
+
+**Seleção**: desempilhar um nó e dar-lhe uma cor **diferente das dos
+vizinhos**; se não houver, marcá-lo para ***spill***. Repetir até a pilha
+ficar vazia.
+:::
+
+A qualidade depende de que nó se escolhe na simplificação e de que cor
+se escolhe na seleção.
+
+::: {.exemplo title="--- Fibonacci com 3 cores"}
+**Simplificação** (os vizinhos são os que ainda estão no grafo):
+
+| Empilha | Vizinhos | Porquê |
+|:-:|:-:|:--------|
+| z | a, b, n | nenhum nó tem < 3 vizinhos; escolhe-se `z` |
+| a | b, n, t | ainda nenhum tem < 3; escolhe-se `a` |
+| b | n, t | 2 vizinhos |
+| t | n | 1 vizinho |
+| n | | 0 vizinhos |
+
+**Seleção** (do topo para o fundo):
+
+| Nó | Cores dos vizinhos | Cor |
+|:-:|:--|:-:|
+| n | --- | 1 |
+| t | n = 1 | 2 |
+| b | n = 1, t = 2 | 3 |
+| a | b = 3, n = 1, t = 2 | **spill** |
+| z | a = spill, b = 3, n = 1 | 2 |
+:::
+
+::: {.definicao title="--- Spilling"}
+Uma variável *spilled* vive **na memória** (exceto durante instantes).
+Para cada variável $x$ marcada:
+
+1. escolher um endereço de memória $addr_x$ para o valor de $x$;
+2. em cada instrução $i$ que usa $x$, renomeá-la localmente para $x_i$;
+3. **antes** de uma instrução $i$ que **lê** $x_i$, inserir
+   $x_i := M[addr_x]$;
+4. **depois** de uma instrução $i$ que **escreve** $x_i$, inserir
+   $M[addr_x] := x_i$;
+5. se $x$ está viva no início da função, inserir $M[addr_x] := x$ antes
+   da primeira instrução;
+6. se $x$ está viva no fim, inserir $x := M[addr_x]$ depois da última.
+
+Depois, **refazer a liveness e a alocação** (as $x_i$ vivem muito pouco,
+por isso interferem pouco).
+:::
+
+::: {.exemplo title="--- Fibonacci depois do spill de a"}
+```
+ 1 a1 := 0                     8 a8 := b
+   M[addr_a] := a1               M[addr_a] := a8
+ 2 b := 1                      9 b := t
+ 3 z := 0                     10 n := n - 1
+ 4 LABEL loop                 11 z := 0
+ 5 COND n == z end body       12 JUMP loop
+ 6 LABEL body                 13 LABEL end
+   a7 := M[addr_a]               a14 := M[addr_a]
+ 7 t := a7 + b                14 RETURN a14
+```
+
+(`addr_a` é uma constante: não é variável.) Interferências novas:
+`a1`–`n`; `a7`–`b`, `a7`–`n`; `a8`–`n`, `a8`–`t`; `b`, `n`, `t`, `z` como
+antes; `a14` não interfere com nada.
+
+![](figuras/interf_fib_spill.pdf){width=50%}
+
+Agora todos os nós se podem tirar com < 3 vizinhos (por exemplo, `a14`,
+`a1`, `a7`, `a8`, `t`, `z`, `b`, `n`). A seleção dá `n` = 1, `b` = 2,
+`z` = 3, `t` = 3, `a8` = 2, `a7` = 3, `a1` = 2, `a14` = 1: **3 cores
+chegam**.
+:::
+
+::: {.pratica title="--- Coloração e spilling (exercício inventado)"}
+**Ex. W** Para
+
+```
+1 a := 1          4 d := c + b
+2 b := a + 2      5 e := d + a
+3 c := b * 3      6 RETURN e
+```
+
+**(a)** Calcula a liveness (quantas iterações são precisas num programa
+sem saltos?) e o grafo de interferência.
+
+**(b)** Colore com K = 3.
+
+**(c)** Aplica o algoritmo com K = 2. Que nó vai para *spill*? (Quando
+nenhum nó tem < 2 vizinhos, escolhe o de mais vizinhos.)
+
+**(d)** Reescreve o programa com o *spill* e mostra que 2 cores chegam.
+:::
+
+# Aula 15 --- Análise de fluxo e otimização de código
+
+## Otimizações
+
+A tradução para código intermédio é dirigida pela sintaxe: o código de
+cada parte da AST gera-se **sem olhar para as outras**, o que dá
+sequências pouco eficientes. **Passagens de otimização** suplementares
+trocam-nas por outras melhores. Nenhum compilador produz sempre o código
+ótimo (é incomputável), mas um mais sofisticado produz código melhor do
+que um simples.
+
+- **Em que código**: no intermédio (mais simples que o *assembly* e
+  beneficia qualquer *backend*) ou no *assembly* (só aí se aproveitam
+  instruções especializadas). A cadeira otimiza o intermédio; as técnicas
+  para *assembly* são parecidas.
+- **Onde**: no programa todo, o custo cresce muito com o tamanho e a
+  compilação separada obriga a otimizar no *link* (os compiladores
+  genéricos não o fazem); **por função**, o tamanho é limitado e as
+  oportunidades são boas (todos os compiladores otimizadores: GCC, GHC).
+- **Segurança**: só se faz uma otimização se não mudar o **comportamento
+  observável** do programa. Para responder "é seguro aqui?", usam-se
+  **análises de fluxo de dados** (*dataflow*), que calculam conjuntos que
+  aproximam a semântica do programa. A resposta é sempre aproximada
+  (incomputabilidade) e **conservadora**: na dúvida, não se otimiza.
+
+| Otimização | O que faz | Análise |
+|:--|:--------|:--|
+| alocação de registos | dois temporários que não interferem no mesmo registo | *liveness* |
+| *constant propagation* / *folding* | trocar uma variável constante pelo valor; fazer as contas entre constantes ao compilar | *reaching definitions* |
+| *common subexpression elimination* | não calcular duas vezes a mesma expressão | *available assignments* |
+| *dead-code elimination* | eliminar um cálculo cujo resultado nunca se usa | *liveness* |
+
+## Análises de fluxo
+
+Todas são **intraprocedimentais** (uma função de cada vez) e têm a
+mesma forma: nós (instruções) numerados de 1 a $n$, conjuntos $in[i]$ e
+$out[i]$ à entrada e à saída de cada instrução, o efeito de cada
+instrução dado por $gen[i]$ e $kill[i]$, e cálculo **por iteração até
+estabilizar**. Diferem na direção e na junção:
+
+- ***forward***: a informação vai do $out$ de um nó para o $in$ dos
+  **sucessores** ($in$ = junção dos $out$ dos predecessores);
+- ***backward***: vai do $in$ de um nó para o $out$ dos
+  **predecessores** ($out$ = junção dos $in$ dos sucessores).
+
+| Análise | Direção | Junção | Elementos | Início |
+|:--|:-:|:-:|:--|:--|
+| *liveness* (Aula 14) | *backward* | $\cup$ | variáveis | todos $\emptyset$ |
+| *reaching definitions* | *forward* | $\cup$ | números de instruções | todos $\emptyset$ |
+| *available assignments* | *forward* | $\cap$ | atribuições `x := e` | $in[1] = \emptyset$, resto $= A$ |
+
+## *Reaching definitions*
+
+Que **definições** (atribuições) podem chegar a cada ponto? A instrução
+$i$, da forma `t := e`, **chega** a $j$ se há um caminho no grafo de $i$
+até $j$ sem outra definição `t := e'`. $in$ e $out$ são conjuntos de
+**números de instruções**. $defs(t)$ é o conjunto das instruções da forma
+`t := ...`.
+
+| Instrução $i$ | $gen[i]$ | $kill[i]$ |
+|:--|:-:|:-:|
+| `t := a ⊕ b`, `t := a`, `t := M[a]`, `t := CALL f(args)` | $\{i\}$ | $defs(t) \setminus \{i\}$ |
+| `M[a] := b`, `COND`, `JUMP`, `LABEL` | $\emptyset$ | $\emptyset$ |
+
+$$in[i] = \bigcup_{j \in pred[i]} out[j] \qquad\qquad out[i] = gen[i] \cup (in[i] \setminus kill[i])$$
+
+Uma definição chega a um nó se e só se sai de **algum** predecessor; ao
+passar pela instrução, as outras definições da mesma variável morrem e a
+dela nasce. Começa-se com tudo $\emptyset$ e itera-se **da frente para
+trás** (a informação corre para a frente).
+
+::: {.exemplo title="--- Reaching definitions: conjuntos e 1.ª iteração"}
+| $i$ | Instrução | $pred$ | $gen$ | $kill$ |
+|:-:|:--|:-:|:-:|:-:|
+| 1 | `a := 5` | | 1 | 9 |
+| 2 | `c := 1` | 1 | 2 | 6, 10 |
+| 3 | `LABEL L1` | 2, 7 | | |
+| 4 | `COND c>a L2 L3` | 3 | | |
+| 5 | `LABEL L3` | 4 | | |
+| 6 | `c := c+c` | 5 | 6 | 2, 10 |
+| 7 | `JUMP L1` | 6 | | |
+| 8 | `LABEL L2` | 4 | | |
+| 9 | `a := c-a` | 8 | 9 | 1 |
+| 10 | `c := 0` | 9 | 10 | 2, 6 |
+
+**Iteração 1** (de 1 a 10):
+
+- $in[1] = \emptyset$, $out[1] = \{1\}$; $in[2] = \{1\}$,
+  $out[2] = \{2\} \cup (\{1\} \setminus \{6,10\}) = \{1, 2\}$.
+- $in[3] = out[2] \cup out[7] = \{1,2\} \cup \emptyset = \{1, 2\}$ ($out[7]$
+  ainda é $\emptyset$); 4, 5 e 8 só copiam: $\{1, 2\}$.
+- $out[6] = \{6\} \cup (\{1,2\} \setminus \{2,10\}) = \{1, 6\}$;
+  $out[7] = \{1, 6\}$.
+- $out[9] = \{9\} \cup (\{1,2\} \setminus \{1\}) = \{2, 9\}$;
+  $out[10] = \{10\} \cup (\{2,9\} \setminus \{2,6\}) = \{9, 10\}$.
+:::
+
+::: {.exemplo title="--- Reaching definitions: iteração 2 e resultado"}
+**Iteração 2**: $in[3] = out[2] \cup out[7] = \{1,2\} \cup \{1,6\} =
+\{1, 2, 6\}$, que passa a 4, 5 e 8; $out[6] = \{6\} \cup (\{1,2,6\}
+\setminus \{2,10\}) = \{1, 6\}$ (igual);
+$out[9] = \{9\} \cup (\{1,2,6\} \setminus \{1\}) = \{2, 6, 9\}$;
+$out[10] = \{10\} \cup (\{2,6,9\} \setminus \{2,6\}) = \{9, 10\}$.
+**Iteração 3** igual à 2: parou.
+
+| $i$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $in$ | | 1 | 1,2,6 | 1,2,6 | 1,2,6 | 1,2,6 | 1,6 | 1,2,6 | 1,2,6 | 2,6,9 |
+| $out$ | 1 | 1,2 | 1,2,6 | 1,2,6 | 1,2,6 | 1,6 | 1,6 | 1,2,6 | 2,6,9 | 9,10 |
+:::
+
+**Usar**: ***constant propagation*** troca uma variável pelo seu valor
+quando a **única** definição dela que chega é uma constante. Em 4,
+das definições de `a` só chega a 1 (`a := 5`; a 9 não chega), por isso
+`COND c>a L2 L3` passa a `COND c>5 L2 L3`. De `c` chegam a 2 e a 6: não
+se troca. Combina-se com ***constant folding***, que faz ao compilar as
+contas entre constantes:
+
+```
+a := 5         a := 5         a := 5
+b := 3    →    b := 3    →    b := 3
+t := a*b       t := 5*3       t := 15
+```
+
+::: {.pratica title="--- Reaching definitions (exercício inventado)"}
+**Ex. X** Calcula as *reaching definitions* e diz que instruções se
+podem simplificar com *constant propagation* e *folding*:
+
+```
+1 x := 2             6 z := x * y
+2 y := 3             7 y := y + z
+3 LABEL L1           8 JUMP L1
+4 COND y > 10 L2 L3  9 LABEL L2
+5 LABEL L3          10 RETURN y
+```
+:::
+
+## *Available assignments*
+
+***Common subexpression elimination*** (CSE) simplifica expressões
+repetidas. `a[i] = a[i] + 19` compila para
+
+```
+t1 := 4*i          t1 := 4*i          t1 := 4*i
+t2 := a+t1         t2 := a+t1         t2 := a+t1
+t3 := M[t2]        t3 := M[t2]        t3 := M[t2]
+t4 := t3+19   →    t4 := t3+19   →    t4 := t3+19
+t5 := 4*i          t5 := t1           t5 := t1
+t6 := a+t5         t6 := a+t5         t6 := t2
+M[t6] := t4        M[t6] := t4        M[t6] := t4
+```
+
+(`4*i` já está em `t1`; depois, `a+t5` = `a+t1`, que já está em `t2`.)
+Para isto é preciso saber que **atribuições** `x := e` estão
+**disponíveis** em cada ponto: em todos os caminhos até lá, `x := e` foi
+feita e nem `x` nem as variáveis de `e` mudaram desde então. $in$, $out$,
+$gen$, $kill$ são conjuntos de atribuições (pares variável--expressão;
+numeram-se pela primeira instrução que as faz).
+
+| Instrução $i$ ($x \neq y$, $x \neq z$) | $gen[i]$ | $kill[i]$ |
+|:--|:-:|:-:|
+| `x := y ⊕ z` | $\{$`x := y ⊕ z`$\}$ | $assg(x)$ |
+| `x := x ⊕ z` | $\emptyset$ | $assg(x)$ |
+| `x := k` | $\{$`x := k`$\}$ | $assg(x)$ |
+| `x := M[y]` | $\{$`x := M[y]`$\}$ | $assg(x)$ |
+| `M[x] := y` | $\emptyset$ | $loads$ |
+| `x := CALL f(args)` | $\emptyset$ | $assg(x) \cup loads$ |
+| `JUMP`, `COND`, `LABEL` | $\emptyset$ | $\emptyset$ |
+
+$assg(x)$: atribuições em que `x` aparece **à esquerda ou à direita**
+(mudar `x` invalida-as). $loads$: atribuições `z := M[...]` (escrever na
+memória, ou uma função que pode escrever, invalida as leituras).
+`x := x ⊕ z` não gera nada: depois dela, `x` já não vale `x ⊕ z`.
+
+::: {.definicao title="--- Equações de available assignments"}
+$$in[i] = \bigcap_{j \in pred[i]} out[j] \;\; (i \neq 1) \qquad\qquad out[i] = gen[i] \cup (in[i] \setminus kill[i])$$
+
+*Forward*, com **interseção**: uma atribuição só está disponível à
+entrada se está à saída de **todos** os predecessores. Início:
+$in[1] = \emptyset$, e $in[i] = out[i] = A$ (o conjunto de **todas** as
+atribuições do programa) para $i \neq 1$. † Começa-se em $A$ porque a
+interseção só tira: partindo de $\emptyset$, um ciclo nunca teria nada
+disponível (o arco de volta daria sempre $\emptyset$). Parte-se de "tudo"
+e tira-se o que algum caminho invalida.
+:::
+
+::: {.exemplo title="--- Available assignments: conjuntos"}
+| $i$ | Instrução | $pred$ | $gen$ | $kill$ |
+|:-:|:--|:-:|:-:|:-:|
+| 1 | `i := 0` | | 1 | 1, 5, 9 |
+| 2 | `a := n*3` | 1 | 2 | 2 |
+| 3 | `COND i<a loop end` | 2 | | |
+| 4 | `LABEL loop` | 3, 14 | | |
+| 5 | `b := i*4` | 4 | 5 | 5, 6 |
+| 6 | `c := p+b` | 5 | 6 | 6, 7 |
+| 7 | `d := M[c]` | 6 | 7 | 7, 8 |
+| 8 | `e := d*2` | 7 | 8 | 8 |
+| 9 | `f := i*4` | 8 | 9 | 9, 10 |
+| 10 | `g := p+f` | 9 | 10 | 10 |
+| 11 | `M[g] := e` | 10 | | 7 |
+| 12 | `i := i+1` | 11 | | 1, 5, 9 |
+| 13 | `a := n*3` | 12 | 2 | 2 |
+| 14 | `COND i<a loop end` | 13 | | |
+| 15 | `LABEL end` | 3, 14 | | |
+| 16 | `RETURN p` | 15 | | |
+
+$A = \{1, 2, 5, 6, 7, 8, 9, 10\}$: a 12 é da forma `x := x ⊕ z`, e a 13
+é a mesma atribuição que a 2 (por isso $gen[13] = \{2\}$). Os $kill$
+contam só os elementos de $A$ (o $assg(i)$ também apanharia a 12).
+:::
+
+::: {.exemplo title="--- Available assignments: iterações"}
+**Iteração 1** (de 1 a 16, com os $out$ ainda em $A$ onde não se
+calcularam): $in[4] = out[3] \cap out[14] = \{1,2\} \cap A = \{1, 2\}$;
+de 5 a 10 junta-se uma de cada vez: $out[10] = \{1,2,5,6,7,8,9,10\}$;
+$out[11] = out[10] \setminus \{7\}$; $out[12] = \{1,2,5,6,8,9,10\}
+\setminus \{1,5,9\} = \{2, 6, 8, 10\}$; $out[13] = \{2\} \cup (\{2,6,8,10\}
+\setminus \{2\}) = \{2, 6, 8, 10\}$; $in[15] = out[3] \cap out[14] = \{1,2\}
+\cap \{2,6,8,10\} = \{2\}$.
+
+**Iteração 2**: $in[4] = \{1,2\} \cap \{2,6,8,10\} = \{2\}$, e o 1 sai de
+5 a 12. **Iteração 3** igual: parou.
+
+| $i$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $in$ | | 1 | 1,2 | 2 | 2 | 2,5 | 2,5,6 | 2,5,6,7 |
+| $out$ | 1 | 1,2 | 1,2 | 2 | 2,5 | 2,5,6 | 2,5,6,7 | 2,5,6,7,8 |
+
+| $i$ | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $in$ | 2,5--8 | 2,5--9 | 2,5--10 | 2,5,6,8,9,10 | 2,6,8,10 | 2,6,8,10 | 2 | 2 |
+| $out$ | 2,5--9 | 2,5--10 | 2,5,6,8,9,10 | 2,6,8,10 | 2,6,8,10 | 2,6,8,10 | 2 | 2 |
+:::
+
+**Usar**: se a instrução $i$ é `x := e` e $in[i]$ contém uma atribuição
+`y := e` (a **mesma** expressão), troca-se por `x := y`.
+
+- Em 9 (`f := i*4`) está disponível a 5 (`b := i*4`): passa a `f := b`.
+- Em 13 (`a := n*3`) está disponível a 2 (`a := n*3`): passa a `a := a`,
+  que não faz nada e se elimina.
+- O `p+f` da 10 tem o mesmo valor que a 6 (`c := p+b`), mas não é a mesma
+  expressão; depois de trocar `f` por `b` e repetir a análise, apanha-se.
+
+::: {.pratica title="--- Available assignments (exercício inventado)"}
+**Ex. Y** Calcula as atribuições disponíveis e aplica a CSE:
+
+```
+1 a := x + y        5 f := M[a]
+2 e := M[a]         6 x := c + 1
+3 c := x + y        7 g := x + y
+4 M[c] := e         8 RETURN g
+```
+
+Porque é que a 5 e a 7 não se simplificam?
+:::
+
+## *Liveness* e eliminação de código morto
+
+A *liveness* (Aula 14) também serve para otimizar. ***Dead-code
+elimination***: se `x` **não está viva** depois de `x := e`
+($x \notin out[i]$) e `e` **não tem efeitos colaterais**, a atribuição
+elimina-se.
+
+- **Com** efeitos colaterais: ler da memória, chamar funções.
+- **Sem**: constantes, variáveis, operações aritméticas (exceto se houver
+  verificação de *overflow* ou de divisão por zero).
+
+$in$ e $out$ calculam-se como na Aula 14 (de trás para a frente, a
+partir de $\emptyset$, até estabilizar). Eliminar uma instrução pode
+tornar outras mortas: **repete-se** a análise até não haver mais nada.
+
+::: {.exemplo title="--- Eliminação de código morto em três passagens"}
+Em cada célula, o $out$ da instrução nessa passagem:
+
+| $i$ | Instrução | 1.ª passagem | 2.ª passagem | 3.ª passagem |
+|:-:|:--|:-:|:-:|:-:|
+| 1 | `x := a + b` | a, b, x | a, b, x | a, b → **morta** |
+| 2 | `y := x * 2` | a, b, y | a, b → **morta** | --- |
+| 3 | `x := a - b` | x, y | x | x |
+| 4 | `z := y + 1` | x → **morta** | --- | --- |
+| 5 | `w := x + 1` | x → **morta** | --- | --- |
+| 6 | `RETURN x` | | | |
+
+1.ª: `z` e `w` não estão vivas depois de 4 e 5. 2.ª: sem a 4, ninguém
+usa `y`, por isso a 2 morre; mas nesta passagem a 2 ainda lá estava e
+usava `x`, por isso a 1 só morre na 3.ª (`x` é redefinida em 3 antes de
+ser usada). Fica `x := a - b; RETURN x`. Se a 4 fosse `z := M[y]`, não
+se podia eliminar (lê da memória), e a 1 e a 2 ficavam.
+:::
+
+::: {.pratica title="--- Código morto (exercício inventado)"}
+**Ex. Z** Que instruções se eliminam? (`n` é o parâmetro.)
+
+```
+1 s := 0             8 v := s * 2
+2 i := 0             9 s := s + i
+3 LABEL L1          10 i := i + 1
+4 COND i < n L2 L3  11 JUMP L1
+5 LABEL L2          12 LABEL L3
+6 t := i * 4        13 RETURN s
+7 u := M[t]
+```
+:::

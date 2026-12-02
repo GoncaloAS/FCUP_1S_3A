@@ -1,0 +1,9 @@
+graph G {
+  layout=neato; margin=0;
+  node [shape=circle, fontname="Helvetica", fontsize=13, width=0.38, fixedsize=true];
+  z [pos="0,1.6!"]; t [pos="2.4,1.6!"];
+  a [pos="0,0!"]; n [pos="2.4,0!"]; b [pos="1.2,-1.0!"];
+  a -- b; a -- n; b -- n;
+  z -- a; z -- b; z -- n;
+  t -- a; t -- b; t -- n;
+}
