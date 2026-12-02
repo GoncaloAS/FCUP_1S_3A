@@ -1,0 +1,12 @@
+digraph henkin {
+  rankdir=LR; nodesep=0.3; ranksep=0.25;
+  node [shape=box, style=rounded, fontname="Helvetica", fontsize=16];
+  edge [fontname="Helvetica", fontsize=15];
+  a [label="Σ consistente\nem L"];
+  b [label="Δ ⊇ Σ em L′\nmaximal consistente\ncom testemunhas"];
+  c [label="A_Δ: domínio =\nclasses [t] de termos\ns_Δ(x) = [x]"];
+  d [label="A_Δ ⊨ ψ\nsse ψ ∈ Δ"];
+  e [label="Σ satisfazível", penwidth=2];
+  a -> b [label="Lema 1"]; b -> c; c -> d [label="Lema 3"];
+  d -> e [label="restringir a L"];
+}

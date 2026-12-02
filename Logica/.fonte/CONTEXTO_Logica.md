@@ -45,3 +45,12 @@ variável nova; `|> [u]` sozinho abre-a na linha seguinte; `naolivre="psi:x"`
 no bloco.
 
 **Suplementar.** `Teoricas/Extra_Notes_Propositional_FOL.pdf` (notas em inglês) também é suplementar, como os apontamentos. `Testes/Teste_1124.pdf` é um teste antigo do Moodle (bom para treinar o 1.º teste).
+
+**Fichas 4 e 5.** `Praticas/Semana_10/folproofs.pdf` (cap. 4, DN de 1.ª
+ordem, correção/completude; usadas 4.3, 4.4, 4.6, 4.9, 4.10) e
+`Praticas/Semana_12/logicprog.pdf` (cap. 5, programação lógica; usadas
+5.1, 5.3, 5.5, 5.6, 5.11 nas Aulas 18--19; Horn/SLD (5.9, 5.10, 5.12--5.16)
+ficam para quando a teórica as der). Nas SOLUCOES (HTML) escreve-se
+`\not\models`, não `\nmodels` (o conversor não conhece a macro). Os
+ficheiros das aulas vêm do Moodle como `Aula_16-17` e `Aula_18-19` (não
+há `Aula_15`).

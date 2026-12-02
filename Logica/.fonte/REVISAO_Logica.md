@@ -1,7 +1,7 @@
 ---
 title: "Lógica Computacional --- Folha de revisão"
 author: "Gonçalo Sousa"
-date: "Aulas 1--14. As receitas do resumo, sem exemplos: para rever antes do exame."
+date: "Aulas 1--19. As receitas do resumo, sem exemplos: para rever antes do exame."
 ---
 
 ## Sintaxe e semântica
@@ -229,3 +229,33 @@ $\forall$E ($\phi[t/x]$, qualquer $t$); $\forall$I (caixa $\boxed{v}$, $v$
 nova, acaba em $\phi[v/x]$); $\exists$I (de $\phi[t/x]$); $\exists$E
 (caixa $\boxed{v}\ \phi[v/x]\dots\psi$, $v\notin\psi$). Abre o $\exists$E
 **antes** de instanciar os $\forall$; o $\exists$I fica dentro da caixa.
+
+**Correção/completude**: $\Sigma\vdash\phi$ sse $\Sigma\models\phi$.
+"Não é teorema" → $\phi,\psi$ concretas + contramodelo pequeno; "é
+teorema" → dedução. Consistente: $\Sigma\nvdash\mathbf{F}$;
+$\Sigma\cup\{\neg\phi\}$ inconsistente sse $\Sigma\vdash\phi$; maximal
+consistente é fechado para $\vdash$.
+
+## Programação lógica
+
+**Forma clausal**: prenex → Skolem ($\exists x\mapsto f(\text{os }\forall
+\text{ à esquerda})$, símbolo **novo**; sem $\forall$ antes → constante)
+→ FNC da matriz → $\forall x(\phi\land\psi)\to\forall x\phi\land\forall
+x\psi$ → $\alpha_1,\dots\leftarrow\beta_1,\dots$ (positivos à esquerda).
+Preserva só a satisfazibilidade. Puxa os $\exists$ primeiro.
+
+**Instância** $E\sigma$: troca simultânea. **Composição** $\theta\sigma$:
+aplica $\sigma$ aos termos de $\theta$, junta os pares de $\sigma$, tira
+$x/x$ e os pares de $\sigma$ cujas variáveis $\theta$ já trata.
+**Variantes**: renomeações nos dois sentidos; não são se uma repete uma
+posição que a outra não repete.
+
+**Robinson**: $\sigma_0=\iota$; enquanto $S\sigma_k$ tem >1 elemento,
+$D_k$ = subexpressões na 1.ª posição diferente; variável $v$ e termo $t$
+sem $v$ → $\sigma_{k+1}=\sigma_k[t/v]$ (compor!); senão não unificável
+(símbolos diferentes ou *occurs check*). Escreve $\sigma_i$, $D_i$,
+$S\sigma_i$ em cada passo.
+
+**Resolução geral**: renomeia para não partilharem variáveis; umg $\sigma$
+de $L_1\cup\tilde L_2$; $(C_1\sigma\setminus L_1\sigma)\cup(C_2\sigma\setminus
+L_2\sigma)$. Pode não terminar.

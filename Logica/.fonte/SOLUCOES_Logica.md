@@ -1,6 +1,6 @@
 ---
 title: "Lógica Computacional --- Soluções dos exercícios \"Pratica agora\""
-subtitle: "Exercícios de Praticas/Semana_1/proplogic.pdf e Praticas/Semana_3/proplogicproofs.pdf sugeridos no resumo. Tenta primeiro sozinho; abre uma alínea só depois de a teres feito."
+subtitle: "Exercícios das fichas (Praticas/) e dos slides sugeridos no resumo. Tenta primeiro sozinho; abre uma alínea só depois de a teres feito."
 ---
 
 ## Aula 1 --- Linguagem e árvores sintáticas
@@ -2812,6 +2812,56 @@ forall x (R(x) -> ~P(x))
 ~forall x R(x) ; ~I, 4-16
 ```
 
+### 4.3 --- folproofs.pdf
+
+#### (g) $\exists x\forall y\,P(x,y)\vdash\forall y\exists x\,P(x,y)$
+
+Para o $\forall y$ abre-se a caixa de $\boxed{u}$; lá dentro, o
+$\exists$E sobre a premissa (caixa de $\boxed{v}$). O $\exists$I fica
+dentro da caixa de $v$, para que a linha 5 já não tenha $v$:
+
+```{.fitch seq="exists x forall y P(x,y) |- forall y exists x P(x,y)"}
+exists x forall y P(x,y)
+---
+|> [u]
+||> [v] forall y P(v,y)
+||  P(v,u) ; AE, 2
+||  exists x P(x,u) ; EI, 3
+|  exists x P(x,u) ; EE, 1, 2-4
+forall y exists x P(x,y) ; AI, 2-5
+```
+
+O contrário ($\forall y\exists x\vdash\exists x\forall y$) não se deduz:
+ver a 4.6 (h).
+
+### 4.4 --- folproofs.pdf
+
+#### (f) $\forall x\,(P(x)\to(Q(x)\lor R(x))),\ \neg\exists x\,(P(x)\land R(x))\vdash\forall x\,(P(x)\to Q(x))$
+
+Caixa de $\boxed{u}$, $\to$I com a hipótese $P(u)$ e $\lor$E sobre
+$Q(u)\lor R(u)$. No caso $R(u)$ obtém-se $\exists x\,(P(x)\land R(x))$,
+que contradiz a premissa 2:
+
+```{.fitch seq="forall x (P(x) -> (Q(x) \/ R(x))), ~exists x (P(x) /\ R(x)) |- forall x (P(x) -> Q(x))"}
+forall x (P(x) -> (Q(x) \/ R(x)))
+~exists x (P(x) /\ R(x))
+---
+|> [u]
+||> P(u)
+||  P(u) -> (Q(u) \/ R(u)) ; AE, 1
+||  Q(u) \/ R(u) ; ->E, 4, 3
+|||> Q(u)
+|||  Q(u) ; R, 6
+|||> R(u)
+|||  P(u) /\ R(u) ; &I, 3, 8
+|||  exists x (P(x) /\ R(x)) ; EI, 9
+|||  F ; FI, 10, 2
+|||  Q(u) ; FE, 11
+||  Q(u) ; vE, 5, 6-7, 8-12
+|  P(u) -> Q(u) ; ->I, 3-13
+forall x (P(x) -> Q(x)) ; AI, 3-14
+```
+
 ## Aula 14 --- Equivalências dedutivas
 
 ### A14.15 --- Aula 14, slides 19 e 21
@@ -2852,3 +2902,343 @@ exists x (phi \/ psi)
 |  exists x phi \/ exists x psi ; vE, 3, 4-6, 7-9
 exists x phi \/ exists x psi ; EE, 1, 2-10
 ```
+
+## Aulas 16--17 --- Teorema ou não
+
+### 4.6 --- folproofs.pdf
+
+Teorema: dá-se uma dedução (vale para quaisquer $\phi,\psi$). Não teorema:
+escolhem-se $\phi,\psi$ e uma estrutura onde a fórmula é falsa; pela
+correção, não há dedução. Regras de $\models_s$ numeradas como na 3.7 b)
+(1 $=$, 6 $\to$, 7 $\forall$, 8 $\exists$).
+
+#### (a) $\forall x\,(\phi\to\psi)\to(\forall x\,\phi\to\forall x\,\psi)$
+
+É teorema. Duas $\to$I e, lá dentro, a caixa de $\boxed{v}$ para o
+$\forall$I:
+
+```{.fitch seq="|- forall x (phi -> psi) -> (forall x phi -> forall x psi)"}
+|> forall x (phi -> psi)
+||> forall x phi
+|||> [v] phi[v/x] ; AE, 2
+|||  phi[v/x] -> psi[v/x] ; AE, 1
+|||  psi[v/x] ; ->E, 4, 3
+||  forall x psi ; AI, 3-5
+|  forall x phi -> forall x psi ; ->I, 2-6
+forall x (phi -> psi) -> (forall x phi -> forall x psi) ; ->I, 1-7
+```
+
+#### (d) $(\exists x\,\phi\to\forall x\,\psi)\to\forall x\,(\phi\to\psi)$
+
+É teorema. Para cada $v$, de $\phi[v/x]$ sai $\exists x\,\phi$, logo
+$\forall x\,\psi$, logo $\psi[v/x]$:
+
+```{.fitch seq="|- (exists x phi -> forall x psi) -> forall x (phi -> psi)"}
+|> exists x phi -> forall x psi
+||> [v]
+|||> phi[v/x]
+|||  exists x phi ; EI, 2
+|||  forall x psi ; ->E, 1, 3
+|||  psi[v/x] ; AE, 4
+||  phi[v/x] -> psi[v/x] ; ->I, 2-5
+|  forall x (phi -> psi) ; AI, 2-6
+(exists x phi -> forall x psi) -> forall x (phi -> psi) ; ->I, 1-7
+```
+
+#### (h) $\forall x\exists y\,\psi\to\exists y\forall x\,\psi$
+
+Não é teorema. Seja $\psi$ a fórmula $x=y$ e
+$\mathcal{A}=(\{1,2\},\cdot^{\mathcal{A}})$.
+
+- $\mathcal{A}\models_s\forall x\exists y\,x=y$ sse para todo
+  $a\in\{1,2\}$ existe $b\in\{1,2\}$ com $a=b$ (7, 8, 1). Vale: $b=a$.
+- $\mathcal{A}\models_s\exists y\forall x\,x=y$ sse existe $b$ tal que,
+  para todo $a$, $a=b$ (8, 7, 1). Falha: com $b=1$, $a=2$ dá $2\neq1$;
+  com $b=2$, $a=1$ dá $1\neq2$.
+
+Antecedente verdadeiro e consequente falso: $\mathcal{A}\not\models_s$ a
+fórmula (6). Não é válida e, pela correção, não é teorema.
+
+#### (i) $(\exists x\,\psi\land\exists x\,\phi)\to\exists x\,(\psi\land\phi)$
+
+Não é teorema. Sejam $\psi=P(x)$, $\phi=Q(x)$ e
+$\mathcal{A}=(\{1,2\},\cdot^{\mathcal{A}})$ com $P^{\mathcal{A}}=\{1\}$,
+$Q^{\mathcal{A}}=\{2\}$.
+
+- $\mathcal{A}\models_s\exists x\,P(x)$ (testemunha $1$) e
+  $\mathcal{A}\models_s\exists x\,Q(x)$ (testemunha $2$): o antecedente é
+  verdadeiro (8, 4).
+- $\mathcal{A}\not\models_s\exists x\,(P(x)\land Q(x))$: com $a=1$,
+  $1\notin Q^{\mathcal{A}}$; com $a=2$, $2\notin P^{\mathcal{A}}$ (8, 4).
+
+Pela regra 6, a fórmula é falsa em $\mathcal{A}$; pela correção, não é
+teorema. As testemunhas dos dois $\exists$ podem ser diferentes.
+
+## Aulas 16--17 --- Conjuntos consistentes
+
+### A16.10 --- Aulas 16-17, slide 10
+
+#### Resposta
+
+**($\Rightarrow$)** Se $\Sigma\vdash\mathbf{F}$, juntando $\mathbf{F}$E à
+dedução obtém-se $\Sigma\vdash\phi$ e $\Sigma\vdash\neg\phi$, para
+qualquer $\phi$.
+
+**($\Leftarrow$)** Se $\Sigma\vdash\phi$ e $\Sigma\vdash\neg\phi$, põem-se
+as duas deduções uma a seguir à outra (as premissas são as mesmas) e
+aplica-se $\mathbf{F}$I às duas últimas fórmulas: $\Sigma\vdash\mathbf{F}$.
+Logo $\Sigma$ é inconsistente.
+
+### 4.10 --- folproofs.pdf
+
+#### Resposta
+
+Seja $\Sigma$ consistente.
+
+**($\Rightarrow$)** $\Sigma$ completo e $\psi\notin\Sigma$. Então
+$\neg\psi\in\Sigma$. Em $\Sigma\cup\{\psi\}$ estão $\psi$ e $\neg\psi$,
+e $\mathbf{F}$I dá $\Sigma\cup\{\psi\}\vdash\mathbf{F}$: é inconsistente.
+
+**($\Leftarrow$)** Seja $\psi$ uma proposição. Se $\psi\in\Sigma$, já
+está. Senão, $\Sigma\cup\{\psi\}$ é inconsistente (hipótese), logo, por
+$\neg$I, $\Sigma\vdash\neg\psi$. Falta ver que $\neg\psi\in\Sigma$. Se
+não estivesse, pela hipótese (com a proposição $\neg\psi$)
+$\Sigma\cup\{\neg\psi\}$ seria inconsistente; juntando à dedução de
+$\neg\psi$ a dedução de $\mathbf{F}$ a partir de $\Sigma\cup\{\neg\psi\}$
+(onde $\neg\psi$ deixa de ser premissa e passa a linha já deduzida),
+obtinha-se $\Sigma\vdash\mathbf{F}$, contra a consistência de $\Sigma$.
+Logo $\neg\psi\in\Sigma$, e $\Sigma$ é completo.
+
+## Aulas 16--17 --- Completude
+
+### A16.20 --- Aulas 16-17, slides 20 e 27
+
+#### (a) Slide 20: o caso $\psi=\phi_1\land\phi_2$ do Lema 3
+
+$$\mathcal{A}_\Delta\models_{s_\Delta}\phi_1\land\phi_2
+\overset{(4)}{\iff}\mathcal{A}_\Delta\models_{s_\Delta}\phi_1\ \text{e}\ \mathcal{A}_\Delta\models_{s_\Delta}\phi_2
+\overset{\text{h.i.}}{\iff}\phi_1\in\Delta\ \text{e}\ \phi_2\in\Delta
+\iff\phi_1\land\phi_2\in\Delta.$$
+A última equivalência usa o fecho de $\Delta$ para $\vdash$ (4.9):
+($\Rightarrow$) de $\phi_1$ e $\phi_2$, $\land$I dá $\Delta\vdash\phi_1\land\phi_2$;
+($\Leftarrow$) de $\phi_1\land\phi_2$, $\land$E dá $\Delta\vdash\phi_1$ e
+$\Delta\vdash\phi_2$.
+
+#### (b) Slide 27: cada $\Delta_n$ e $\Delta$ são consistentes
+
+**Base.** $\Delta_0=\Sigma\cup\Theta$ é consistente (passo (ii) da prova).
+
+**Passo.** Seja $\Delta_n$ consistente. Se
+$\Delta_n\cup\{\psi_{n+1}\}$ é consistente, é $\Delta_{n+1}$ e já está.
+Senão, $\Delta_{n+1}=\Delta_n\cup\{\neg\psi_{n+1}\}$. Suponha-se, por
+absurdo, que também este é inconsistente. Pelo lema
+"$\Sigma\cup\{\neg\phi\}$ inconsistente sse $\Sigma\vdash\phi$",
+$\Delta_n\vdash\psi_{n+1}$. E de $\Delta_n\cup\{\psi_{n+1}\}\vdash\mathbf{F}$,
+por $\neg$I, $\Delta_n\vdash\neg\psi_{n+1}$. Com $\mathbf{F}$I,
+$\Delta_n\vdash\mathbf{F}$: absurdo. Logo $\Delta_{n+1}$ é consistente.
+
+**$\Delta$.** Se houvesse $\Delta\vdash\mathbf{F}$, a dedução usaria um
+número finito de premissas $\chi_1,\dots,\chi_r\in\Delta$. Cada $\chi_j$
+está em algum $\Delta_{n_j}$, e os $\Delta_n$ crescem; com
+$N=\max n_j$, todas estão em $\Delta_N$, e $\Delta_N\vdash\mathbf{F}$.
+Absurdo. Logo $\Delta$ é consistente.
+
+## Aulas 18--19 --- Forma clausal
+
+### 5.1 --- logicprog.pdf
+
+#### (b) $(\forall x\,P(x)\to\exists x\,Q(x))\land\forall z\,(\neg P(z)\land Q(z))$
+
+**1. Prenex.**
+$$\begin{aligned}
+&(\neg\forall x\,P(x)\lor\exists x\,Q(x))\land\forall z\,(\neg P(z)\land Q(z)) && \phi\to\psi\Leftrightarrow\neg\phi\lor\psi\\
+&(\neg\forall x\,P(x)\lor\exists y\,Q(y))\land\forall z\,(\neg P(z)\land Q(z)) && \text{renomeia o 2.º } x \text{ para } y\\
+&(\exists x\,\neg P(x)\lor\exists y\,Q(y))\land\forall z\,(\neg P(z)\land Q(z)) && \neg\forall\to\exists\neg\\
+&\exists x\exists y\forall z\,((\neg P(x)\lor Q(y))\land\neg P(z)\land Q(z)) && \text{puxa } \exists x,\exists y \text{ e depois } \forall z
+\end{aligned}$$
+**2. Skolemiza.** Nenhum $\forall$ antes de $\exists x$ nem de $\exists y$:
+$x\mapsto a$, $y\mapsto b$ (constantes novas, diferentes).
+$\forall z\,((\neg P(a)\lor Q(b))\land\neg P(z)\land Q(z))$.
+
+**3. FNC.** A matriz já está em FNC.
+
+**4. Distribui.** $(\neg P(a)\lor Q(b))\land\forall z\,\neg P(z)\land\forall z\,Q(z)$
+($z$ não ocorre na 1.ª cláusula, o $\forall z$ cai).
+
+**5. Notação clausal.** $Q(b)\leftarrow P(a)$; $\leftarrow P(z)$;
+$Q(z)\leftarrow$.
+
+(Puxar primeiro $\forall z$ também está certo, mas dava
+$x\mapsto f(z)$, $y\mapsto g(z)$.)
+
+#### (c) $\forall y\,(\exists x\,(P(x,y)\to(Q(x)\lor Q(f(x)))))$
+
+**1. Prenex.** $\forall y\exists x\,(\neg P(x,y)\lor Q(x)\lor Q(f(x)))$
+($\phi\to\psi\Leftrightarrow\neg\phi\lor\psi$; os quantificadores já
+estão à frente).
+
+**2. Skolemiza.** Antes de $\exists x$ há $\forall y$: $x\mapsto g(y)$
+($g$, porque $f$ já existe na fórmula).
+$\forall y\,(\neg P(g(y),y)\lor Q(g(y))\lor Q(f(g(y))))$.
+
+**3--4.** A matriz já é uma só cláusula.
+
+**5.** $Q(g(y)),Q(f(g(y)))\leftarrow P(g(y),y)$.
+
+#### (d) $\exists y\forall x\,P(x,y)\to\forall x\exists y\,P(x,y)$
+
+**1. Prenex.**
+$$\begin{aligned}
+&\neg\exists y\forall x\,P(x,y)\lor\forall x\exists y\,P(x,y) && \phi\to\psi\Leftrightarrow\neg\phi\lor\psi\\
+&\neg\exists y\forall x\,P(x,y)\lor\forall u\exists w\,P(u,w) && \text{renomeia as ligadas da direita}\\
+&\forall y\exists x\,\neg P(x,y)\lor\forall u\exists w\,P(u,w) && \neg\exists\to\forall\neg,\ \neg\forall\to\exists\neg\\
+&\forall y\exists x\forall u\exists w\,(\neg P(x,y)\lor P(u,w)) && \text{puxa os quatro, por ordem}
+\end{aligned}$$
+**2. Skolemiza.** $\exists x$ tem antes $\forall y$: $x\mapsto f(y)$.
+$\exists w$ tem antes $\forall y,\forall u$: $w\mapsto g(y,u)$.
+$\forall y\forall u\,(\neg P(f(y),y)\lor P(u,g(y,u)))$.
+
+**3--4.** Uma só cláusula.
+
+**5.** $P(u,g(y,u))\leftarrow P(f(y),y)$.
+
+#### (g) $\exists x\,S(x,x)\lor\exists z\,(P(z)\land\forall x\,R(x,z))$
+
+**1. Prenex.**
+$$\begin{aligned}
+&\exists x\,S(x,x)\lor\exists z\,(P(z)\land\forall y\,R(y,z)) && \text{renomeia o } x \text{ de dentro para } y\\
+&\exists x\exists z\forall y\,(S(x,x)\lor(P(z)\land R(y,z))) && \text{puxa } \exists x,\ \exists z,\ \forall y
+\end{aligned}$$
+**2. Skolemiza.** $x\mapsto a$, $z\mapsto b$:
+$\forall y\,(S(a,a)\lor(P(b)\land R(y,b)))$.
+
+**3. FNC.** $\forall y\,((S(a,a)\lor P(b))\land(S(a,a)\lor R(y,b)))$
+(distributividade).
+
+**4. Distribui.** $(S(a,a)\lor P(b))\land\forall y\,(S(a,a)\lor R(y,b))$.
+
+**5.** $S(a,a),P(b)\leftarrow$ e $S(a,a),R(y,b)\leftarrow$.
+
+## Aulas 18--19 --- Substituições
+
+### 5.3 --- logicprog.pdf
+
+#### (1) $\theta=[f(x)/y,b/z]$, $\sigma=[c/x]$
+
+1. $f(x)\sigma=f(c)$, $b\sigma=b$: $[f(c)/y,b/z,\ c/x]$.
+2. Nenhum par fica $x_i/x_i$.
+3. $x\notin\{y,z\}$: $c/x$ fica.
+
+$\theta\sigma=[f(c)/y,b/z,c/x]$.
+
+#### (3) $\theta=[f(z)/x,g(z)/y,a/u]$, $\sigma=[f(b)/x,g(b)/y]$
+
+1. $\sigma$ não mexe em $z$ nem em $a$: $[f(z)/x,g(z)/y,a/u,\ f(b)/x,g(b)/y]$.
+2. Nenhum par fica $x_i/x_i$.
+3. $x,y$ já são de $\theta$: $f(b)/x$ e $g(b)/y$ saem.
+
+$\theta\sigma=[f(z)/x,g(z)/y,a/u]=\theta$: $\sigma$ não tem efeito
+depois de $\theta$, porque $\theta$ já tirou $x$ e $y$.
+
+### 5.5 --- logicprog.pdf
+
+#### (2) $E=P(x,f(x))$, $F=P(y,f(z))$
+
+**Não são variantes.** $E=F[x/y,x/z]$, mas não há $\tau$ com $F=E\tau$:
+$E\tau=P(x\tau,f(x\tau))$ tem o mesmo termo nas duas posições, e $F$ tem
+$y$ e $z$, diferentes.
+
+#### (3) $E=P(x,y)$, $F=P(y,x)$
+
+**São variantes.** $\sigma=[y/x,x/y]$ (para $E$): $E\sigma=P(y,x)=F$.
+$\theta=[y/x,x/y]$ (para $F$): $F\theta=P(x,y)=E$. São renomeações:
+$\{x,y\}$ são as variáveis da expressão, $x,y$ são distintas e não sobra
+nenhuma variável fora da troca.
+
+#### (4) $E=P(x,y,y)$, $F=P(y,x,y)$
+
+**Não são variantes.** Em $E$ repetem-se as posições 2 e 3; em $F$ as
+posições 1 e 3. $F=E\tau=P(x\tau,y\tau,y\tau)$ obrigaria as posições 2 e 3
+de $F$ ($x$ e $y$) a ser iguais. (Também $E=F\sigma$ é impossível, pelo
+mesmo argumento com as posições 1 e 3.)
+
+## Aulas 18--19 --- Robinson
+
+### 5.6 --- logicprog.pdf
+
+#### (a) $S=\{P(f(a),g(x)),P(y,y)\}$
+
+- $\sigma_0=\iota$. $D_0=\{f(a),y\}$: $y$ não ocorre em $f(a)$,
+  $\sigma_1=[f(a)/y]$. $S\sigma_1=\{P(f(a),g(x)),P(f(a),f(a))\}$.
+- $D_1=\{g(x),f(a)\}$: não há variável. **Não unificável.**
+
+#### (d) $S=\{R(f(x,g(u))),R(f(g(u),g(z)))\}$
+
+- $\sigma_0=\iota$. $D_0=\{x,g(u)\}$: $\sigma_1=[g(u)/x]$.
+  $S\sigma_1=\{R(f(g(u),g(u))),R(f(g(u),g(z)))\}$.
+- $D_1=\{u,z\}$: $\sigma_2=[g(u)/x][z/u]=[g(z)/x,z/u]$ (na composição,
+  $g(u)$ passa a $g(z)$). $S\sigma_2=\{R(f(g(z),g(z)))\}$.
+- Um só elemento: **unificável**, umg $[g(z)/x,z/u]$.
+
+#### (f) $S=\{P(x,f(z)),P(f(z),y),P(y,z)\}$
+
+- $\sigma_0=\iota$. $D_0=\{x,f(z),y\}$: $\sigma_1=[f(z)/x]$.
+  $S\sigma_1=\{P(f(z),f(z)),P(f(z),y),P(y,z)\}$.
+- $D_1=\{f(z),y\}$: $\sigma_2=[f(z)/x,f(z)/y]$.
+  $S\sigma_2=\{P(f(z),f(z)),P(f(z),z)\}$ (as duas primeiras ficaram
+  iguais).
+- $D_2=\{f(z),z\}$: $z$ ocorre em $f(z)$. **Não unificável.**
+
+#### (j) $S=\{P(g(x),y),P(y,y),P(u,f(w))\}$
+
+- $\sigma_0=\iota$. $D_0=\{g(x),y,u\}$: $\sigma_1=[g(x)/y]$.
+  $S\sigma_1=\{P(g(x),g(x)),P(u,f(w))\}$ (as duas primeiras ficaram
+  iguais).
+- $D_1=\{g(x),u\}$: $\sigma_2=[g(x)/y,g(x)/u]$.
+  $S\sigma_2=\{P(g(x),g(x)),P(g(x),f(w))\}$.
+- $D_2=\{g(x),f(w)\}$: não há variável. **Não unificável.** (Começar por
+  $[g(x)/u]$ dá a mesma resposta.)
+
+## Aulas 18--19 --- Resolução
+
+### 5.11 --- logicprog.pdf
+
+#### Resposta
+
+Cláusulas: 1 $\{a,\neg b\}$, 2 $\{b,\neg c\}$, 3 $\{b,\neg d\}$,
+4 $\{c,\neg e\}$, 5 $\{d,\neg e\}$, 6 $\{d\}$, 7 $\{e\}$, 8 $\{\neg a\}$.
+
+- 9: $\{\neg b\}$ de 8 e 1 (elimina $a$);
+- 10: $\{\neg d\}$ de 9 e 3 (elimina $b$);
+- 11: $\mathbf{F}$ de 10 e 6 (elimina $d$).
+
+```{.resolucao}
+{a, ~b}
+{b, ~c}
+{b, ~d}
+{c, ~e}
+{d, ~e}
+{d}
+{e}
+{~a}
+{~b}                 ; 8, 1
+{~d}                 ; 9, 3
+F                    ; 10, 6
+```
+
+### A18.30 --- Aulas 18-19, slide 30
+
+#### Resposta
+
+$C_1=\{P(x),Q(x)\}$, $C_2=\{\neg P(f(y)),\neg Q(y)\}$ não partilham
+variáveis.
+
+- **Em $P$:** umg de $\{P(x),P(f(y))\}$ é $[f(y)/x]$.
+  $C_1\sigma=\{P(f(y)),Q(f(y))\}$, $C_2\sigma=C_2$. Resolvente
+  $\{Q(f(y)),\neg Q(y)\}$.
+- **Em $Q$:** umg de $\{Q(x),Q(y)\}$ é $[y/x]$. $C_1\sigma=\{P(y),Q(y)\}$,
+  $C_2\sigma=C_2$. Resolvente $\{P(y),\neg P(f(y))\}$.
+
+Nenhuma é $\mathbf{F}$: tal como na proposicional, só se resolve um par
+de cada vez. (E o conjunto é satisfazível: $P$ verdadeiro e $Q$ falso em
+todo o lado satisfaz as duas.)

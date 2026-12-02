@@ -1,10 +1,10 @@
 ---
 title: "Lógica Computacional --- Resumo Teórico"
 author: "Gonçalo Sousa"
-date: "Atualizado: Semana 8 (Aulas 1--14)"
+date: "Atualizado: Semana 12 (Aulas 1--19)"
 ---
 
-<!-- processado: Teoricas/Aula_01.pdf, Teoricas/Aula_02.pdf, Teoricas/Aula_03.pdf, Teoricas/Aula_04.pdf, Teoricas/Aula_05-06.pdf, Teoricas/Aula_07.pdf, Teoricas/Aula_08.pdf, Teoricas/Aula_09-10.pdf, Teoricas/Aula_11.pdf, Teoricas/Aula_12.pdf, Teoricas/Aula_13.pdf, Teoricas/Aula_14.pdf -->
+<!-- processado: Teoricas/Aula_01.pdf, Teoricas/Aula_02.pdf, Teoricas/Aula_03.pdf, Teoricas/Aula_04.pdf, Teoricas/Aula_05-06.pdf, Teoricas/Aula_07.pdf, Teoricas/Aula_08.pdf, Teoricas/Aula_09-10.pdf, Teoricas/Aula_11.pdf, Teoricas/Aula_12.pdf, Teoricas/Aula_13.pdf, Teoricas/Aula_14.pdf, Teoricas/Aula_16-17.pdf, Teoricas/Aula_18-19.pdf -->
 
 *O sinal † marca matéria que não está nos slides mas faz falta para as
 práticas.*
@@ -4040,10 +4040,17 @@ slide 24 são os seus pontos, por ordem. $\exists!x\,P(x)$ abrevia $\exists x\,(
 As outras do slide 24 ((b) $\vdash(\forall x\,P(x)\land\forall x\,Q(x))\to\forall x\,(P(x)\land Q(x))$,
 (c) $\vdash x=f(y)\to\forall z\,(P(x,z)\to P(f(y),z))$, (f)
 $\vdash\forall x\,(P(x)\to Q(x))\to(\forall x\,P(x)\to\forall x\,Q(x))$)
-são a mesma técnica.
+são a mesma técnica. Da ficha 4 (`folproofs.pdf`):
+
+- **4.3 (g)** $\exists x\forall y\,P(x,y)\vdash\forall y\exists x\,P(x,y)$.
+  Pista: a caixa de $\boxed{u}$ por fora, o $\exists$E por dentro.
+- **4.4 (f)** $\forall x\,(P(x)\to(Q(x)\lor R(x))),\ \neg\exists x\,(P(x)\land R(x))\vdash\forall x\,(P(x)\to Q(x))$.
+  Pista: $\lor$E; no caso $R(u)$ chega-se a $\mathbf{F}$.
+
+As restantes da 4.2--4.4 são a mesma técnica.
 :::
 
-## Equivalência dedutiva, correção e completude
+## Equivalência dedutiva
 
 $\phi\dashv\vdash\psi$ (**dedutivamente equivalentes**) se $\phi\vdash\psi$
 e $\psi\vdash\phi$. As equivalências semânticas da Aula 13 têm versão
@@ -4127,13 +4134,6 @@ exists x (phi \/ psi) ; vE, 1, 2-6, 7-11
 ```
 :::
 
-**Correção e completude.** A DN de 1.ª ordem é **correta** (se
-$\Sigma\vdash\phi$ então $\Sigma\models\phi$; em particular, todo o
-teorema é válido) e **completa** (se $\Sigma\models\phi$ então
-$\Sigma\vdash\phi$; toda a fórmula válida é teorema). Logo, para mostrar
-$\Sigma\models\phi$ basta uma dedução, e para mostrar $\Sigma\nvdash\phi$
-basta um contramodelo.
-
 ::: {.pratica title="--- Equivalências dedutivas (Aula 14, slides 19 e 21)"}
 As direções que faltam nos exemplos acima (técnica: os mesmos padrões de
 caixas).
@@ -4141,4 +4141,757 @@ caixas).
 - **Aula 14, slide 15 (a)** $\forall x\,(\phi\land\psi)\vdash\forall x\,\phi\land\psi$,
   com $x$ não livre em $\psi$.
 - **Aula 14, slide 15 (b)** $\exists x\,(\phi\lor\psi)\vdash\exists x\,\phi\lor\exists x\,\psi$.
+:::
+
+# Aulas 16--17 --- Correção e completude da lógica de primeira ordem
+
+Estas aulas provam que a DN de 1.ª ordem é **correta** e **completa**:
+para quaisquer $\Sigma$ e $\phi$, $\Sigma\vdash\phi$ sse $\Sigma\models\phi$.
+Nas práticas isto serve para escolher o método. Para mostrar
+$\Sigma\models\phi$ basta uma dedução. Para mostrar $\Sigma\nvdash\phi$ (ou
+que $\phi$ não é teorema) basta um contramodelo.
+
+## Correção (integridade) de DN
+
+::: {.definicao title="--- Correção de DN de 1.ª ordem"}
+Se $\Sigma\vdash\phi$ então $\Sigma\models\phi$. Em particular, se
+$\vdash\phi$ (teorema) então $\models\phi$ (válida).
+:::
+
+**Prova**, por indução no número de passos da dedução. Mostra-se que a
+fórmula de **cada passo** é consequência semântica das premissas e
+hipóteses abertas nesse passo; no último passo, isso é $\Sigma\models\phi$.
+
+- **Base** (um só passo): $\phi$ é uma premissa (consequência de si
+  própria) ou $t=t$ por $=$I, que vale em qualquer $\mathcal{A}$ e $s$,
+  porque $s(t)=s(t)$.
+- **Passo**: supõe-se que todos os passos anteriores cumprem a condição e
+  vê-se a regra aplicada no passo $n$. Sejam $\phi_1,\dots,\phi_k$ as
+  premissas abertas em $n$.
+
+**$\to$E** (de $\phi\to\theta$ e $\phi$ obtém-se $\theta$). As premissas
+de $\phi\to\theta$ e de $\phi$ estão entre $\phi_1,\dots,\phi_k$, e por
+hipótese de indução as duas são consequência delas. Sejam $\mathcal{A}$ e
+$s$ com $\mathcal{A}\models_s\phi_i$ para todo o $i$. Então
+$\mathcal{A}\models_s\phi\to\theta$ e $\mathcal{A}\models_s\phi$, e pela
+definição de $\models_s$ para $\to$, $\mathcal{A}\models_s\theta$.
+
+**$\exists$E** (de $\exists x\,\phi$ e da caixa
+$\boxed{v}\ \phi[v/x]\dots\theta$ obtém-se $\theta$). Por hipótese de
+indução, $\exists x\,\phi$ é consequência de $\phi_1,\dots,\phi_k$, e
+$\theta$ é consequência de $\phi_1,\dots,\phi_k,\phi[v/x]$. Sejam
+$\mathcal{A}$ e $s$ com $\mathcal{A}\models_s\phi_i$ para todo o $i$.
+
+1. $\mathcal{A}\models_s\exists x\,\phi$: há $b\in A$ com
+   $\mathcal{A}\models_{s[b/x]}\phi$.
+2. Seja $s'=s[b/v]$. Como $v$ é nova, não ocorre em $\phi_1,\dots,\phi_k$,
+   $\exists x\,\phi$ nem $\theta$.
+3. $\mathcal{A}\models_{s'}\phi[v/x]$, porque $s'(v)=b$ e $\phi[v/x]$ diz
+   de $v$ o que $\phi$ diz de $x$.
+4. $\mathcal{A}\models_{s'}\phi_i$ para todo o $i$: o valor de uma fórmula
+   só depende do valor das suas variáveis livres†, e $s'$ só difere de $s$
+   em $v$, que não ocorre em $\phi_i$.
+5. Por 3, 4 e a hipótese de indução para $\theta$:
+   $\mathcal{A}\models_{s'}\theta$.
+6. $v$ não ocorre em $\theta$, logo (pela mesma razão de 4)
+   $\mathcal{A}\models_s\theta$.
+
+**$\forall$I** (da caixa $\boxed{v}\dots\phi[v/x]$ obtém-se
+$\forall x\,\phi$) é parecido†: dados $\mathcal{A}$ e $s$ que satisfazem
+$\phi_1,\dots,\phi_k$, para cada $a\in A$ a interpretação $s[a/v]$ ainda as
+satisfaz ($v$ nova). Pela hipótese de indução,
+$\mathcal{A}\models_{s[a/v]}\phi[v/x]$, ou seja
+$\mathcal{A}\models_{s[a/x]}\phi$. Como $a$ era qualquer,
+$\mathcal{A}\models_s\forall x\,\phi$. As regras proposicionais são como
+na proposicional (com $\mathcal{A},s$ em vez de $v$). As restantes de 1.ª
+ordem†:
+
+| Regra | Porque é que a conclusão é consequência das premissas abertas† |
+|:--|:----------------|
+| $\forall$E | se $\mathcal{A}\models_s\forall x\,\phi$, vale para $a=s(t)$: $\mathcal{A}\models_{s[s(t)/x]}\phi$, isto é, $\mathcal{A}\models_s\phi[t/x]$ ($x$ substituível por $t$) |
+| $\exists$I | se $\mathcal{A}\models_s\phi[t/x]$, então $a=s(t)$ é testemunha de $\exists x\,\phi$ |
+| $=$E | se $s(t_1)=s(t_2)$, $\phi[t_1/x]$ e $\phi[t_2/x]$ têm o mesmo valor |
+
+**Uso nas práticas.** Pela contraposição: se há $\mathcal{A}$ e $s$ com
+$\mathcal{A}\models_s\phi_i$ para todo o $i$ e $\mathcal{A}\nmodels_s\psi$,
+então $\phi_1,\dots,\phi_n\nvdash\psi$. Para mostrar que uma fórmula **não
+é teorema**, escolhe $\phi$, $\psi$ concretas e uma estrutura pequena onde
+ela é falsa (receita dos contramodelos na Aula 13).
+
+::: {.exemplo title="--- Não é teorema (folproofs.pdf, 4.6 b)"}
+**$(\forall x\,\phi\to\forall x\,\psi)\to\forall x\,(\phi\to\psi)$.**
+Sejam $\phi=P(x)$, $\psi=Q(x)$ e $\mathcal{A}=(\{1,2\},\cdot^{\mathcal{A}})$
+com $P^{\mathcal{A}}=\{1\}$, $Q^{\mathcal{A}}=\emptyset$.
+
+- $\mathcal{A}\nmodels_s\forall x\,P(x)$: com $a=2$, $2\notin P^{\mathcal{A}}$.
+  Logo $\mathcal{A}\models_s\forall x\,P(x)\to\forall x\,Q(x)$ (antecedente
+  falso).
+- $\mathcal{A}\nmodels_s\forall x\,(P(x)\to Q(x))$: com $a=1$,
+  $1\in P^{\mathcal{A}}$ e $1\notin Q^{\mathcal{A}}$.
+
+A implicação tem antecedente verdadeiro e consequente falso:
+$\mathcal{A}\nmodels_s$ a fórmula. Não é válida e, pela correção, não é
+teorema.
+:::
+
+::: {.pratica title="--- Teorema ou não (folproofs.pdf, 4.6)"}
+Para cada fórmula, uma dedução (se é teorema, para quaisquer $\phi,\psi$)
+ou uma linguagem, fórmulas e uma estrutura onde é falsa (técnica: a
+correção, como no exemplo).
+
+- **4.6 (a)** $\forall x\,(\phi\to\psi)\to(\forall x\,\phi\to\forall x\,\psi)$
+- **4.6 (d)** $(\exists x\,\phi\to\forall x\,\psi)\to\forall x\,(\phi\to\psi)$
+- **4.6 (h)** $\forall x\exists y\,\psi\to\exists y\forall x\,\psi$
+- **4.6 (i)** $(\exists x\,\psi\land\exists x\,\phi)\to\exists x\,(\psi\land\phi)$
+
+As outras alíneas da 4.6 são a mesma técnica.
+:::
+
+## Conjuntos consistentes
+
+::: {.definicao title="--- Consistente, inconsistente, maximal"}
+$\Sigma$ é **consistente** se **não** há dedução $\Sigma\vdash\mathbf{F}$;
+senão é **inconsistente**. Se $\Sigma$ é inconsistente, $\Sigma\vdash\psi$
+para **toda** a $\psi$ (junta-se $\mathbf{F}$E à dedução de $\mathbf{F}$).
+
+Um conjunto consistente $\Sigma$ de $\mathcal{L}$ é **maximal** se, para
+toda a fórmula $\phi$ de $\mathcal{L}$, $\phi\in\Sigma$ ou
+$\neg\phi\in\Sigma$.
+:::
+
+::: {.definicao title="--- Lemas"}
+- $\Sigma\cup\{\neg\phi\}$ é inconsistente sse $\Sigma\vdash\phi$.
+  ($\Rightarrow$: a dedução de $\mathbf{F}$ com a hipótese $\neg\phi$ dá
+  $\phi$ por RA. $\Leftarrow$: com $\neg\phi$ como premissa, junta-se
+  $\mathbf{F}$I à dedução de $\phi$.)
+- **Lema da dedução:** $\Sigma\cup\{\phi\}\vdash\psi$ sse
+  $\Sigma\vdash\phi\to\psi$ (prova igual à proposicional, Aulas 9--10).
+:::
+
+Um conjunto maximal consistente $\Delta$ "decide" todas as fórmulas, e é
+isso que a prova da completude usa. Em particular, $\Delta$ é **fechado
+para a dedução**:
+
+::: {.exemplo title="--- Maximal consistente é fechado para ⊢ (folproofs.pdf, 4.9)"}
+**Se $\Delta$ é maximal consistente e $\Delta\vdash\theta$, então
+$\theta\in\Delta$.** Por absurdo: se $\theta\notin\Delta$, então
+$\neg\theta\in\Delta$ (maximal), logo $\Delta\vdash\neg\theta$ (a premissa
+basta). Com a dedução de $\theta$ e $\mathbf{F}$I, $\Delta\vdash\mathbf{F}$:
+$\Delta$ seria inconsistente. Logo $\theta\in\Delta$.
+
+Consequência usada abaixo: $\phi\land\psi\in\Delta$ sse $\phi\in\Delta$ e
+$\psi\in\Delta$ ($\land$E e $\land$I); $\phi\lor\psi\in\Delta$ se
+$\phi\in\Delta$ ou $\psi\in\Delta$ ($\lor$I); e $\phi\notin\Delta$ sse
+$\neg\phi\in\Delta$.
+:::
+
+::: {.pratica title="--- Conjuntos consistentes (Aulas 16-17, slide 10; folproofs.pdf, 4.10)"}
+Técnica: as definições e os lemas acima, juntando deduções.
+
+- **Aulas 16--17, slide 10** Mostra que $\Sigma$ é inconsistente sse há
+  uma fórmula $\phi$ com $\Sigma\vdash\phi$ e $\Sigma\vdash\neg\phi$.
+- **4.10** $\Sigma$ (de proposições de $\mathcal{L}$) é **completo** se,
+  para toda a proposição $\psi$, $\psi\in\Sigma$ ou $\neg\psi\in\Sigma$.
+  Mostra que um $\Sigma$ consistente é completo sse, para toda a
+  proposição $\psi$, se $\psi\notin\Sigma$ então $\Sigma\cup\{\psi\}$ é
+  inconsistente.
+:::
+
+## Completude de DN (teorema de Gödel)
+
+Supõe-se $\mathcal{L}$ **numerável** (os seus símbolos podem pôr-se numa
+lista $s_0,s_1,\dots$).
+
+::: {.definicao title="--- Teorema da completude"}
+**(1)** Se $\Sigma\models\phi$ então $\Sigma\vdash\phi$. Equivalentemente,
+**(2)** todo o conjunto consistente é satisfazível.
+:::
+
+**(1) e (2) são equivalentes.**
+
+- (2) $\Rightarrow$ (1): se $\Sigma\models\phi$, nenhuma $\mathcal{A},s$
+  satisfaz $\Sigma\cup\{\neg\phi\}$. Por (2), este conjunto é
+  inconsistente, e pelo lema acima $\Sigma\vdash\phi$.
+- (1) $\Rightarrow$ (2), pela contrarrecíproca: se $\Sigma\cup\{\phi\}$ não
+  é satisfazível, $\Sigma\models\neg\phi$; por (1), $\Sigma\vdash\neg\phi$.
+  Pelo lema, $\Sigma\cup\{\neg\neg\phi\}$ é inconsistente, e portanto
+  $\Sigma\cup\{\phi\}$ também (de $\phi$ obtém-se $\neg\neg\phi$).
+
+Prova-se (2), pelo método de Henkin: dado $\Sigma$ consistente, constrói-se
+uma estrutura que o satisfaz, feita com os **próprios termos** da
+linguagem.
+
+![](figuras/completude_henkin.pdf){width=100%}
+
+*Os passos da prova de Henkin.*
+
+**Porque é preciso acrescentar constantes.** Só com os termos de
+$\mathcal{L}$ pode não chegar:
+$\{\exists x\,P(x)\}\cup\{\neg P(t): t \text{ termo de } \mathcal{L}\}$ é
+consistente, mas numa estrutura feita de termos nenhum elemento seria
+testemunha de $\exists x\,P(x)$. Por isso acrescentam-se constantes novas
+$c_0,c_1,\dots$ e fórmulas-**testemunha** $\exists x\,\phi\to\phi[c/x]$
+("se existe, $c$ é um").
+
+::: {.definicao title="--- Lema 1 (extensão de Henkin)"}
+Para todo o $\Sigma$ consistente há $\Delta\supseteq\Sigma$, na linguagem
+$\mathcal{L}'=\mathcal{L}\cup\{c_0,c_1,\dots\}$ ($c_i$ constantes novas),
+tal que:
+
+1. $\Delta$ é consistente e maximal em $\mathcal{L}'$;
+2. para toda a fórmula $\phi$ de $\mathcal{L}'$ e toda a variável $x$ há
+   uma constante $c$ com $\exists x\,\phi\to\phi[c/x]\in\Delta$.
+:::
+
+**Prova do Lema 1**, em três passos.
+
+**(i) $\Sigma$ continua consistente em $\mathcal{L}'$.** Se houvesse
+$\Sigma\vdash\mathbf{F}$ em $\mathcal{L}'$, essa dedução usaria só um
+número finito de constantes novas $c_1,\dots,c_k$. Trocando cada uma por
+uma variável nova $y_1,\dots,y_k$, obtém-se uma dedução de $\mathbf{F}$ a
+partir de $\Sigma$ em $\mathcal{L}$. Absurdo, porque $\Sigma$ é
+consistente em $\mathcal{L}$.
+
+**(ii) Juntar as testemunhas.** $\mathcal{L}'$ é numerável, logo os pares
+(fórmula, variável) podem listar-se:
+$\langle\phi_1,x_1\rangle,\langle\phi_2,x_2\rangle,\dots$ Define-se
+$\theta_n = \exists x_n\,\phi_n\to\phi_n[c_n/x_n]$, com $c_n$ uma constante
+que não ocorre em $\phi_n$ nem em $\theta_1,\dots,\theta_{n-1}$, e
+$\Theta=\{\theta_1,\theta_2,\dots\}$.
+
+$\Sigma\cup\Theta$ é consistente. Por absurdo: haveria um $m\geq0$ com
+$\Sigma\cup\{\theta_1,\dots,\theta_m\}$ consistente e
+$\Sigma\cup\{\theta_1,\dots,\theta_{m+1}\}$ inconsistente. Seja
+$\Gamma=\Sigma\cup\{\theta_1,\dots,\theta_m\}$ e
+$\theta_{m+1}=\exists x\,\phi\to\phi[c/x]$.
+
+1. $\Gamma\cup\{\theta_{m+1}\}\vdash\mathbf{F}$, logo
+   $\Gamma\vdash\neg\theta_{m+1}$ ($\neg$I).
+2. De $\neg(\alpha\to\beta)$ deduz-se $\alpha$ e $\neg\beta$†: logo
+   $\Gamma\vdash\exists x\,\phi$ e $\Gamma\vdash\neg\phi[c/x]$.
+3. $c$ não ocorre em $\Gamma$: troca-se $c$ por uma variável nova e, por
+   $\forall$I, $\Gamma\vdash\forall x\,\neg\phi$.
+4. Como $\forall x\,\neg\phi\dashv\vdash\neg\exists x\,\phi$ (Aula 14),
+   $\Gamma\vdash\neg\exists x\,\phi$.
+5. Com 2 e 4, $\Gamma\vdash\mathbf{F}$: absurdo, porque $\Gamma$ é
+   consistente.
+
+**(iii) Completar até maximal.** Seja $\psi_1,\psi_2,\dots$ uma lista de
+todas as fórmulas de $\mathcal{L}'$:
+$$\Delta_0=\Sigma\cup\Theta,\qquad
+\Delta_{n+1}=\begin{cases}\Delta_n\cup\{\psi_{n+1}\} & \text{se este conjunto é consistente}\\
+\Delta_n\cup\{\neg\psi_{n+1}\} & \text{senão}\end{cases},\qquad
+\Delta=\bigcup_n\Delta_n.$$
+Cada $\Delta_n$ é consistente (prova-se por indução em $n$), e $\Delta$
+também. $\Delta$ é maximal porque cada fórmula é algum $\psi_{n+1}$, e no
+passo $n+1$ entrou $\psi_{n+1}$ ou $\neg\psi_{n+1}$. Tem as testemunhas
+porque $\Theta\subseteq\Delta$.
+
+::: {.exemplo title="--- O passo (iii) em pequeno†"}
+$\Delta_0\supseteq\{P(a)\to Q(a),\ P(a)\}$ e a lista começa por
+$\psi_1=\neg Q(a)$, $\psi_2=R(a)$.
+
+- $n=0$: $\Delta_0\cup\{\neg Q(a)\}$ é inconsistente ($Q(a)$ por
+  $\to$E, depois $\mathbf{F}$I). Entra $\neg\neg Q(a)$:
+  $\Delta_1=\Delta_0\cup\{\neg\neg Q(a)\}$.
+- $n=1$: $\Delta_1\cup\{R(a)\}$ é consistente (nada fala de $R$; uma
+  estrutura com $R^{\mathcal{A}}=A$ satisfá-lo-ia). Entra $R(a)$:
+  $\Delta_2=\Delta_1\cup\{R(a)\}$.
+:::
+
+**A estrutura dos termos.** Seja $\Delta$ do Lema 1 e $T$ o conjunto dos
+termos de $\mathcal{L}'$. Define-se $t_1\sim t_2$ sse $t_1=t_2\in\Delta$.
+Como $\Delta$ é fechado para $\vdash$, $\sim$ é de equivalência†
+(reflexiva por $=$I; simétrica e transitiva por $=$E). $[t]$ é a classe de
+$t$.
+
+::: {.definicao title="--- A estrutura dos termos e a sua interpretação"}
+- domínio: o conjunto das classes $[t]$, $t\in T$;
+- $R^{\mathcal{A}_\Delta}=\{([t_1],\dots,[t_n]) \mid R(t_1,\dots,t_n)\in\Delta\}$;
+- $f^{\mathcal{A}_\Delta}([t_1],\dots,[t_n])=[f(t_1,\dots,t_n)]$;
+- $c^{\mathcal{A}_\Delta}=[c]$;
+- $s_\Delta(x)=[x]$ para toda a variável $x$.
+:::
+
+Exemplo†: se $a=f(a)\in\Delta$, então $[a]=[f(a)]=[f(f(a))]=\dots$ é um só
+elemento e $f^{\mathcal{A}_\Delta}([a])=[f(a)]=[a]$.
+
+::: {.definicao title="--- Lemas 2 e 3"}
+**Lema 2.** Para todo o termo $t$, $s_\Delta(t)=[t]$ (o valor de um termo
+é a sua classe).
+
+**Lema 3.** Para toda a fórmula $\psi$ de $\mathcal{L}'$:
+$\mathcal{A}_\Delta\models_{s_\Delta}\psi$ sse $\psi\in\Delta$.
+:::
+
+**Prova do Lema 2**, por indução em $t$. Variáveis e constantes: pela
+definição de $s_\Delta$ e de $c^{\mathcal{A}_\Delta}$. Para
+$f(t_1,\dots,t_n)$:
+$s_\Delta(f(t_1,\dots,t_n))=f^{\mathcal{A}_\Delta}(s_\Delta(t_1),\dots,s_\Delta(t_n))
+=f^{\mathcal{A}_\Delta}([t_1],\dots,[t_n])=[f(t_1,\dots,t_n)]$.
+
+**Prova do Lema 3**, por indução no número de conectivos e
+quantificadores de $\psi$† (não nas subfórmulas: no caso $\forall$ usa-se
+$\phi[c/x]$, que não é subfórmula, mas tem menos símbolos lógicos).
+
+- **$t_1=t_2$:** $\models t_1=t_2$ sse $s_\Delta(t_1)=s_\Delta(t_2)$ sse
+  $[t_1]=[t_2]$ (Lema 2) sse $t_1=t_2\in\Delta$.
+- **$R(t_1,\dots,t_n)$:** sse $([t_1],\dots,[t_n])\in R^{\mathcal{A}_\Delta}$
+  sse $R(t_1,\dots,t_n)\in\Delta$.
+- **$\neg\phi$:** $\models\neg\phi$ sse $\nmodels\phi$ sse (h.i.)
+  $\phi\notin\Delta$ sse ($\Delta$ maximal consistente) $\neg\phi\in\Delta$.
+- **$\phi_1\lor\phi_2$:** $\models\phi_1\lor\phi_2$ sse $\models\phi_i$
+  para algum $i$ sse (h.i.) $\phi_i\in\Delta$ para algum $i$ sse
+  $\phi_1\lor\phi_2\in\Delta$. (O último $\Leftarrow$†: se nenhum
+  $\phi_i\in\Delta$, então $\neg\phi_1,\neg\phi_2\in\Delta$ e
+  $\phi_1\lor\phi_2$ daria $\mathbf{F}$ por $\lor$E.)
+- **$\phi\to\theta$:** $\models\phi\to\theta$ sse $\nmodels\phi$ ou
+  $\models\theta$ sse (h.i.) $\phi\notin\Delta$ ou $\theta\in\Delta$ sse
+  $\phi\to\theta\in\Delta$. $\phi_1\land\phi_2$ é parecido.
+- **$\forall x\,\phi$, sentido $\Rightarrow$** (pela contrarrecíproca). Pelo
+  Lema 1, há $c$ com $\exists x\,\neg\phi\to\neg\phi[c/x]\in\Delta$. Então
+  $$\forall x\,\phi\notin\Delta \iff \neg\forall x\,\phi\in\Delta \iff
+  \exists x\,\neg\phi\in\Delta \;\Rightarrow\; \neg\phi[c/x]\in\Delta \iff
+  \phi[c/x]\notin\Delta \overset{\text{h.i.}}{\iff}
+  \mathcal{A}_\Delta\nmodels_{s_\Delta}\phi[c/x],$$
+  (a 2.ª pelo fecho para $\vdash$ e $\neg\forall\dashv\vdash\exists\neg$;
+  a 3.ª por $\to$E com a testemunha), logo
+  $\mathcal{A}_\Delta\nmodels_{s_\Delta}\forall x\,\phi$.
+- **$\forall x\,\phi$, sentido $\Leftarrow$** (também pela
+  contrarrecíproca). Se $\mathcal{A}_\Delta\nmodels_{s_\Delta}\forall
+  x\,\phi$, há um elemento $[t]$ com
+  $\mathcal{A}_\Delta\nmodels_{s_\Delta[[t]/x]}\phi$. Renomeando as
+  ligadas, há $\theta$ equivalente a $\phi$ onde $x$ é substituível por
+  $t$; então $\mathcal{A}_\Delta\nmodels_{s_\Delta}\theta[t/x]$ e, pela
+  h.i., $\theta[t/x]\notin\Delta$. Logo $\forall x\,\theta\notin\Delta$
+  (senão $\forall$E dava $\theta[t/x]\in\Delta$) e, como
+  $\theta$ e $\phi$ são equivalentes e $\Delta$ é maximal,
+  $\forall x\,\phi\notin\Delta$.
+- **$\exists x\,\phi$:** parecido.
+
+**Prova do teorema.** Dado $\Sigma$ consistente, o Lema 1 dá
+$\Delta\supseteq\Sigma$ em $\mathcal{L}'$; pelo Lema 3,
+$\mathcal{A}_\Delta\models_{s_\Delta}\psi$ para todo o $\psi\in\Delta$, em
+particular para os de $\Sigma$. Esquecendo as constantes novas (restrição
+$\mathcal{A}_\Sigma$ de $\mathcal{A}_\Delta$ a $\mathcal{L}$), obtém-se
+uma estrutura de $\mathcal{L}$ que satisfaz $\Sigma$.
+
+::: {.pratica title="--- Completude (Aulas 16-17, slides 20 e 27)"}
+Técnica: a definição de $\models_s$, a hipótese de indução e o fecho de
+$\Delta$ para $\vdash$ (4.9).
+
+- **Aulas 16--17, slides 20 e 27 (a)** Slide 20: escreve o caso $\psi=\phi_1\land\phi_2$ da
+  prova do Lema 3.
+- **Aulas 16--17, slides 20 e 27 (b)** Slide 27: mostra, por indução em $n$, que cada
+  $\Delta_n$ é consistente, e depois que $\Delta=\bigcup_n\Delta_n$ é
+  consistente. Pista: uma dedução usa só um número finito de premissas.
+:::
+
+# Aulas 18--19 --- Programação lógica: forma clausal, unificação e resolução
+
+**Programação lógica:** um programa é um conjunto de fórmulas, e
+executá-lo é provar que uma fórmula é teorema. Os sistemas que se vão ver
+usam fórmulas em forma **prenex** com a matriz em **FNC** (cláusulas) e,
+como sistema dedutivo, variantes da **resolução** (Aula 8). São corretos e
+completos e computacionalmente universais (tanto como uma máquina de
+Turing, C, Python ou Haskell).
+
+## Cláusulas de primeira ordem
+
+::: {.definicao title="--- Notação clausal"}
+Na proposicional, a cláusula
+$\{\alpha_1,\dots,\alpha_k,\neg\beta_1,\dots,\neg\beta_l\}$ equivale a
+$(\beta_1\land\dots\land\beta_l)\to(\alpha_1\lor\dots\lor\alpha_k)$ e
+escreve-se $\alpha_1,\dots,\alpha_k\leftarrow\beta_1,\dots,\beta_l$
+("vale algum $\alpha$ se valem todos os $\beta$"). À esquerda ficam os
+positivos, à direita os negados, sem o $\neg$.
+:::
+
+::: {.definicao title="--- Literais e cláusulas de 1.ª ordem"}
+Seja $\mathcal{L}$ com igualdade e pelo menos uma constante.
+
+- **Literal positivo** (átomo): fórmula atómica, ex. $P(x,y)$, $f(x)=a$.
+  **Negativo**: a negação de uma, ex. $\neg P(x,y)$.
+- **Cláusula**: fórmula
+  $\forall x_1\dots\forall x_s\,(\alpha_1\lor\dots\lor\alpha_k\lor\neg\beta_1\lor\dots\lor\neg\beta_n)$,
+  com $\alpha_i,\beta_i$ átomos e $x_1,\dots,x_s$ **todas** as variáveis
+  que nela ocorrem. Também
+  $\forall x_1\dots\forall x_s\,((\beta_1\land\dots\land\beta_n)\to(\alpha_1\lor\dots\lor\alpha_k))$,
+  ou, em notação clausal, $\alpha_1,\dots,\alpha_k\leftarrow\beta_1,\dots,\beta_n$
+  (os $\forall$ ficam subentendidos).
+- Um literal é **fechado** se não tem variáveis (ex. $\neg P(f(a),c)$,
+  $h(a,g(b))=f(g(a,f(a)))$, $\neg a=b$). Uma cláusula é **fechada** se
+  todos os seus literais o são.
+:::
+
+## Forma clausal (skolemização)
+
+Para toda a fórmula $\phi$ há um conjunto de cláusulas que é
+**satisfazível sse $\phi$ o é**. Não é equivalente a $\phi$: só se
+preserva a satisfazibilidade, que é o que a resolução precisa (ela prova
+que algo é **insatisfazível**).
+
+O passo novo é tirar os $\exists$. Numa fórmula prenex
+$\forall y_1\dots\forall y_n\exists x\,\phi$, o $x$ que existe **depende**
+de $y_1,\dots,y_n$: troca-se por um termo $f(y_1,\dots,y_n)$ com $f$ um
+símbolo novo, a **função de Skolem**.
+
+::: {.definicao title="--- Proposição (skolemização)"}
+Seja $\mathcal{L}'$ a linguagem $\mathcal{L}$ mais um símbolo funcional
+$n$-ário novo $f$. Então $\forall y_1\dots\forall y_n\exists x\,\phi$ é
+satisfazível em $\mathcal{L}$ sse
+$\forall y_1\dots\forall y_n\,\phi[f(y_1,\dots,y_n)/x]$ é satisfazível em
+$\mathcal{L}'$.
+:::
+
+**Prova.** ($\Rightarrow$) Se $\mathcal{A}$ satisfaz a primeira, para
+todos $a_1,\dots,a_n\in A$ há $b\in A$ com
+$\mathcal{A}\models_{s[a_1/y_1]\dots[a_n/y_n][b/x]}\phi$. Seja
+$\mathcal{A}'$ igual a $\mathcal{A}$ com
+$f^{\mathcal{A}'}(a_1,\dots,a_n)=$ esse $b$ (escolhe-se um, para cada
+$a_1,\dots,a_n$): $\mathcal{A}'$ satisfaz a segunda. ($\Leftarrow$) Em
+$\mathcal{A}'$, o valor $f^{\mathcal{A}'}(a_1,\dots,a_n)$ serve de
+testemunha $b$ para o $\exists x$.
+
+::: {.definicao title="--- Algoritmo: forma clausal"}
+1. **Prenex**: elimina $\to$, renomeia as ligadas, puxa os
+   quantificadores (Aula 13): $Q_1x_1\dots Q_nx_n\,\psi$.
+2. **Skolemiza**: para cada $Q_i=\exists$, sejam $x_{i_1},\dots,x_{i_m}$
+   as variáveis com $\forall$ **à esquerda** de $\exists x_i$. Tira
+   $\exists x_i$ e troca $x_i$ por $f_i(x_{i_1},\dots,x_{i_m})$, com $f_i$
+   **novo** de aridade $m$ (se $m=0$, uma constante nova).
+3. **FNC da matriz**:
+   $\neg\neg\phi\to\phi$; $\neg(\phi\land\psi)\to\neg\phi\lor\neg\psi$;
+   $\neg(\phi\lor\psi)\to\neg\phi\land\neg\psi$;
+   $\phi\lor(\psi\land\theta)\to(\phi\lor\psi)\land(\phi\lor\theta)$.
+4. **Distribui os $\forall$**: $\forall x\,(\phi\land\psi)\to\forall
+   x\,\phi\land\forall x\,\psi$. Cada conjunção é uma cláusula (um
+   $\forall x$ cujo $x$ não ocorre na cláusula cai).
+5. Escreve cada cláusula em **notação clausal**.
+:::
+
+Erros típicos†: (1) a função de Skolem leva como argumentos só os
+$\forall$ **antes** do $\exists$, não os de depois; (2) o símbolo tem de
+ser **novo** (se a fórmula já usa $f$, chama-lhe $g$); (3) dois $\exists$
+diferentes dão dois símbolos diferentes. No passo 1, puxar os $\exists$
+antes dos $\forall$ (quando se pode escolher) dá funções com menos
+argumentos.
+
+::: {.exemplo title="--- Forma clausal (Aulas 18-19, slide 13)"}
+$\forall x\,(\forall y\,(P(y)\to R(y,x))\to Q(x))$.
+
+**1. Prenex.**
+$$\begin{aligned}
+&\forall x\,(\forall y\,(\neg P(y)\lor R(y,x))\to Q(x)) && \text{elimina o } \to \text{ de dentro}\\
+&\forall x\,(\neg\forall y\,(\neg P(y)\lor R(y,x))\lor Q(x)) && \text{elimina o } \to \text{ de fora}\\
+&\forall x\,(\exists y\,\neg(\neg P(y)\lor R(y,x))\lor Q(x)) && \neg\forall\to\exists\neg\\
+&\forall x\exists y\,(\neg(\neg P(y)\lor R(y,x))\lor Q(x)) && y \text{ não é livre em } Q(x)
+\end{aligned}$$
+**2. Skolemiza.** Antes de $\exists y$ há $\forall x$: $y\mapsto f(x)$.
+$$\forall x\,(\neg(\neg P(f(x))\lor R(f(x),x))\lor Q(x))$$
+**3. FNC da matriz.**
+$$\begin{aligned}
+&\forall x\,((\neg\neg P(f(x))\land\neg R(f(x),x))\lor Q(x)) && \neg(\phi\lor\psi)\to\neg\phi\land\neg\psi\\
+&\forall x\,((P(f(x))\land\neg R(f(x),x))\lor Q(x)) && \neg\neg\phi\to\phi\\
+&\forall x\,((P(f(x))\lor Q(x))\land(\neg R(f(x),x)\lor Q(x))) && \text{distributividade (com comutatividade)}
+\end{aligned}$$
+**4. Distribui o $\forall$.**
+$\forall x\,(P(f(x))\lor Q(x))\land\forall x\,(\neg R(f(x),x)\lor Q(x))$.
+
+**5. Notação clausal.** $P(f(x)),Q(x)\leftarrow$ e
+$Q(x)\leftarrow R(f(x),x)$.
+:::
+
+::: {.exemplo title="--- Skolem sem universais antes: uma constante (logicprog.pdf, 5.1 a)"}
+$\forall x\,P(x)\to\forall y\,Q(y)$.
+
+$$\begin{aligned}
+&\neg\forall x\,P(x)\lor\forall y\,Q(y) && \phi\to\psi\Leftrightarrow\neg\phi\lor\psi\\
+&\exists x\,\neg P(x)\lor\forall y\,Q(y) && \neg\forall\to\exists\neg\\
+&\exists x\,(\neg P(x)\lor\forall y\,Q(y)) && x \text{ não é livre em } \forall y\,Q(y)\\
+&\exists x\forall y\,(\neg P(x)\lor Q(y)) && y \text{ não é livre em } \neg P(x)\\
+&\forall y\,(\neg P(c)\lor Q(y)) && \text{nenhum } \forall \text{ antes de } \exists x\text{: } x\mapsto c \text{ (constante nova)}
+\end{aligned}$$
+A matriz já é uma cláusula. Notação clausal: $Q(y)\leftarrow P(c)$.
+:::
+
+::: {.pratica title="--- Forma clausal (logicprog.pdf, 5.1)"}
+Técnica: o algoritmo, um passo de cada vez, com a regra ao lado.
+
+- **5.1 (b)** $(\forall x\,P(x)\to\exists x\,Q(x))\land\forall z\,(\neg P(z)\land Q(z))$
+- **5.1 (c)** $\forall y\,(\exists x\,(P(x,y)\to(Q(x)\lor Q(f(x)))))$.
+  Pista: o $f$ já está usado.
+- **5.1 (d)** $\exists y\forall x\,P(x,y)\to\forall x\exists y\,P(x,y)$
+- **5.1 (g)** $\exists x\,S(x,x)\lor\exists z\,(P(z)\land\forall x\,R(x,z))$
+
+As outras alíneas da 5.1 são a mesma técnica.
+:::
+
+## Substituições
+
+Para resolver cláusulas com variáveis é preciso **instanciar** variáveis
+até dois literais ficarem complementares. As ferramentas são as
+substituições.
+
+::: {.definicao title="--- Substituição, instância"}
+- Uma **substituição** é uma função $\sigma:\mathit{Var}\to T$ que só muda
+  um número finito de variáveis; escreve-se
+  $\sigma=[t_1/x_1,\dots,t_n/x_n]$ (as $x_i$ com $\sigma(x_i)=t_i\neq x_i$).
+  A **identidade** $\iota$ não muda nenhuma. $\sigma$ é **fechada** se
+  todos os $t_i$ são fechados ($[f(a)/x,b/y,g(b,b)/z]$ é;
+  $[f(y)/x,x/y,a/z]$ não).
+- Uma **expressão** é um termo, um literal, ou uma conjunção ou disjunção
+  de literais; uma expressão **simples** é um termo ou um átomo.
+- $E\sigma$ (ou $\sigma(E)$), a **instância** de $E$, obtém-se trocando
+  **simultaneamente** todas as ocorrências de $x_1,\dots,x_n$ por
+  $t_1,\dots,t_n$. É **fechada** se não tem variáveis. Para um conjunto,
+  $S\sigma=\{E_1\sigma,\dots,E_m\sigma\}$.
+:::
+
+"Simultaneamente" quer dizer que um $t_i$ colocado não volta a ser
+substituído (aqui não há quantificadores, por isso não há captura).
+Exemplos (slide 18):
+
+- $P(x,y,f(a))[b/x,x/y]=P(b,x,f(a))$: o $x$ que entrou por $y$ fica $x$.
+- $f(x,g(y,z),z)[g(y,z)/x,a/z,z/y,f(f(b))/u]=f(g(y,z),g(z,a),a)$: o
+  primeiro argumento recebe $g(y,z)$ e já não muda; em $g(y,z)$ o $y$
+  passa a $z$ e o $z$ a $a$; $u$ não ocorre.
+- $P(f(x),x)[a/y]=P(f(x),x)$: $y$ não ocorre.
+
+::: {.definicao title="--- Composição θσ"}
+Sejam $\theta=[s_1/x_1,\dots,s_n/x_n]$ e $\sigma=[t_1/y_1,\dots,t_m/y_m]$.
+$\theta\sigma$ ("primeiro $\theta$, depois $\sigma$") obtém-se de
+$$[s_1\sigma/x_1,\dots,s_n\sigma/x_n,\ t_1/y_1,\dots,t_m/y_m]$$
+1. aplicando $\sigma$ a cada termo $s_i$ de $\theta$;
+2. tirando os pares $s_i\sigma/x_i$ com $s_i\sigma=x_i$;
+3. tirando os pares $t_j/y_j$ de $\sigma$ com $y_j\in\{x_1,\dots,x_n\}$
+   ($\theta$ já tratou essa variável).
+:::
+
+::: {.exemplo title="--- Composição (Aulas 18-19, slide 19)"}
+**(a)** $\theta=[f(z)/x,a/y,y/z]$, $\sigma=[a/x,z/y,b/z,d/u]$.
+
+1. $\sigma$ nos termos de $\theta$: $f(z)\sigma=f(b)$, $a\sigma=a$,
+   $y\sigma=z$: $[f(b)/x,a/y,z/z,\ a/x,z/y,b/z,d/u]$.
+2. $z/z$ sai (fica igual à variável).
+3. $a/x$, $z/y$, $b/z$ saem ($x,y,z$ são de $\theta$); $d/u$ fica.
+
+$\theta\sigma=[f(b)/x,a/y,d/u]$.
+
+**(b)** $\theta=[c/x,f(z)/y,u/v]$, $\sigma=[v/u,x/z]$.
+
+1. $c\sigma=c$, $f(z)\sigma=f(x)$, $u\sigma=v$:
+   $[c/x,f(x)/y,v/v,\ v/u,x/z]$.
+2. $v/v$ sai.
+3. $u,z\notin\{x,y,v\}$: $v/u$ e $x/z$ ficam.
+
+$\theta\sigma=[c/x,f(x)/y,v/u,x/z]$.
+:::
+
+**Propriedades.** $\theta\iota=\iota\theta=\theta$;
+$E(\theta\sigma)=(E\theta)\sigma$ (aplicar a composição é aplicar uma e
+depois a outra); $(\theta\sigma)\gamma=\theta(\sigma\gamma)$. $\sigma$ é
+**idempotente** se $\sigma\sigma=\sigma$.
+
+::: {.definicao title="--- Renomeação e variantes"}
+Seja $V$ o conjunto das variáveis de $E$. $\theta=[y_1/x_1,\dots,y_n/x_n]$
+é uma **renomeação** para $E$ se: $\{x_1,\dots,x_n\}\subseteq V$; os $y_i$
+são variáveis distintas; e nenhum $y_i$ é uma das variáveis de $E$ que
+ficam ($(V\setminus\{x_1,\dots,x_n\})\cap\{y_1,\dots,y_n\}=\emptyset$).
+
+$E$ e $F$ são **variantes** se há $\sigma,\tau$ com $E=F\sigma$ e
+$F=E\tau$. **Proposição 1:** nesse caso, $\sigma$ e $\tau$ podem
+escolher-se renomeações (de $F$ e de $E$).
+:::
+
+Variantes são "a mesma expressão a menos do nome das variáveis".
+$P(f(x,y),g(z),a)$ e $P(f(y,x),g(u),a)$ são variantes:
+$P(f(x,y),g(z),a)=P(f(y,x),g(u),a)[x/y,y/x,z/u]$ e, ao contrário,
+$[y/x,x/y,u/z]$. $P(x,x)$ e $P(x,y)$ **não** são:
+$P(x,x)=P(x,y)[x/y]$, mas nenhuma $\tau$ faz de $P(x,x)$ uma expressão com
+duas variáveis diferentes ($P(x,x)\tau=P(x\tau,x\tau)$). Para mostrar que
+não são variantes, procura uma posição que se repete numa e não na outra.
+
+::: {.pratica title="--- Substituições (logicprog.pdf, 5.3 e 5.5)"}
+Técnica: a receita da composição; para variantes, as renomeações (ou a
+posição que se repete).
+
+- **5.3 (1)** $\theta=[f(x)/y,b/z]$, $\sigma=[c/x]$: calcula $\theta\sigma$.
+- **5.3 (3)** $\theta=[f(z)/x,g(z)/y,a/u]$, $\sigma=[f(b)/x,g(b)/y]$:
+  calcula $\theta\sigma$.
+- **5.5 (2)** $E=P(x,f(x))$, $F=P(y,f(z))$: são variantes?
+- **5.5 (3)** $E=P(x,y)$, $F=P(y,x)$: são variantes? Se sim, dá as
+  renomeações.
+- **5.5 (4)** $E=P(x,y,y)$, $F=P(y,x,y)$: são variantes?
+
+A 5.3 (2) é o exemplo (b) acima; a 5.5 (1) é o exemplo do texto.
+:::
+
+## Unificação (algoritmo de Robinson)
+
+::: {.definicao title="--- Unificador e unificador mais geral"}
+Seja $S$ um conjunto finito de expressões simples. Um **unificador** de
+$S$ é uma $\theta$ tal que $S\theta$ tem **um só** elemento; então $S$ é
+**unificável**. $\theta$ é um **unificador mais geral** (umg, *mgu*) se,
+para todo o unificador $\sigma$ de $S$, há $\gamma$ com
+$\sigma=\theta\gamma$ (qualquer unificador é o umg seguido de mais
+substituições).
+:::
+
+Exemplos (slides 23--24):
+
+- $\{P(f(x),z),P(y,a)\}$: $\sigma=[f(a)/y,a/x,a/z]$ é unificador;
+  $\theta=[f(x)/y,a/z]$ é umg, e $\sigma=\theta[a/x]$.
+- $\{P(y,g(u,z)),P(x,x)\}$: umg $[g(u,z)/y,g(u,z)/x]$.
+- $\{P(f(x),a),P(y,f(w))\}$ não é unificável: $a$ e $f(w)$ começam por
+  símbolos diferentes.
+
+Dois umg de $S$ dão instâncias que são variantes (cada um é o outro
+seguido de uma substituição); pela Proposição 1, **o umg é único a menos
+de renomeação**.
+
+::: {.definicao title="--- Conjunto das diferenças"}
+O **conjunto das diferenças** $D$ de $S$: lê as expressões da esquerda
+para a direita até à **primeira posição** em que nem todas têm o mesmo
+símbolo; $D$ são as subexpressões que começam nessa posição, uma de cada
+expressão. Ex.: $\{R(f(x),g(h(z)),a),R(f(x),g(f(u)),b),R(f(x),g(w),a)\}$
+dá $D=\{h(z),f(u),w\}$; $\{R(f(a),g(x)),R(y,y)\}$ dá $D=\{f(a),y\}$.
+:::
+
+::: {.definicao title="--- Algoritmo de unificação de Robinson"}
+Dado $S$ finito de expressões simples, devolve um umg de $S$ sse $S$ é
+unificável:
+
+1. $k=0$, $\sigma_0=\iota$.
+2. Se $S\sigma_k$ tem um só elemento, para: $\sigma_k$ é umg de $S$.
+   Senão, calcula o conjunto das diferenças $D_k$ de $S\sigma_k$.
+3. Se em $D_k$ há uma **variável** $v$ e um termo $t$ **onde $v$ não
+   ocorre**, $\sigma_{k+1}=\sigma_k[t/v]$ (composição), $k\gets k+1$ e
+   volta a 2. Senão, para: $S$ não é unificável.
+:::
+
+O passo 3 falha em dois casos: $D_k$ não tem variáveis (dois símbolos
+diferentes, ex. $\{g(x),f(a)\}$), ou a única variável ocorre no outro
+termo (*occurs check*, ex. $\{y,f(y)\}$: $y=f(y)$ não tem solução finita).
+$\sigma_k[t/v]$ é uma **composição**, não só juntar o par: o $v$ que já
+estava nos termos de $\sigma_k$ também passa a $t$.
+
+::: {.exemplo title="--- Robinson: unificável (Aulas 18-19, slide 28)"}
+$S=\{P(a,x,h(g(z))),P(z,h(y),h(y))\}$.
+
+- $\sigma_0=\iota$. $D_0=\{a,z\}$: $z$ não ocorre em $a$,
+  $\sigma_1=[a/z]$. $S\sigma_1=\{P(a,x,h(g(a))),P(a,h(y),h(y))\}$.
+- $D_1=\{x,h(y)\}$: $\sigma_2=[a/z][h(y)/x]=[a/z,h(y)/x]$.
+  $S\sigma_2=\{P(a,h(y),h(g(a))),P(a,h(y),h(y))\}$.
+- $D_2=\{g(a),y\}$: $\sigma_3=[a/z,h(y)/x][g(a)/y]$. Composição: os
+  termos passam a $a$ e $h(g(a))$, e junta-se $g(a)/y$:
+  $\sigma_3=[a/z,h(g(a))/x,g(a)/y]$.
+  $S\sigma_3=\{P(a,h(g(a)),h(g(a)))\}$.
+- Um só elemento: $S$ é unificável e $\sigma_3$ é umg.
+:::
+
+::: {.exemplo title="--- Robinson: não unificável (Aulas 18-19, slides 27 e 29)"}
+**(a)** $S=\{R(f(x),g(h(z)),a),R(y,g(f(u)),b),R(f(x),g(w),a)\}$.
+
+- $\sigma_0=\iota$. $D_0=\{f(x),y\}$: $\sigma_1=[f(x)/y]$.
+  $S\sigma_1=\{R(f(x),g(h(z)),a),R(f(x),g(f(u)),b),R(f(x),g(w),a)\}$.
+- $D_1=\{h(z),f(u),w\}$: $w$ não ocorre em $h(z)$,
+  $\sigma_2=[f(x)/y,h(z)/w]$.
+  $S\sigma_2=\{R(f(x),g(h(z)),a),R(f(x),g(f(u)),b)\}$ (a 1.ª e a 3.ª
+  ficaram iguais).
+- $D_2=\{h(z),f(u)\}$: não há variável. **Não unificável.**
+
+**(b)** $S=\{P(x,x),P(y,f(y))\}$.
+
+- $D_0=\{x,y\}$: $\sigma_1=[y/x]$. $S\sigma_1=\{P(y,y),P(y,f(y))\}$.
+- $D_1=\{y,f(y)\}$: $y$ ocorre em $f(y)$. **Não unificável.**
+:::
+
+::: {.pratica title="--- Robinson (logicprog.pdf, 5.6)"}
+Indica, em cada iteração, $\sigma_i$, $D_i$ e $S\sigma_i$, e a resposta
+(técnica: o algoritmo).
+
+- **5.6 (a)** $S=\{P(f(a),g(x)),P(y,y)\}$
+- **5.6 (d)** $S=\{R(f(x,g(u))),R(f(g(u),g(z)))\}$
+- **5.6 (f)** $S=\{P(x,f(z)),P(f(z),y),P(y,z)\}$
+- **5.6 (j)** $S=\{P(g(x),y),P(y,y),P(u,f(w))\}$
+
+A (b) e a (c) são os exemplos acima; as outras são a mesma técnica.
+:::
+
+## Resolução com variáveis
+
+Para **cláusulas fechadas**, a regra é a da proposicional (Aula 8), com
+átomos fechados no papel das variáveis proposicionais:
+$$\dfrac{C\cup\{l\}\qquad C'\cup\{\neg l\}}{C\cup C'}$$
+Ex.: $\{P(f(a),g(c)),Q(a,c)\}$ e $\{\neg P(f(a),g(c)),Q(f(a),g(c))\}$
+têm a resolvente $\{Q(a,c),Q(f(a),g(c))\}$.
+
+Com variáveis, dois literais podem só ficar complementares depois de uma
+substituição: $\{P(f(x),g(y)),Q(x,y)\}$ e
+$\{\neg P(f(f(a)),g(z)),Q(f(a),g(z))\}$ resolvem-se com
+$\sigma=[f(a)/x,y/z]$, que faz $P(f(x),g(y))\sigma=P(f(f(a)),g(z))\sigma$.
+
+::: {.definicao title="--- Regra da resolução (geral)"}
+Para um conjunto de literais $L$, $\tilde L$ é o conjunto dos
+complementares ($\tilde l$ é $\neg l$, e o de $\neg l$ é $l$). Sejam $C_1$
+e $C_2$ cláusulas **sem variáveis em comum**, $L_1\subseteq C_1$ e
+$L_2\subseteq C_2$ tais que $L_1\cup\tilde L_2$ é unificável com umg
+$\sigma$. A **resolvente** é
+$$\mathrm{Res}(C_1,C_2)=(C_1\sigma\setminus L_1\sigma)\cup(C_2\sigma\setminus L_2\sigma).$$
+:::
+
+**Procedimento†.** (1) Renomeia as variáveis de uma das cláusulas para que
+não partilhem nenhuma (cada cláusula tem o seu $\forall$, por isso os
+nomes são locais). (2) Escolhe um literal positivo numa e um negativo com
+o mesmo predicado na outra. (3) Unifica os dois átomos com Robinson. (4)
+Aplica $\sigma$ às duas cláusulas, tira os dois literais e junta o resto.
+Usar conjuntos $L_1$, $L_2$ com mais de um literal serve para casos como
+$\{P(x),P(y)\}$ e $\{\neg P(u),\neg P(v)\}$: com $L_1=\{P(x),P(y)\}$ e
+$L_2=\{\neg P(u),\neg P(v)\}$ obtém-se $\mathbf{F}$, que um literal de cada
+vez nunca dá.
+
+::: {.exemplo title="--- Resolvente com umg (Aulas 18-19, slide 30)"}
+$C_1=\{P(f(x),g(y)),Q(x,y)\}$, $C_2=\{\neg P(f(f(a)),g(z)),Q(f(a),g(z))\}$
+(não partilham variáveis). $L_1=\{P(f(x),g(y))\}$,
+$L_2=\{\neg P(f(f(a)),g(z))\}$, $\tilde L_2=\{P(f(f(a)),g(z))\}$.
+
+- Robinson: $D_0=\{x,f(a)\}$, $\sigma_1=[f(a)/x]$; $D_1=\{y,z\}$,
+  $\sigma_2=[f(a)/x,y/z]$; um só elemento, $P(f(f(a)),g(y))$.
+- $C_1\sigma=\{P(f(f(a)),g(y)),Q(f(a),y)\}$,
+  $C_2\sigma=\{\neg P(f(f(a)),g(y)),Q(f(a),g(y))\}$.
+- $\mathrm{Res}(C_1,C_2)=\{Q(f(a),y),Q(f(a),g(y))\}$.
+:::
+
+::: {.definicao title="--- Algoritmo de satisfazibilidade por resolução"}
+Entrada: um conjunto $S$ de cláusulas. $S_0=S$. No passo
+$i=1,2,\dots$ escolhe $C_1,C_2$ com resolvente $C=\mathrm{Res}(C_1,C_2)$.
+
+- Se $C$ é a cláusula vazia $\mathbf{F}$: termina, $S$ é
+  **insatisfazível**.
+- Senão $S_{i+1}=S_i\cup\{C\}$. Se $S_{i+1}=S_i$ e já não há pares por
+  resolver: termina, $S$ é **satisfazível**.
+
+**Pode não terminar**: com símbolos funcionais há infinitas resolventes
+possíveis ($P(x)$, $P(f(x))$, $P(f(f(x)))$, ...).
+:::
+
+::: {.exemplo title="--- Refutação com variáveis†"}
+$S=\{\{P(a)\},\{\neg P(x),Q(f(x))\},\{\neg Q(x)\}\}$ (cláusulas 1--3).
+
+- 4: de 1 e 2, umg de $\{P(a),P(x)\}$ é $[a/x]$: $\{Q(f(a))\}$.
+- A cláusula 3 usa o nome $x$; renomeia-se para $\{\neg Q(y)\}$.
+- 5: de 4 e 3, umg de $\{Q(f(a)),Q(y)\}$ é $[f(a)/y]$: $\mathbf{F}$.
+
+$S$ é insatisfazível.
+:::
+
+::: {.pratica title="--- Resolução (logicprog.pdf, 5.11; Aulas 18-19, slide 30)"}
+Técnica: a regra geral (unificar, aplicar, juntar).
+
+- **5.11** Refuta, por resolução,
+  $\{\{a,\neg b\},\{b,\neg c\},\{b,\neg d\},\{c,\neg e\},\{d,\neg e\},\{d\},\{e\},\{\neg a\}\}$.
+- **Aulas 18--19, slide 30** Calcula todas as resolventes de
+  $\{P(x),Q(x)\}$ e $\{\neg P(f(y)),\neg Q(y)\}$ com $L_1$, $L_2$ de um só
+  literal. Alguma é $\mathbf{F}$?
 :::
