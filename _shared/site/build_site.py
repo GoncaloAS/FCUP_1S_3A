@@ -81,6 +81,12 @@ QUIZZES = {
         ("ver.html?f=ficheiros/Quizrama/guia_tw_teste1.pdf&d=TecnologiasWeb&t=Guia%20do%201.%C2%BA%20teste",
          "Guia do 1.º teste em PDF", "o mesmo guia, para imprimir"),
     ],
+    "IPM": [
+        ("quizrama/ipm.html", "Quiz da matéria toda (história)", "Aulas 1 a 13, pela ordem: cada resposta ensina a pergunta seguinte"),
+        ("ver.html?f=ficheiros/Quizrama/guia_ipm_historia.pdf&d=IPM&t=IPM%20como%20uma%20hist%C3%B3ria",
+         "A história em PDF", "as mesmas perguntas e explicações, para ler de seguida"),
+        ("quizrama/guia_ipm.html", "A matéria toda", "o resumo, ligado às perguntas"),
+    ],
 }
 QUIZRAMA_EXTRA = [
     ("quizrama/index.html", "Sistemas de Operações — perguntas", "~540 perguntas de exames anteriores"),

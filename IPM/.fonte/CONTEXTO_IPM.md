@@ -29,3 +29,7 @@ Exemplo-modelo: `SOLUCOES_IPM.md`, `### P.5` (l. ~424).
   o rio difíceis de acionar por engano, perceber tudo num relance às 3 da manhã.
 - Fases: 1 esboços + *cognitive walkthrough* (fez-se na S5, 20 out, Handout 05: 3 avaliadores de 3 grupos, um por ronda); 2 *wireframes* +
   avaliação heurística; 3 protótipo + testes de usabilidade.
+
+## Quiz (Quizrama)
+
+- Quiz-história da matéria toda: `Quizrama/ipm.html` (gerado por `Quizrama/tools/ipm-guide/perguntas.py`; o texto está em `historia_a/b/c.py`, por aulas). Ordem fixa e sem desconto nas erradas: o desconto do exame no Moodle não é conhecido. O PDF é `Quizrama/guia_ipm_historia.pdf`. Matéria nova → um capítulo novo no fim de `historia_c.py`.
