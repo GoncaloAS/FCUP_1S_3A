@@ -1,10 +1,10 @@
 ---
 title: "Interação Pessoa-Máquina (IPM) --- Resumo Teórico"
 author: "Gonçalo Sousa"
-date: "Atualizado: Semana 7 (Aulas 1--8, Módulos 01--08, enunciado do projeto COL)"
+date: "Atualizado: Semana 12 (Aulas 1--13, Módulos 01--12, enunciado do projeto COL)"
 ---
 
-<!-- processado: Teoricas/Aula_01.pdf, Teoricas/Aula_02.pdf, Teoricas/Aula_03.pptx, Teoricas/Aula_04.pdf (tópico Esboçar fundido na Aula 2), Teoricas/Aula_05.pdf (três modelos fundidos na Aula 2, T3), Praticas/Semana_2/Enunciado_Projeto_COL.pdf (projeto, fundido na Aula 1), Praticas/Semana_4/IPM_2627_Handout_04.pdf (S4, tabela semanal da Aula 1), Praticas/Semana_1/IPM_2627_Handout_01.pdf, Praticas/Semana_3/IPM_2627_Handout_03.pdf (S1/S3, tabela semanal), Praticas/Semana_5/IPM_2627_Handout_05.pdf (S5, tabela semanal e Fase 1 na Aula 6), Teoricas/Aula_06.pdf, Teoricas/Aula_07.pdf, Teoricas/Aula_08.pdf -->
+<!-- processado: Teoricas/Aula_01.pdf, Teoricas/Aula_02.pdf, Teoricas/Aula_03.pptx, Teoricas/Aula_04.pdf (tópico Esboçar fundido na Aula 2), Teoricas/Aula_05.pdf (três modelos fundidos na Aula 2, T3), Praticas/Semana_2/Enunciado_Projeto_COL.pdf (projeto, fundido na Aula 1), Praticas/Semana_4/IPM_2627_Handout_04.pdf (S4, tabela semanal da Aula 1), Praticas/Semana_1/IPM_2627_Handout_01.pdf, Praticas/Semana_3/IPM_2627_Handout_03.pdf (S1/S3, tabela semanal), Praticas/Semana_5/IPM_2627_Handout_05.pdf (S5, tabela semanal e Fase 1 na Aula 6), Teoricas/Aula_06.pdf, Teoricas/Aula_07.pdf, Teoricas/Aula_08.pdf, Teoricas/Aula_09.pdf, Teoricas/Aula_10.pdf, Teoricas/Aula_11.pdf, Teoricas/Aula_12.pdf, Teoricas/Aula_13.pdf -->
 
 # Aula 1 --- Enquadramento da disciplina e do projeto
 
@@ -713,6 +713,28 @@ discutir com amigos e colegas, e escrever tudo numa lista. Exemplos de
 categorias de stakeholder dados nos slides: utilizadores, construtores,
 vendedores, responsáveis pela manutenção, reguladores, vizinhos.
 
+**Muitos, e em conflito** (Módulo 12). Cada um quer coisas diferentes da
+interface, e o que um precisa pode ir contra o que outro precisa:
+
+| *Stakeholder* | O que quer da interface |
+|:--|:--------------------|
+| Utilizador | conveniência, funcionalidade |
+| Chefe | preço, eficiência dos trabalhadores |
+| Programador | facilidade de desenvolvimento, prazos, orçamento |
+| Fabricante | custo de produção |
+| Anunciante | visibilidade |
+
+Quando as necessidades chocam, decide muitas vezes o **HiPPO** (*Highest
+Paid Person's Opinion*, a opinião de quem ganha mais). A alternativa é a
+**evidência**: o que o *walkthrough*, a avaliação heurística e os testes
+mostraram põe-se na mesa ao lado da opinião.
+
+**Sete perguntas para os encontrar:** quem o vai pedir? quem o vai usar?
+quem decide se é usado? quem paga? quem o tem de desenhar e construir?
+quem tem de ter lucro com ele? quem te torna a vida miserável se não
+gostar? Depois compara com as personas: os *stakeholders* sem persona são
+os que o desenho arrisca esquecer.
+
 **Para que servem os stakeholders.** Falar com eles permite:
 
 1. perceber melhor o **contexto**;
@@ -1334,6 +1356,17 @@ Nota como este ciclo (Analisar/Conceptualizar/Prototipar/Avaliar) é, na
 prática, a mesma lógica de T1→T2→T3→T4→T3 vista no início da aula, só que
 descrita ao nível do processo de desenho em si, e não ao nível das tarefas
 do trabalho de grupo.
+
+**O mesmo ciclo em Preece, Rogers e Sharp** (Módulo 12), com quatro
+atividades: **(1) identificar necessidades e estabelecer requisitos** (o
+núcleo: conhecer o utilizador) → **(2) desenvolver desenhos alternativos**
+(o desenho conceptual e o físico) → **(3) construir versões interativas**
+(protótipos e *mock-ups* que os utilizadores possam avaliar; software é
+opcional) → **(4) avaliar** (com utilizadores em todas as fases, se
+possível; muito mais fácil quando se fixaram **objetivos de usabilidade**
+no início) → redesenhar, até ao produto final. Um projeto real passa
+muitas vezes pelas quatro, **numa ordem própria**: por exemplo
+1-2-4-2-4-3-4-2-3.
 
 ## Esboçar (*sketching*)
 
@@ -2870,7 +2903,7 @@ informação**:
 
 Leva ao **Model Human Processor**: perceção, cognição e ação motora como
 **três processadores**, cada um com memórias e tempos de ciclo (os números
-ficam para o Módulo 09). (A pergunta "a computação é mudança de estado; a
+estão na Aula 10). (A pergunta "a computação é mudança de estado; a
 cognição será uma série de mudanças de estado?" é, segundo o slide, para o
 café e não para o exame.)
 
@@ -2894,7 +2927,7 @@ sobretudo cognição.
 
 **Regra de desenho:** manter **baixa a carga atencional da parede** (poucas
 coisas mexem, poucas piscam), para que a capacidade cognitiva do operador
-esteja intacta quando chegar a decisão. O Módulo 09 põe números nas duas.
+esteja intacta quando chegar a decisão. A Aula 10 põe números nas duas.
 
 ::: {.pratica title="--- Processamento de informação e carga"}
 **Exercício P.8** (inventado a partir do Módulo 05). Técnica: as etapas do
@@ -3595,7 +3628,7 @@ reservado para alarme**.
 | 5 | **A mesma escala em painéis comparáveis** | *Small multiples*: o olho só compara se a moldura se repete |
 | 6 | **Parede = visão geral ou detalhe grande; ecrãs = parâmetros** | Tudo o que está na parede é público; nos ecrãs, todo o detalhe de uma decisão à vista, sem menus |
 | 7 | **Alarmes por cor, posição e movimento, com moderação** | Se tudo pisca, nada pisca (Módulo 09) |
-| 8 | **Barras a partir de zero; sem 3D; uma cor, um significado** | A integridade de Tufte (abaixo) e a lição do Stroop (Aula 5) |
+| 8 | **Barras a partir de zero; sem 3D; uma cor, um significado** | A integridade de Tufte (abaixo) e a lição do Stroop (Aula 10) |
 
 A Fase 2 (Módulo 10) procura exatamente isto nos *wireframes*.
 
@@ -3812,12 +3845,9 @@ alta, e porquê**.
 | **Dá** | Barata, muitas versões numa tarde, qualquer um desenha uma, discute disposição e fluxo, boa para requisitos e prova de conceito | Funcionalidade completa, guiada pelo utilizador, serve para explorar e testar, o aspeto do produto, uma especificação, uma *demo* para o cliente |
 | **Custa** | Guiada pelo facilitador (alguém explica o que acontece), pouca verificação de erros, funcionalidade limitada, difícil de passar a código | Cara e lenta, ineficiente como prova de conceito, má para requisitos (as pessoas comentam pormenores), difícil de deitar fora |
 
-**Dois perigos da alta fidelidade cedo demais:**
-
-1. As reações ficam **"no pequeno"** (a cor de um botão) e escondem
-   falhas de conceito.
-2. **Os gestores pensam que o produto está acabado**: um protótipo
-   polido parece feito.
+**Alta fidelidade cedo demais** traz dois perigos: reações **"no
+pequeno"** e **gestores que julgam o produto acabado** (armadilhas 2 e 3,
+Aula 9).
 
 **Largura ou profundidade** (Nielsen, 1993). Num quadro com as
 funcionalidades na horizontal e a profundidade (até onde funcionam) na
@@ -3919,11 +3949,8 @@ não a "o operador encontra o botão de cancelar durante um alarme?".
 | Transições e pequenas animações: a comporta a mexer, o gráfico a atualizar | Doze ecrãs a atualizar ao mesmo tempo, e o que isso faz à atenção |
 | Dados plausíveis em todos os ecrãs, para o testador acreditar | Tudo o que o testador não tentou, porque só três missões funcionam |
 
-Para os testes da Fase 3 (cinco testadores de fora por grupo, três
-missões), o protótipo deixa correr **cada missão do princípio ao fim**,
-com dados plausíveis e **sem becos**: cada clique leva a algum lado,
-nem que seja a um ecrã que diz "fora deste protótipo". Mais nada tem de
-funcionar.
+O que o protótipo dos testes da Fase 3 tem de ter (e o que dispensa)
+está na Aula 9, "O protótipo de teste".
 
 ### *Wizard of Oz*
 
@@ -3959,4 +3986,1863 @@ uma palavra. Que estados é provável o computador ter de improvisar?
 
 **(d)** Para cada sessão, diz o artefacto (*wireframe*, *mockup*,
 protótipo clicável) e porquê: S7, S8, S9.
+:::
+
+# Aula 9 --- Prototipagem II: estratégia, micro-interações e o protótipo de teste
+
+(Fim do Módulo 08, tópicos 4 a 6.)
+
+## Estratégia e armadilhas
+
+**O que acontece ao protótipo depois?** Há três abordagens, e decide-se
+qual **no início**:
+
+| Abordagem | O que é | No COL |
+|:------|:-------------------|:---------------|
+| **Descartável** (*throw-away*) | Construído só para obter uma reação, e depois deitado fora. Tem de ser rápido, senão fica caro demais para deitar fora | Os painéis em papel e a parede projetada |
+| **Incremental** | O produto constrói-se por componentes. Cada um é prototipado, testado e depois acrescentado ao sistema final | Os painéis: cada um testado e depois posto no *dashboard* |
+| **Evolutivo** | O protótipo absorve cada mudança e, a certa altura, **passa a ser o produto**. Rápido a chegar ao mercado. Também se chama "desenho por prototipagem": o protótipo é a especificação | O que ainda não se pode fazer: pede outra forma de trabalhar (ágil, Aula 13) |
+
+**A armadilha é o evolutivo sem pergunta**: chega depressa ao mercado,
+cheio de funcionalidades, sem estratégia de conjunto, e um dia recomeça-se
+do zero. Caso real, o DigiScope (2009): passou de um portátil com
+estetoscópio a um *tablet PC* e depois a outra versão. Cada versão
+melhorava a anterior, mas **faltava uma pergunta antes de cada versão e
+uma avaliação entre versões**. O protótipo evoluía pelo que a equipa
+achava bom, sem medir o que os médicos faziam com ele.
+
+**Cinco armadilhas e a regra que evita cada uma:**
+
+| # | Armadilha | Regra |
+|:-:|:--------------|:--------------------------|
+| 1 | Avançar aos poucos, mas para onde? | Um bom ponto de partida (esboços, personas) e uma avaliação entre versões |
+| 2 | Reações "no pequeno" (a cor de um botão) | Baixa fidelidade enquanto a pergunta é sobre o conceito: o polimento esconde falhas de conceito |
+| 3 | Os gestores pensam que está acabado (um protótipo polido parece feito) | Dizer o que o protótipo é e o que não é |
+| 4 | O protótipo passa a ser o produto | Decidir no início se é descartável: no produto real, os atalhos dele custam mais a corrigir |
+| 5 | Prototipar para adiar uma decisão | Uma pergunta e um critério de decisão antes de cada protótipo. Depois, decidir |
+
+::: {.pratica title="--- Estratégia e armadilhas"}
+**Exercício P.19** (pergunta do Módulo 08 e casos inventados). Técnica:
+as três abordagens e as cinco armadilhas.
+
+**(a)** Para cada protótipo do COL, diz a abordagem (descartável,
+incremental, evolutiva): **(1)** a parede desenhada em cartolina para ver
+se se lê a quatro metros; **(2)** o painel de Touvedo, testado sozinho e
+depois ligado ao *dashboard*; **(3)** o ficheiro Figma da S7, ao qual o
+grupo vai juntando ecrãs até à apresentação final.
+
+**(b)** Diz a armadilha e a regra que a evitava: **(1)** o grupo mostra
+ao professor um protótipo de alta fidelidade na S5 e ele só comenta as
+cores; **(2)** o grupo faz três versões do painel de alarmes "para ver
+qual fica melhor", sem dizer o que decide entre elas; **(3)** a versão 4
+do painel é melhor do que a 3 aos olhos do grupo, mas ninguém a testou.
+
+**(c)** De qual das cinco está o teu grupo mais perto agora? Que
+pergunta e que critério de decisão escreverias antes do próximo
+protótipo?
+:::
+
+## Micro-interações
+
+::: {.definicao title="--- Micro-interação (Saffer, 2013)"}
+Um momento pequeno e contido da interface que faz **uma** coisa
+(silenciar, confirmar, carregar). Tem **quatro partes**:
+
+- **Gatilho** (*trigger*): o que a inicia. Vem do **utilizador** (um
+  botão, um gesto) ou do **sistema** (uma condição cumpre-se).
+- **Regras**: o que acontece e o que pode acontecer. Os limites, a ordem
+  dos acontecimentos, o que não é permitido.
+- ***Feedback***: como o utilizador percebe as regras: o que vê, ouve,
+  sente. Imediato, e só o necessário.
+- ***Loops* e modos**: o que muda com a repetição e com o tempo. Os
+  **modos** são estados especiais que mudam as regras (o modo cheia).
+:::
+
+Exemplo: o interruptor de silêncio do telemóvel. **Gatilho**: o
+interruptor. **Regra**: sem som, a vibração fica. ***Feedback***: uma
+vibração e um ícone no ecrã. **Modo**: fica assim até se desfazer.
+
+**Para que servem:** comunicar o resultado de uma ação; reforçar a
+manipulação direta (a causalidade percetiva, Aula 10); ajudar a ver
+resultados e a evitar erros; **criar afeição pela interface**, muitas
+vezes com uma pequena metáfora. É o pormenor de que as pessoas se lembram
+e que repetem só para o ver outra vez.
+
+**Seis funções, com exemplos** (conceitos do Dribbble recolhidos pela UX
+Planet):
+
+| Função | Exemplos |
+|:--------------|:--------------------------------|
+| ***Feedback* com significado**: o controlo diz o que fez | Um botão de submeter com três estados (submeter, a trabalhar, feito): o botão é o gatilho, o anel e o visto são o *feedback*, e ninguém pergunta se o clique foi aceite. Um campo de palavra-passe que diz o "tempo para piratear" (segundos, horas, séculos): um número que todos percebem, em vez de uma barra de vermelho a verde |
+| **Esperar**: mostrar o estado do sistema | Um *loader* com o carácter da marca; *pull to refresh* (foste tu que o causaste e vês o sistema responder); um barquinho a atravessar o cabeçalho em vez de um ecrã vazio. Servem para o intervalo entre **1 e 10 s** (os limites de Nielsen, Aula 10) |
+| **Revelação progressiva**: o pormenor quando se pede | Um cartão de embarque numa notificação, que abre e volta a fechar. Uma linha de lista que abre nos detalhes, depois num mapa: cada toque mostra mais um nível, e o movimento diz de onde veio |
+| **Orientação espacial**: o olho segue o que mexe | Um cartão que cresce até à sua lista e volta ao sítio: sabe-se sempre de onde se veio e para onde se volta. A capa de um álbum que vira disco a rodar |
+| **Reduzir a carga cognitiva**: manter o contexto no ecrã | Um processo de vários passos num só sítio, sempre a ver em que passo se está. O *placeholder* que sobe e fica como etiqueta: um campo preenchido nunca perde o significado. "Seguinte" só fica ativo com os campos obrigatórios preenchidos |
+| **Mudança funcional**: o controlo mostra o que faz agora | Um interruptor cujo botão desliza e muda de cor: lê-se o estado sem ler a etiqueta. O "hambúrguer" que vira X com o menu aberto e *spinner* enquanto carrega: a forma diz o que o próximo toque faz |
+
+**Três barras de separadores, com prós e contras:** **(1)** opções
+aninhadas (uma pasta abre mais três no mesmo espaço): mais opções, mas um
+toque extra e mais tempo de desenvolvimento; **(2)** o separador ativo
+sobe num círculo e o ecrã toma a sua cor: origem e destino claros, mas
+lento quando se muda muitas vezes; **(3)** um efeito animado a cada
+toque: primeira impressão memorável, mas irrita o utilizador regular, que
+o vê sempre.
+
+::: {.exemplo title="--- A ordem da comporta como micro-interação (Módulo 08)"}
+| Parte | No COL |
+|:--|:----------------------------|
+| **Gatilho** | O operador carrega em confirmar (utilizador). Ou o nível a montante passa um limiar e o sistema propõe a ordem (sistema) |
+| **Regras** | Valor entre 0 e o máximo físico. Acima de 100 m³/s, uma segunda confirmação. Em modo cheia, o coordenador valida |
+| ***Feedback*** | Em 100 ms: "pedido 120" separado de "atual 92". A comporta a mexer como uma barra. Um som curto, **só na recusa** |
+| ***Loops* e modos** | A barra atualiza até chegar ao alvo. Se não chegar em dez minutos, um aviso. O modo cheia muda as regras e a cor do painel |
+:::
+
+::: {.pratica title="--- Micro-interações"}
+**Exercício P.20** (atividades do Módulo 08). Técnica: as quatro partes
+de uma micro-interação.
+
+**(a)** Descreve com as quatro partes o **reconhecimento de um alarme**
+no COL. O que faz "reconhecer", e o que não faz? Quem fica registado? O
+que acontece se o valor continuar a subir?
+
+**(b)** Descreve o *pull to refresh* com as quatro partes.
+
+**(c)** Das três barras de separadores, qual repetirias só para a ver
+outra vez, e qual desligavas ao fim de uma semana? Porquê?
+:::
+
+## Ferramentas e o protótipo de teste
+
+**Ferramentas em 2026: escolhe-se pela pergunta, não pelo logótipo.**
+
+| Ferramenta | Para quê |
+|:--|:----------------------------|
+| **Figma** | A da disciplina. Componentes, ligações entre ecrãs, variáveis para estados. *Wireframes*, *mockups* e protótipos clicáveis |
+| **Penpot** | Alternativa *open source*, o mesmo tipo de trabalho; pode ser alojada pelo próprio |
+| **Balsamiq** | *Wireframes* que parecem esboçados de propósito |
+| **Axure** | Lógica e condições: um protótipo que calcula. Pesado e caro |
+| **Papel + câmara do telemóvel** | Fotografar os esboços e ligá-los numa *app* de prototipagem ou em diapositivos |
+| **Diapositivos com hiperligações** | Um protótipo clicável em meia hora. Muitas vezes esquecido |
+| **Código (HTML)** | Quando a pergunta é o tempo de resposta ou dados reais |
+
+No projeto: *wireframes* no Figma na S7. O resto é à escolha do grupo,
+desde que o protótipo de teste seja **clicável e partilhável por link**.
+
+**O caminho do protótipo no projeto:** a fidelidade e o custo sobem, e
+as perguntas mudam.
+
+| Sessão | Artefacto | A pergunta |
+|:-:|:--------------------|:--------------------|
+| S3 | Esboços, um painel por membro | Que representação? |
+| S5--S6 | *Storyboards* das missões em quadros; *walkthrough* (Fase 1, em papel) | A sequência está certa? Um operador novo passava? |
+| S7 | *Wireframes* no Figma | A estrutura está certa? |
+| S8 | Avaliação heurística (Fase 2) | Quebra regras conhecidas? |
+| S9 | Protótipo clicável, testes de usabilidade (Fase 3) | Cinco pessoas fazem as missões? |
+| dezembro | Apresentação final | O que aprendemos? |
+
+Cada passo responde a uma pergunta que o anterior não conseguia, e custa
+mais do que o anterior. **Saltar passos** é pagar protótipos caros para
+responder a perguntas que o papel já tinha respondido.
+
+### O protótipo de teste
+
+| Tem de ter | Não precisa |
+|:------------------------------|:--------------|
+| As **três missões completas**, como cenários, do princípio ao fim | Aspeto final em todos os ecrãs secundários |
+| **Todos os estados** de cada missão alcançáveis | Dados reais |
+| A parede e os dois ecrãs **em proporções reais** (uma moldura larga, duas molduras) | Animações além das transições |
+| As regras de painel da Aula 7: unidades, tendência, limiares, uma cor um significado | Funcionar num telemóvel |
+| **Dados plausíveis e coerentes** entre ecrãs: Touvedo lê o mesmo na parede e no painel | |
+| **Sem becos**: cada clique leva a algum lado, nem que seja a "fora deste protótipo" | |
+| O **mesmo ecrã inicial** para todos os testadores | |
+| Um **link partilhável** que abre sem conta | |
+
+Testa-o **uma vez com um colega de outro grupo** antes dos testadores
+reais: metade dos becos aparece nessa primeira volta.
+
+::: {.pratica title="--- O protótipo de teste"}
+**Exercício P.21** (inventado a partir do Módulo 08). Técnica: as regras
+do protótipo de teste e o caminho do protótipo.
+
+**(a)** O protótipo de um grupo para a S9: as missões 1 e 2 vão do
+princípio ao fim, a 3 para no ecrã de confirmação; a parede mostra
+Touvedo a 92 m³/s e o painel mostra 88; o botão "Histórico" não faz
+nada; quem abre o link cai no último ecrã que o grupo editou; o link pede
+*login* no Figma. Que regras quebra, e como se corrige cada uma?
+
+**(b)** Um grupo quer saltar os *wireframes* e ir dos esboços diretamente
+para o protótipo clicável. O que perde, e quanto lhe custa?
+
+**(c)** Que ferramenta escolhias para responder a cada pergunta: **(1)**
+o painel de Touvedo aguenta atualizações a cada segundo com dados do
+SCADA? **(2)** daqui a meia hora queres mostrar ao coordenador a
+sequência de ecrãs da missão 2, a partir dos esboços em papel?
+:::
+
+# Aula 10 --- Capacidades humanas
+
+(Módulo 09: perceção, atenção, memória e o *Model Human Processor*, com
+números.)
+
+## Os limites da perceção
+
+### Não vemos a cena: construímos um modelo dela
+
+Num "descobre as diferenças" de 20 segundos, as primeiras quatro ou
+cinco aparecem depressa; depois fica muito difícil. Porquê:
+
+- **Não percebemos a cena: construímos um modelo** dela, atualizado com
+  observações isoladas, incompletas e dirigidas.
+- **O canal é estreito**: pouco do que chega à retina chega aos centros
+  cognitivos. A **atenção** decide o quê.
+- **A memória acelera**: reconhecemos barcos e ilhas sem os inspecionar,
+  por isso essas diferenças vêm primeiro (olha-se primeiro para caras,
+  mãos e objetos com nome).
+- Fora do reconhecimento, **a procura é em série**: uma zona de cada
+  vez, com visão periférica fraca. É a parede da quinta diferença.
+
+::: {.definicao title="--- Cegueira à mudança (change blindness)"}
+A incapacidade de detetar uma mudança numa cena quando a atenção não está
+nela. Não é um defeito: é o preço de um canal estreito guiado pela
+atenção.
+:::
+
+No COL, uma leitura passa de 280 a 320 m³/s sem nenhum evento visual:
+ninguém vê. É para isso que servem os **alarmes, as mudanças de cor e o
+movimento**, e é por isso que têm de ser **raros**: se tudo pisca, nada
+pisca.
+
+**A visão é como o tato, não como uma câmara:**
+
+| Câmara | Olho | Tato, no escuro |
+|:----------------|:----------------|:----------------|
+| Fica parada, ajusta-se a focal; o filme é exposto todo de uma vez, pela luz da cena inteira | O ponto focal está sempre a mexer (3 a 4 movimentos oculares por segundo, e entre eles estamos cegos sem dar por isso), mas o mundo parece nítido; os sinais **atualizam gradual e seletivamente uma imagem mental** | O modelo do quarto constrói-se **em série**, ao longo do tempo; mais depressa se se parte de uma memória do quarto, mais devagar se essa memória está errada |
+
+A visão **amostra** o mundo, uma zona de cada vez, e cola-o num modelo
+em que já acreditamos. Quando o modelo está errado, olhamos mais e vemos
+menos (modelos mentais, Aula 5).
+
+Três vídeos mostram o mesmo: *Whodunnit* (Transport for London, 2008: 21
+coisas mudam enquanto se segue o detetive), a bola de borracha, e o teste
+da atenção seletiva (Simons e Chabris, 1999: cerca de metade de quem conta
+os passes da equipa de branco não vê o que atravessa o meio).
+**A atenção, e não o olho, decide o que se vê**: uma mudança fora do foco
+da atenção não existe, por maior que seja.
+
+### Compatibilidade estímulo-resposta
+
+::: {.definicao title="--- Compatibilidade estímulo-resposta (S-R)"}
+A ligação entre a perceção e a ação. A dificuldade de uma tarefa depende,
+em parte, de:
+
+- os **conjuntos** de estímulos e de respostas usados;
+- a forma como **cada estímulo está emparelhado** com uma resposta;
+- a **pressão** (por exemplo, o tempo disponível).
+
+**Emparelhamento espacial**: um estímulo do lado direito do corpo
+responde-se mais depressa com a mão direita.
+:::
+
+Experiência das mãos cruzadas: cruza os braços, entrelaça os dedos, roda
+as mãos para dentro e para cima; um colega aponta para um dedo sem lhe
+tocar; levanta esse dedo. A maioria levanta o errado ou fica parada: o
+estímulo (o que se vê) e a resposta (o mapa motor da mão) deixaram de ser
+compatíveis. É o **fogão de Norman**: quatro bocas em quadrado e quatro
+botões em linha; nada na posição de um botão diz que boca controla (mau
+mapeamento). No COL: Alto Lindoso fica a montante de Touvedo, por isso
+**em todos os painéis, montante à esquerda e jusante à direita**.
+
+### O efeito Stroop
+
+Quatro ensaios: nomear (em português) a cor da tinta de uma lista de
+palavras, o mais depressa possível. (1) nomes de cores; (2) palavras
+neutras (*Paper*, *Home*); (3) nomes de cores e frutos em português, com
+a tinta trocada; (4) o mesmo, mas **só para as palavras com três ou mais
+sílabas**. Os tempos saltam no ensaio 3.
+
+::: {.definicao title="--- Efeito Stroop (1935)"}
+Nomear a cor da tinta de **palavras de cores incongruentes** demorou
+**74 % mais** do que nomear a cor de quadrados (110 s contra 63 s, para
+100 itens). **Porquê:** ler é **automático**, sobreaprendido e mais
+rápido do que nomear cores. Quando os dois conflituam, o processo
+automático interfere, e suprimi-lo custa tempo e erros.
+:::
+
+O ensaio 4 mostra **outro custo**: uma regra extra por item é um passo
+cognitivo extra por item.
+
+**Lições de desenho:**
+
+- **A etiqueta e a cor concordam.** Um STOP verde, um OK vermelho e um
+  "Apagar" azul são mal lidos sob pressão.
+- **Uma cor, um significado, em todo o lado.** Um estado normal pintado
+  de âmbar num painel é lido como aviso na parede.
+- **Cada regra que o utilizador tem de aplicar antes de agir paga-se em
+  cada ação** (o ensaio 4, para sempre).
+
+### Fusão e causalidade percetiva
+
+::: {.definicao title="--- Fusão percetiva"}
+Estímulos que ocorrem dentro de **um ciclo de processamento percetivo**
+(cerca de **100 ms**, entre 50 e 200) **fundem-se num só percepto**.
+:::
+
+- **Cinema**: imagens mais próximas do que um ciclo leem-se como
+  movimento. Pelo menos 20 por segundo, melhor 60.
+- **Lábios dessincronizados** num filme antigo: incomoda o desfasamento
+  entre som e imagem, não a taxa de imagens.
+- O ecrã tátil cujo **som de clique vem tarde** parece avariado.
+- Uma **latência do cursor** acima de cerca de 100 ms parece "pesada".
+
+**Limites de tempo de resposta** (Nielsen, *Usability Engineering*,
+1993):
+
+| Tempo | O que acontece |
+|:-:|:----------------------------|
+| **0,1 s** | Parece instantâneo: o sistema parece reagir diretamente à ação |
+| **1 s** | Mantém o fluxo de pensamento: nota-se o atraso, mas o utilizador fica na tarefa |
+| **10 s** | O limite da atenção: depois disso, as pessoas fazem outra coisa |
+
+::: {.definicao title="--- Causalidade percetiva (Michotte, 1946)"}
+Uma bola em movimento toca numa parada, que começa a mexer: todos veem
+uma **colisão**, mesmo num ecrã onde nada colidiu. Dois estímulos
+distintos fundem-se, e **o primeiro parece causar o segundo**, porque
+caem no mesmo ciclo percetivo. **A fusão percetiva produz a causalidade
+percetiva.**
+:::
+
+**Na interface**, o clique e a mudança fundem-se em "fui eu que fiz
+isto": é o que faz a manipulação direta parecer direta. **Quando o
+*feedback* chega tarde**, o utilizador não o liga à ação, assume que nada
+aconteceu e **repete-a**: encomendas duplicadas numa loja, comandos
+duplicados a uma comporta. A interface tem **cerca de 100 ms** para
+reclamar o efeito para a ação do utilizador. No COL: "abrir comporta" é
+reconhecido em 100 ms, mesmo que a comporta demore três minutos a mexer.
+**O reconhecimento é uma coisa, o progresso da comporta é outra.**
+
+::: {.pratica title="--- Os limites da perceção"}
+**Exercício P.22** (perguntas do Módulo 09 e casos inventados). Técnica:
+cegueira à mudança, compatibilidade S-R, Stroop, fusão e causalidade
+percetiva.
+
+**(a)** Diz o princípio que cada caso quebra e como se corrige: **(1)**
+o painel de Touvedo mostra o botão "Abrir" a vermelho e "Fechar" a verde;
+**(2)** no painel de alarmes, Ponte de Lima está à esquerda de Alto
+Lindoso; **(3)** depois de "Enviar ordem", o painel fica igual durante 2
+s até a primeira leitura chegar, e o operador carrega outra vez; **(4)** o
+caudal de um troço passa de 210 para 260 m³/s sem nada mudar no aspeto.
+
+**(b)** Organiza: a visão é como o tato e não como uma câmara **porque**
+(...); por isso as pessoas acreditam em modelos errados e têm (...); e
+temos problemas com a compatibilidade S-R quando (...).
+
+**(c)** Explica porque é que um *spinner* serve para uma espera de 4 s e
+não serve para uma de 40 s.
+:::
+
+## Um modelo da mente: atenção e as três memórias
+
+### A memória por estágios
+
+![](figuras/memoria_estagios.pdf){width=100%}
+
+*A teoria dos estágios (Atkinson e Shiffrin, 1968), com os números de
+Card, Moran e Newell (1983).*
+
+| | Memória sensorial | Memória de trabalho | Memória de longo prazo |
+|:-----|:-------------|:-------------|:-------------|
+| **O que é** | *Buffers*: **icónico** (visual), **ecoico** (auditivo), **háptico** (tato) | O que se tem "na cabeça" agora | Tudo o que se sabe |
+| **Capacidade** | | **7 ± 2 itens** com ajuda da memória de longo prazo (Miller, 1956); cerca de **4 *chunks*** medidos estritamente (Cowan, 2001) | Praticamente ilimitada |
+| **Decaimento** | Visual em cerca de **200 ms**, auditivo em cerca de **1,5 s** | Cerca de **7 s**, se não for ensaiada | Praticamente nenhum |
+| **Acesso** | Os eventos entram na memória de trabalho **pela atenção** (filtragem) | Um ciclo cognitivo, cerca de **70 ms** | Mais lento; depende de **pistas** e do passado recente |
+| **Saída e código** | | Os itens são despejados quando a tarefa acaba, ou passam à longo prazo por ensaio | **Semântico**: guarda-se o significado |
+
+- A memória de trabalho é **pequena e temporária**: os itens saem por
+  **decaimento** ou por **deslocamento** (outra coisa ocupa o lugar).
+- O **ensaio de manutenção** ("repetição") mantém um item vivo. A
+  repetição de um procedimento passa-o para a memória de longo prazo.
+- A informação tem de ter **significado** para ser bem aprendida.
+  Organizar pelo som também ajuda: "A caminho de Siracusa Pitágoras disse
+  aos seus netos..."; "Trinta dias tem novembro...".
+- O ***chunking*** é outra forma de organização, que aumenta a
+  capacidade.
+
+### *Chunking*
+
+**6 1 7 4 5 9 1 7 6** são nove *chunks*; **617 459 176** são três.
+**D E C I B M G M C** são nove letras; **DEC IBM GMC** são três empresas.
+A mesma informação, o triplo da capacidade: **o limite é o número de
+*chunks*, não de itens.**
+
+**Criar *chunks* na interface:**
+
+- **Separação visual**: espaço em branco entre os grupos (seis botões
+  soltos contra dois grupos de três);
+- **Diferenciação visual**: os grupos têm aspeto diferente uns dos
+  outros;
+- **Progressão visual**: pistas que guiam a ordem pela qual se lê, do
+  geral para o específico.
+
+Exemplo: o *ribbon* do Office, com os comandos em grupos com nome. No
+COL: a parede de doze ecrãs são doze itens. Agrupa-se: **uma linha por
+troço do rio**, de Alto Lindoso ao mar, e o operador consegue tê-la na
+cabeça.
+
+### Atenção
+
+A atenção é a **porta da memória**: um filtro que se foca em certas
+coisas e ignora o resto. Três tipos:
+
+| Tipo | O que é | Exemplo |
+|:--|:--------------------|:--------------------|
+| **Seletiva** | Escolher **uma** coisa em que focar (controlo **endógeno**). O olho vai ao item de interesse, a cabeça ao som | O efeito *cocktail party*: ignorar a sala e seguir uma voz. O operador a trabalhar num painel |
+| **Dividida** | Fazer mais de uma coisa ao mesmo tempo, simultâneas ou a alternar depressa. O desempenho degrada quando as tarefas juntas excedem a capacidade, e as tarefas interferem umas com as outras | Vigiar doze ecrãs o dia todo |
+| **Capturada** | A atenção é **exigida de fora** (**exógena**): um *flash*, um bip, um movimento. Funciona, e por isso é usada a mais | O alarme. 72 a 99 % dos alarmes hospitalares são falsos ou não acionáveis, e o pessoal deixa de responder (Cvach, 2012) |
+
+A maior parte das interfaces precisa das três, em momentos diferentes.
+Usa-se o modelo mais simples que funcione.
+
+### Evocação e reconhecimento
+
+| Evocação (*recall*) | Reconhecimento (*recognition*) |
+|:--------------------|:--------------------|
+| A informação tem de ser **reproduzida de memória**. Uma linha de comandos, uma palavra-passe, um número de telefone | A **apresentação** da informação diz que já foi vista. Resta alguma evocação, facilitada por **pistas**. Um menu, um ícone, uma etiqueta, a GUI |
+
+Uma **pista** é qualquer estímulo que melhora a recuperação: dicas,
+ícones, etiquetas, nomes de menus; tudo o que está relacionado com o item
+ou com a situação em que foi aprendido. Vira a heurística 6 (Aula 11).
+
+**Porque não desenhar sempre para o reconhecimento?** Porque custa
+**espaço e tempo**: todas as opções têm de estar no ecrã, e o perito tem
+de as percorrer. Os peritos querem evocação: Ctrl+S em vez de Ficheiro →
+Guardar. **Desenha-se para o reconhecimento primeiro e junta-se a
+evocação para as ações frequentes.**
+
+## O *Model Human Processor*
+
+Um modelo de engenharia (Card, Moran e Newell, 1983), **simples o
+bastante para fazer contas**: três processadores, cada um com o seu tempo
+de ciclo, mais as memórias (os armazéns de imagem visual e auditiva, a
+memória de trabalho e a de longo prazo); a atenção filtra o que chega ao
+processador cognitivo.
+
+| Processador | Ciclo | Intervalo |
+|:--|:-:|:-:|
+| Percetivo, $\tau_P$ | 100 ms | 50 a 200 |
+| Cognitivo, $\tau_C$ | 70 ms | 25 a 170 |
+| Motor, $\tau_M$ | 70 ms | 30 a 100 |
+
+::: {.exemplo title="--- Uma reação simples: acende-se uma luz e carregas numa tecla"}
+Uma passagem por cada processador:
+
+1. **Ver** a luz: $\tau_P = 100$ ms.
+2. **Decidir** carregar: $\tau_C = 70$ ms.
+3. **Carregar**: $\tau_M = 70$ ms.
+
+Total: $100 + 70 + 70 = 240$ ms. Com os extremos de cada intervalo:
+mínimo $50 + 25 + 30 = 105$ ms, máximo $200 + 170 + 100 = 470$ ms. Os
+tempos de reação simples medidos caem neste intervalo.
+
+O slide deste cálculo usa $\tau_C = 90$ ms (Madl, Baars e Franklin,
+2011) e dá 260 ms; o resumo do módulo usa 240 ms. *Interpretação*: as
+duas contas usam valores dentro do intervalo do processador cognitivo;
+num exame, usa-se a tabela (240 ms) e diz-se de onde vem cada parcela.
+:::
+
+- **Uma escolha entre alternativas** acrescenta ciclos cognitivos. A
+  **lei de Hick**† diz quanto: $T = a + b \cdot \log_2(n + 1)$, para
+  $n$ alternativas igualmente prováveis; o tempo cresce com o logaritmo,
+  não com $n$.
+- **Cada coisa extra a verificar** acrescenta um ciclo percetivo.
+
+No COL: quando um alarme toca, o operador precisa de **um quarto de
+segundo para reagir** e de **vários segundos para perceber**. Nada no
+painel pode exigir uma decisão em menos de um segundo. O KLM (Aula 12)
+soma estes números para uma tarefa inteira.
+
+::: {.pratica title="--- Memória, atenção e o Model Human Processor"}
+**Exercício P.23** (perguntas do Módulo 09 e casos inventados). Técnica:
+as três memórias, *chunking*, os tipos de atenção, evocação e
+reconhecimento, contas com o MHP.
+
+**(a)** Um ecrã pede ao operador que copie, da parede para o painel, o
+código de ordem "LT7Q4K92M". Que memória é sobrecarregada, e porquê? Dá
+duas correções: uma com *chunking*, outra com reconhecimento.
+
+**(b)** Diz o tipo de atenção: **(1)** o operador lê o gráfico de
+Touvedo e ignora a conversa ao lado; **(2)** vigia a parede e preenche o
+registo do turno; **(3)** um alarme sonoro tira-o do gráfico.
+
+**(c)** Com o MHP: quanto tempo leva a reagir a um alarme e a carregar em
+"reconhecer", se antes tiver de verificar que a luz é **vermelha** (um
+ciclo percetivo extra)? Dá o valor típico e o intervalo.
+
+**(d)** "É possível antecipar os tempos de reação a uma interface? Com
+que números?" (pergunta de exame do módulo).
+:::
+
+## Pôr no ecrã: Gestalt e pistas visuais
+
+Os **atributos visuais** apoiam (ou impedem) **encontrar e ver**,
+**comunicam a organização e a hierarquia** da informação e moldam a
+**resposta afetiva**: enérgica ou calma. O mesmo texto, com a mesma letra
+e o mesmo tamanho, lê-se melhor quando está agrupado.
+
+::: {.definicao title="--- Teoria da Gestalt"}
+Wertheimer, Koffka e Köhler, desde 1912: como é que as pessoas tiram
+perceções com significado dos estímulos caóticos à sua volta? *Gestalt* é
+alemão para "todo unificado": vemos **agrupando elementos semelhantes,
+reconhecendo padrões e simplificando imagens complexas**. "O todo é
+**outro** que a soma das partes" (Koffka; muitas vezes mal citado como
+"maior").
+:::
+
+| # | Princípio | O que diz | Na interface |
+|:-:|:-----|:-------------------|:-------------------|
+| 1 | **Proximidade** | O que está perto parece mais relacionado do que o que está longe | Agrupar o que se relaciona (título, imagem, preço, botão) e separar os grupos com espaço em branco: o olho lê categorias em vez de itens |
+| 2 | **Semelhança** | Elementos parecidos (cor, forma, tamanho, orientação, movimento) agrupam-se, estejam onde estiverem | Ligar elementos que não estão lado a lado; e usar a **diferença** para a única coisa que tem de saltar à vista: o botão principal, o alarme |
+| 3 | **Continuação** | O olho segue um caminho estabelecido (filas de sapatos alinhados e virados para o mesmo lado leem-se como um grupo) | Alinhar o que vai junto e apontá-lo numa direção. Colunas desalinhadas partem o caminho |
+| 4 | **Fecho, figura e fundo** | O cérebro preenche o que falta para fazer um todo (um triângulo sem contorno). A figura é o que se toma por objeto; o fundo é o resto | Passar a mensagem com menos espaço e menos ruído: um ícone que sugere em vez de desenhar tudo; um anel de carregamento desenhado a 80 % lê-se como anel |
+| 5 | **Simetria e ordem** (*prägnanz*) | O cérebro prefere a simetria ao desequilíbrio | *Layouts* simétricos são simples, harmoniosos e rápidos de ler: o olho vai ao que importa |
+| 6 | **Destino comum** | Elementos que se movem ou apontam na mesma direção parecem relacionados, por longe ou diferentes que sejam | O que anima junto pertence junto: itens que deslizam juntos num clique são um grupo |
+
+**Pistas visuais: lista de verificação para os painéis**
+
+| Atributo | O que faz | No COL |
+|:--|:----------------|:----------------|
+| **Relações espaciais** | Sugerem (ou escondem) agrupamento, semelhança vs. diferenciação, continuidade, progressão | Montante à esquerda, jusante à direita, em todos os painéis |
+| **Tamanho relativo** | Sugere importância e hierarquia | O maior número do painel é o que decide a descarga |
+| **Cor e saturação** | Dos itens e da paleta inteira: agrupamento ou saliência | Uma cor, um significado; vermelho só para o estado que precisa de ação já |
+| **Densidade global** | Informação completa vs. confusão e distração | Doze ecrãs podem mostrar tudo. Não devem |
+| **Estabilidade espacial** | O que fica no mesmo sítio encontra-se melhor | O mapa nunca se mexe; o comando nunca muda de sítio |
+| **Movimento** | Saliência, direção, afeto, ou pura distração | Só o que mudou se mexe, e só até ser visto |
+
+Uma sala de controlo quer **calma**.
+
+**Os mesmos dados, três organizações** (o Finder do Mac): em **lista**
+(qual é o ficheiro mais recente, o maior?), em **ícones** (o que está
+aqui, de relance?), em **colunas** (onde estou na árvore?). Cada uma
+responde a uma pergunta. No COL, as mesmas leituras como **tabela** (que
+valor está fora da gama?), **mapa** (onde?) e **gráfico** (quão depressa
+muda?): o operador precisa das três, e a decisão é qual é a de partida em
+cada ecrã.
+
+::: {.pratica title="--- Gestalt e pistas visuais"}
+**Exercício P.24** (perguntas de exame do Módulo 09). Técnica: os seis
+princípios da Gestalt e a lista de pistas visuais.
+
+**(a)** Um painel de Touvedo: o caudal está no canto superior esquerdo, a
+sua unidade no canto inferior direito; os três botões de comando estão
+espalhados entre os gráficos; o alarme ativo é um retângulo vermelho
+igual a outros três retângulos vermelhos decorativos. Que princípios
+quebra, e como o redesenhavas?
+
+**(b)** Que princípios de perceção e de memória existem, e em que
+diferem? Dá um exemplo de *trade-off* entre dois deles.
+
+**(c)** Pega num painel do teu projeto. Que princípios da Gestalt usa, e
+quais quebra?
+:::
+
+# Aula 11 --- Avaliação heurística
+
+(Módulo 10: dez regras, três a cinco avaliadores, um conjunto de
+*wireframes*.)
+
+## Onde se situa
+
+| | Fase 1 (feita) | Fase 2 (agora) | Fase 3 (a seguir) |
+|:--|:----------------|:----------------|:----------------|
+| **Método** | *Cognitive walkthrough* (Aula 6) | **Avaliação heurística** | Testes de usabilidade (Aula 12) |
+| **Sobre** | Os esboços | Os *wireframes* | O protótipo clicável |
+| **Pergunta** | "Esta persona passava?" | "Este ecrã quebra uma regra conhecida?" | "Cinco pessoas fazem as missões, quão depressa, com que erros?" |
+| **Como** | Segue tarefas; encontra falhas de sequência e de *feedback* | Olha ecrã a ecrã, com uma lista; encontra o que nenhuma tarefa escolhida toca | Utilizadores reais, medidos |
+
+As duas inspeções **complementam-se**: o *walkthrough* segue tarefas, a
+avaliação heurística olha para todos os ecrãs com uma lista. Sears (1997)
+juntou-as no ***heuristic walkthrough***: primeiro as tarefas, depois a
+lista, nos mesmos ecrãs.
+
+::: {.definicao title="--- Avaliação heurística (Nielsen e Molich, 1990)"}
+Um pequeno grupo de avaliadores examina a interface e julga, **ecrã a
+ecrã**, se cumpre princípios de usabilidade reconhecidos, as
+**heurísticas**. Cada um trabalha **sozinho primeiro**; depois juntam-se
+as descobertas. Foi proposta como usabilidade de **"desconto"**
+(*discount*): barata o bastante para uma empresa de software a usar de
+facto.
+
+- **Quem**: três a cinco avaliadores, com alguma experiência, **nenhum
+  deles desenhador** da interface. O **"duplo perito"** (usabilidade e
+  domínio) encontra mais. No COL: alguém que perceba de cheias.
+- **Precisa de**: (1) um protótipo: os ***wireframes* chegam e são
+  melhores do que *mockups*** (ninguém deve comentar a cor); (2) a lista
+  de heurísticas; (3) um cenário com as tarefas típicas explicadas, para
+  o avaliador saber o que os ecrãs têm de permitir.
+- **Diferença do *walkthrough***: o *walkthrough* é guiado por
+  **tarefas** ("o que faria o utilizador aqui?"); a avaliação heurística
+  é guiada pela **lista** ("este ecrã segue a regra?"). As duas são
+  **inspeções**: ainda não há utilizadores reais.
+:::
+
+### Porquê três a cinco avaliadores
+
+Nielsen e Landauer (1993): o número de problemas encontrados por $i$
+avaliadores é
+
+$$N\,\bigl(1 - (1 - L)^i\bigr)$$
+
+onde $N$ é o total de problemas e $L$ a fração que **um** avaliador
+encontra. Nos projetos deles, $L \approx 0{,}31$ (um avaliador encontra
+cerca de um terço).
+
+::: {.exemplo title="--- A curva com L = 0,31"}
+A fração encontrada é $1 - 0{,}69^i$:
+
+| $i$ | $0{,}69^i$ | Fração encontrada |
+|:-:|:-:|:-:|
+| 1 | 0,690 | **31 %** |
+| 2 | $0{,}69 \times 0{,}69 = 0{,}476$ | **52 %** |
+| 3 | $0{,}476 \times 0{,}69 = 0{,}329$ | **67 %** |
+| 4 | $0{,}329 \times 0{,}69 = 0{,}227$ | 77 % |
+| 5 | $0{,}227 \times 0{,}69 = 0{,}156$ | **84 %** |
+| 6 | $0{,}156 \times 0{,}69 = 0{,}108$ | 89 % |
+| 10 | 0,024 | 98 % |
+
+Do 5.º para o 6.º avaliador ganham-se só 5 pontos; do 1.º para o 2.º,
+21. **Depois de cinco, cada avaliador extra acrescenta pouco e custa o
+mesmo.**
+:::
+
+Avaliadores diferentes são **cegos a problemas diferentes**: misturar
+perfis vale mais do que acrescentar mais do mesmo. No projeto: três
+avaliadores de outros grupos, **cada um sozinho primeiro**. Se os três
+entregam a mesma lista, falaram antes de escrever.
+
+## As dez heurísticas de Nielsen
+
+(Nielsen, 1994, com a redação revista.)
+
+| H | Heurística | Cumpre / quebra | No COL |
+|:-:|:--------------|:--------------------|:--------------------|
+| 1 | **Visibilidade do estado do sistema**: o sistema mantém o utilizador informado do que se passa, com *feedback* adequado em tempo razoável | Cumpre: barra de progresso com percentagem; "sincronizado há 2 min". Quebra: um *spinner* sem progresso nem tempo durante 40 s | "Pedido 120, atual 92", com a hora da última leitura; a comporta que se mexe mostra-se a mexer |
+| 2 | **Correspondência com o mundo real**: falar a língua do utilizador, com palavras e conceitos que lhe são familiares, numa ordem natural e lógica | Cumpre: "Lixo", uma pasta, um carrinho de compras; datas escritas como o utilizador as escreve. Quebra: "Setpoint (%)" para um caudal que o operador pensa em m³/s | Caudal em m³/s, níveis em metros, o rio desenhado de montante para jusante, da esquerda para a direita |
+| 3 | **Controlo e liberdade do utilizador**: as pessoas escolhem funções por engano e precisam de uma **saída de emergência** bem marcada. Desfazer e refazer | Cumpre: Desfazer, Cancelar, Voltar; fechar um diálogo sem consequências. Quebra: uma ordem que não se cancela depois de confirmada; um assistente sem volta atrás | Cancelar uma ordem enquanto a comporta ainda se mexe; desfazer um reconhecimento em dez segundos; todos os diálogos com saída |
+| 4 | **Consistência e normas**: o utilizador não deve ter de se perguntar se palavras, situações ou ações diferentes querem dizer o mesmo. Seguir as convenções da plataforma | Cumpre: Guardar está sempre no mesmo sítio e diz "Guardar"; OK e Cancelar mantêm a ordem. Quebra: "Submeter" num ecrã, "Enviar" no seguinte, "Aplicar" no terceiro | Uma cor, um significado, em todos os painéis (Stroop); o mesmo *layout* em todos os painéis de barragem (pequenos múltiplos, Aula 7) |
+| 5 | **Prevenção de erros**: melhor do que boas mensagens de erro é um desenho que evita o problema: restrições, bons valores por omissão, confirmação antes de cometer | Cumpre: um seletor de datas em vez de texto livre; opções que não se aplicam a cinzento. Quebra: um campo de texto livre que aceita 1200 para uma comporta cujo máximo é 180 | Campo do caudal limitado a 0--180; segunda confirmação acima de 100 m³/s; validação do coordenador em modo cheia |
+| 6 | **Reconhecimento em vez de evocação**: objetos, ações e opções visíveis; o utilizador não deve ter de se lembrar de informação de uma parte do diálogo para outra | Cumpre: opções em vez de comandos escritos; lista de ficheiros recentes; autocompletar. Quebra: um site que pede um código visto três páginas antes; um formulário que pede o código do aeroporto (OPO) em vez de deixar escolher "Porto" | Barragens pelo nome no esquema; as três últimas ordens visíveis no painel; reconhecimento na parede, atalhos de evocação para peritos |
+| 7 | **Flexibilidade e eficiência**: aceleradores, invisíveis para o novato, aceleram o perito; deixar personalizar as ações frequentes | Cumpre: atalhos de teclado, favoritos, uma paleta de comandos. Quebra: um perito que passa por quatro ecrãs para um comando que usa 50 vezes por dia | Atalhos para os três comandos mais frequentes; um clique da parede até ao painel de uma barragem |
+| 8 | **Desenho estético e minimalista**: os diálogos não contêm informação irrelevante ou raramente precisa; cada unidade extra compete com as relevantes | Cumpre: um formulário limpo, uma ação principal por ecrã. Quebra: mostradores 3D, sombras, um logótipo em cada painel, decoração que compete com os dados | As regras de Tufte (Aula 7): muita tinta de dados, sem *chartjunk*, o limiar desenhado e mais nada |
+| 9 | **Reconhecer, diagnosticar e recuperar de erros**: mensagens em linguagem simples, sem códigos, que dizem o problema com precisão e sugerem uma solução | Cumpre: "O ficheiro está aberto noutro programa. Fecha-o e tenta outra vez." Quebra: "Erro 0x80004005"; "Entrada inválida" | "1200 está acima do máximo de 180 m³/s para esta comporta. Indica um valor até 180." |
+| 10 | **Ajuda e documentação**: mesmo que se use sem ela, a ajuda deve ser fácil de pesquisar, focada na tarefa, com passos concretos e curta | Cumpre: um "?" ao lado do campo que o explica; um procedimento em cinco passos. Quebra: um manual de 300 páginas numa gaveta; uma página de ajuda que explica o sistema inteiro | O cartão do procedimento da noite de cheia no ecrã, a um clique, com os passos por ordem e os números de telefone |
+
+**Perguntas para os teus *wireframes*** (uma por heurística): o que diz
+ao operador que os dados estão vivos e não têm uma hora (H1)? Que
+etiqueta é palavra de engenheiro, tirada do software de controlo (H2)?
+Onde está a saída no fluxo da missão, e está marcada (H3)? Um controlo
+que aparece em três ecrãs está no mesmo sítio, com a mesma palavra e a
+mesma cor (H4)? Que valor um operador cansado escrevia mal às três da
+manhã (H5)? O que tem o operador de memorizar entre a parede e o painel
+(H6)? Quantos cliques leva a ação que faz 50 vezes por dia (H7)? O que
+está na parede que o operador nunca lê (H8)? A mensagem de ordem recusada
+diz porquê e o que fazer (H9)? Onde está o procedimento para um alarme que
+se vê duas vezes por ano (H10)?
+
+### Outras listas, e heurísticas para salas de controlo
+
+**Outras listas gerais**: Shneiderman (1987), oito regras de ouro;
+Tognazzini (2003), primeiros princípios do desenho de interação;
+Weinschenk e Barker (2000), vinte heurísticas. Todas se sobrepõem às de
+Nielsen: **escolhe-se uma lista e usa-se de forma consistente.**
+
+**Para salas de controlo** (ISA-101, 2015, e as orientações ASM, 2013),
+a **HMI de alto desempenho**:
+
+- **cinzento no estado normal**, cor só para o anormal;
+- sem 3D, sem imagens do equipamento;
+- **tendência e gama normal ao lado de cada valor**;
+- quatro níveis de ecrã: visão geral, unidade, pormenor, diagnóstico
+  (Aula 7);
+- alarmes com **prioridades** e uma **taxa limitada** (Aula 10).
+
+Uma HMI tradicional tem um mostrador 3D, cinco cores, um logótipo e um
+tubo a brilhar; a de alto desempenho é cinzenta, com um valor e a sua
+tendência ("92 m³/s, lido 14:02, normal 60 a 110") e um alarme a vermelho.
+
+**Heurísticas do domínio.** Pode-se, e deve-se, escrever heurísticas
+próprias. As da disciplina para o COL:
+
+| | Heurística | Verificação |
+|:-:|:--------------|:----------------------------|
+| C1 | **Comando e estado à parte** | Cada valor pedido aparece ao lado do valor atual, nunca fundido (Aula 5) |
+| C2 | **Vermelho só para alarme, uma cor um significado** | Nada que não seja alarme é vermelho. Âmbar para uma ordem ativa. Azul para dados (Aulas 7 e 10) |
+| C3 | **A parede lê-se a quatro metros** | Cada número da parede tem unidade e hora de leitura, e lê-se do lugar do operador (Aulas 7 e 8) |
+| C4 | **A do grupo** | Uma heurística da experiência do grupo com o *briefing*, levada à S8 como verificação sim/não |
+
+**Uma heurística é uma verificação sim/não sobre um ecrã**: um nome
+curto, um número, e está na lista que os avaliadores recebem antes da
+sessão. Uma que precisa de interpretação é uma opinião. No projeto: as
+dez de Nielsen como base, mais duas ou três de sala de controlo.
+
+::: {.pratica title="--- As heurísticas"}
+**Exercício P.25** (atividades do Módulo 10). Técnica: a que heurística
+pertence cada falha (uma verificação sim/não por ecrã).
+
+**(a)** Que heurística (1 a 5) quebra cada caso? **(A)** "A carregar o
+relatório..." há trinta segundos, sem percentagem, sem tempo restante,
+sem forma de saber se está encravado; **(B)** o formulário da companhia
+aérea pede passageiros ADT, CHD e INF: qual é o teu filho de dois anos?
+**(C)** o polegar escorregou em "Apagar tudo": catorze fotografias
+desaparecem, um só botão OK, sem Desfazer; **(D)** um campo de data em
+texto livre aceitou 31 de fevereiro e enviou o formulário. Uma heurística
+fica sem caso: qual, e como seria o seu caso?
+
+**(b)** Que heurística (6 a 10) quebra cada caso? **(A)** para abrir uma
+estação escreve-se o código de memória (catorze códigos: qual é Ponte da
+Barca?); **(B)** o painel da comporta é onde o operador vai primeiro,
+todas as manhãs: cinco cliques, sem caminho mais curto; **(C)** uma tarte
+3D com sombra, fundo creme, um logótipo em cada painel e uma letra
+divertida; **(D)** a ordem foi recusada e o ecrã só diz "Erro
+0x80004005. Erro não especificado. OK". Uma heurística fica sem caso:
+qual, e onde a esperavas falhar no COL?
+
+**(c)** Escreve uma heurística C4 para o COL como verificação sim/não.
+Porque é que "o painel deve ser claro" não serve?
+:::
+
+## Conduzir uma avaliação
+
+**Dois passos, e o primeiro é sozinho:**
+
+| Passo 1: avaliação individual, sozinho | Passo 2: agregação, em conjunto |
+|:----------------------------|:----------------------------|
+| **Pelo menos duas passagens.** A 1.ª: o fluxo e o âmbito, com o cenário na mão. A 2.ª: elemento a elemento, com a lista ao lado | Juntar as listas: o mesmo problema dito por palavras diferentes passa a um só |
+| Uma lista por avaliador; **um problema por linha**, específico, ligado a uma heurística | Severidade e extensão **por consenso**, ou a média das classificações separadas |
+| Dizer **porque** é um problema, para o agregador perceber | Ordenar por severidade |
+| **Não falar** com os outros avaliadores até a lista estar escrita | Um relatório combinado para o grupo de desenho, **no mesmo dia** |
+
+**Porquê sozinho primeiro:** dois avaliadores que falam encontram uma
+lista; separados, encontram listas diferentes, que é o que a curva de
+Nielsen e Landauer precisa.
+
+**Quem está na sala:**
+
+- **Avaliadores**: três a cinco, do outro grupo, com perfis diferentes
+  (um que perceba de rios, um de interfaces, um utilizador típico).
+  Sozinhos primeiro.
+- **Facilitador**: do grupo que desenhou. Entrega o cenário e responde a
+  "o que está no ecrã" e **a mais nada** (a regra de Spencer, Aula 6).
+- **Observador**: escreve o que o avaliador diz enquanto trabalha. Um por
+  avaliador, ou um para todos.
+- **Agregador**: faz o passo 2: junta, classifica, ordena, escreve o
+  relatório.
+
+**Quem não está:** os desenhadores a defender o desenho, e os
+utilizadores reais (esses são da Fase 3). O "duplo perito" encontra mais
+problemas e os piores.
+
+### Da regra quebrada à severidade
+
+A heurística é sim/não: a regra está ou não quebrada. A **severidade**
+diz quanto essa quebra custa ao utilizador, e decide o que se corrige
+primeiro. Nielsen (1994) combina **três perguntas**: **com que
+frequência?** (muitos utilizadores, muitas vezes?); **com que
+impacto?** (fácil ou difícil de ultrapassar?); **persiste?** (aprende-se
+uma vez, ou custa todas as vezes?).
+
+| Severidade (a escala da Fase 1, Aula 6) | Extensão |
+|:----------------------------|:----------------|
+| **0** não é problema de usabilidade | **1** um caso só |
+| **1** cosmético: corrige-se se sobrar tempo | **2** vários sítios |
+| **2** menor: baixa prioridade | **3** generalizado |
+| **3** maior: importante corrigir | |
+| **4** catástrofe: corrigir antes de lançar | |
+
+A escala é a mesma da Fase 1, para os dois relatórios se compararem.
+
+**A mesma regra, severidades diferentes.** H3 quebrada numa *app* de
+fotografias (sem desfazer depois de "Apagar tudo"): irrita, e recupera-se
+de uma cópia de segurança, **severidade 2**. H3 quebrada no COL (sem
+cancelar enquanto a comporta se mexe): a água largada não volta,
+**severidade 4**.
+
+### Registar: um problema por linha
+
+| # | Ecrã | Problema (o quê, onde, porquê) | H | Sev. | Ext. | Sugestão (só depois de agregar) |
+|:-:|:--|:----------------------|:-:|:-:|:-:|:----------------|
+| 1 | Parede | Os caudais não têm unidade nem hora de leitura. Um valor velho parece vivo | 1, C3 | 3 | 3 | Unidade e "lido hh:mm" ao lado de cada valor |
+| 2 | Painel de Touvedo | O campo do caudal diz "Setpoint (%)" e a missão é em m³/s | 2 | 4 | 1 | Etiqueta "Caudal, m³/s", gama 0 a 180 à vista |
+| 3 | Diálogo da ordem | Depois de confirmar, não há forma de parar a ordem enquanto a comporta se mexe | 3 | 4 | 1 | Um cancelar visível até a comporta chegar ao alvo |
+
+- **Escreve o problema, não a solução.** "Falta um botão de cancelar" é
+  uma solução. "A ordem não se pode parar depois de confirmada, enquanto
+  a comporta se mexe (H3)" é o problema. A coluna da sugestão guarda a
+  ideia e lê-se no fim.
+- **Um problema por linha.** "Sem unidades e sem hora de leitura" são
+  dois problemas, com heurísticas e severidades diferentes: separa-se.
+
+### Agregação e relatório
+
+- **Juntar**: as três listas lado a lado; o mesmo problema com palavras
+  diferentes passa a uma linha, com a descrição mais clara.
+- **Severidades em desacordo**: discutir até ao consenso; senão,
+  registar as duas e a média.
+- **Ordenar** por severidade, depois por extensão. A severidade 0 vai
+  para uma lista à parte, de opiniões.
+- **O relatório**: a lista ordenada e **meia página** com os cinco piores
+  problemas e o padrão que atravessa a lista ("quase tudo é consistência
+  entre painéis"). **Sem redesenho**: o grupo de desenho decide o que muda
+  antes do protótipo da S9 e responde com uma linha por problema:
+  **corrigido, adiado, ou recusado com uma razão**.
+- **O que não fazer**: entregar as três listas em bruto; escrever o
+  relatório como lista de soluções; dar nota ao desenho (a avaliação
+  heurística encontra problemas, não mede qualidade).
+- **No mesmo dia**: o relatório chega ao grupo de desenho antes de saírem
+  da sala. Uma semana depois já é tarde para o protótipo da S9.
+
+::: {.exemplo title="--- O wireframe com problemas plantados (Módulo 10)"}
+O painel de Touvedo "como um grupo o podia ter desenhado". Missão: subir
+Touvedo de 80 para 120 m³/s. No ecrã: o título "TOUVEDO" e, a vermelho,
+"ORDER ACTIVE"; um número grande "122" sem unidade; um gráfico "Tendência,
+últimas 6 h" (escala 0 a 180, horas 08:00 a 14:00); a caixa "Order" com o
+campo "Setpoint (%)" = 120 e um botão "Apply"; por baixo, "ERR 1203"; a
+barra "Gate opening" com "42"; e "Last order: 80 → 120, 14:00, M. Costa".
+
+| Sev. | Problema | H | Ext. |
+|:-:|:----------------------------|:-:|:-:|
+| 4 | "Setpoint (%)" para um caudal que a missão dá em m³/s | H2 | 1 |
+| 4 | "Apply" sem cancelar e sem segunda confirmação para uma ordem com consequências | H3, H5 | 1 |
+| 3 | "ERR 1203": um código, sem razão nem saída | H9 | 1 |
+| 3 | O número grande não tem unidade nem hora de leitura | H1, C3 | 3 |
+| 3 | Pedido e atual fundidos num só número (122 é o atual? a ordem era 120) | C1 | 1 |
+| 2 | "ORDER ACTIVE" a vermelho, a cor do limiar de alarme | H4, C2 | 2 |
+
+Um sétimo, menor: a barra da comporta "42" sem % nem máximo. Quase
+ninguém encontra os seis sozinho: é o argumento dos três a cinco
+avaliadores, visto na sala.
+:::
+
+## Pontos fortes, pontos cegos e a Fase 2
+
+| O que encontra | O que falha |
+|:----------------------------|:----------------------------|
+| Muitos problemas, depressa, em *wireframes*, antes de haver um protótipo clicável | Os problemas dos avaliadores nem sempre são os dos utilizadores: **falsos alarmes**, muitos de baixa severidade (Jeffries et al., 1991) |
+| Os que nenhuma tarefa escolhida toca: consistência, ajuda, prevenção | Satisfação e tempo: nada. Soluções radicalmente diferentes: nenhuma, porque melhora o que existe |
+| Perspetivas de fora que a equipa já não tem | **Não é repetível**: depende de quem avalia |
+
+| | *Cognitive walkthrough* (Fase 1) | Avaliação heurística (Fase 2) | Testes de usabilidade (Fase 3) |
+|:--|:----------------|:----------------|:----------------|
+| **Custa** | uma hora por missão, em papel | uma manhã, três avaliadores, *wireframes* | cinco testadores, um laboratório ou uma sala, um dia |
+| **Encontra** | falhas de sequência e de *feedback* no primeiro uso | regras quebradas em todos os ecrãs | o que as pessoas reais fazem, quanto demoram, com que erros |
+| **Falha** | o que as tarefas escolhidas não tocam | o que os utilizadores fariam de facto; falsos alarmes | o que cinco pessoas não experimentaram |
+
+**A Fase 2 do projeto** (S8, em novembro, na aula prática, sobre os
+*wireframes* Figma da S7): o grupo A avalia os *wireframes* do grupo B,
+depois trocam. Três avaliadores do outro grupo; um facilitador e um
+observador do grupo que desenhou.
+
+- **Na mesa**: o link do Figma, com todas as *frames* com nome; o
+  cenário com as três missões; a lista (as dez de Nielsen mais C1 a C4,
+  incluindo a do grupo); uma tabela em branco por avaliador.
+- **Como corre**: vinte minutos sozinhos (duas passagens, uma lista
+  cada); quinze minutos em conjunto (juntar, severidade 0 a 4, extensão 1
+  a 3, ordenar). Cerca de quarenta minutos por grupo, depois trocam.
+- **O que se entrega**: a lista ordenada e meia página, ao grupo de
+  desenho no mesmo dia. O grupo de desenho responde com uma linha por
+  problema (corrigido, adiado, recusado com razão) antes do protótipo da
+  S9. **Guardam-se as duas**: a lista que se escreveu para o outro grupo
+  e as respostas à lista que ele escreveu.
+
+::: {.pratica title="--- Conduzir uma avaliação heurística"}
+**Exercício P.26** (atividades do Módulo 10 e casos inventados). Técnica:
+um problema por linha, severidade 0 a 4, extensão 1 a 3, a curva de
+Nielsen e Landauer.
+
+**(a)** Dá severidade e extensão a cada problema, com a heurística:
+**(A)** nenhum número da parede tem unidade; **(B)** "Submit" no diálogo
+da ordem, "Send" no diálogo do alarme; **(C)** uma ordem não se cancela
+enquanto a comporta se mexe.
+
+**(b)** Reescreve como problemas (um por linha, com a heurística): "Pôr
+um botão de ajuda no painel" e "O painel de alarmes não tem cores nem
+hora".
+
+**(c)** Numa equipa em que um avaliador encontra 25 % dos problemas, que
+fração encontram três? E quantos são precisos para passar dos 75 %?
+:::
+
+# Aula 12 --- Testes de usabilidade, KLM e lei de Fitts
+
+(Módulo 11: medir com utilizadores, comparar dois desenhos, prever sem
+utilizadores.)
+
+## Testar com utilizadores
+
+As Fases 1 e 2 são **inspeções** de "desconto": colegas julgam o desenho
+numa hora ou numa manhã. Um teste é **caro**: precisa de pessoas, de um
+protótipo clicável e de uma sessão por pessoa. Em troca, **regista o que
+as pessoas fazem**.
+
+::: {.definicao title="--- Teste de usabilidade"}
+**Utilizadores representativos** tentam fazer **tarefas
+representativas** no protótipo, enquanto observadores registam o que
+fazem, quanto demoram e onde corre mal. **Ninguém ajuda e ninguém
+explica a interface.**
+
+- **Quem**: pessoas como o utilizador real, que **nunca viram o
+  desenho**. No COL: alguém que faça de Tiago, o operador, depois de ler
+  a página do *briefing*. Os desenhadores ficam de fora; os colegas que
+  avaliaram os *wireframes* já sabem demais.
+- **O que fazem**: as missões, dadas como **cenário**; um participante de
+  cada vez; **pensam em voz alta** (dizem o que procuram e o que esperam
+  que aconteça).
+- **O que se guarda**: por missão, completou ou não, tempo, erros, o que
+  disse; no fim, um questionário curto; depois, uma lista de problemas
+  com o número de pessoas que deu com cada um.
+:::
+
+**Usabilidade** (ISO 9241-11, 2018): a medida em que **utilizadores
+especificados** atingem **objetivos especificados** com **eficácia,
+eficiência e satisfação**, num **contexto de uso especificado**. Cada
+palavra dá uma medida:
+
+| | Eficácia | Eficiência | Satisfação |
+|:--|:----------------|:----------------|:----------------|
+| **Pergunta** | Chegaram ao fim? | A que custo? | O que dizem? |
+| **Medidas** | Nº de utilizadores que completam a tarefa; nº e tipo de erros por tarefa; nº de utilizadores que fazem o mesmo erro | Tempo para completar; erros por minuto; nº de vezes que precisou de ajuda; tempo para a repetir uma semana depois | Um questionário-padrão no fim (o SUS, abaixo); uma nota de facilidade de 1 a 7 depois de cada tarefa |
+| **No COL** | 4 de 5 testadores sobem Touvedo para 120 m³/s sem ajuda | Segundos desde a ordem lida em voz alta até "ordem confirmada" | Um SUS para o protótipo inteiro |
+
+Ex.: antes do lançamento do Xerox Star (1981), a equipa fez mais de 15
+testes com mais de 200 utilizadores (400 horas), para decidir coisas como
+quantos botões devia ter o rato; cada resultado voltava ao desenho.
+
+### Decidir o que é sucesso antes do primeiro testador
+
+| Missão | Medida | Alvo | Pior aceitável |
+|:--|:--------------------|:-:|:-:|
+| 1 Subir Touvedo de 80 para 120 m³/s | Testadores que a completam sem ajuda | 5 de 5 | 4 de 5 |
+| | Tempo, da ordem lida em voz alta a "ordem confirmada" | 45 s | 90 s |
+| 2 Alarme de nível em Ponte de Lima: encontrar a causa | Erros: barragem ou comporta errada selecionada | 0 | 1 por testador |
+| As três | SUS do protótipo | 75 | 68 |
+
+- **Escrito antes**: depois do teste, qualquer resultado se pode
+  defender como bom. Um alvo escrito antes permite dizer que uma missão
+  **falhou**.
+- **Definido antes**: quando o relógio começa e para, o que conta como
+  erro e como ajuda (no teste ao vivo da aula, a sala não concordou em
+  nenhum dos dois).
+- **O pior aceitável**: abaixo dele, o desenho volta ao grupo antes de
+  tudo o resto.
+
+### Quem está na sala
+
+| Papel | O que faz |
+|:------|:-------------------------|
+| **Participante** | Um de cada vez. Faz as missões e pensa em voz alta. Conhece o cenário e nunca viu o protótipo |
+| **Facilitador** | Lê o guião, **as mesmas palavras para todos**. Não responde a nenhuma pergunta sobre a interface. Quando o participante se cala: "em que está a pensar?" |
+| **Observador** | Escreve o que o participante faz e diz, com a hora. Um evento por linha: onde, o quê, as palavras exatas |
+| **Cronometrista** | Começa e para o relógio nos momentos combinados. Conta erros e pedidos de ajuda como definido antes da sessão |
+
+**Pensar em voz alta**: Lewis (IBM, 1982); Ericsson e Simon (1984). As
+primeiras palavras do facilitador: "O que está a ser testado é o
+protótipo, e nada do que fizer aqui é um erro." Se o participante estiver
+encravado durante o tempo combinado (dois minutos, por exemplo), a missão
+regista-se como **não completada** e o facilitador ajuda, para a sessão
+poder continuar.
+
+### Antes do primeiro testador: guião, consentimento, piloto
+
+- **Guião**: uma página, lida em voz alta: as boas-vindas, o cenário,
+  cada missão, as perguntas finais. Cada missão é **uma situação e um
+  objetivo nas palavras do utilizador, com um fim verificável. Não nomeia
+  nenhum controlo.** As mesmas palavras para todos.
+- **Consentimento**, lido e assinado antes da sessão. Diz: (1) o que vai
+  ser pedido; (2) quanto tempo demora; (3) a compensação, se houver; (4)
+  o direito de parar a qualquer momento; (5) que a identidade não é
+  divulgada; (6) que os dados são confidenciais, só para os avaliadores.
+- **Piloto**: uma sessão completa com alguém de fora do grupo, na véspera.
+  Encontra a missão que ninguém percebe, o link que não funciona e a
+  sessão que demora o dobro.
+
+No projeto: três a cinco testadores "externos"; mesmo sem pagar, bolachas
+são bem-vindas.
+
+**Onde:**
+
+| Laboratório de usabilidade | Kit portátil, no local | Remoto |
+|:----------------|:----------------|:----------------|
+| Duas salas e um espelho unidirecional; câmaras no ecrã e na cara. Controlado e silencioso. Caro de construir e de manter | Um portátil, uma câmara e um gravador de ecrã, montados onde o utilizador trabalha. Mais barato, e mais perto das condições reais | Por videochamada com ecrã partilhado; ou **não moderado**: uma ferramenta mostra a tarefa e regista cliques e tempos no protótipo Figma |
+
+No COL, o contexto real é uma secretária com dois monitores de 27" e uma
+parede a quatro metros. Um teste num portátil de 13" muda as distâncias
+de apontar e o que se consegue ler: usam-se os maiores ecrãs que houver.
+
+**Um teste real: o iPad, 2010** (Budiu e Nielsen). 7 participantes,
+todos com iPhone há pelo menos três meses, só um já tinha usado um iPad.
+(1) Consentimento; (2) exploração livre de qualquer *app*, a pensar em
+voz alta; (3) tarefas em *apps* e *sites* específicos (mais de 60
+tarefas, de mais de 32 *sites*), em **ordem aleatória**, *app* primeiro
+para uns e *site* primeiro para outros; (4) cerca de 90 minutos cada,
+com uma câmara no iPad e nas mãos e uma *webcam* na cara, sincronizadas
+num portátil; os observadores ficam fora do espaço do participante.
+**Encontraram**: texto grande o bastante para ler mas pequeno demais para
+tocar; zonas que não pareciam tocáveis, por isso as pessoas tocavam em
+todo o lado; pessoas perdidas dentro de uma *app* sem forma de voltar (a
+capa da Time sem *links*: tocar para ver os controlos, Conteúdos, e
+escolher a página num carrossel). Classificaram os problemas por
+princípios conhecidos: modelos mentais, navegação, qualidade das imagens,
+alvos pequenos, perder-se, mudanças de orientação, memória de trabalho,
+*feedback*.
+
+### Quantos testadores?
+
+- **Para encontrar problemas: cinco.** A curva da Aula 11 vale para
+  testadores: cinco pessoas do mesmo perfil encontram cerca de **85 %**
+  dos problemas. **Três rondas de cinco**, a corrigir o desenho entre
+  elas, encontram mais do que uma ronda de quinze.
+- **Para medir: cerca de quarenta.** Cinco pessoas dão uma contagem de
+  conclusões. Uma média de tempo ou uma percentagem precisam de muitas
+  mais: cerca de 40 participantes para uma margem de erro de 15 %.
+
+Com cinco pessoas escreve-se **"4 de 5 completaram"**; "80 %" sugere uma
+precisão que cinco pessoas não dão.
+
+::: {.exemplo title="--- Da sessão aos números: missão 1, cinco testadores"}
+| Testador | Completou | Tempo | Erros | Ajuda | O que aconteceu |
+|:-:|:-:|:-:|:-:|:-:|:----------------------|
+| T1 | sim | 38 s | 0 | 0 | |
+| T2 | sim | 52 s | 1 | 0 | escreveu 12, reparou, corrigiu para 120 |
+| T3 | sim | 131 s | 2 | 0 | procurou a ordem no painel de Alto Lindoso, depois na lista de alarmes |
+| T4 | sim | 47 s | 0 | 0 | |
+| T5 | não | parou aos 120 s | 3 | 1 | não encontrou onde se dá a ordem |
+
+**Contar pessoas**: "4 de 5 completaram", exatamente o pior aceitável.
+T3 e T5 procuraram a ordem no sítio errado: **um problema, visto duas
+vezes**.
+
+**Usar a mediana**: os quatro que acabaram demoraram 38, 47, 52 e 131 s.
+
+- Média: $(38 + 47 + 52 + 131)/4 = 268/4 = 67$ s.
+- Mediana: com quatro valores ordenados, a média dos dois do meio:
+  $(47 + 52)/2 = 49{,}5 \approx 50$ s.
+
+Um testador lento puxa a média 17 s para cima ($67 - 50$). A mediana
+(50 s) fica entre o alvo (45 s) e o limite (90 s).
+:::
+
+### Satisfação em dois minutos: o SUS
+
+::: {.definicao title="--- System Usability Scale (Brooke, 1996)"}
+Dez afirmações, cada uma de **1 (discordo totalmente) a 5 (concordo
+totalmente)**. As **ímpares são positivas**, as **pares negativas**†:
+
+1. Acho que gostaria de usar este sistema com frequência.
+2. Achei o sistema desnecessariamente complexo.
+3. Achei o sistema fácil de usar.
+4. Acho que precisaria do apoio de um técnico para conseguir usar este
+   sistema.
+5. Achei que as várias funções do sistema estavam bem integradas.
+6. Achei que havia demasiada inconsistência no sistema.
+7. Imagino que a maioria das pessoas aprenderia a usar o sistema muito
+   depressa.
+8. Achei o sistema muito complicado de usar.
+9. Senti-me muito confiante a usar o sistema.
+10. Precisei de aprender muitas coisas antes de conseguir usar o sistema.
+
+**Pontuação:** ímpares → resposta $- 1$; pares → $5 -$ resposta. Somam-se
+os dez valores (0 a 40) e multiplica-se por **2,5**: resultado de 0 a 100.
+
+**Leitura:** parece uma percentagem e **não é**: lê-se contra a **média,
+68** (cerca de 500 estudos); **80 ou mais** é dos 10 % melhores.
+:::
+
+::: {.exemplo title="--- Pontuar um SUS"}
+Respostas de um testador: 1→4, 2→2, 3→4, 4→1, 5→4, 6→2, 7→5, 8→2, 9→4,
+10→2.
+
+- Ímpares (resposta $- 1$): $3 + 3 + 3 + 4 + 3 = 16$ (itens 1, 3, 5, 7,
+  9).
+- Pares ($5 -$ resposta): $3 + 4 + 3 + 3 + 3 = 16$ (itens 2, 4, 6, 8,
+  10).
+- Soma: $16 + 16 = 32$; SUS $= 32 \times 2{,}5 = 80$.
+
+80: acima da média de 68, entre os 10 % melhores. Num projeto, faz-se a
+conta para cada testador e reporta-se a média (ou a mediana) dos SUS.
+:::
+
+### Das observações a uma lista de problemas
+
+| # | Problema (o que aconteceu, onde) | Testad. | Sev. | Evidência | Visto antes? |
+|:-:|:----------------------|:---:|:-:|:-------------|:------------|
+| 1 | O sítio onde se dão ordens não é encontrado; os testadores vão primeiro ao painel de Alto Lindoso ou à lista de alarmes | 2 de 5 | 3 | T3 aos 0:40: "onde é que envio isto?" | não: novo |
+| 2 | O valor 12 é aceite enquanto se escreve 120, e pode ser confirmado | 1 de 5 | 4 | T2 aos 0:21 | Fase 2, H5 |
+| 3 | Depois de confirmar a ordem, nada mostra que a comporta se está a mexer | 3 de 5 | 3 | T1: "funcionou?" | Fase 1, passo 4 |
+
+**Novo neste relatório**: o número de testadores que deu com cada
+problema. A escala de severidade é a mesma (0 a 4), para os três
+relatórios se compararem. **A última coluna** diz que problemas as
+inspeções tinham previsto, quais só os utilizadores encontraram, e que
+previsões nenhum utilizador confirmou (os falsos alarmes da Aula 11).
+Como nas Fases 1 e 2: escreve-se o que aconteceu e deixa-se a solução ao
+grupo de desenho.
+
+::: {.pratica title="--- Testes de usabilidade"}
+**Exercício P.27** (atividades do Módulo 11 e casos inventados). Técnica:
+tarefas como cenário, tabela de sucesso, mediana, pontuação do SUS.
+
+**(a)** Três destas tarefas estragam o resultado de um teste. Quais, e o
+que está mal em cada uma? O que tem a que está bem que as outras não
+têm? **(A)** "Clique no painel de Touvedo, escreva 120 no campo Ordem e
+carregue em Aplicar." **(B)** "Acha que a lista de alarmes é fácil de
+perceber?" **(C)** "São 14:00 e choveu toda a manhã na serra. O
+coordenador telefona: Touvedo tem de largar 120 m³/s. Faça-o." **(D)**
+"Dê uma vista de olhos ao *dashboard* e diga-nos o que melhorava."
+
+**(b)** Missão 2, cinco testadores, todos completaram: 35, 160, 44, 40 e
+52 s. Calcula a média e a mediana. Qual reportas, e como escreves a
+conclusão contra um alvo de 45 s e um pior aceitável de 90 s?
+
+**(c)** Pontua o SUS deste testador: 1→3, 2→3, 3→4, 4→2, 5→3, 6→3, 7→4,
+8→3, 9→3, 10→2. Como o lês?
+
+**(d)** Escreve a tabela de sucesso (medida, alvo, pior aceitável) para a
+terceira missão do teu grupo.
+:::
+
+## Comparar dois desenhos: experiências
+
+**Teste ou experiência?** Um teste de usabilidade **encontra problemas
+num desenho**. Para afirmar que **um desenho é melhor do que outro**
+numa medida é preciso uma **experiência**: a mesma tarefa, duas versões,
+pessoas suficientes. Na web, com milhares de visitantes por versão,
+chama-se **teste A/B**.
+
+Exemplo (Preece, Rogers e Sharp): **menu em cascata** (três níveis até
+"Rodar 90° à direita", por um caminho estreito) contra **menu de
+contexto** (um clique direito na imagem abre as opções que se lhe
+aplicam, junto do ponteiro). Hipótese: escolhe-se uma opção mais
+depressa no menu de contexto. No COL (sem menus: tudo fica à vista),
+aplica-se a outra escolha: **A, escrever o valor** (clicar no campo,
+escrever 120, Enter) contra **B, botões de passo** (clicar quatro vezes
+em +10). Hipótese: os operadores definem um caudal novo mais depressa
+com B. Missão para os dois: Touvedo de 80 para 120 m³/s; enviar e
+confirmar a ordem é igual nos dois.
+
+### Variáveis e hipóteses
+
+| | Variável independente | Variável dependente | Variáveis controladas |
+|:--|:----------------|:----------------|:----------------|
+| **O que é** | O que se **muda**. Cada valor é uma **condição** | O que se **mede**. Depende da mudança, se a hipótese estiver certa | Tudo o resto, **igual em todas as condições** |
+| **Menus** | O tipo de menu: contexto ou cascata | Tempo para escolher a opção; erros de seleção | Tamanho e resolução do ecrã, tamanho da letra, a opção a encontrar |
+| **COL** | O desenho: A (escrever) ou B (botões) | Tempo para definir o caudal novo | A missão, o monitor, o rato, as instruções |
+
+::: {.definicao title="--- Confusão (confound)"}
+Qualquer coisa que **muda junto com a variável independente** e pode
+explicar o resultado. Ex.: o menu em cascata em letra de 10 pt e o de
+contexto em 14 pt; o de contexto sai mais rápido, mas por causa do menu
+ou da letra? **Muda-se uma coisa, mede-se uma coisa, mantém-se o resto
+igual**: só então a diferença na medida se pode atribuir à mudança.
+:::
+
+| Hipótese nula, $H_0$ | Hipótese alternativa, $H_1$ |
+|:----------------------------|:----------------------------|
+| A variável independente **não tem efeito**. Menus: o tipo de menu não muda o tempo de seleção. COL: tempo médio com A = tempo médio com B | **Há efeito**. **Bicaudal** (*two-tailed*): os tempos diferem, em qualquer sentido; usa-se quando nada prevê qual ganha. **Unicaudal** (*one-tailed*): o menu de contexto é mais rápido, B é mais rápido do que A; usa-se quando uma teoria prevê o sentido (por exemplo, a lei de Fitts e o KLM) |
+
+**Porquê testar a nula?** Os dados podem **rejeitar** uma afirmação sem
+provar a contrária. Uma diferença grande entre as condições rejeita "sem
+efeito". Com uma diferença pequena a nula **fica de pé**: a afirmação de
+que um desenho é mais rápido fica então sem apoio, o que é **mais fraco**
+do que dizer que os dois são iguais.
+
+### Quem faz que condição (desenho experimental)
+
+O **desenho experimental** é o plano que monta as condições de forma que
+só a variável independente muda.
+
+| Entre sujeitos (*between subjects*) | Dentro dos sujeitos (*within subjects*) |
+|:----------------------------|:----------------------------|
+| Cada participante usa **um** desenho | Cada participante usa **os dois** |
+| + Nada do que se aprende com um desenho passa para o outro | + Metade das pessoas. Cada pessoa é comparada consigo própria |
+| − O dobro das pessoas. Os dois grupos podem diferir, por isso as pessoas são **distribuídas ao acaso** | − O segundo desenho beneficia da prática com o primeiro. **Contrabalançar**: metade começa por A, metade por B |
+
+- **Validade interna**: a diferença na medida é causada pelo desenho e
+  por mais nada.
+- **Validade externa**: o resultado vale também para operadores reais
+  numa sala de controlo real.
+
+**Mais condições, mais variáveis.** Uma variável independente pode ter
+três ou mais valores (menus: contexto, cascata, lista com *scroll*; COL:
+escrever, botões, *slider*); cada condição compara-se com as outras, ou
+com uma tomada como **controlo**. Com **duas** variáveis independentes
+(idade: mais novos/mais velhos; formação: ciências/outra, numa tarefa de
+pesquisa na web) há $2 \times 2 = 4$ grupos, e a análise vê o efeito de
+cada variável e a **interação** entre elas. Cada variável a mais
+multiplica os grupos e torna mais difícil dizer o que causou o resultado.
+
+### O teste *t*
+
+Dados (inventados para o exemplo): **A**, 9 testadores, média 4,9 s,
+desvio-padrão 0,8 s; **B**, 12 testadores, média 3,5 s, desvio-padrão
+0,6 s. Diferença das médias: **1,4 s a favor de B**. As duas nuvens
+sobrepõem-se (o testador mais rápido em A bateu três em B): 1,4 s é uma
+diferença real, ou dois grupos com o mesmo desenho podiam diferir tanto?
+
+O resultado lê-se numa linha: **$t = 4{,}53$, $gl = 19$, $p < 0{,}05$.**
+
+- **$t$**: a diferença das médias dividida pela variabilidade esperada,
+  a partir da dispersão dos tempos e do tamanho dos grupos. Quanto maior,
+  menos provável que a diferença se deva ao acaso.
+- **Graus de liberdade** ($gl$, *df*): o número de valores livres de
+  variar; um a menos do que cada grupo, somados: $(9 - 1) + (12 - 1) =
+  19$. Precisa-se deles para obter $p$.
+- **$p$**: se o desenho não tivesse efeito, uma diferença tão grande
+  apareceria em menos de 5 experiências em 100. Por convenção, chega para
+  **rejeitar a nula**. $p < 0{,}01$ é mais convincente.
+
+::: {.exemplo title="--- De onde vem o t (teste t para duas amostras independentes)"}
+A fórmula† (variâncias agregadas), passo a passo:
+
+1. Variância agregada: $s_p^2 = \dfrac{(n_A - 1)s_A^2 + (n_B -
+   1)s_B^2}{n_A + n_B - 2} = \dfrac{8 \times 0{,}64 + 11 \times
+   0{,}36}{19} = \dfrac{5{,}12 + 3{,}96}{19} = \dfrac{9{,}08}{19} =
+   0{,}478$; logo $s_p = \sqrt{0{,}478} = 0{,}691$ s.
+2. Erro-padrão da diferença: $s_p\sqrt{\tfrac{1}{n_A} + \tfrac{1}{n_B}}
+   = 0{,}691 \times \sqrt{0{,}111 + 0{,}083} = 0{,}691 \times 0{,}441 =
+   0{,}305$ s.
+3. $t = \dfrac{\bar{x}_A - \bar{x}_B}{0{,}305} = \dfrac{1{,}4}{0{,}305}
+   = 4{,}59$.
+
+Com as médias e desvios arredondados dá 4,59; o slide dá 4,53, calculado
+com os 21 tempos. Com $gl = 19$, o valor crítico bicaudal a 5 % é
+2,09†: como $4{,}5 > 2{,}09$, rejeita-se $H_0$.
+:::
+
+**O que $p$ não diz.** É a probabilidade de dados como estes **se a nula
+fosse verdadeira**; é muitas vezes mal lido como a probabilidade de a
+nula ser verdadeira. E **"significativo" não diz nada sobre o tamanho**:
+1,4 s conta para uma ordem enviada quarenta vezes por dia e é irrelevante
+para uma enviada duas vezes por ano. Com cinco testadores por grupo quase
+nenhuma diferença chega a ser significativa: a Fase 3 **conta pessoas e
+problemas**.
+
+::: {.pratica title="--- Experiências"}
+**Exercício P.28** (atividade do Módulo 11 e casos inventados). Técnica:
+variáveis, confusões, entre/dentro dos sujeitos, $H_0$/$H_1$, graus de
+liberdade.
+
+**(a)** Do relatório de um grupo: "Comparámos os dois desenhos da ordem
+de Touvedo. Na segunda às 9:00, seis membros do grupo fizeram a missão
+com o desenho A, num portátil. Na sexta à tarde, seis amigos fizeram-na
+com o B, nos dois monitores de 27", depois de lhes mostrarmos como
+funcionava o A. B foi 1,2 s mais rápido em média. Conclusão: B é o melhor
+desenho." Encontra pelo menos três razões para B ser mais rápido que não
+têm nada a ver com o desenho. Como o repetias, com as mesmas doze
+pessoas?
+
+**(b)** Queres comparar um *slider* com os botões de passo para o caudal.
+Diz a variável independente, a dependente, três controladas, $H_0$ e
+$H_1$. A hipótese é uni ou bicaudal?
+
+**(c)** 10 testadores no desenho A e 14 no B, entre sujeitos. Quantos
+graus de liberdade? Sai $p = 0{,}03$: o que podes e o que não podes
+concluir?
+:::
+
+## Prever sem utilizadores: o KLM e a lei de Fitts
+
+**Porquê prever, se se pode testar?** O tempo de uma tarefa costuma
+medir-se num sistema que já funciona, quando mudar a interface é caro; os
+primeiros protótipos não funcionam bem o bastante para cronometrar
+ninguém. **A ideia**: uma fórmula recebe o desenho e dá o tempo de um
+**utilizador experiente**; chegam um esboço e uma lista de passos. As
+**inspeções** usam juízo de peritos, a **análise** usa registos de uso
+real, os **modelos preditivos** usam fórmulas; nenhum dos três precisa
+de um participante na sala.
+
+### O KLM (*keystroke-level model*)
+
+::: {.definicao title="--- Keystroke-level model (Card, Moran e Newell, 1980)"}
+Uma tarefa é uma **sequência de ações elementares**, cada uma com um
+tempo conhecido. O membro mais simples da família **GOMS** (*goals,
+operators, methods, selection rules*), construído sobre o *Model Human
+Processor* (Aula 10): o MHP cronometra perceção, cognição e movimento; o
+KLM agrupa-os em ações inteiras.
+
+| Operador | Ação | Tempo |
+|:-:|:--------------------|:-:|
+| **K** | Carregar numa tecla | 0,28 s |
+| **B** | Carregar no botão do rato | 0,23 s |
+| **H** | Mudar a mão entre rato e teclado | 0,36 s |
+| **P** | Apontar a um alvo com o rato | 1,10 s |
+| **M** | Pensar: decidir o que fazer a seguir | 1,35 s |
+| **R** | Esperar pela resposta do sistema | medido no sistema |
+
+(Tempos atualizados por Olson e Olson, 1990, e Sauro, 2011.)
+
+**Como se usa:** (1) escrever o método passo a passo, para um utilizador
+que conhece o sistema; (2) dar a cada passo o seu operador; (3) pôr um
+**M antes de cada decisão**; (4) somar os tempos.
+
+**Precisão**: 10 a 20 % do tempo medido de utilizadores experientes que
+não erram. Um teste precisaria de cerca de 80 utilizadores para a mesma
+margem (Sauro, 2011).
+:::
+
+::: {.exemplo title="--- Lista pendente ou botões de opção? (Sauro, 2011)"}
+Pergunta "Quão satisfeito está?", cinco respostas.
+
+- **Lista pendente**: apontar à lista (P), clicar (B), apontar à opção
+  (P), clicar (B): $1{,}10 + 0{,}23 + 1{,}10 + 0{,}23 = 2{,}66$ s.
+- **Botões de opção**: apontar ao botão (P), clicar (B): $1{,}10 +
+  0{,}23 = 1{,}33$ s.
+
+**Metade do tempo.** Ler a pergunta e decidir custam o mesmo nos dois
+desenhos, por isso ficam de fora. Com 3 perguntas, os botões poupam $3
+\times 1{,}33 = 3{,}99 \approx 4$ s por respondente; com 10 000
+respondentes, $40\,000$ s $\approx 11$ horas.
+:::
+
+::: {.exemplo title="--- Escrever o valor ou clicar em +10? (Módulo 11)"}
+Touvedo de 80 para 120 m³/s; a mão começa no rato; enviar e confirmar
+ficam de fora (iguais nos dois). Um M no início de cada desenho: a
+decisão sobre o valor.
+
+**A, escrever o valor:**
+
+| Passo | Operador | Tempo |
+|:--|:-:|:-:|
+| Decidir o valor | M | 1,35 |
+| Apontar ao campo | P | 1,10 |
+| Clicar | B | 0,23 |
+| Mão para o teclado | H | 0,36 |
+| Escrever 1, 2, 0 | KKK | $3 \times 0{,}28 = 0{,}84$ |
+| Enter | K | 0,28 |
+| **Total** | | **4,16 s** |
+
+**B, botões de passo** (40 m³/s = 4 cliques em +10):
+
+| Passo | Operador | Tempo |
+|:--|:-:|:-:|
+| Decidir o valor | M | 1,35 |
+| Apontar a +10 | P | 1,10 |
+| Clicar quatro vezes (o ponteiro já lá está) | BBBB | $4 \times 0{,}23 = 0{,}92$ |
+| **Total** | | **3,37 s** |
+
+**Onde se cruzam.** Com $n$ cliques, B $= 1{,}35 + 1{,}10 + 0{,}23n =
+2{,}45 + 0{,}23n$; A é sempre 4,16 s (três teclas para qualquer valor de
+três algarismos). B é mais rápido enquanto $2{,}45 + 0{,}23n < 4{,}16$,
+isto é, $n < 1{,}71/0{,}23 = 7{,}4$: **até sete cliques os botões ganham;
+a partir de oito, escrever ganha** ($n = 7$: 4,06 s; $n = 8$: 4,29 s). De
+80 para 170 m³/s são nove cliques: $2{,}45 + 9 \times 0{,}23 = 4{,}52$ s,
+mais lento do que 4,16 s.
+
+Um painel pode oferecer **os dois**: botões para correções pequenas, o
+campo para mudanças grandes (H7). A experiência da secção anterior mediu
+4,9 e 3,5 s; o modelo deu 4,2 e 3,4 s **antes de se testar alguém**.
+:::
+
+**O que o KLM deixa de fora.** Prevê o tempo de um utilizador
+experiente, sem erros, que já conhece o método: serve para **tarefas de
+rotina feitas muitas vezes por muitas pessoas** (uma ordem enviada
+quarenta vezes por dia). **Não prevê** o primeiro uso, a aprendizagem,
+os erros, a hesitação, o cansaço, a satisfação; nem se o utilizador
+encontra o controlo; nem o que um operador faz às 3:00 numa noite de
+cheia. E o tempo é **um critério entre vários**: B também não consegue
+produzir o valor 1200 (H5), e A ocupa menos espaço no painel. No
+projeto: o KLM para escolher entre duas disposições de uma ordem de
+rotina antes de construir qualquer uma; os testes para o que faz um
+operador pela primeira vez.
+
+### A lei de Fitts
+
+::: {.definicao title="--- Lei de Fitts (1954)"}
+O tempo para atingir um alvo **cresce com a distância e diminui com o
+tamanho**:
+
+$$MT = a + b \cdot \log_2\!\left(\frac{D}{W} + 1\right)$$
+
+- $MT$: tempo de movimento;
+- $D$: distância do início ao **centro** do alvo;
+- $W$: largura do alvo **na direção do movimento**;
+- $a, b$: medidos para cada dispositivo e utilizador; para um rato, $b$
+  anda entre 0,1 e 0,2 s por bit.
+
+O termo $\log_2(\cdot)$ é o **índice de dificuldade**, em **bits**. Esta é
+a **formulação de Shannon** (MacKenzie, 1992; ISO 9241-411), a de hoje:
+ajusta-se melhor aos dados (incluindo os de Fitts) e nunca é negativa. A
+**original** de Fitts era $MT = a + b \cdot \log_2(2D/W)$.
+:::
+
+Fitts cronometrou pessoas a bater com um estilete em duas placas de
+metal; Card, English e Burr (1978) mostraram que o rato obedece à mesma
+lei. Os **1,10 s do operador P** do KLM são esta lei para distâncias e
+tamanhos típicos.
+
+::: {.exemplo title="--- A mesma distância, um alvo mais largo"}
+Com $a = 0$ e $b = 0{,}2$ s/bit (para ilustrar):
+
+- $D = 800$ px, $W = 20$ px: $\log_2(800/20 + 1) = \log_2 41 = 5{,}36
+  \approx 5{,}4$ bits; $MT = 0{,}2 \times 5{,}36 = 1{,}07 \approx 1{,}1$
+  s.
+- $D = 800$ px, $W = 80$ px: $\log_2(800/80 + 1) = \log_2 11 = 3{,}46
+  \approx 3{,}5$ bits; $MT = 0{,}2 \times 3{,}46 = 0{,}69 \approx 0{,}7$
+  s.
+
+Quadruplicar a largura tira 1,9 bits e 0,4 s. Experiência em papel (as
+tiras de Fitts): par 1, centros a 8 cm, tiras de 4 cm:
+$\log_2(8/4 + 1) = \log_2 3 = 1{,}6$ bits; par 2, centros a 16 cm, tiras
+de 0,5 cm: $\log_2(16/0{,}5 + 1) = \log_2 33 = 5{,}0$ bits, **cerca de
+três vezes mais difícil**. Quem tenta ir tão depressa no par 2 como no 1
+falha mais.
+:::
+
+**Três consequências para a disposição:**
+
+- **Maior e mais perto é mais rápido**: a ação principal é grande e fica
+  junto ao último campo preenchido.
+- **Bordas e cantos param o ponteiro**: um alvo na borda não se
+  ultrapassa ($W$ efetivamente infinito na direção do movimento). A barra
+  de menus do macOS usa a borda de cima; o Windows 11 tirou o Iniciar do
+  canto para o centro.
+- **No ponteiro, a distância é zero**: um menu de contexto abre onde o
+  ponteiro já está; um menu em cascata acrescenta uma distância a cada
+  nível. É a teoria por trás da hipótese da experiência dos menus.
+
+**Ecrãs táteis**: o dedo é o ponteiro, e a mesma lei impõe um **tamanho
+mínimo** aos alvos: 44 pt no iOS, 48 dp no Android (o teste do iPad
+encontrou texto bom para ler e pequeno demais para tocar).
+
+::: {.exemplo title="--- Fitts no COL: dois monitores, uma decisão"}
+O mesmo botão "Enviar" de 3 cm; os dois monitores de 27" medem cerca de
+1,2 m de ponta a ponta.
+
+- **Ao lado do campo** acabado de editar ($D = 3$ cm): $\log_2(3/3 + 1) =
+  \log_2 2 = 1$ bit.
+- **No canto oposto do segundo monitor** ($D = 95$ cm): $\log_2(95/3 + 1)
+  = \log_2 32{,}7 = 5{,}0$ bits.
+
+**Cinco vezes a dificuldade, em cada ordem.** Regra: o que é
+**frequente e seguro** fica **perto e grande**; o que é **raro e
+perigoso** fica longe, pequeno e guardado, difícil de acertar por engano
+e atrás de uma confirmação (H5). A parede **lê-se, nunca se aponta**: o
+limite dela é a legibilidade a quatro metros (C3).
+:::
+
+Na investigação, a lei de Fitts serviu para prever a velocidade de
+escrita num teclado de 12 teclas e decidir o tamanho e posição das teclas
+(Nokia, 2000), comparar o olhar com a mão (2008), mapear caracteres
+chineses num teclado de telemóvel (2010), o efeito do **intervalo entre
+dois ecrãs** (2012: o caso dos dois monitores do COL) e a inclinação como
+entrada (2012).
+
+**Mais três leis muito citadas** (a quarta é a de Fitts):
+
+| Lei | O que diz | No COL |
+|:--|:--------------------|:--------------------|
+| **Miller** | Cerca de 7 ± 2 itens na memória de trabalho (Aula 10) | Não pedir ao operador que guarde uma lista de valores entre a parede e o painel |
+| **Posição serial** | Numa série, lembram-se melhor o primeiro e o último | Numa lista de alarmes ou num procedimento, os itens do meio são os que mais se perdem |
+| **Von Restorff** | Entre objetos parecidos, lembra-se o que é diferente | Um alarme a vermelho num ecrã cinzento (Aula 11) |
+
+::: {.pratica title="--- KLM e lei de Fitts"}
+**Exercício P.29** (atividades do Módulo 11 e casos inventados). Técnica:
+operadores KLM (com um M antes de cada decisão) e o índice de
+dificuldade de Fitts (Shannon).
+
+**(a)** Com o KLM, compara A (escrever) e B (botões de +10) para uma
+ordem de 80 para 170 m³/s. O mesmo desenho continua a ser o mais rápido?
+
+**(b)** Um terceiro desenho C tem botões de +10 e de +50. Quanto tempo
+prevês para 80 → 170 (+50, +10 × 4)? Assume que apontar de um botão para
+o outro é um P.
+
+**(c)** O botão "Confirmar" (2 cm de largura) aparece a 30 cm do campo
+do caudal. Quantos bits tem o movimento? E se o puseres a 2 cm do campo?
+
+**(d)** O que o KLM **não** te diz sobre os desenhos A e B? Que método
+usavas para isso?
+:::
+
+## Escolher um método e a Fase 3
+
+| | *Cognitive walkthrough* | Avaliação heurística | Teste de usabilidade | Modelos preditivos |
+|:--|:----------|:----------|:----------|:----------|
+| **Quem** | Colegas a fazer de persona (um avaliador como utilizador novo) | 3 a 5 avaliadores que conhecem os princípios de usabilidade, com uma lista | Utilizadores finais, um de cada vez, observados | Um desenhador com uma fórmula |
+| **O quê** | Faz uma lista de tarefas específicas, passo a passo | Examina se o sistema segue princípios reconhecidos | Usa o sistema para o fim a que se destina, numa situação realista | Soma tempos de operadores ou aplica Fitts |
+| **Porquê** | Ver se a interface se percebe e se cada tarefa se faz na sequência de ações para que foi desenhada | Ver se o sistema se usa com conforto, dada a experiência com sistemas parecidos | Ter evidência direta de como os utilizadores reais o usam | Escolher entre desenhos antes de construir |
+| **Precisa** | Esboços e missões | *Wireframes* | Um protótipo clicável | Um desenho e uma lista de passos |
+| **Custo** | Desconto: uma hora, em papel | Desconto: uma manhã | Caro: pessoas e uma sessão para cada | Minutos |
+| **Encontra** | Falhas de sequência e de *feedback* no primeiro uso | Regras quebradas, em todos os ecrãs | O que as pessoas fazem, quanto demoram, que erros | O tempo de um utilizador experiente sem erros |
+| **Falha** | O que as tarefas escolhidas não tocam | O que os utilizadores fariam; alguns falsos alarmes | O que cinco pessoas não experimentaram | Aprendizagem, erros, satisfação |
+| **No projeto** | Fase 1, nos esboços | Fase 2, nos *wireframes* | Fase 3, no protótipo | Escolher entre duas disposições antes de construir |
+
+Perguntas diferentes, problemas diferentes. O projeto usa os três
+primeiros pela ordem em que o protótipo os permite. O ***Wizard of Oz***
+(Aula 8) não é um método de avaliação: é uma técnica de prototipagem,
+para poder testar antes de o sistema existir.
+
+**A Fase 3 do projeto** (S9, testes entre grupos no protótipo clicável
+do Figma):
+
+- **Como corre**: dois ou três membros ficam com o protótipo; os outros
+  vão testar os de outros grupos; a meio, trocam. Cerca de **9 a 12
+  minutos por testador**: boas-vindas, três missões a pensar em voz alta,
+  o SUS. Facilitador, cronometrista e observador do grupo que desenhou.
+  Sem ajuda antes do tempo combinado.
+- **Na mesa**: o guião (cenário e três missões); a tabela de sucesso
+  (medida, alvo, pior aceitável); uma folha de registo por testador; um
+  telemóvel como cronómetro.
+- **Depois da aula**: cinco testadores externos, de fora da disciplina,
+  com o mesmo guião e um consentimento assinado. Entrega-se: os resultados
+  por missão contra os alvos, o SUS, a lista de problemas com testadores e
+  severidade, e o que mudou no protótipo.
+- **Guarda-se tudo** (guiões, folhas, consentimentos assinados e as duas
+  versões do protótipo): é a evidência da Fase 3 no PR2.
+
+::: {.pratica title="--- Escolher um método"}
+**Exercício P.30** (atividade do Módulo 12 e casos inventados). Técnica:
+quem, o quê e porquê de cada método; o método certo para a pergunta.
+
+**(a)** Sem olhar para a tabela, preenche uma linha por célula: quem
+avalia, o que faz e porque existe, para o *cognitive walkthrough*, a
+avaliação heurística e o teste de usabilidade.
+
+**(b)** Que método usavas para cada pergunta, e sobre que artefacto?
+**(1)** Um operador novo percebe que tem de verificar a jusante antes de
+largar? **(2)** O painel de alarmes usa as mesmas palavras que o painel
+das comportas? **(3)** Qual de duas disposições do diálogo da ordem é
+mais rápida para um operador experiente? **(4)** Quantos de cinco
+operadores encontram a causa do alarme de Ponte de Lima em menos de dois
+minutos?
+:::
+
+# Aula 13 --- Ágil, Spotify e patentes de interface
+
+(Módulo 12, a última aula teórica: a seguir só há as apresentações dos
+grupos.)
+
+## O processo de desenho ao longo do projeto
+
+O processo é um **ciclo** de quatro atividades repetido muitas vezes
+(identificar necessidades, desenhar, construir, avaliar; Aula 2, "O ciclo
+de desenho iterativo"). Ao longo dele mudam os objetivos, os métodos e os
+produtos (segundo Saul Greenberg):
+
+| | Pré-desenho | Desenho inicial | Desenho intermédio a final |
+|:--|:----------------|:----------------|:----------------|
+| **Objetivo** | Dizer quem são os utilizadores e quais as suas tarefas-chave | *Brainstorm* de desenhos | Desenhos refinados, depois completos |
+| **Métodos de desenho** | Desenho centrado nas tarefas e no utilizador, desenho participativo | Envolvimento do utilizador, representações e desenho de ecrãs, metáforas, protótipos de baixa fidelidade | Orientações de interface, guias de estilo, protótipos de alta fidelidade |
+| **Avaliação** | Etnografia, entrevistas, *focus groups*, questionários | Observação, análise de tarefas, *cognitive walkthrough*, avaliação heurística | Avaliação heurística, testes de usabilidade, testes de campo |
+| **Produto** | Descrições de utilizadores e tarefas | Protótipos em papel descartáveis | Protótipos testáveis, depois sistemas alfa e beta |
+| **No projeto** | O enunciado, os *post-its*, as personas | Esboços, painéis, Fase 1 | *Wireframes* e protótipo, Fases 2 e 3 |
+
+Lida da esquerda para a direita, a tabela é uma **cascata**: cada fase
+acaba antes de começar a seguinte. Funciona quando o problema é simples
+e se percebe desde o início.
+
+**Vergar à realidade.** Cinco coisas encurtam o ciclo:
+
+| Restrição | No projeto |
+|:--|:----------------------------|
+| **Prazos** | A data do R1 não mudou por os esboços estarem atrasados |
+| **Orçamento** | Cinco testadores na Fase 3, porque quarenta custam demais |
+| **Acesso a utilizadores adequados** | Nenhum "operador de barragem" real viu o protótipo |
+| **Envolvimento tardio dos programadores** | O que se desenhou pode ser difícil de construir |
+| **O valor dado à IPM** | A usabilidade compete com funcionalidades e com datas |
+
+O que as equipas fazem: trazem cedo as pessoas a quem a interface
+importa (os *stakeholders*, Aula 2, T1: muitos, em conflito, e o HiPPO) e
+trabalham em **ciclos curtos** (a secção seguinte).
+
+::: {.pratica title="--- O processo de desenho e os stakeholders"}
+**Exercício P.31** (atividades do Módulo 12). Técnica: o ciclo de
+desenho, as restrições e as sete perguntas dos *stakeholders* (Aula 2,
+T1).
+
+**(a)** Responde às sete perguntas para o COL (quem o pede, usa, decide,
+paga, desenha e constrói, tem lucro, e quem te torna a vida miserável).
+Compara com as tuas três personas: que *stakeholders* não têm persona?
+
+**(b)** Das cinco restrições, quais encontrou o teu grupo neste semestre,
+e o que fizeram em cada caso?
+
+**(c)** O coordenador do COL quer que o painel de alarmes seja vermelho e
+a piscar "para ninguém o ignorar"; os testes mostraram que os operadores
+deixaram de reparar nele. Que nome tem a decisão por opinião, e como a
+contrarias?
+:::
+
+## Cascata ou ágil: o Scrum
+
+| Cascata (*waterfall*) | Ágil |
+|:----------------------------|:----------------------------|
+| Requisitos → desenho → construção → teste → entrega, **cada fase feita uma vez** e acabada antes da seguinte | **Ciclos curtos** (desenho, construção, avaliação), cada um acaba com **uma versão que funciona** e é avaliada, e o plano muda com o que se aprendeu (Manifesto Ágil, 2001) |
+| Serve um problema simples e bem percebido. Um problema encontrado tarde custa caro a corrigir | Serve problemas complexos e arriscados |
+
+A escolha decide **quando os utilizadores veem o produto pela primeira
+vez** e **até quando um problema ainda se pode encontrar**.
+
+::: {.definicao title="--- Scrum (Schwaber e Sutherland, 1995; Scrum Guide, 2020)"}
+Decidir a partir de resultados, em ciclos curtos:
+
+1. **Inspecionar e adaptar**: ciclos de *feedback* lidam com a
+   complexidade e o risco.
+2. **Resultados reais antes de especulação**: decide-se a partir do que
+   se construiu e viu.
+3. ***Sprints***: o tempo corta-se em ciclos curtos, de um mês no máximo,
+   normalmente uma ou duas semanas.
+4. **Sempre entregável**: o produto está sempre integrado e testado.
+5. ***Review***: no fim de cada *sprint*, *stakeholders* e equipa olham
+   para um incremento que funciona e planeiam os próximos passos.
+:::
+
+**Três papéis:**
+
+| Papel | O que faz | Nas aulas práticas |
+|:--|:----------------------------|:--|
+| ***Product Owner*** | Tem a visão, a autoridade e a disponibilidade. Diz à equipa o que importa mais e **ordena o *product backlog*** | O professor |
+| ***Scrum Master*** | Facilitador do *product owner* e da equipa. Remove obstáculos e ajuda a equipa a trabalhar bem | O líder da equipa |
+| ***Developers*** (a equipa) | Um grupo pequeno que organiza o próprio trabalho (dez pessoas ou menos na equipa Scrum inteira). Fixa um objetivo para cada *sprint* e decide como lá chegar | O resto do grupo |
+
+![](figuras/scrum.pdf){width=100%}
+
+*O ciclo do Scrum. O fim do sprint e o que se entrega não mudam durante
+o sprint; o que se aprende na review e na retrospetiva volta ao product
+backlog.*
+
+- O ***product backlog*** é a lista ordenada do que é preciso
+  (funcionalidades, histórias), alimentada por executivos, equipa,
+  *stakeholders*, clientes e utilizadores.
+- No ***sprint planning*** a equipa tira **do topo** tanto quanto se
+  compromete a entregar no fim do *sprint*, e parte-o em tarefas (o
+  ***sprint backlog***).
+- O ***sprint*** dura 1 a 4 semanas; o progresso segue-se num ***burndown
+  chart***† (trabalho que falta, por dia).
+- O ***Daily Scrum***, a cada 24 h, responde a três perguntas: o que se
+  fez desde ontem, o que se faz hoje, o que está no caminho.
+- No fim: o **incremento** (trabalho acabado), a ***sprint review*** e a
+  **retrospetiva**† (como a equipa trabalhou e o que muda no próximo
+  *sprint*).
+
+**O projeto lido como Scrum:**
+
+| Scrum | No projeto |
+|:--|:----------------------------|
+| *Product backlog* | As missões e os painéis ainda por desenhar |
+| *Sprint* | Uma sessão prática e a semana que se segue |
+| *Sprint planning* | O *handout*: as tarefas e o tempo para cada uma |
+| *Daily Scrum* | As voltas rápidas na aula, uma resposta curta por grupo |
+| Incremento | O que existe no fim: esboços, depois painéis, *wireframes* e o protótipo |
+| *Sprint review* | As três fases de avaliação, feitas por outros grupos |
+| Retrospetiva | A conclusão escrita depois de cada avaliação, e o *feedback* dos *checkpoints* |
+
+Uma diferença: no Scrum **a equipa estima e escolhe** o trabalho de cada
+*sprint*; nas aulas práticas, o *handout* fazia isso.
+
+::: {.pratica title="--- Cascata, ágil e Scrum"}
+**Exercício P.32** (perguntas do Módulo 12 e casos inventados). Técnica:
+cascata vs. ágil, os cinco princípios, os três papéis e os eventos do
+Scrum.
+
+**(a)** O COL real vai ser construído por uma empresa para a EDP. O
+contrato fixa todos os requisitos em janeiro e a entrega em dezembro, com
+um único teste com operadores em novembro. Que metodologia é, e que
+risco corre a usabilidade? O que mudavas?
+
+**(b)** Na semana passada, o *product owner* do teu grupo mudou de ideias
+sobre a missão 3. Em Scrum, onde entra essa mudança, e quando chega à
+equipa?
+
+**(c)** Diz o evento ou artefacto Scrum: **(1)** "ontem acabei o painel
+de Touvedo, hoje faço o de alarmes, estou bloqueado à espera dos dados de
+caudal"; **(2)** a lista ordenada de tudo o que falta; **(3)** a reunião
+em que o coordenador vê o protótipo da S9 a funcionar; **(4)** a reunião
+em que o grupo decide dividir melhor o trabalho no próximo ciclo.
+:::
+
+## Como a Spotify constrói produtos
+
+**Números** (relatórios trimestrais, 2024--2026): 788 milhões de
+utilizadores ativos por mês, 306 milhões de assinantes Premium (**39 %
+pagam**), 17,2 mil milhões de euros de receita em 2025, presente em 184
+países e territórios; cerca de **90 % da receita vem do Premium**.
+
+**Freemium.** **Grátis**: o catálogo inteiro, com anúncios e limites à
+forma de ouvir, pago pelos anunciantes. **Premium**: sem anúncios, ouvir
+*offline*, melhor som, pago por quem ouve. Freemium = **a maioria usa de
+graça e uma minoria paga**; difere de um produto pago com amostra
+grátis, onde o objetivo é que a maioria pague. Funciona com três coisas:
+(1) **uma base grande de utilizadores grátis**; (2) **um custo baixo por
+mais um utilizador** (mais um ouvinte quase não pesa na conta); (3)
+**valor que cresce com o tempo**: primeiro é só música, depois música e
+as tuas *playlists* de anos, e as dos amigos; com esse apego, pagar é
+mais fácil de aceitar.
+
+**O paradoxo** (Kniberg, 2013): uma empresa quer lançar só produtos de
+que as pessoas gostem, mas **não pode saber se gostam antes de o
+lançar**.
+
+**Organização** (Kniberg e Ivarsson, 2012; um retrato desse momento, com
+30 *squads* e 250 pessoas; a organização mudou desde então):
+
+- ***Squad***: a unidade mais pequena, gerida como uma pequena
+  *start-up*: uma missão, o seu espaço, um *product owner*, lança cedo e
+  muitas vezes.
+- ***Tribe***: *squads* relacionados, até cerca de 100 pessoas.
+- ***Chapter***: pessoas com a mesma competência dentro de uma *tribe*.
+  ***Guild***: pessoas com o mesmo interesse em toda a empresa.
+
+**A filosofia:** (1) criar produtos inovadores **gerindo o risco com
+protótipos cedo e baratos**; (2) "**não se lança na data, lança-se na
+qualidade**"; (3) passar de ótimo no lançamento a fantástico,
+**afinando sem parar** depois de lançar. No projeto: esboços antes de
+*wireframes*, três avaliações antes do protótipo final, e uma lista de
+mudanças depois de cada avaliação.
+
+### Quatro fases: *Think it*, *Build it*, *Ship it*, *Tweak it*
+
+| Fase | O que se faz | Risco e custo | No projeto |
+|:--|:--------------------|:----------------|:----------------|
+| ***Think it*** | Perceber que produto se constrói e porquê. Um *squad* pequeno (um programador, um desenhador, um *product owner*) escreve a **narrativa** (para que serve, e para quem) e define as **métricas de sucesso**. Prototipa, barato primeiro, até valer a pena construir. Ou abandona-se | Poucas pessoas, protótipos baratos: custo quase zero, e o risco cai para menos de metade | O enunciado, as personas, os esboços, a Fase 1. A narrativa é o cenário com as missões; as métricas, a tabela de sucesso (Aula 12) |
+| ***Build it*** | O *squad* cresce e constrói um **MVP** (*minimum viable product*): o produto mais pequeno que cumpre a narrativa e é bom o bastante para utilizadores reais. Entre o inutilizável e o completo: **adorável e limitado**. Lança-se primeiro dentro da empresa | Um *squad* inteiro escreve código: o custo salta para o máximo. **O risco fica igual**, porque nenhum utilizador viu o produto | Os *wireframes*, o protótipo Figma que faz as três missões e mais nada, a Fase 2 |
+| ***Ship it*** | O MVP vai para uma **pequena percentagem** dos utilizadores. Testes A/B comparam versões (Aula 12); o *squad* mede, aprende e adapta. Quando as métricas dizem que chega, vai para 100 % | O custo continua alto; o risco volta a cair, com utilizadores reais medidos | A Fase 3: testadores de outros grupos, depois cinco externos |
+| ***Tweak it*** | Medir, testes A/B, melhorar. O produto passa aqui **a maior parte da vida**, até ser desligado ou reimaginado | Risco baixo; o custo cai à medida que o *squad* encolhe | As mudanças feitas antes da entrega final |
+
+**Risco** é a probabilidade de construir o produto errado; **custo** são
+as pessoas e o dinheiro gastos. ***Build it* é a fase que mais custa e
+menos ensina**: por isso é curta (um MVP, lançado cedo). As pequenas
+mudanças do *Tweak it* sobem até um **máximo local**; para ir mais alto,
+o produto tem de ser **reimaginado**: volta a *Think it* (no projeto,
+recomeçar dos esboços era a outra opção). É o mesmo ciclo de sempre
+(identificar necessidades, desenhar, construir, avaliar), com cada fase
+batizada pelo risco que tira.
+
+::: {.pratica title="--- Spotify"}
+**Exercício P.33** (perguntas do Módulo 12 e casos inventados). Técnica:
+freemium, as quatro fases e o par risco/custo.
+
+**(a)** Na sala, 30 pessoas usam Spotify e 15 pagam. Compara com os
+39 %. Porque é que a percentagem de quem paga cresce com o tempo de uso?
+
+**(b)** Para uma *app* do COL para os bombeiros de Ponte de Lima (avisos
+de cheia no telemóvel), diz o que fazias em cada uma das quatro fases e
+qual é o MVP.
+
+**(c)** Porque é que *Build it* deve ser curto? Responde com o risco e o
+custo.
+:::
+
+## Patentes de interface
+
+**"Tinder, mas para pizzas."** Uma *app* em que se desliza para a direita
+na pizza de que se gosta e para a esquerda na que não. Obstáculo: o
+Tinder tem uma patente de utilidade (US 9,733,811) e uma de desenho
+(D798,314) sobre a interface de deslizar cartões, ambas de 2017; processou
+o Bumble por elas em 2018 (acordo em 2020). Plano B, um botão "gosto" e
+outro "não gosto" debaixo do cartão: o Tinder também tem patentes de
+desenho sobre os *layouts* dos ecrãs. Os desenhadores olham para as
+soluções dos concorrentes para terem ideias (e são criticados quando não
+o fazem); **algumas dessas soluções têm dono**.
+
+| | Patente de desenho (*design patent*) | Patente de utilidade (*utility patent*) |
+|:--|:----------------|:----------------|
+| **Protege** | **Como algo parece**: o desenho ornamental | **Como algo funciona**: uma função ou um método |
+| **Dura** | **15 anos** desde a concessão (14 se pedida antes de maio de 2015) | **20 anos** desde o pedido |
+| **Taxas depois de concedida** | Nenhuma | Manutenção aos 3,5, 7,5 e 11,5 anos |
+| **Tempo para obter** | Um a dois anos | Cerca de dois anos em média, até cinco |
+| **Taxas oficiais (2025)** | 2600 \$ para uma empresa grande, 1040 \$ para uma pequena | Mais altas, mais 14 470 \$ de manutenção no prazo todo |
+| **Exemplos de interface** | A forma de uma bolha de conversa, um ícone, um *layout* de ecrã | Deslizar para desbloquear, comprar com um clique |
+
+**Onde procurar**: o Google Patents indexa mais de 100 institutos de
+patentes; pesquisa-se por empresa, palavra-chave ou tipo. Tudo numa
+patente é público.
+
+**Como ler uma patente de desenho.** **Linhas cheias**: o que se
+reivindica. **Linhas tracejadas**: só contexto (por exemplo, o
+*smartphone*). **Uma reivindicação, uma frase** ("O desenho ornamental
+para um painel de visualização ... com uma interface gráfica, como
+mostrado e descrito"): os desenhos é que levam o significado.
+
+| Pode ser patenteado | Não pode |
+|:----------------------------|:----------------------------|
+| Ícones; ecrãs estáticos (uma dada interface); interações animadas, como um deslizar; uma função que já existe com um toque ornamental próprio; várias partes de um ecrã, cada uma na sua patente | Algo **puramente funcional** (um termóstato digital não se patenteia; um redondo com controlos rotativos sim, e um triangular fica livre para outro); **uma cor sozinha** |
+
+**Casos** (Tang, 2019, revistos em 2026):
+
+| Empresa | O que está protegido | Estado em 2026 |
+|:--|:----------------------------|:----------------|
+| Apple | **Deslizar para desbloquear** (utilidade, pedida em 2005). Um júri condenou a Samsung a pagar 119,6 M\$ (2014); anulado em fevereiro de 2016, reposto em outubro por 8 votos a 3; o Supremo recusou o recurso (2017). A Samsung alegou que tribunais de outros países já a tinham declarado inválida: **uma patente é um direito nacional** | Prazo acabou em 2025; a própria Apple largou o gesto no iOS 10 (2016) |
+| Apple | **A bolha de mensagem**: o contorno; uma mensagem tem cauda, e numa série da mesma pessoa só a última a tem | Os *chats* seguem todos um padrão parecido: dá outra forma às tuas bolhas |
+| Apple | **O ícone do Touch ID** (impressão digital redonda): só pode aparecer onde a *app* chama o pedido de impressão digital da Apple, não como botão de *login* | A autora do artigo usou-o num *login* e o cliente corrigiu-a |
+| Apple | **O visualizador da Siri** (ondas coloridas enquanto se transcreve a fala); e ícones de pasta expandida (2018) | A Siri mudou de aspeto duas vezes; a patente corre até ao fim do prazo |
+| Facebook | **O botão gosto**: o estilo e qualquer animação que o acompanhe (deixa a animação em aberto, para a poder mudar e continuar coberto); a animação ao gostar de um *post* | Agora Meta (2021); as patentes estão em nome do Facebook |
+| Facebook | **Ícones a flutuar num vídeo em direto** (uma patente para o movimento vertical, outra para o horizontal); **o gosto que cresce** enquanto se carrega no Messenger (pequenos comportamentos também se patenteiam); **as reações** ao pairar sobre Gosto (2016); **o ecrã de novo *post*** no telemóvel (a fila de ícones e texto em baixo, 2018; a versão de computador tem outra); conversar e reservar com empresas (2017) | As reações flutuantes e as reações estão no produto |
+| Microsoft | **A grelha do Iniciar do Windows**: proporção e colocação dos retângulos, à esquerda, com espaço para um ícone em cima à direita | Os *live tiles* saíram no Windows 11 (2021); a patente continua: um *dashboard* só destes retângulos ainda é risco |
+| Microsoft | **A galeria do Xbox 360**: o cartão selecionado grande e os outros a recuar atrás | Concedida em 2010, os 14 anos acabaram em 2024: **livre** |
+| Snapchat | **Memories** (um círculo entre retângulos); **a transição da história** (abre de um círculo e cresce até encher o ecrã; puxada devagar para baixo, encolhe de volta). Uma transição protege-se com uns quantos desenhos dos fotogramas-chave | O Snapchat passou a uma grelha uniforme; a patente cobre o primeiro *layout* |
+| Samsung | Um deslizar para desbloquear com duas setas para dentro, segundo o artigo | Verificado em 2026: o desenho é creditado a desenhadores da Apple; o artigo terá trocado as empresas |
+| Netflix | **Pairar no carrossel** (o cartão cresce, começa um *clip*, mostra o essencial, os vizinhos afastam-se, 2018); **o item expandido** (uma seta abre uma pré-visualização maior com separadores de detalhes, 2018): uma revelação progressiva em vários níveis | Em vigor até 2033; o título tem de ser legível em todos os cartões, porque o resto está escondido |
+| Airbnb | **O painel de reserva fixo** à direita enquanto a página desliza, com uma área extra ("Ótimo preço") que se expande (2018): protegida a animação do painel nessa posição; o mosaico da página inicial (2018) | Em vigor até 2033 |
+| Tinder | **Deslizar para a direita/esquerda** num cartão de perfil (*match* quando os dois deslizam para a direita); no desenho só os cartões são linhas cheias, por isso qualquer deslizar de cartões é difícil de defender. **Tinder Social** (vários círculos de perfil debaixo do teu, contactos e um botão) | Deslizar: em vigor (até ao início dos anos 2030). Tinder Social acabou em 2017; o *layout* continua protegido até ao fim do prazo |
+
+Duas das patentes de 2019 eram de funcionalidades "futuras", patenteadas
+antes de alguém as ver num produto.
+
+**As patentes acabam** (a lista de 2019 vista em novembro de 2026):
+
+| Desenho | Tipo | Concedida | Acaba | Em novembro de 2026 |
+|:--|:--|:-:|:-:|:--------------|
+| Compra com um clique (Amazon) | utilidade | 1999 | 2017 | Expirou: hoje é comum |
+| Galeria do Xbox 360 (Microsoft) | desenho | 2010 | 2024 | Expirou |
+| Deslizar para desbloquear (Apple) | utilidade | 2011 | ~2025 | Acabou o prazo |
+| Deslizar cartões (Tinder) | desenho | 2017 | início dos anos 2030 | Em vigor |
+| Pairar no carrossel (Netflix) | desenho | 2018 | 2033 | Em vigor |
+| Painel de reserva fixo (Airbnb) | desenho | 2018 | 2033 | Em vigor |
+
+**Antes de pegar num padrão, veem-se duas datas**: quando foi concedida e
+quando acaba. Uma patente de desenho recente acaba **15 anos depois da
+concessão** (o Netflix: 2018 + 15 = 2033).
+
+**E na Europa?**
+
+- **O desenho ou modelo registado da UE** é o equivalente da patente de
+  desenho, registado no EUIPO (Alicante). Dura **até 25 anos**,
+  renovado de **5 em 5**.
+- **Desde maio de 2025** (Regulamento (UE) 2024/2822) a lei da UE
+  nomeia as **interfaces gráficas como produtos**, e um desenho pode
+  incluir **movimento, transições e animação**; desde julho de 2026 o
+  EUIPO aceita ficheiros animados.
+- A Convenção da Patente Europeia (art. 52) **exclui os programas de
+  computador "enquanto tais"**: um gesto ou um *layout* é muito mais
+  difícil de patentear na Europa do que nos EUA.
+- **Sem registar**: um desenho **não registado** da UE está protegido
+  automaticamente durante **três anos** depois de ser mostrado pela
+  primeira vez na UE.
+
+**Para um desenhador:** (1) saber que padrões têm dono (ajuda também a
+explicar uma decisão de desenho a quem não é desenhador); (2) as
+patentes vêm de todos os tamanhos: minúsculas (a forma de um ícone),
+vagas (retângulos numa dada proporção), detalhadas (a revelação
+progressiva do carrossel da Netflix); (3) procurar as empresas em que nos
+inspiramos e ver se a patente ainda está em vigor; (4) se o produto tem
+uma marca distintiva, pensar em protegê-la (para uma empresa, o custo é
+pequeno). **No projeto**: estas patentes restringem produtos comerciais.
+Aprender com ecrãs de salas de controlo existentes é esperado;
+reproduzir o ecrã distintivo de um produto comercial é outra coisa.
+
+::: {.pratica title="--- Patentes de interface"}
+**Exercício P.34** (pergunta do Módulo 12 e casos inventados). Técnica:
+desenho vs. utilidade, o que se pode patentear, as duas datas.
+
+**(a)** Diz se é patente de desenho ou de utilidade, ou se não é
+patenteável: **(1)** a forma da cauda das bolhas de conversa; **(2)** um
+método de comprar com um só clique; **(3)** usar azul para os dados de
+caudal; **(4)** a animação de um cartão que cresce e empurra os
+vizinhos.
+
+**(b)** Uma patente de desenho concedida em março de 2019 (pedida depois
+de maio de 2015): até quando está em vigor? E uma patente de utilidade
+pedida em 2012 e concedida em 2015?
+
+**(c)** O teu grupo quer que a parede do COL seja uma grelha de
+retângulos coloridos ao estilo do Iniciar do Windows 8. Que riscos
+verificas, e onde? Muda alguma coisa se o produto for só vendido na UE?
 :::

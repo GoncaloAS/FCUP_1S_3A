@@ -1,7 +1,7 @@
 ---
 title: "Interação Pessoa-Máquina --- Folha de revisão"
 author: "Gonçalo Sousa"
-date: "Aulas 1--8 (Módulos 01--08). As receitas do resumo, sem exemplos: para rever antes do exame."
+date: "Aulas 1--13 (Módulos 01--12). As receitas do resumo, sem exemplos: para rever antes do exame."
 ---
 
 ## Avaliação e projeto
@@ -280,3 +280,102 @@ observador; não se improvisa → "estado em falta"); *wireframe*
 (estrutura) → *mockup* (aspeto estático) → clicável (estados e
 transições; não diz dados reais nem desempenho); *Wizard of Oz* (pessoa
 escondida faz de sistema; fala, IA).
+
+**Estratégia**: descartável (reação, rápido), incremental (componente a
+componente), evolutivo (vira o produto; só com pergunta e avaliação entre
+versões). Armadilhas: sem rumo → avaliar entre versões; "no pequeno" →
+baixa fidelidade; "está acabado" → dizer o que é; vira produto → decidir
+no início; adiar decisão → pergunta + critério. **Micro-interação**
+(Saffer): gatilho, regras, *feedback*, *loops* e modos. **Protótipo de
+teste**: 3 missões completas, todos os estados, proporções reais, dados
+coerentes, sem becos, mesmo ecrã inicial, link sem conta; testar antes
+com um colega.
+
+## Capacidades humanas
+
+**Perceção**: construímos um modelo; canal estreito, a atenção decide;
+procura em série → **cegueira à mudança** (alarmes raros). **S-R**:
+emparelhamento espacial (montante à esquerda). **Stroop** (+74 %): cor e
+etiqueta concordam; uma cor, um significado; cada regra paga-se em cada
+ação. **Fusão** num ciclo (~100 ms) → **causalidade** ("fui eu");
+*feedback* tardio → repete. **Nielsen**: 0,1 s instantâneo, 1 s fluxo,
+10 s perde a atenção.
+
+**Memórias**: sensorial (icónica ~200 ms, ecoica ~1,5 s) →
+atenção → trabalho (7 ± 2, ~4 *chunks*, ~7 s, 70 ms) → ensaio → longo
+prazo (ilimitada, semântica, por pistas). *Chunking*: separação,
+diferenciação, progressão visual. **Atenção**: seletiva (endógena),
+dividida, capturada (exógena; abusada). **Reconhecimento** primeiro,
+evocação (atalhos) para o frequente. **MHP**: τP 100 (50--200), τC 70
+(25--170), τM 70 (30--100) → reação 240 ms (105--470); escolha + ciclos
+cognitivos (Hick), verificação + ciclo percetivo.
+
+**Gestalt**: proximidade, semelhança, continuação, fecho e figura/fundo,
+simetria (*prägnanz*), destino comum. Pistas: relações espaciais, tamanho
+relativo, cor, densidade, estabilidade espacial, movimento.
+
+## Avaliação heurística (Fase 2)
+
+3--5 avaliadores (não desenhadores; duplo perito), *wireframes*, lista,
+cenário. Encontrado $= N(1-(1-L)^i)$, L ≈ 0,31: 31/52/67/77/84 %.
+**Nielsen**: H1 estado, H2 mundo real, H3 controlo/saída, H4
+consistência, H5 prevenção, H6 reconhecimento, H7 flexibilidade, H8
+minimalismo, H9 erros em linguagem simples, H10 ajuda. **COL**: C1
+comando ≠ estado, C2 vermelho só alarme, C3 parede a 4 m, C4 do grupo
+(sim/não). HMI alto desempenho: cinzento normal, tendência e gama, sem
+3D, alarmes com prioridade.
+
+**Passos**: sozinho (2 passagens, 1 problema por linha, porquê, sem
+falar) → agregar (juntar, severidade 0--4 e extensão 1--3 por consenso,
+ordenar) → relatório no mesmo dia (5 piores + padrão; sem soluções, sem
+nota) → resposta: corrigido/adiado/recusado. Severidade = frequência +
+impacto + persistência. Escrever o problema, não a solução. Falha:
+falsos alarmes, tempo, satisfação, não repetível.
+
+## Testes, experiências e modelos (Fase 3)
+
+**Teste**: utilizadores representativos, missões como cenário (situação +
+objetivo, fim verificável, sem nomear controlos), pensar em voz alta,
+ninguém ajuda. Papéis: participante, facilitador (guião igual), observador,
+cronometrista. Guião, consentimento (6 pontos), piloto. **ISO 9241-11**:
+eficácia (completou, erros), eficiência (tempo), satisfação (SUS). Alvo e
+pior aceitável **antes**. 5 testadores para problemas (~85 %; 3 rondas de
+5), ~40 para medir. "4 de 5", **mediana**. **SUS**: ímpares −1, pares
+5−r, soma × 2,5; média 68, ≥ 80 top 10 %.
+
+**Experiência**: VI (condições), VD (medida), controladas; confusão.
+$H_0$ sem efeito; $H_1$ bi/unicaudal. Entre sujeitos (ao acaso) vs.
+dentro (contrabalançar). Validade interna/externa. $t$, $gl = (n_A-1) +
+(n_B-1)$, $p < 0{,}05$ rejeita $H_0$ ($p$ não é a prob. de $H_0$; não diz
+tamanho).
+
+**KLM**: K 0,28, B 0,23, H 0,36, P 1,10, M 1,35 (antes de cada decisão),
+R medido; somar; experiente sem erros, ±10--20 %. **Fitts**: $MT = a +
+b\log_2(D/W + 1)$ (original $\log_2(2D/W)$); perto e grande; bordas e
+cantos; menu de contexto D = 0; toque 44 pt / 48 dp. Miller, posição
+serial, Von Restorff.
+
+## Processo, Scrum, Spotify, patentes
+
+**Ciclo** (Preece): requisitos → alternativas → versões interativas →
+avaliar, por qualquer ordem. Restrições: prazos, orçamento, utilizadores,
+programadores tardios, valor da IPM. *Stakeholders* em conflito; HiPPO →
+evidência. **Cascata** (cada fase uma vez; erro tardio caro) vs. **ágil**
+(ciclos curtos com versão avaliada). **Scrum**: inspecionar e adaptar,
+resultados reais, *sprints* ≤ 1 mês, sempre entregável, *review*. PO
+(ordena o *backlog*), Scrum Master (remove obstáculos), *Developers* (≤
+10). *Backlog* → *planning* → *sprint* + *Daily Scrum* (feito, a fazer,
+obstáculos) → incremento → *review* + retrospetiva.
+
+**Spotify**: freemium (base grátis grande, custo marginal baixo, valor que
+cresce). *Squad*, *tribe*, *chapter*, *guild*. *Think it* (narrativa,
+métricas, protótipos; risco cai) → *Build it* (MVP; custo máximo, risco
+igual: curto) → *Ship it* (% dos utilizadores, A/B) → *Tweak it* (máximo
+local → reimaginar).
+
+**Patentes**: desenho (aspeto, 15 anos da concessão, sem taxas) vs.
+utilidade (função, 20 anos do pedido, manutenção). Linhas cheias =
+reivindicado, tracejadas = contexto. Não: puramente funcional, só uma cor.
+Ver as duas datas. UE: desenho registado até 25 anos (GUI e animação
+desde 2025), não registado 3 anos; software "enquanto tal" não se
+patenteia.

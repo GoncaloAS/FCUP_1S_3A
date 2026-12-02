@@ -1,0 +1,11 @@
+digraph mem {
+  rankdir=LR; nodesep=0.25; ranksep=0.3;
+  node [shape=box, style="rounded,filled", fillcolor="#e8eef7", color="#1f3864", fontname="Helvetica", fontsize=11, margin="0.06,0.04"];
+  edge [color="#1f3864", arrowsize=0.6, fontname="Helvetica", fontsize=10];
+  S [label="Sensorial\n~200 ms (visual)\n~1,5 s (som)"];
+  W [label="De trabalho\n7 ± 2 (~4 chunks)\n~7 s, 70 ms"];
+  L [label="Longo prazo\nilimitada\nsemântica"];
+  S -> W [label="atenção"];
+  W -> L [label="ensaio"];
+  L -> W [label="pistas", style=dashed];
+}

@@ -6516,6 +6516,1144 @@ sozinho</td>
 </div></details>
 </section>
 </section>
+<section id="IPM-aula-9-estratégia-e-armadilhas" class="level2">
+<h2>Aula 9 — Estratégia e armadilhas</h2>
+<section id="IPM-p.19-estratégia-e-armadilhas" class="level3">
+<h3>P.19 — Estratégia e armadilhas</h3>
+<details class="sol" id="IPM-P.19-a"><summary><span class="enun">
+(a) A abordagem de cada protótipo
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<ol type="1">
+<li><strong>Descartável</strong>: a cartolina só serve para obter uma
+reação (lê-se a quatro metros?) e deita-se fora. É rápida, por isso não
+custa deitá-la fora.</li>
+<li><strong>Incremental</strong>: o produto constrói-se por componentes;
+cada painel é prototipado, testado e depois acrescentado ao
+<em>dashboard</em>.</li>
+<li><strong>Evolutivo</strong>: o ficheiro absorve cada mudança e acaba
+por ser o “produto” apresentado. Só é seguro porque há uma pergunta e
+uma avaliação entre versões (Fases 1, 2 e 3); sem elas, era a
+armadilha.</li>
+</ol>
+</div></details>
+<details class="sol" id="IPM-P.19-b"><summary><span class="enun">
+(b) A armadilha e a regra
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<ol type="1">
+<li>Armadilhas <strong>2</strong> (reações “no pequeno”: só comenta as
+cores) e <strong>3</strong> (parece acabado). Regra: <strong>baixa
+fidelidade enquanto a pergunta é sobre o conceito</strong> (na S5 a
+pergunta é a sequência), e dizer o que o protótipo é e não é.</li>
+<li>Armadilha <strong>5</strong> (prototipar para adiar uma decisão).
+Regra: <strong>uma pergunta e um critério de decisão antes de cada
+protótipo</strong> (por exemplo: “qual das três deixa ver o alarme novo
+a quatro metros em menos de 5 s?”), e depois decidir.</li>
+<li>Armadilha <strong>1</strong> (avançar aos poucos, mas para onde?).
+Regra: <strong>uma avaliação entre versões</strong>: “melhor aos olhos
+do grupo” não é evidência.</li>
+</ol>
+</div></details>
+<details class="sol" id="IPM-P.19-c"><summary><span class="enun">
+(c) Pergunta e critério para o próximo protótipo
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Resposta-modelo. Se o grupo está perto da armadilha 1: pergunta “um
+operador que nunca viu o painel distingue o caudal pedido do atual?”;
+critério “pelo menos 4 de 5 colegas de outro grupo dizem os dois valores
+certos em menos de 10 s; senão, volta-se ao desenho C1 antes da S9”.</p>
+</div></details>
+</section>
+</section>
+<section id="IPM-aula-9-micro-interações" class="level2">
+<h2>Aula 9 — Micro-interações</h2>
+<section id="IPM-p.20-micro-interações" class="level3">
+<h3>P.20 — Micro-interações</h3>
+<details class="sol" id="IPM-P.20-a"><summary><span class="enun">
+(a) Reconhecer um alarme
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Resposta-modelo (a esperada no módulo):</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 90%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Parte</th>
+<th style="text-align: left;">Reconhecer um alarme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Gatilho</strong></td>
+<td style="text-align: left;">O operador carrega em “Reconhecer”
+(utilizador)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Regras</strong></td>
+<td style="text-align: left;">Reconhecer <strong>silencia o som e
+regista quem e quando</strong>. <strong>Não resolve nada</strong>: não
+muda o valor, não fecha o alarme, não dá nenhuma ordem</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><em>Feedback</em></strong></td>
+<td style="text-align: left;">O alarme passa de <strong>a piscar para
+fixo</strong>, com o <strong>nome</strong> de quem o reconheceu e a
+hora</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><em>Loops</em> e
+modos</strong></td>
+<td style="text-align: left;"><strong>Volta a tocar se o valor continuar
+a subir</strong> (passa o limiar seguinte). Fecha sozinho só quando o
+valor regressa ao normal</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+<details class="sol" id="IPM-P.20-b"><summary><span class="enun">
+(b) <em>Pull to refresh</em>
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 90%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Parte</th>
+<th style="text-align: left;"><em>Pull to refresh</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Gatilho</strong></td>
+<td style="text-align: left;">Puxar a lista para baixo quando já está no
+topo (utilizador)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Regras</strong></td>
+<td style="text-align: left;">Só pede dados novos se se puxar além de
+uma distância mínima; um pedido de cada vez; puxar pouco e largar não
+faz nada</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><em>Feedback</em></strong></td>
+<td style="text-align: left;">A lista estica, aparece um
+<em>spinner</em>, o conteúdo novo preenche a lista: o utilizador vê que
+causou a resposta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><em>Loops</em> e
+modos</strong></td>
+<td style="text-align: left;">Pode repetir-se depois de o pedido
+anterior acabar; sem rede, a lista volta ao sítio com uma mensagem em
+vez de conteúdo novo</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+<details class="sol" id="IPM-P.20-c"><summary><span class="enun">
+(c) As três barras de separadores
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Resposta-modelo. <strong>Repetia</strong> a 2 (o separador que sobe
+num círculo): a origem e o destino ficam claros, e o movimento orienta
+(orientação espacial). <strong>Desligava</strong> a 3 (o efeito a cada
+toque): é memorável na primeira vez, mas o utilizador regular vê-o
+sempre e irrita-o. A 1 só se houvesse mesmo opções a mais para a barra,
+porque custa um toque extra.</p>
+</div></details>
+</section>
+</section>
+<section id="IPM-aula-9-o-protótipo-de-teste" class="level2">
+<h2>Aula 9 — O protótipo de teste</h2>
+<section id="IPM-p.21-o-protótipo-de-teste" class="level3">
+<h3>P.21 — O protótipo de teste</h3>
+<details class="sol" id="IPM-P.21-a"><summary><span class="enun">
+(a) As regras quebradas
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">O que acontece</th>
+<th style="text-align: left;">Regra quebrada</th>
+<th style="text-align: left;">Correção</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A missão 3 para na confirmação</td>
+<td style="text-align: left;">As <strong>três missões
+completas</strong>, do princípio ao fim, com todos os estados</td>
+<td style="text-align: left;">Ligar o resto da missão 3 (incluindo a
+recusa e o estado concluído)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Parede 92, painel 88</td>
+<td style="text-align: left;"><strong>Dados plausíveis e
+coerentes</strong> entre ecrãs</td>
+<td style="text-align: left;">O mesmo valor de Touvedo em todos os ecrãs
+do mesmo instante</td>
+</tr>
+<tr>
+<td style="text-align: left;">“Histórico” não faz nada</td>
+<td style="text-align: left;"><strong>Sem becos</strong></td>
+<td style="text-align: left;">Ligá-lo a um ecrã “fora deste
+protótipo”</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cai no último ecrã editado</td>
+<td style="text-align: left;"><strong>O mesmo ecrã inicial</strong> para
+todos</td>
+<td style="text-align: left;">Definir o ponto de partida do fluxo no
+Figma</td>
+</tr>
+<tr>
+<td style="text-align: left;">O link pede <em>login</em></td>
+<td style="text-align: left;"><strong>Link partilhável que abre sem
+conta</strong></td>
+<td style="text-align: left;">Partilhar como “qualquer pessoa com o link
+pode ver”</td>
+</tr>
+</tbody>
+</table>
+<p>E testá-lo uma vez com um colega de outro grupo antes dos testadores:
+os becos aparecem nessa volta.</p>
+</div></details>
+<details class="sol" id="IPM-P.21-b"><summary><span class="enun">
+(b) Saltar os <em>wireframes</em>
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Perde a pergunta “<strong>a estrutura está certa?</strong>” e a Fase
+2 (a avaliação heurística corre sobre <em>wireframes</em>, onde ninguém
+comenta a cor). Paga num protótipo clicável, mais caro, as respostas que
+os <em>wireframes</em> davam: cada problema de estrutura passa a ser
+corrigido em ecrãs já ligados e com aspeto, e o polimento esconde falhas
+de conceito (armadilha 2).</p>
+</div></details>
+<details class="sol" id="IPM-P.21-c"><summary><span class="enun">
+(c) Ferramenta pela pergunta
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<ol type="1">
+<li><strong>Código (HTML)</strong>: a pergunta é tempo de resposta com
+dados reais; nenhuma ferramenta de desenho a responde.</li>
+<li><strong>Papel + câmara do telemóvel</strong> (ou diapositivos com
+hiperligações): fotografar os esboços e ligá-los dá um
+<em>click-through</em> em meia hora.</li>
+</ol>
+</div></details>
+</section>
+</section>
+<section id="IPM-aula-10-os-limites-da-perceção" class="level2">
+<h2>Aula 10 — Os limites da perceção</h2>
+<section id="IPM-p.22-os-limites-da-perceção" class="level3">
+<h3>P.22 — Os limites da perceção</h3>
+<details class="sol" id="IPM-P.22-a"><summary><span class="enun">
+(a) O princípio de cada caso
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<ol type="1">
+<li><strong>Stroop / a etiqueta e a cor concordam</strong>, e uma cor um
+significado (C2): o vermelho é do alarme. “Abrir” a vermelho e “Fechar”
+a verde leem-se mal sob pressão. Correção: os dois botões neutros
+(cinzento), e o perigoso guardado por uma confirmação.</li>
+<li><strong>Compatibilidade S-R (emparelhamento espacial)</strong>:
+Ponte de Lima fica a <strong>jusante</strong> de Alto Lindoso, por isso
+tem de estar à <strong>direita</strong>, como em todos os outros
+painéis.</li>
+<li><strong>Fusão e causalidade percetiva</strong>: 2 s está muito além
+dos ~100 ms; o operador não liga o efeito à ação, assume que nada
+aconteceu e repete (ordem duplicada). Correção: em 100 ms, “ordem
+enviada: pedido 120”, separado do progresso da comporta; e um segundo
+clique não cria segunda ordem.</li>
+<li><strong>Cegueira à mudança</strong>: a mudança acontece sem evento
+visual e fora da atenção. Correção: uma seta de tendência e um realce
+breve no valor que mudou muito (só até ser visto), e um alarme se passar
+o limiar.</li>
+</ol>
+</div></details>
+<details class="sol" id="IPM-P.22-b"><summary><span class="enun">
+(b) Organizar
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>A visão é como o tato e não como uma câmara <strong>porque atualiza
+gradualmente a imagem mental, uma zona de cada vez</strong>; por isso as
+pessoas acreditam em modelos errados e têm <strong>cegueira à
+mudança</strong>; e temos problemas com a compatibilidade S-R quando
+<strong>não há um bom emparelhamento entre o estímulo e a
+resposta</strong>. A <strong>fusão percetiva</strong> produz a
+<strong>causalidade percetiva</strong>.</p>
+</div></details>
+<details class="sol" id="IPM-P.22-c"><summary><span class="enun">
+(c) <em>Spinner</em> de 4 s e de 40 s
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Com <strong>4 s</strong>, está entre 1 s e 10 s: o atraso nota-se mas
+a atenção fica na tarefa, e o <em>spinner</em> mostra que o sistema está
+a trabalhar. Com <strong>40 s</strong> passa o limite de <strong>10
+s</strong> da atenção: a pessoa vai fazer outra coisa e um
+<em>spinner</em> sem progresso nem tempo não diz se está encravado
+(quebra H1). Para esperas longas: barra com percentagem ou tempo
+restante, e deixar fazer outra coisa entretanto.</p>
+</div></details>
+</section>
+</section>
+<section id="IPM-aula-10-memória-atenção-e-o-model-human-processor" class="level2">
+<h2>Aula 10 — Memória, atenção e o Model Human Processor</h2>
+<section id="IPM-p.23-memória-atenção-e-o-model-human-processor" class="level3">
+<h3>P.23 — Memória, atenção e o Model Human Processor</h3>
+<details class="sol" id="IPM-P.23-a"><summary><span class="enun">
+(a) O código de nove caracteres
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Sobrecarrega a <strong>memória de trabalho</strong>: nove caracteres
+sem significado são nove <em>chunks</em>, acima dos ~4 <em>chunks</em>
+(7 ± 2 itens); decai em ~7 s sem ensaio, e olhar da parede para o painel
+pode <strong>deslocar</strong> itens. Correções:
+<strong><em>chunking</em></strong> (mostrar “LT7 Q4K 92M”: três
+<em>chunks</em>); <strong>reconhecimento</strong> (o painel mostra as
+ordens pendentes numa lista e o operador escolhe a certa, ou o código é
+preenchido sozinho).</p>
+</div></details>
+<details class="sol" id="IPM-P.23-b"><summary><span class="enun">
+(b) Tipos de atenção
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<ol type="1">
+<li><strong>Seletiva</strong> (endógena: escolhe o gráfico e ignora a
+conversa).</li>
+<li><strong>Dividida</strong> (duas tarefas em simultâneo ou a
+alternar).</li>
+<li><strong>Capturada</strong> (exógena: o som exige a atenção de
+fora).</li>
+</ol>
+</div></details>
+<details class="sol" id="IPM-P.23-c"><summary><span class="enun">
+(c) Reagir a um alarme vermelho
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Ver o alarme
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mi>P</mi></msub><annotation encoding="application/x-tex">\tau_P</annotation></semantics></math>),
+verificar a cor (mais um
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mi>P</mi></msub><annotation encoding="application/x-tex">\tau_P</annotation></semantics></math>),
+decidir
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mi>C</mi></msub><annotation encoding="application/x-tex">\tau_C</annotation></semantics></math>),
+carregar
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mi>M</mi></msub><annotation encoding="application/x-tex">\tau_M</annotation></semantics></math>):</p>
+<ul>
+<li>Típico:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>+</mo><mn>100</mn><mo>+</mo><mn>70</mn><mo>+</mo><mn>70</mn><mo>=</mo><mn>340</mn></mrow><annotation encoding="application/x-tex">100 + 100 + 70 + 70 = 340</annotation></semantics></math>
+ms.</li>
+<li>Mínimo:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mo>+</mo><mn>50</mn><mo>+</mo><mn>25</mn><mo>+</mo><mn>30</mn><mo>=</mo><mn>155</mn></mrow><annotation encoding="application/x-tex">50 + 50 + 25 + 30 = 155</annotation></semantics></math>
+ms.</li>
+<li>Máximo:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>+</mo><mn>200</mn><mo>+</mo><mn>170</mn><mo>+</mo><mn>100</mn><mo>=</mo><mn>670</mn></mrow><annotation encoding="application/x-tex">200 + 200 + 170 + 100 = 670</annotation></semantics></math>
+ms.</li>
+</ul>
+</div></details>
+<details class="sol" id="IPM-P.23-d"><summary><span class="enun">
+(d) Antecipar tempos de reação
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Sim, com o <strong>Model Human Processor</strong>: ciclos percetivo
+100 ms (50–200), cognitivo 70 ms (25–170), motor 70 ms (30–100). Uma
+reação simples custa
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>+</mo><mn>70</mn><mo>+</mo><mn>70</mn><mo>=</mo><mn>240</mn></mrow><annotation encoding="application/x-tex">100 + 70 + 70 = 240</annotation></semantics></math>
+ms (105 a 470 ms); cada escolha entre alternativas acrescenta ciclos
+cognitivos (lei de Hick) e cada coisa a verificar um ciclo percetivo.
+Para uma tarefa inteira, o <strong>KLM</strong> soma operadores (K 0,28,
+B 0,23, H 0,36, P 1,10, M 1,35 s) e a <strong>lei de Fitts</strong> dá o
+tempo de apontar. Valem para um utilizador experiente, sem erros.</p>
+</div></details>
+</section>
+</section>
+<section id="IPM-aula-10-gestalt-e-pistas-visuais" class="level2">
+<h2>Aula 10 — Gestalt e pistas visuais</h2>
+<section id="IPM-p.24-gestalt-e-pistas-visuais" class="level3">
+<h3>P.24 — Gestalt e pistas visuais</h3>
+<details class="sol" id="IPM-P.24-a"><summary><span class="enun">
+(a) O painel de Touvedo
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<table>
+<colgroup>
+<col style="width: 45%" />
+<col style="width: 8%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">O que está mal</th>
+<th style="text-align: left;">Princípio</th>
+<th style="text-align: left;">Redesenho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A unidade longe do valor</td>
+<td style="text-align: left;"><strong>Proximidade</strong></td>
+<td style="text-align: left;">Valor, unidade e hora juntos, num só
+grupo</td>
+</tr>
+<tr>
+<td style="text-align: left;">Os três botões espalhados entre os
+gráficos</td>
+<td style="text-align: left;"><strong>Proximidade</strong> e
+<strong>continuação</strong></td>
+<td style="text-align: left;">Os três num grupo, alinhados, separados
+dos gráficos por espaço em branco, junto ao campo</td>
+</tr>
+<tr>
+<td style="text-align: left;">O alarme igual a três retângulos
+decorativos</td>
+<td style="text-align: left;"><strong>Semelhança</strong>: o que tem de
+saltar à vista tem de ser <strong>diferente</strong>; e uma cor um
+significado (C2)</td>
+<td style="text-align: left;">Tirar a decoração (H8); o alarme é o único
+elemento vermelho</td>
+</tr>
+</tbody>
+</table>
+<p>E o <strong>tamanho relativo</strong>: o caudal, que decide a
+descarga, é o maior número do painel.</p>
+</div></details>
+<details class="sol" id="IPM-P.24-b"><summary><span class="enun">
+(b) Princípios e <em>trade-offs</em>
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Resposta-modelo. <strong>Perceção</strong>: cegueira à mudança,
+compatibilidade S-R, Stroop, fusão e causalidade percetiva, Gestalt.
+<strong>Memória</strong>: três memórias com capacidades e decaimentos
+diferentes, <em>chunking</em>, evocação vs. reconhecimento.
+<strong>Atenção</strong>: seletiva, dividida, capturada. Diferem no que
+limitam: a perceção, o que se vê; a atenção, o que entra; a memória, o
+que fica. <em>Trade-offs</em>: <strong>reconhecimento
+vs. densidade</strong> (pôr as opções à vista ajuda o reconhecimento,
+mas enche o ecrã: H8 e densidade global); <strong>atenção capturada
+vs. calma</strong> (alarmes e movimento funcionam, mas usados a mais
+deixam de ser vistos); <strong>reconhecimento vs. eficiência do
+perito</strong> (menus para o novato, atalhos de evocação para o
+perito).</p>
+</div></details>
+<details class="sol" id="IPM-P.24-c"><summary><span class="enun">
+(c) Um painel do teu projeto
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Resposta-modelo: passa os seis princípios e os seis atributos da
+lista por um painel. Por exemplo: <strong>usa</strong> proximidade (cada
+estação com o seu valor, unidade e tendência) e simetria (painéis de
+barragem iguais); <strong>quebra</strong> semelhança se o botão de
+comando tem o mesmo aspeto dos mostradores, e destino comum se elementos
+de grupos diferentes animam juntos.</p>
+</div></details>
+</section>
+</section>
+<section id="IPM-aula-11-as-heurísticas" class="level2">
+<h2>Aula 11 — As heurísticas</h2>
+<section id="IPM-p.25-as-heurísticas" class="level3">
+<h3>P.25 — As heurísticas</h3>
+<details class="sol" id="IPM-P.25-a"><summary><span class="enun">
+(a) Heurísticas 1 a 5
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 87%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">Caso</th>
+<th style="text-align: left;">Heurística</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">A</td>
+<td style="text-align: left;"><strong>H1</strong> visibilidade do estado
+(sem progresso, sem tempo)</td>
+</tr>
+<tr>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;"><strong>H2</strong> correspondência com o
+mundo real (ADT, CHD, INF são códigos da companhia)</td>
+</tr>
+<tr>
+<td style="text-align: center;">C</td>
+<td style="text-align: left;"><strong>H3</strong> controlo e liberdade
+(sem Desfazer)</td>
+</tr>
+<tr>
+<td style="text-align: center;">D</td>
+<td style="text-align: left;"><strong>H5</strong> prevenção de erros
+(texto livre aceita uma data impossível)</td>
+</tr>
+</tbody>
+</table>
+<p>Fica sem caso a <strong>H4</strong>, consistência. Exemplo:
+“Submeter” num ecrã, “Enviar” no seguinte, “Aplicar” no terceiro; ou OK
+e Cancelar que trocam de ordem entre diálogos.</p>
+</div></details>
+<details class="sol" id="IPM-P.25-b"><summary><span class="enun">
+(b) Heurísticas 6 a 10
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 87%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">Caso</th>
+<th style="text-align: left;">Heurística</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">A</td>
+<td style="text-align: left;"><strong>H6</strong> reconhecimento em vez
+de evocação (código de memória)</td>
+</tr>
+<tr>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;"><strong>H7</strong> flexibilidade e
+eficiência (sem atalho para a ação diária)</td>
+</tr>
+<tr>
+<td style="text-align: center;">C</td>
+<td style="text-align: left;"><strong>H8</strong> desenho estético e
+minimalista (decoração que compete com os dados)</td>
+</tr>
+<tr>
+<td style="text-align: center;">D</td>
+<td style="text-align: left;"><strong>H9</strong> recuperar de erros
+(código, sem razão nem solução)</td>
+</tr>
+</tbody>
+</table>
+<p>Fica sem caso a <strong>H10</strong>, ajuda e documentação. No COL
+espera-se que falhe no <strong>alarme raro</strong> (visto duas vezes
+por ano): sem o procedimento da noite de cheia no ecrã, a um clique, com
+os passos e os telefones.</p>
+</div></details>
+<details class="sol" id="IPM-P.25-c"><summary><span class="enun">
+(c) Uma C4
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Resposta-modelo: “<strong>C4 — Efeito a jusante antes de
+confirmar.</strong> Todo o diálogo de uma ordem que muda o caudal
+mostra, antes de confirmar, a hora prevista da onda em Ponte de Lima.
+Sim/não.” “O painel deve ser claro” não serve porque <strong>precisa de
+interpretação</strong>: dois avaliadores respondem de forma diferente ao
+mesmo ecrã. É uma opinião, não uma verificação sim/não.</p>
+</div></details>
+</section>
+</section>
+<section id="IPM-aula-11-conduzir-uma-avaliação-heurística" class="level2">
+<h2>Aula 11 — Conduzir uma avaliação heurística</h2>
+<section id="IPM-p.26-conduzir-uma-avaliação-heurística" class="level3">
+<h3>P.26 — Conduzir uma avaliação heurística</h3>
+<details class="sol" id="IPM-P.26-a"><summary><span class="enun">
+(a) Severidade e extensão
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Resposta-modelo (a votação do módulo; o desacordo resolve-se na
+agregação):</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Problema</th>
+<th style="text-align: center;">H</th>
+<th style="text-align: center;">Severidade</th>
+<th style="text-align: center;">Extensão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A: nenhum número da parede tem
+unidade</td>
+<td style="text-align: center;">H1 (H2), C3</td>
+<td style="text-align: center;"><strong>3</strong> (frequente e
+persistente; um valor sem unidade lê-se mal às 3 da manhã)</td>
+<td style="text-align: center;"><strong>3</strong> (generalizado)</td>
+</tr>
+<tr>
+<td style="text-align: left;">B: “Submit” e “Send”</td>
+<td style="text-align: center;">H4</td>
+<td style="text-align: center;"><strong>1 a 2</strong> (aprende-se
+depressa, não bloqueia)</td>
+<td style="text-align: center;"><strong>2</strong> (vários sítios)</td>
+</tr>
+<tr>
+<td style="text-align: left;">C: a ordem não se cancela com a comporta a
+mexer</td>
+<td style="text-align: center;">H3 (H5)</td>
+<td style="text-align: center;"><strong>4</strong> (a água largada não
+volta)</td>
+<td style="text-align: center;"><strong>1</strong> (um caso)</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+<details class="sol" id="IPM-P.26-b"><summary><span class="enun">
+(b) Problemas, não soluções
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<ul>
+<li>“Pôr um botão de ajuda” é uma <strong>solução</strong>. Problema: “O
+painel de Touvedo não dá acesso ao procedimento do alarme raro: o
+operador tem de o saber de cor (H10).”</li>
+<li>“Sem cores nem hora” são <strong>dois</strong> problemas: (1) “Na
+lista de alarmes, um alarme crítico tem o mesmo aspeto de um aviso: a
+prioridade não se vê (H1, ISA-101)”; (2) “Os alarmes não mostram a hora
+em que dispararam: não se sabe qual é o mais recente (H1).”</li>
+</ul>
+</div></details>
+<details class="sol" id="IPM-P.26-c"><summary><span class="enun">
+(c) A curva com L = 0,25
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Três avaliadores:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0</mn><mo>,</mo><msup><mn>75</mn><mn>3</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mn>0</mn><mo>,</mo><mn>422</mn><mo>=</mo><mn>0</mn><mo>,</mo><mn>578</mn></mrow><annotation encoding="application/x-tex">1 - 0{,}75^3 = 1 - 0{,}422 = 0{,}578</annotation></semantics></math>,
+cerca de <strong>58 %</strong>. Para passar dos 75 % é preciso
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><msup><mn>75</mn><mi>i</mi></msup><mo>&lt;</mo><mn>0</mn><mo>,</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">0{,}75^i &lt; 0{,}25</annotation></semantics></math>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><msup><mn>75</mn><mi>i</mi></msup></mrow><annotation encoding="application/x-tex">0{,}75^i</annotation></semantics></math></th>
+<th style="text-align: center;">Encontrado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0,316</td>
+<td style="text-align: center;">68 %</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0,237</td>
+<td style="text-align: center;"><strong>76 %</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cinco avaliadores.</strong></p>
+</div></details>
+</section>
+</section>
+<section id="IPM-aula-12-testes-de-usabilidade" class="level2">
+<h2>Aula 12 — Testes de usabilidade</h2>
+<section id="IPM-p.27-testes-de-usabilidade" class="level3">
+<h3>P.27 — Testes de usabilidade</h3>
+<details class="sol" id="IPM-P.27-a"><summary><span class="enun">
+(a) As tarefas que estragam o teste
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<ul>
+<li><strong>A</strong> nomeia os controlos (“painel de Touvedo”, “campo
+Ordem”, “Aplicar”): mede se a pessoa segue instruções, não se encontra o
+caminho.</li>
+<li><strong>B</strong> pede uma <strong>opinião</strong>, não um
+comportamento; não tem fim verificável e convida a responder “sim”.</li>
+<li><strong>D</strong> não tem objetivo nem fim verificável, e pede
+sugestões de redesenho, que não são o que o teste mede.</li>
+<li><strong>C está bem</strong>: é uma <strong>situação e um objetivo
+nas palavras do utilizador</strong>, com um <strong>fim
+verificável</strong> (120 m³/s ordenados) e <strong>não nomeia nenhum
+controlo</strong>.</li>
+</ul>
+</div></details>
+<details class="sol" id="IPM-P.27-b"><summary><span class="enun">
+(b) Média e mediana
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Ordenados: 35, 40, 44, 52, 160 s.</p>
+<ul>
+<li>Média:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>35</mn><mo>+</mo><mn>40</mn><mo>+</mo><mn>44</mn><mo>+</mo><mn>52</mn><mo>+</mo><mn>160</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>5</mn><mo>=</mo><mn>331</mn><mi>/</mi><mn>5</mn><mo>=</mo><mn>66</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">(35 + 40 + 44 + 52 + 160)/5 = 331/5 = 66{,}2</annotation></semantics></math>
+s.</li>
+<li>Mediana (o do meio de cinco): <strong>44 s</strong>.</li>
+</ul>
+<p>Reporta-se a <strong>mediana</strong>: um testador lento (160 s) puxa
+a média 22 s para cima. Conclusão: “5 de 5 completaram; mediana 44 s,
+dentro do alvo de 45 s. Um testador demorou 160 s, acima do pior
+aceitável: investigar o que aconteceu (vai para a lista de
+problemas).”</p>
+</div></details>
+<details class="sol" id="IPM-P.27-c"><summary><span class="enun">
+(c) Pontuar o SUS
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<ul>
+<li>Ímpares (resposta
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">- 1</annotation></semantics></math>),
+itens 1, 3, 5, 7, 9 com 3, 4, 3, 4, 3:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">2 +
+3 + 2 + 3 + 2 = 12</annotation></semantics></math>.</li>
+<li>Pares
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>−</mo></mrow><annotation encoding="application/x-tex">5 -</annotation></semantics></math>
+resposta), itens 2, 4, 6, 8, 10 com 3, 2, 3, 3, 2:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">2 + 3
++ 2 + 2 + 3 = 12</annotation></semantics></math>.</li>
+<li>Soma
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>24</mn><annotation encoding="application/x-tex">24</annotation></semantics></math>;
+SUS
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>24</mn><mo>×</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">= 24 \times 2{,}5 = 60</annotation></semantics></math>.</li>
+</ul>
+<p><strong>60 está abaixo da média (68)</strong>: abaixo também do pior
+aceitável da tabela de sucesso do módulo (68). Não é “60 %”: lê-se
+contra o 68.</p>
+</div></details>
+<details class="sol" id="IPM-P.27-d"><summary><span class="enun">
+(d) Tabela de sucesso da terceira missão
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Resposta-modelo para “pedir ao coordenador uma descarga acima de 300
+m³/s”:</p>
+<table>
+<colgroup>
+<col style="width: 82%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Medida</th>
+<th style="text-align: center;">Alvo</th>
+<th style="text-align: center;">Pior aceitável</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Testadores que enviam o pedido ao
+coordenador sem ajuda</td>
+<td style="text-align: center;">5 de 5</td>
+<td style="text-align: center;">4 de 5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tempo, da missão lida ao pedido enviado
+(relógio começa no fim da leitura, para em “pedido enviado”)</td>
+<td style="text-align: center;">60 s</td>
+<td style="text-align: center;">120 s</td>
+</tr>
+<tr>
+<td style="text-align: left;">Erros: tentar largar diretamente, sem
+pedido (conta como erro cada tentativa)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1 por testador</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+</section>
+</section>
+<section id="IPM-aula-12-experiências" class="level2">
+<h2>Aula 12 — Experiências</h2>
+<section id="IPM-p.28-experiências" class="level3">
+<h3>P.28 — Experiências</h3>
+<details class="sol" id="IPM-P.28-a"><summary><span class="enun">
+(a) O que está mal na experiência
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Razões para B ser mais rápido que nada têm a ver com o desenho
+(<strong>confusões</strong>):</p>
+<ol type="1">
+<li><strong>Pessoas diferentes</strong>: em A estavam os membros do
+grupo; em B os amigos. Os grupos não foram distribuídos ao acaso.</li>
+<li><strong>Equipamento diferente</strong>: A num portátil, B nos
+monitores de 27” (distâncias de apontar e legibilidade diferentes).</li>
+<li><strong>Hora diferente</strong>: segunda às 9:00 contra sexta à
+tarde.</li>
+<li><strong>Prática</strong>: os amigos viram como funcionava o A antes
+de usarem o B.</li>
+<li>Seis por grupo e só a média: nenhum teste estatístico diz se 1,2 s
+podia ser acaso.</li>
+</ol>
+<p><strong>Repetir com as mesmas doze</strong>: <strong>dentro dos
+sujeitos</strong>, cada pessoa faz os dois desenhos,
+<strong>contrabalançado</strong> (seis começam por A, seis por B,
+escolhidos ao acaso); mesmo equipamento (os dois monitores), mesma hora,
+as mesmas instruções escritas, ninguém vê os desenhos antes; mede-se o
+tempo de cada pessoa em cada desenho e faz-se o teste
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
+</div></details>
+<details class="sol" id="IPM-P.28-b"><summary><span class="enun">
+(b) <em>Slider</em> contra botões de passo
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<ul>
+<li><strong>Independente</strong>: o tipo de controlo (<em>slider</em>
+ou botões de passo).</li>
+<li><strong>Dependente</strong>: o tempo para definir o caudal novo (e
+os erros).</li>
+<li><strong>Controladas</strong>: a missão (80 → 120), o monitor, o
+rato, as instruções, a posição inicial da mão, o tamanho dos
+controlos.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>0</mn></msub><annotation encoding="application/x-tex">H_0</annotation></semantics></math>:
+os tempos médios são iguais.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>1</mn></msub><annotation encoding="application/x-tex">H_1</annotation></semantics></math>:
+diferem.</li>
+<li><strong>Bicaudal</strong>: nada prevê à partida qual ganha. Seria
+unicaudal se uma previsão (KLM, Fitts) desse o sentido.</li>
+</ul>
+</div></details>
+<details class="sol" id="IPM-P.28-c"><summary><span class="enun">
+(c) Graus de liberdade e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>03</mn></mrow><annotation encoding="application/x-tex">p = 0{,}03</annotation></semantics></math>
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>l</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>14</mn><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">gl = (10 - 1) + (14 - 1) = 22</annotation></semantics></math>.
+Como
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>03</mn><mo>&lt;</mo><mn>0</mn><mo>,</mo><mn>05</mn></mrow><annotation encoding="application/x-tex">0{,}03 &lt; 0{,}05</annotation></semantics></math>,
+<strong>rejeita-se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>0</mn></msub><annotation encoding="application/x-tex">H_0</annotation></semantics></math></strong>:
+se o desenho não tivesse efeito, uma diferença assim apareceria em menos
+de 3 experiências em 100. <strong>Não se pode concluir</strong> que há 3
+% de probabilidade de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>0</mn></msub><annotation encoding="application/x-tex">H_0</annotation></semantics></math>
+ser verdadeira, nem que a diferença é <strong>grande ou
+importante</strong> (significativo não diz o tamanho), nem que vale para
+operadores reais na sala de controlo (validade externa).</p>
+</div></details>
+</section>
+</section>
+<section id="IPM-aula-12-klm-e-lei-de-fitts" class="level2">
+<h2>Aula 12 — KLM e lei de Fitts</h2>
+<section id="IPM-p.29-klm-e-lei-de-fitts" class="level3">
+<h3>P.29 — KLM e lei de Fitts</h3>
+<details class="sol" id="IPM-P.29-a"><summary><span class="enun">
+(a) De 80 para 170 m³/s
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<ul>
+<li><strong>A</strong>: M + P + B + H + KKK + K
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mo>,</mo><mn>35</mn><mo>+</mo><mn>1</mn><mo>,</mo><mn>10</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>23</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>36</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>84</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>28</mn><mo>=</mo><mn>4</mn><mo>,</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">= 1{,}35 + 1{,}10 + 0{,}23 + 0{,}36 +
+0{,}84 + 0{,}28 = 4{,}16</annotation></semantics></math> s (três
+algarismos, como para 120).</li>
+<li><strong>B</strong>: 90 m³/s são nove cliques: M + P + 9B
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mo>,</mo><mn>35</mn><mo>+</mo><mn>1</mn><mo>,</mo><mn>10</mn><mo>+</mo><mn>9</mn><mo>×</mo><mn>0</mn><mo>,</mo><mn>23</mn><mo>=</mo><mn>2</mn><mo>,</mo><mn>45</mn><mo>+</mo><mn>2</mn><mo>,</mo><mn>07</mn><mo>=</mo><mn>4</mn><mo>,</mo><mn>52</mn></mrow><annotation encoding="application/x-tex">= 1{,}35 + 1{,}10 + 9
+\times 0{,}23 = 2{,}45 + 2{,}07 = 4{,}52</annotation></semantics></math>
+s.</li>
+</ul>
+<p><strong>Não</strong>: agora <strong>A é mais rápido</strong> (4,16
+&lt; 4,52). Acima de sete cliques, escrever ganha.</p>
+</div></details>
+<details class="sol" id="IPM-P.29-b"><summary><span class="enun">
+(b) O desenho C
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>M (decidir) + P (apontar a +50) + B + P (apontar a +10) + BBBB:</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>35</mn><mo>+</mo><mn>1</mn><mo>,</mo><mn>10</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>23</mn><mo>+</mo><mn>1</mn><mo>,</mo><mn>10</mn><mo>+</mo><mn>4</mn><mo>×</mo><mn>0</mn><mo>,</mo><mn>23</mn><mo>=</mo><mn>1</mn><mo>,</mo><mn>35</mn><mo>+</mo><mn>1</mn><mo>,</mo><mn>10</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>23</mn><mo>+</mo><mn>1</mn><mo>,</mo><mn>10</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>92</mn><mo>=</mo><mn>4</mn><mo>,</mo><mn>70</mn></mrow><annotation encoding="application/x-tex">1{,}35 + 1{,}10 + 0{,}23 + 1{,}10 + 4 \times 0{,}23 = 1{,}35 + 1{,}10 +
+0{,}23 + 1{,}10 + 0{,}92 = 4{,}70</annotation></semantics></math> s.</p>
+<p><strong>Mais lento do que A e B.</strong> Poupa quatro cliques
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>0</mn><mo>,</mo><mn>23</mn><mo>=</mo><mn>0</mn><mo>,</mo><mn>92</mn></mrow><annotation encoding="application/x-tex">4 \times 0{,}23 =
+0{,}92</annotation></semantics></math> s) mas paga mais um apontar (1,10
+s). Com +50, +50, −10 (se houver −10 ao lado): M + P + BB + P + B
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mo>,</mo><mn>35</mn><mo>+</mo><mn>1</mn><mo>,</mo><mn>10</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>46</mn><mo>+</mo><mn>1</mn><mo>,</mo><mn>10</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>23</mn><mo>=</mo><mn>4</mn><mo>,</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">= 1{,}35 + 1{,}10 + 0{,}46 +
+1{,}10 + 0{,}23 = 4{,}24</annotation></semantics></math> s, ainda acima
+de A. Cada novo alvo custa um P.</p>
+</div></details>
+<details class="sol" id="IPM-P.29-c"><summary><span class="enun">
+(c) Onde pôr “Confirmar”
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<ul>
+<li>A 30 cm:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mi>/</mi><mn>2</mn><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mn>16</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\log_2(30/2 + 1) = \log_2 16 = 4</annotation></semantics></math>
+bits.</li>
+<li>A 2 cm:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>2</mn><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\log_2(2/2 + 1) = \log_2 2 = 1</annotation></semantics></math>
+bit.</li>
+</ul>
+<p>Quatro vezes menos difícil, em cada ordem. (Se o confirmar for de uma
+ordem perigosa, longe e guardado é de propósito.)</p>
+</div></details>
+<details class="sol" id="IPM-P.29-d"><summary><span class="enun">
+(d) O que o KLM não diz
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Não diz se um operador <strong>novo encontra</strong> o campo ou os
+botões, quantos <strong>erros</strong> faz (escrever 12 em vez de 120; o
+B não consegue dar 1200), a <strong>satisfação</strong>, o
+<strong>espaço</strong> que cada desenho ocupa, nem o que acontece numa
+noite de cheia. Para isso: <strong>testes de usabilidade</strong> com o
+protótipo (Fase 3); a prevenção de erros também se apanha na
+<strong>avaliação heurística</strong> (H5).</p>
+</div></details>
+</section>
+</section>
+<section id="IPM-aula-12-escolher-um-método" class="level2">
+<h2>Aula 12 — Escolher um método</h2>
+<section id="IPM-p.30-escolher-um-método" class="level3">
+<h3>P.30 — Escolher um método</h3>
+<details class="sol" id="IPM-P.30-a"><summary><span class="enun">
+(a) Quem, o quê, porquê
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<table>
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 31%" />
+<col style="width: 31%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><em>Cognitive walkthrough</em></th>
+<th style="text-align: left;">Avaliação heurística</th>
+<th style="text-align: left;">Teste de usabilidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Quem</strong></td>
+<td style="text-align: left;">Um avaliador a fazer de utilizador
+novo</td>
+<td style="text-align: left;">Avaliadores que conhecem os princípios de
+usabilidade</td>
+<td style="text-align: left;">Utilizadores finais</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>O quê</strong></td>
+<td style="text-align: left;">Faz uma lista de tarefas específicas,
+passo a passo</td>
+<td style="text-align: left;">Examina se o sistema segue princípios
+reconhecidos</td>
+<td style="text-align: left;">Usa o sistema para o fim a que se destina,
+numa situação realista</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Porquê</strong></td>
+<td style="text-align: left;">Ver se a interface se percebe e se cada
+tarefa se faz na sequência de ações para que foi desenhada</td>
+<td style="text-align: left;">Ver se o sistema se usa com conforto, dada
+a experiência com sistemas parecidos</td>
+<td style="text-align: left;">Ter evidência direta de como os
+utilizadores reais o usam</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+<details class="sol" id="IPM-P.30-b"><summary><span class="enun">
+(b) O método para cada pergunta
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<ol type="1">
+<li><strong><em>Cognitive walkthrough</em></strong>, sobre os esboços ou
+<em>storyboards</em>: é uma pergunta de primeiro uso e de sequência (Q1:
+vai tentar o efeito certo?).</li>
+<li><strong>Avaliação heurística</strong> (H4, consistência), sobre os
+<em>wireframes</em>: nenhuma tarefa escolhida tem de passar pelos dois
+painéis, a lista apanha-o.</li>
+<li><strong>KLM</strong>, sobre o desenho e a lista de passos: tempo de
+um utilizador experiente, antes de construir.</li>
+<li><strong>Teste de usabilidade</strong>, sobre o protótipo clicável,
+com a tabela de sucesso: conta pessoas (“x de 5”) e mede tempo.</li>
+</ol>
+</div></details>
+</section>
+</section>
+<section id="IPM-aula-13-o-processo-de-desenho-e-os-stakeholders" class="level2">
+<h2>Aula 13 — O processo de desenho e os stakeholders</h2>
+<section id="IPM-p.31-o-processo-de-desenho-e-os-stakeholders" class="level3">
+<h3>P.31 — O processo de desenho e os stakeholders</h3>
+<details class="sol" id="IPM-P.31-a"><summary><span class="enun">
+(a) Os stakeholders do COL
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Resposta-modelo:</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 90%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Pergunta</th>
+<th style="text-align: left;">No COL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Quem o pede?</td>
+<td style="text-align: left;">A entidade que explora as barragens (a
+EDP) e, pela segurança, a Proteção Civil</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quem o usa?</td>
+<td style="text-align: left;">O operador de turno; o coordenador
+(autoriza na interface)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quem decide se é usado?</td>
+<td style="text-align: left;">A direção do centro de operações, ouvindo
+o coordenador</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quem paga?</td>
+<td style="text-align: left;">A EDP</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quem o desenha e constrói?</td>
+<td style="text-align: left;">O grupo de desenho, os programadores e
+quem integra o SCADA</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quem tem lucro?</td>
+<td style="text-align: left;">A EDP (a energia produzida) e a empresa
+que o constrói</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quem torna a vida miserável?</td>
+<td style="text-align: left;">O coordenador, os municípios ribeirinhos e
+os bombeiros (se os avisos falham), a APA (regulador), a população</td>
+</tr>
+</tbody>
+</table>
+<p>Normalmente só o operador (e às vezes o coordenador) tem persona.
+Ficam sem persona quem paga, quem decide, o regulador, os municípios e
+os bombeiros: são os que o desenho arrisca esquecer.</p>
+</div></details>
+<details class="sol" id="IPM-P.31-b"><summary><span class="enun">
+(b) As restrições do teu grupo
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Resposta-modelo: <strong>prazos</strong> (a data do R1 fixa:
+cortou-se no número de esboços); <strong>orçamento</strong> (cinco
+testadores: contam-se pessoas e problemas em vez de percentagens);
+<strong>acesso a utilizadores</strong> (sem operadores reais: um colega
+faz de Tiago depois de ler o <em>briefing</em>).</p>
+</div></details>
+<details class="sol" id="IPM-P.31-c"><summary><span class="enun">
+(c) A decisão por opinião
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>É o <strong>HiPPO</strong> (<em>Highest Paid Person’s Opinion</em>).
+Contraria-se com <strong>evidência</strong> posta ao lado da opinião: os
+testes (quantos testadores não repararam no alarme), o efeito de alarmes
+a mais (72 a 99 % dos alarmes hospitalares são falsos ou não acionáveis
+e o pessoal deixa de responder, Cvach), C2 e a HMI de alto desempenho
+(cor só para o anormal, alarmes com prioridade e taxa limitada). Tudo a
+piscar quer dizer que nada pisca.</p>
+</div></details>
+</section>
+</section>
+<section id="IPM-aula-13-cascata-ágil-e-scrum" class="level2">
+<h2>Aula 13 — Cascata, ágil e Scrum</h2>
+<section id="IPM-p.32-cascata-ágil-e-scrum" class="level3">
+<h3>P.32 — Cascata, ágil e Scrum</h3>
+<details class="sol" id="IPM-P.32-a"><summary><span class="enun">
+(a) O contrato do COL
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>É <strong>cascata</strong>: requisitos fixos no início, cada fase uma
+vez, um só teste no fim. Risco: os operadores veem o produto
+<strong>pela primeira vez em novembro</strong>; um problema de
+usabilidade encontrado aí é <strong>caro e tarde</strong> para corrigir
+antes de dezembro. Mudava para <strong>ciclos curtos</strong>
+(<em>sprints</em> de duas semanas) com um incremento a funcionar no fim
+de cada um e uma avaliação (walkthrough, heurística, testes com
+operadores) na <em>review</em>; um <em>product owner</em> do lado da EDP
+a ordenar o <em>backlog</em>.</p>
+</div></details>
+<details class="sol" id="IPM-P.32-b"><summary><span class="enun">
+(b) O <em>product owner</em> mudou de ideias
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>A mudança entra no <strong><em>product backlog</em></strong>: o
+<em>product owner</em> reordena-o. Chega à equipa no <strong>próximo
+<em>sprint planning</em></strong>: o <em>sprint</em> em curso não muda
+(o fim e o que se entrega estão fixos).</p>
+</div></details>
+<details class="sol" id="IPM-P.32-c"><summary><span class="enun">
+(c) Eventos e artefactos
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<ol type="1">
+<li><strong><em>Daily Scrum</em></strong> (o que fiz, o que faço, o que
+me bloqueia).</li>
+<li><strong><em>Product backlog</em></strong>.</li>
+<li><strong><em>Sprint review</em></strong>.</li>
+<li><strong>Retrospetiva</strong>.</li>
+</ol>
+</div></details>
+</section>
+</section>
+<section id="IPM-aula-13-spotify" class="level2">
+<h2>Aula 13 — Spotify</h2>
+<section id="IPM-p.33-spotify" class="level3">
+<h3>P.33 — Spotify</h3>
+<details class="sol" id="IPM-P.33-a"><summary><span class="enun">
+(a) A sala e os 39 %
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mi>/</mi><mn>30</mn><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">15/30 = 50</annotation></semantics></math>
+%, acima dos 39 %; é uma amostra pequena e enviesada (estudantes, com
+preço de estudante). A percentagem cresce com o tempo de uso porque
+<strong>o valor cresce com o tempo</strong>: as <em>playlists</em> de
+anos, o histórico e as dos amigos criam apego, e com ele pagar é mais
+fácil de aceitar.</p>
+</div></details>
+<details class="sol" id="IPM-P.33-b"><summary><span class="enun">
+(b) A <em>app</em> para os bombeiros
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Resposta-modelo:</p>
+<ul>
+<li><strong><em>Think it</em></strong>: um <em>squad</em> pequeno
+(programador, desenhador, <em>product owner</em>). Narrativa: “os
+bombeiros de Ponte de Lima recebem no telemóvel o aviso de cheia do seu
+troço, com o nível e a hora prevista da onda, para se prepararem antes
+de a água chegar”. Métricas: minutos entre o aviso no COL e a leitura no
+telemóvel; fração de avisos confirmados. Protótipos em papel e um
+<em>Wizard of Oz</em> (alguém no COL envia avisos à mão).</li>
+<li><strong><em>Build it</em></strong> — <strong>MVP</strong>: avisos de
+<strong>um</strong> troço, com nível, hora prevista e um botão
+“recebido”. Lançado primeiro dentro do COL.</li>
+<li><strong><em>Ship it</em></strong>: uma corporação primeiro; testes
+A/B de dois formatos de aviso; mede-se; depois todas as
+corporações.</li>
+<li><strong><em>Tweak it</em></strong>: afinar os avisos; se as
+melhorias pararem num máximo local, reimaginar (volta a <em>Think
+it</em>).</li>
+</ul>
+</div></details>
+<details class="sol" id="IPM-P.33-c"><summary><span class="enun">
+(c) Porque é que <em>Build it</em> é curto
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>É a fase em que o <strong>custo é máximo</strong> (um <em>squad</em>
+inteiro a escrever código) e <strong>o risco não desce</strong> (nenhum
+utilizador viu o produto): custa mais e ensina menos. Um MVP curto chega
+depressa a <em>Ship it</em>, onde os utilizadores reais voltam a fazer
+cair o risco.</p>
+</div></details>
+</section>
+</section>
+<section id="IPM-aula-13-patentes-de-interface" class="level2">
+<h2>Aula 13 — Patentes de interface</h2>
+<section id="IPM-p.34-patentes-de-interface" class="level3">
+<h3>P.34 — Patentes de interface</h3>
+<details class="sol" id="IPM-P.34-a"><summary><span class="enun">
+(a) Que tipo de patente
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<ol type="1">
+<li><strong>Desenho</strong>: protege a aparência (a bolha da
+Apple).</li>
+<li><strong>Utilidade</strong>: protege um método (a compra com um
+clique da Amazon).</li>
+<li><strong>Não patenteável</strong>: uma cor sozinha.</li>
+<li><strong>Desenho</strong>: as interações animadas patenteiam-se (o
+carrossel da Netflix).</li>
+</ol>
+</div></details>
+<details class="sol" id="IPM-P.34-b"><summary><span class="enun">
+(b) Até quando
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<ul>
+<li>Desenho concedida em março de 2019, pedida depois de maio de 2015:
+<strong>15 anos desde a concessão</strong> → <strong>março de
+2034</strong>.</li>
+<li>Utilidade pedida em 2012: <strong>20 anos desde o pedido</strong> →
+<strong>2032</strong> (a concessão em 2015 não conta para o prazo;
+contam as taxas de manutenção, aos 3,5, 7,5 e 11,5 anos).</li>
+</ul>
+</div></details>
+<details class="sol" id="IPM-P.34-c"><summary><span class="enun">
+(c) A grelha ao estilo do Windows 8
+</span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
+<p>Risco: a <strong>patente de desenho da Microsoft</strong> sobre a
+grelha do Iniciar (proporção e colocação dos retângulos) continua em
+vigor, mesmo depois de o Windows 11 tirar os <em>live tiles</em>; uma
+parede feita só desses retângulos é risco. Verifica-se no <strong>Google
+Patents</strong> (por empresa e tipo, a data de concessão e a de fim).
+Também quebra C2 e a HMI de alto desempenho (muitas cores no estado
+normal).</p>
+<p><strong>Só na UE</strong>: uma patente dos EUA é um <strong>direito
+nacional</strong> e não vale na UE. Mas pode haver um <strong>desenho
+registado da UE</strong> (EUIPO, até 25 anos; desde 2025 as interfaces
+gráficas são produtos): procura-se no EUIPO. A proteção sem registo
+(três anos depois de mostrado na UE) já acabou para o Windows 8 (2012).
+E patentear o <em>layout</em> como invenção é muito mais difícil, porque
+a Convenção da Patente Europeia exclui os programas “enquanto tais”.</p>
+</div></details>
+</section>
+</section>
 </section>
 
 <section class="disciplina" id="Logica" data-cor="2" hidden>

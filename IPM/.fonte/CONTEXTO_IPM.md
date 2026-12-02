@@ -1,7 +1,9 @@
 # CONTEXTO_IPM (convenções e factos; não gera PDF)
 
 **Nomes.** Os slides vêm por módulos: `Module N · Lecture k` → `Aula_NN`, para
-Aula N = Módulo N. Slides em inglês, resumo em português (os termos ingleses
+Aula N = Módulo N até à Aula 8. A `Aula_09` é o fim do Módulo 08 (tópicos 4--6:
+estratégia, micro-interações, protótipo de teste; título "Prototipagem II"), por
+isso a partir daí **Aula N = Módulo N−1** (Aula 13 = Módulo 12, a última teórica). Slides em inglês, resumo em português (os termos ingleses
 ficam em itálico na 1.ª vez). Alguns módulos vêm em `.pptx` (o `extrair.sh`
 trata disso).
 

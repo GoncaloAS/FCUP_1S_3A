@@ -1,0 +1,18 @@
+digraph scrum {
+  rankdir=TB; nodesep=0.25; ranksep=0.3;
+  node [shape=box, style="rounded,filled", fillcolor="#e8eef7", color="#1f3864", fontname="Helvetica", fontsize=11, margin="0.06,0.04"];
+  edge [color="#1f3864", arrowsize=0.6, fontname="Helvetica", fontsize=10];
+  PO [label="Product Owner\nordena"];
+  PB [label="Product\nbacklog"];
+  SP [label="Sprint\nplanning"];
+  SB [label="Sprint\nbacklog"];
+  S [label="Sprint 1-4 sem.\nDaily Scrum (24 h)", fillcolor="#fff2cc"];
+  INC [label="Incremento", fillcolor="#e2efda"];
+  R [label="Review +\nretrospetiva"];
+  {rank=same; PO; PB; SP; SB}
+  {rank=same; R; INC; S}
+  PO -> PB -> SP -> SB;
+  SB -> S;
+  INC -> S [dir=back]; R -> INC [dir=back];
+  R -> PB [label="o que se aprendeu", style=dashed];
+}
