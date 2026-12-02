@@ -1,0 +1,55 @@
+## Mover - jogadas inválidas ##
+
+<link rel="stylesheet" href="../table.css" type="text/css">	
+
+<table width="100%" class=dense>
+
+<tr>
+	<th>URL</th>
+	<th>Objeto no pedido</th>
+	<th>Objeto na resposta </th>
+	<th>Observações
+</tr>	   
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{ <b>"nick": "jpleal"</b>, "password": "another", "game": "2fd9d...",
+	"position": { "row": 1, "column": 2} }
+	<td class=code>{ "error": "not your turn to play" }
+	<td>Jogada inválida: fora de vez
+
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{ "nick": "zp", "password": "secret", "game": "2fd9d...", <b> "position": { "row": 3} } </b>  }
+	<td class=code>{ "error": "position is missing column" }
+	<td>Jogada invalida: faltou a propriedade <code>column<code>
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{ "nick": "zp", "password": "secret", "game": "2fd9d...", <b> "position": "position": { "row": -1, "column": 2}  } </b>  }
+	<td class=code>{ "error": "row position is negative" }
+	<td>Jogada inválida: valor de <code>row</code> é negativo
+<!--
+<tr>
+	<td class=code>.../notify
+	<td class=code>{"nick": "zp", "password": "secret", "game": "2fd9d...", <b>"cell": 0 </b>  }
+	<td class=code>{ "error": "cannot capture to your own piece"}
+	<td>jogada inválida
+-->
+<tr>
+	<td class=code>.../notify
+	<td class=code>{"nick": "zp", "password": "secret", "game": "2fd9d...", <b>"position": "position": { "row": 3, "column": 2} </b>  }
+	<td class=code>{}
+	<td>Jogada válida
+
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ <b>"turn": "zp"</b>,  initial: "zp" "pieces": [ ... ],
+        "position": { "row": 3, "column": 2} }</b> }
+	<td>Mantém turno para selecionar posição de destino
+
+
+</table>

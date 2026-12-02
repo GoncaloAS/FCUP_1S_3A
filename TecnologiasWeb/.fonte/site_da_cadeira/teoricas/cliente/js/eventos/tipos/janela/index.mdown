@@ -1,0 +1,22 @@
+## Eventos de janela ##
+
+
+<div class="terminal example">
+
+     <span class=focus>window.onload</span> = function() {
+
+     	// inicializações que dependam de IDs	
+
+     }
+</div>
+
+
+* Tipos de eventos relacionados com janelas 
+    * <code class=focus>load</code> - janela totalmente disponível
+    * <code class=focus>unload</code> - fim da disponibilidade da janela
+    * <code class=focus>resize</code> - alteração das dimensões
+    * <code class=focus>scroll</code> - navegação por scroll na janela
+* Evento <code class=focus>load</code>
+    * É usado para inicializações do código
+    * Garante que todos os elementos já estão disponíveis
+    * Podem ser obtidos por <code class=focus>getElementById()</code>

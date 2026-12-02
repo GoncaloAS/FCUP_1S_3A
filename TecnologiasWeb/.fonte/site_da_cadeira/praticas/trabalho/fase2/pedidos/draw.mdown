@@ -1,0 +1,16 @@
+## Pedido `draw`#
+
+Propõe o empate. O pedido retorna de imediato,
+sendo a notificação enviada a ambos os jogadores por `update`.
+Este pedido pode ser feito a qualquer momento do jogo, mesmo **não** sendo a vez de jogar.
+As propriedade do objeto JSON enviado são:
+* <a alt=nick href="nick.mdown"><code>nick</code></a> - o identificador do jogador
+* <a alt=password href="password.mdown"><code>password</code></a> - que este escolheu
+* <a alt=game href="game.mdown"><code>game</code></a> - o identificador do jogo
+
+
+São reportados erros se:
+* alguma propriedade for omitida
+* contiverem valores inválidos
+* a autenticação falhar
+

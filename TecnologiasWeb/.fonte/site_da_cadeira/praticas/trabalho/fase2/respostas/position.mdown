@@ -1,0 +1,11 @@
+
+
+## `position` ##
+
+Objeto indicado a última posição do tabuleiro que participou num movimento, com as propriedades:
+
+* `row` - inteiro entre 0 e 4
+* `column` - inteiro entre 0 e 4
+
+As posições linha e coluna são relativas ao *array* bidimensional enviado pela
+propriedade [`pieces`](pieces.mdown).

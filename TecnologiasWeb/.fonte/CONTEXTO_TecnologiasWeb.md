@@ -27,3 +27,19 @@ perguntas e respostas), feito do repositório do grupo
 (github.com/hugobolotoreis-wq/Tec-web, commit 297b5be); substitui o
 guião da apresentação. HTML e os 5 CSS validados no W3C a 3 nov 2026:
 0 erros, 0 avisos.
+
+**2.º teste (14 dez 2026, a confirmar; 8 valores).** Escolha múltipla em
+computador, como o 1.º. Matéria assumida: o que foi dado depois do 1.º
+teste = Temas 7–11 (HTTP, comunicação assíncrona, Web Storage e Canvas,
+Node.js, CGI; aulas 12–23) e a 2.ª entrega do trabalho. Se o professor
+avisar no Slack que é cumulativo, junta-se o `tw.html`. O 1.º teste
+(12/20) tinha perguntas muito específicas (ex.: «qual é a lista de
+definições?», `<dl>`): o `tw2.html` pergunta o pormenor (nomes exatos,
+valores por omissão, códigos, variáveis) e «o que faz este código», pela
+ordem da matéria; a teoria só pelo link da dica. Banco em
+`Quizrama/tools/tecnologiasweb-guide/perguntas2.py`.
+
+**2.ª entrega.** Especificação completa no `TRABALHO_Alquerque` §4, lida do
+site a 2 dez 2026 (no site: Trabalho → Segunda fase e Terceira fase; o
+`structure` do SeWenta lista as páginas: `.../TW-26-27/structure`, e cada
+página é `<caminho>.mdown`). Cópia local em `site_da_cadeira/`.

@@ -2,43 +2,70 @@
 ## Visualização em HTML & CSS ##
 
 <style>
-.cell, .piece, .slack, .bar {
-  border-style: dotted;
+
+.box, .cell, .piece {
   border-width: 1px;
 }
 
-.cell {
-  width: 110px;
+.box {
+    border-style: solid;
+}
+
+.cell, .piece {
+  border-style: dotted;
+}
+
+.cell, .box {
+  width: 86px;
+  height: 86px;
+}
+
+ .piece {
+
+      width: 76px;
+      height: 76px;
+      padding: 2px;
 }
 
 .piece {
   border-radius: 3em;
   margin: 2px;
-  width: 100px;
-  height: 100px;
-  padding: 2px;
 }
 
-.slack {
-    width: 310px;
-    height: 110px
-}
-
-.bar {
-    width: 300px;
-    height: 20px;
-    margin-top: 45px;
-    margin-left: 5px;
-}
-
-.row {
+.all {
     display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    margin-top: -50px;
+    height: 150px;
+    transform: scale(0.75,0.75)
+}
+
+.lines {
+    margin: 43px;
+    border: 1px solid;
+}
+
+.lines, .pieces {
+    display: inline-grid;
+    grid-template-columns: repeat(2,auto);
 }
 
 </style>
 
+<div class="all">
 
-<div class=row>
+
+<div style="position: relative; width: 250px;">
+<div class=lines style="position: absolute">
+    <div class=box style="background-image: linear-gradient(to right top, transparent 49%, black 50%, transparent 51%);">&nbsp;</div>
+    <div class=box style="background-image: linear-gradient(to right bottom, transparent 49%, black 50%, transparent 51%);">&nbsp;</div>
+    <div class=box style="background-image: linear-gradient(to left top, transparent 49%, black 50%, transparent 51%);">&nbsp;</div>
+    <div class=box style="background-image: linear-gradient(to left bottom, transparent 49%, black 50%, transparent 51%);">&nbsp;</div>
+</div>
+
+<div class=pieces  style="position: absolute">
 <div class=cell>
   <div class=piece>&nbsp;</div>
 </div>
@@ -51,32 +78,41 @@
 <div class=cell>
   <div class=piece>&nbsp;</div>
 </div>
-<div class=cell>
-  <div class=piece>&nbsp;</div>
-</div>
-</div>
-<div class=row>
-<div class=cell>
-  <div class=piece>&nbsp;</div>
-</div>
-<div class=cell>
-  <div class=piece>&nbsp;</div>
-</div>
-<div class=cell>
-  <div class=piece>&nbsp;</div>
-</div>
-<div class=cell>
-  <div class=piece>&nbsp;</div>
-</div>
-<div class=cell>
-  <div class=piece>&nbsp;</div>
 </div>
 </div>
 
+<div class=lines>
+    <div class=box style="background-image: linear-gradient(to right top, transparent 49%, black 50%, transparent 51%);">&nbsp;</div>
+    <div class=box style="background-image: linear-gradient(to right bottom, transparent 49%, black 50%, transparent 51%);">&nbsp;</div>
+    <div class=box style="background-image: linear-gradient(to left top, transparent 49%, black 50%, transparent 51%);">&nbsp;</div>
+    <div class=box style="background-image: linear-gradient(to left bottom, transparent 49%, black 50%, transparent 51%);">&nbsp;</div>
+</div>
 
-* Representar casas e células como DIVs 
-* Peças podem ser caixas arredondadas <span class=litle>(`border-radius:`)</span>
-* Casas vazias podem conter peças "transparentes"
-* Usar classes CSS para configurar cada tipo de DIV
-* Posicionar casas do tabuleiro usando `grid` 
+<div class=pieces>
+<div class=cell>
+  <div class=piece>&nbsp;</div>
+</div>
+<div class=cell>
+  <div class=piece>&nbsp;</div>
+</div>
+<div class=cell>
+  <div class=piece>&nbsp;</div>
+</div>
+<div class=cell>
+  <div class=piece>&nbsp;</div>
+</div>
+</div>
+
+</div>
+
+* Representar tabuleiro em 2 níveis sobrepostos <span class=little>(acima à esquerda)</span>
+    * ambos os níveis contentores com  grelhas - `grid`
+    * usar classes CSS para configurar cada tipo
+* Nivel inferior - rede de **linhas** <span class=little>(acima ao centro)</span>
+    * linhas horizontais como bordos
+    * linhas diagonais como gradientes <br><span class=little>`linear-gradient(to right top, transparent 49%, black 50%, transparent 51%);`</span>
+* Nível superior - **peças** <span class=little>(acima à direita)</span>
+    * peças como caixas <span class=little>(`border-radius:`)</span> com gradiente radial
+    * casas vazias podem conter peças "transparentes"
+
 

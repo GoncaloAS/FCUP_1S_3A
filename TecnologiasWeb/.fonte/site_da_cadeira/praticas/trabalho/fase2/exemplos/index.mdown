@@ -1,0 +1,20 @@
+## Exemplos de utilização  ##
+
+Exemplos de pedidos e respostas ilustrando a utilização da API
+* [Registo](register.mdown)
+* [Início](join.mdown)
+* [Tabela](ranking.mdown)
+<div class=col50p markdown=1>
+### Mover as peças
+* [Jogadas inválidas](notify0.mdown)
+* [Movimentos simples](notify1.mdown)
+* [Capturas](notify2.mdown)
+* [Reverter seleção](notify3.mdown)
+* [Soprar & múltiplas](notify4.mdown)
+</div><div class=col50p markdown=1>
+### Fim do jogo
+* [Saída](leave.mdown)
+* [Empatar](draw.mdown)
+* [*Timeout*](timeout.mdown)
+* [Ganhar](winner.mdown)
+</div>

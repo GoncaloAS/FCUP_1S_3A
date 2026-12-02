@@ -2,55 +2,47 @@
 
 <link rel="stylesheet" href="../../../trabalho/regras/board.css">
 
-<div class="terminal example col75p litle cozy">
-const blue  = { color: 'Blue'};
-const red   = { color: 'Blue'};
-const moved = { color: 'Blue', inMotion: true };
+<div style="height: 250px;">
+<div class="terminal example col50p little">
+const B  = 'Blue'
+const R  = 'Red';
+const _  = null;
 
 const board = [
-  blue,	blue,	blue,	blue,	null,
-  null,	moved,	null,	null,	null,
-  null,	null,	null,	null,	null,
-  red,	red,	red,	red,	red
+        [ R,R,R,R,R ],
+        [ R,R,R,R,R ],
+        [ R,R,_,B,B ],
+        [ B,B,B,B,B ],
+        [ B,B,B,B,B ],
 ];
 </div>
-<div id="gamePanel" class="col25p cozy" style="transform-origin: -200px 0px; transform: scale(0.75,0.75)"></div>
+
+
+<div id="gamePanel" class="col50p" style="transform-origin: -10px 0px; transform: scale(0.50,0.50)"></div>
+
 
 <script>
 window._update = async function() {
 
-fetch("praticas/trabalho/regras/tab_board.js")
+fetch("praticas/trabalho/regras/alquerque_board.js")
   .then(response => response.text())
   .then(src => {
         eval((src));
 
-        const board = new Board({parent: 'gamePanel', size: 5})
-		const blue  = { color: 'Blue' };
-        const red   = { color: 'Red' };
-		const moved = { color: 'Blue', inMotion: true };
-
-        board.state({
-            board: [
-			     blue,	blue,	blue,	blue,	null,
-			     null,  moved,	null,	null,	null,
-			     null,	null,	null,	null,	null,
-			     red,	red,	red,	red,	red
-            ],
-        });
-
+        const board = new Board({parent: 'gamePanel'})
    })
   .catch(console.error);
 
 }
 </script>
 
-<div markdown=1 class=cozy> 
-* Casas
-    * objetos representado cada peça
-	* propriedades para representar estado <span class=litle>(ex: já foi movida)</span> 
-	* podem ser `null` se estiver vazia
+</div>
+
+<div markdown=1>
+* Posições
+    * _string_ representando cada cor
+	* `null` se estiver vazia
 * Tabuleiro 
-    * _array_ de casas no sentido de progressão das peças 
+    * matriz bidimensional (_array_ de _arrays_ ) de posições
 	* visão do adversário é o _array_ invertido
-	* matriz bidimensional seria é menos conveniente
 </div>

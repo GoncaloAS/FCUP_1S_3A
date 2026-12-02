@@ -1,0 +1,15 @@
+## Ranking ##
+
+Retorna uma tabela de classificação com um máximo de 10 jogadores,
+ordenados por ordem decrescente do número de vitórias. São mantidas 
+tabelas classificativas distintas para cada grupo. A única propriedade
+do objeto JSON do pedido é:
+* <a alt=size href="group.mdown"><code>group</code></a> - número do grupo
+
+São retornados erros se:
+* a propriedade for omitida
+* contiver valores inválidos
+
+<!--
+    * <a alt=size href="size.mdown"><code>size</code></a> - tamanho do tabuleiro
+    -->

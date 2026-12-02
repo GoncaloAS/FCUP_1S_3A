@@ -1,0 +1,25 @@
+## Disposição inicial das peças
+
+<link rel="stylesheet" href="board.css">
+<div id="gamePanel" style="transform: scale(0.7); margin: -3em;"></div>
+<script>
+window._update = async function() {
+
+fetch("praticas/trabalho/regras_alquerque/alquerque_board.js")
+  .then(response => response.text())
+  .then(src => {
+        eval((src));
+
+        const board = new Board({parent: 'gamePanel'})
+
+   })
+  .catch(console.error);
+
+}
+</script>
+
+* Cada jogador joga com 12 peças da sua cor
+* As filas próximas do jogador são ocupadas pelas suas peças
+* A fila central tem 2 peças nas duas posições à direita <span class=little>(desse jogador)</span>
+* A posição central fica vazia, a única inicialmente nesta condição
+* A disposição inicial preserva a simetria entre os jogadores

@@ -943,3 +943,7 @@ for slug, var, name, qs in TOPICOS:
 print(f"total {total}; certa A-D: {glob}; certa a mais comprida: {maior} ({maior/total:.0%}), a mais curta: {menor} ({menor/total:.0%})")
 assert max(glob) - min(glob) <= 2, f"letras desequilibradas: {glob}"
 assert maior / total <= 0.30, f"a certa é a opção mais comprida em {maior/total:.0%} das perguntas (máx. 30%)"
+
+# ═════════════════════════ 2.º teste: banco próprio (tw2.html) ═════════════════════════
+import subprocess as _sp, sys as _sys
+_sp.run([_sys.executable, str(Path(__file__).with_name("perguntas2.py"))], check=True)

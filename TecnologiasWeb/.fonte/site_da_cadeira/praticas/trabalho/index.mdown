@@ -1,29 +1,31 @@
 ## Trabalho prático ##
 
 
-O objectivo deste trabalho é o desenvolvimento de uma aplicação web  em todas as suas vertentes.
+O objetivo deste trabalho é o desenvolvimento de uma aplicação web  em todas as suas vertentes.
 
-O trabalho será dividido em três fases, com entregas ao longo do semestre, correspondendo à sequência de tecnologias web apresentadas nas aulas teóricas.
+O trabalho será dividido em três fases, com entregas ao longo do semestre,
+correspondendo à sequência de tecnologias web apresentadas nas aulas teóricas.
 
 O trabalho consiste numa versão web do
-<a href="https://en.wikipedia.org/wiki/Tâb" target=_blank>Tâb</a>.
+<a href="https://pt.wikipedia.org/wiki/Alquerque" target=_blank>Alquerque</a>.
 
 <div markdown=1 class=col50p>
 
-* [Regras do Tâb](regras)
+* [Regras do Alquerque](regras_alquerque)
 * [Envio para avaliação](envio.mdown)
 
 </div>
 
 <div markdown=1 class=col50p>
-* [Primeira entrega](entrega1)
-* [Segunda entrega](entrega2)
-* [Terceira entrega](entrega3)
+* [Primeira fase](fase1) <span class=little>(1ª entrega)</span>
+* [Segunda fase](fase2) <span class=little>(parte da 2ª entrega)</span>
+* [Terceira fase](fase3) <span class=little>(parte da 2ª entrega)</span>
+
 
 <!--
-* Primeira entrega
-* Segunda entrega
-* Terceira entrega
+* Primeira fase <span class=little>(1ª entrega)</span>
+* Segunda fase <span class=little>(parte da 2ª entrega)</span>
+* Terceira fase <span class=little>(parte da 2ª entrega)</span>
 -->
 </div>
 

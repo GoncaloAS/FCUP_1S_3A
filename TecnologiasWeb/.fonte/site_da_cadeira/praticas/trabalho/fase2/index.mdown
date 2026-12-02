@@ -1,0 +1,16 @@
+## Segunda fase ##
+
+O objetivo da segunda entrega é tornar o jogo distribuído, permitindo
+a participação de jogadores em diferentes computadores. Para isso é
+usado um servidor que fornece um serviço web em
+
+`http://twserver.alunos.dcc.fc.up.pt/`
+
+* [Pedidos](pedidos) a realizar ao servidor
+* [Respostas](respostas) dadas pelo servidor
+* [Exemplos](exemplos) de sequências de pedidos/ respostas
+* [Valorizações](valorizacoes) ao trabalho
+
+<div class="foot little" markdown=1>
+Serviço web também disponível em <code>http://twserver.alunos.dcc.fc.up.pt</code><b>:8008</b><code>/</code>, a menos da Eduroam.
+</div>

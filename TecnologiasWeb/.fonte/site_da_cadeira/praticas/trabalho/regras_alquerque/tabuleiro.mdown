@@ -1,0 +1,39 @@
+## Tabuleiro ##
+
+<link rel="stylesheet" href="board.css">
+<div id="gamePanel" style="transform: scale(0.7); margin: -3em;"></div>
+<script>
+window._update = async function() {
+
+fetch("praticas/trabalho/regras_alquerque/alquerque_board.js")
+  .then(response => response.text())
+  .then(src => {
+        eval((src));
+
+        const B = 'Blue';
+        const R = 'Red';
+        const _ = null;
+
+        const board = new Board({parent: 'gamePanel'})
+
+        board.pieces = [
+            [ _,_,_,_,_ ],
+            [ _,_,_,_,_ ],
+            [ _,_,_,_,_ ],
+            [ _,_,_,_,_ ],
+            [ _,_,_,_,_ ],
+        ];
+        board.show();
+   })
+  .catch(console.error);
+
+}
+</script>
+</script>
+
+
+* Alquerque é um jogo de tabuleiro para dois jogadores
+* Joga-se numa grelha com **5 filas** por **5 colunas**
+* As interceções das filas e colunas definem com **25 posições**
+* Linhas horizontais, verticais e diagonais ditam caminhos válidos
+* Simétria relativamente aos eixos vertical e horizontal

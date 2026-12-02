@@ -3,7 +3,7 @@
 
 * Gerar tabuleiro inicial
 * Processar movimento do jogador
-* Invocar jogador automático <span class=litle>(depois de jogada)</span>
-* Verificar fim de jogo  <span class=litle>(ainda há peças de ambos?)</span>
-* Decidir o vencedor <span class=litle>(o que ainda tem peças)</span>
+* Invocar jogador automático <span class=little>(depois de jogada)</span>
+* Verificar fim de jogo  <span class=little>(ainda há peças de ambos? foi pedido empate?)</span>
+* Decidir o eventual vencedor <span class=little>(o que ainda tem peças)</span>
 * Registar resultado

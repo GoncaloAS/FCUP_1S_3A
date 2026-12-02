@@ -1,0 +1,80 @@
+## Movimento simples <span class=little>(sem captura)</span>
+
+<link rel="stylesheet" href="board.css">
+<div style="display: flex; justify-content: center; transform: scale(0.5); margin: -5em; ">
+<div id="gamePanel1"></div><div id="gamePanel2"></div><div id="gamePanel3"></div>
+</div>
+<script>
+window._update = async function() {
+
+fetch("praticas/trabalho/regras_alquerque/alquerque_board.js")
+  .then(response => response.text())
+  .then(src => {
+        eval((src));
+
+        const B = 'Blue';
+        const R = 'Red';
+        const _ = null;
+
+        const board1 = new Board({parent: 'gamePanel1'})
+
+        board1.pieces = [
+            [_,_,_,_,_],
+            [_,_,_,_,_],
+            [_,_,_,_,_],
+            [_,_,_,_,_],
+            [_,B,_,_,_],
+        ];
+        board1.addSelected(new Position(4,0));
+        board1.addSelected(new Position(4,2));
+        board1.addSelected(new Position(3,1));
+        board1.show();
+
+        const board2 = new Board({parent: 'gamePanel2'})
+
+        board2.pieces = [
+            [_,_,_,_,_],
+            [_,_,_,_,_],
+            [_,_,B,_,_],
+            [_,_,_,_,_],
+            [_,_,_,_,_],
+        ];
+        board2.addSelected(new Position(2,1));
+        board2.addSelected(new Position(1,1));
+        board2.addSelected(new Position(1,2));
+        board2.addSelected(new Position(1,3));
+        board2.addSelected(new Position(2,3));
+        board2.show();
+
+        const board3 = new Board({parent: 'gamePanel3'})
+
+        board3.pieces = [
+            [_,_,_,B,_],
+            [_,_,_,_,_],
+            [_,_,_,_,_],
+            [_,_,_,_,_],
+            [_,_,_,_,_],
+        ];
+        board3.addSelected(new Position(0,2));
+        board3.addSelected(new Position(0,4));
+        board3.show();
+
+
+   })
+  .catch(console.error);
+
+}
+</script>
+
+
+
+* Jogadores alteram turnos, fazendo ou **movimentos** ou [capturas](capturar.mdown)
+* Jogador pode mover uma peça para posição adjacente se
+    * existir uma linha a unir as posições inicial e final
+    * não retroceder em direção à sua fila inicial
+* Na linha de fundo as peças só se pode mover na horizontal
+
+<div class=foot>
+    Exemplos assinalam movimentos válidos de peças azuis,<br>
+    que progridem de baixo - fila inicial - para cima
+</div>

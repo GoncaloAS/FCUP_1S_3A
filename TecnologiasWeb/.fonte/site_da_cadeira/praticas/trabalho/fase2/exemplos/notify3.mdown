@@ -1,0 +1,49 @@
+## Jogar - reverter seleção##
+
+<link rel="stylesheet" href="../table.css" type="text/css">	
+
+<table width="100%" class=dense>
+
+<tr>
+	<th>URL</th>
+	<th>Objeto no pedido</th>
+	<th>Objeto na resposta </th>
+	<th>Observações
+</tr>	   
+
+<!--
+{"position":{"row":3,"column":2},"selected":[{"row":3,"column":2}],"pieces":[["Red","Red","Red","Red","Red"],["Red","Red","Red","Red","Red"],["Red","Red",null,"Blue","Blue"],["Blue","Blue","Blue","Blue","Blue"],["Blue","Blue","Blue","Blue","Blue"]],"initial":"zp","turn":"zp","players":{"zp":"Blue","other":"Red"}}
+{"position":{"row":3,"column":2},"selected":[],"pieces":[["Red","Red","Red","Red","Red"],["Red","Red","Red","Red","Red"],["Red","Red",null,"Blue","Blue"],["Blue","Blue","Blue","Blue","Blue"],["Blue","Blue","Blue","Blue","Blue"]],"initial":"zp","turn":"zp","players":{"zp":"Blue","other":"Red"}}
+-->
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ <b>"turn": "zp"</b>, "pieces": [ ... ], ... }
+	<td> Mudou a vez, selecionar peça
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{"nick": "zp", "password": "secret", "game": "2fd9d...", <b>"position": { "row": 3, "column": 1} </b>  }
+	<td class=code>{}
+	<td>Jogada válida de seleção de peça, mas requer o passo de escolha do destino
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ <b>"position": { "row": 3, "column": 1}, "selected: [{ "row": 3, "column": 1}]"</b>, ..., "turn": "zp", ,  ... }
+	<td> Notificação da seleção (tabuleiro não é modificado)
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{"nick": "zp", ..., <b>"position": { "row": 3, "column": 1}</b> } </b>  }
+	<td class=code>{}
+	<td>Escolheu peça correntemente selecionada, anulando a seleção
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ ..., "turn": "zp", <b>"position": { "row": 3, "column": 1}, "selected: []"</b>,  ... }
+	<td> Notificação da reversão, tem de selecionar uma peça (novamente)
+
+</table>

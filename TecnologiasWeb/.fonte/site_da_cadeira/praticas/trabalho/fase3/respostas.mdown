@@ -1,0 +1,11 @@
+## Respostas ##
+
+As respostas dessas funções devem também seguir a especificação da
+seção <a href="../fase2/respostas">Respostas</a>.
+
+O servidor deverá produzir respostas linhas de estado apropriadas em
+cada caso, nomeadamente:
+* 200 - pedidos bem sucedidos
+* 400 - erro no pedido <span class=little>(ex: validação de argumentos)</span>
+* 401 - pedido não autorizador <span class=little>(par `nick`/ `password` inválido)</span>
+* 404 - pedido desconhecido

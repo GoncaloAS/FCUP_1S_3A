@@ -1,6 +1,6 @@
 ## Primeira Entrega ##
 
-* Implementar a **interface** do Dara
+* Implementar a **interface** do Alquerque
 * Seguindo o <a href="../../trabalho">enunciado do trabalho</a>
 
 

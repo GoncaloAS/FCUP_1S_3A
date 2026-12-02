@@ -1,0 +1,15 @@
+##  Objetivos mínimos e valorização ##
+
+O objetivo mínimo deste trabalho é a implementação das funções
+* `register`
+* `ranking`
+
+No entanto, apenas com estas 2 funções obterá um pouco menos de 50%.
+As restantes funções -  `join`, `leave`, `notify`,  `update` - serão
+consideradas valorização para obter notas mais elevadas e só deverão
+ser implementadas depois das anteriores. 
+
+Será particularmente valorizada a integração do trabalho anterior com
+o servidor Node.js desenvolvido e instalado em `twserver`. Ou seja,
+será valorizado se este servidor também servir os ficheiros
+estáticos necessários: HTML, CSS e JS <span class=little>(a executar no *browser*)</span>

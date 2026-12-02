@@ -1,0 +1,18 @@
+
+## Tabuleiro - modos ##
+
+Clicar sobre uma casa do tabuleiro deverá ter resultados diferentes
+consoante a situação.
+
+Na primeira seleção de uma peça, se for do adversário,
+será a peça a "soprar", sendo isso possível.
+Se for do jogador, será a indicação da peça a jogar.
+Se a posição selecionada de seguida for contígua e válida, será
+onde a peça será movida imediatamente.
+
+Se houver uma peça do adversário entre as posições selecionadas,
+será uma captura. Como a captura poderá ser múltipla, será necessário
+voltar a clicar numa posição para finalizar a jogada.
+
+O utilizador deve saber sempre qual o modo atual, o que pode ser indicado
+com cursores e/ou [mensagens](../mensagens.mdown) .

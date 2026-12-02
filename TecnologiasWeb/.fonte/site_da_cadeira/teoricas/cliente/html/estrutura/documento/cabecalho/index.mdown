@@ -1,0 +1,17 @@
+## Cabeçalho ##
+
+<div markdown=1 class="example terminal">
+&lt;!DOCTYPE html>
+&lt;html>
+  &lt;head>
+    <span class=focus>&lt;title>A minha primeira página HTML&lt;/title></span>
+  &lt;/head>
+...</div>
+
+* Contem informação genérica sobre o documento
+* Este conteúdo <b>não</b> é formatado na área de trabalho
+* <code class=focus>title</code> - título na decoração da janela <span class=litle>(obrigatório)</span>
+* <code class=focus>link</code> - Embeber recursos externos <span class=litle>(ex: *stylesheets*)</span>
+* <code class=focus>style</code> - Estilos <span class=litle>(CSS)</span> a usar na página
+* <code class=focus>script</code> - Scripts <span class=litle>(JS)</span> com definições a usar na página
+* <code class=focus>meta</code> - meta-informação sobre a página

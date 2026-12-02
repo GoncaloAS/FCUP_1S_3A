@@ -1,0 +1,18 @@
+## Pedido `notify` ##
+
+Notifica o servidor de uma posição que participa numa jogada. O pedido retorna de imediato
+sendo o resultado da jogada enviado a ambos os jogadores por `update`.
+As propriedades do JSON são:
+* <a alt=nick href="nick.mdown"><code>nick</code></a> - o identificador do jogador
+* <a alt=password href="password.mdown"><code>password</code></a> - que este escolheu
+* <a alt=game href="game.mdown"><code>game</code></a> - o identificador do jogo
+* <a alt=stack href="position.mdown"><code>position</code></a> - posição do tabuleiro que participa na jogada
+
+
+São reportados erros se:
+* alguma propriedade for omitida
+* contiverem valores inválidos
+* a autenticação não corresponder a um jogador registado
+* tentar jogar fora da vez
+* a jogada violar as regras do jogo
+

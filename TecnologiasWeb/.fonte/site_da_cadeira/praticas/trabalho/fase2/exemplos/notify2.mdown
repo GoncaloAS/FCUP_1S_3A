@@ -1,0 +1,65 @@
+## Jogar - capturas ##
+
+<link rel="stylesheet" href="../table.css" type="text/css">	
+
+<table width="100%" class=dense>
+
+<tr>
+	<th>URL</th>
+	<th>Objeto no pedido</th>
+	<th>Objeto na resposta </th>
+	<th>Observações
+</tr>	   
+
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{"nick": "jpleal", ...,  "position": { "row": 3, "column": 2 } </b>  }
+	<td class=code>{}
+	<td>Jogada valida, seleção de peça.
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ "position": { "row": 3, "column": 2 } , "selected": [...] "turn": "jpleal" "pieces": [ ... ], ... }
+	<td> Mantem o turno para selecionar destino
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{ "nick": "jpleal", ... , <b> "position": { "row": 4, "column": 2 } </b>  }
+	<td class=code>{ "error": <b>"final position already occupied"</b> }
+	<td>Jogada inválida
+
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{ "nick": "jpleal", ... , <b> "position": { "row": 2, "column": 2 } </b>  }
+	<td class=code>{}
+	<td>Jogada válida  captura peça
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ position": { "row": 2, "column": 2 }, "selected": ["position": { "row": 2, "column": 2 }]  , <b>"turn": "jpleal"</b>, ... }
+	<td> Mantem a vez (há captura múltipla?)
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{ "nick": "jpleal", ... , <b> "position": { "row": 2, "column": 2 } </b>  }
+	<td class=code>{}
+	<td>Confirma fim de jogada repetindo posição final
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ "position": { "row": 2, "column": 2 }, "selected": [] , <b>"turn": "zp"</b>, ... }
+	<td> Muda a vez
+
+<!--
+{"position":{"row":1,"column":2},"selected":[{"row":1,"column":2}],"pieces":[["Red","Red","Red","Red","Red"],["Red","Red","Red","Red","Red"],["Red","Red","Blue","Blue","Blue"],["Blue","Blue",null,"Blue","Blue"],["Blue","Blue","Blue","Blue","Blue"]],"initial":"zp","turn":"other","players":{"zp":"Blue","other":"Red"}}
+{"position":{"row":3,"column":2},"selected":[{"row":3,"column":2}],"pieces":[["Red","Red","Red","Red","Red"],["Red","Red","Red","Red","Red"],["Red","Red","Blue","Blue","Blue"],["Blue","Blue",null,"Blue","Blue"],["Blue","Blue","Blue","Blue","Blue"]],"initial":"zp","turn":"other","players":{"zp":"Blue","other":"Red"}}
+{"position":{"row":3,"column":2},"selected":[],"pieces":[["Red","Red","Red","Red","Red"],["Red","Red",null,"Red","Red"],["Red","Red",null,"Blue","Blue"],["Blue","Blue","Red","Blue","Blue"],["Blue","Blue","Blue","Blue","Blue"]],"initial":"zp","turn":"zp","players":{"zp":"Blue","other":"Red"}}
+-->
+
+</table>
+

@@ -1,6 +1,6 @@
 # Quizrama
 
-Quizzes de estudo para testes da FCUP: **Sistemas de Operações** (`index.html`, `teste2.html`) e **Redes de Comunicação — 1.º e 2.º testes** (`redes.html`, `redes2.html`) e **Tecnologias Web — 1.º teste** (`tw.html`).
+Quizzes de estudo para testes da FCUP: **Sistemas de Operações** (`index.html`, `teste2.html`) e **Redes de Comunicação — 1.º e 2.º testes** (`redes.html`, `redes2.html`) e **Tecnologias Web — 1.º e 2.º testes** (`tw.html`, `tw2.html`).
 
 ## Redes de Comunicação (Testes 1 e 2)
 
@@ -21,6 +21,8 @@ npm test
 
 - `tw.html` — 166 perguntas de escolha múltipla do 1.º teste (5 nov 2026): HTML, CSS, JavaScript (Temas 2–6 do resumo) e a 1.ª entrega do trabalho (Alquerque). Nota /20 com desconto de 1/3 por errada.
 - `guia_tw_teste1.html` / `.pdf` — a matéria, gerada a partir do resumo e do enunciado do trabalho.
+- `tw2.html` — 249 perguntas de escolha múltipla do 2.º teste: HTTP, AJAX/fetch, SSE e WebSockets, Web Storage, Canvas, Node.js, CGI (Temas 7–11) e a 2.ª entrega. Pela ordem da matéria, perguntas de pormenor (nomes exatos, valores por omissão, códigos) e de «o que faz este código». Banco em `tools/tecnologiasweb-guide/perguntas2.py`.
+- `guia_tw_teste2.html` / `.pdf` — a matéria do 2.º teste (mesmo `build.py`).
 - A certa está equilibrada pelas letras e não é a opção mais comprida mais vezes do que o acaso (o `npm test` recusa > 30%).
 
 ```bash

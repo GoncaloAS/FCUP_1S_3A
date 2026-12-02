@@ -1,0 +1,62 @@
+## Regra do sopro
+
+<link rel="stylesheet" href="board.css">
+
+<div style="display: flex; justify-content: center; transform: scale(0.4); margin: -6em;">
+  <div id="gamePanel1"></div><div id="gamePanel2"></div><div id="gamePanel3"></div>
+</div>
+
+<script>
+window._update = async function() {
+
+fetch("praticas/trabalho/regras_alquerque/alquerque_board.js")
+  .then(response => response.text())
+  .then(src => {
+        eval((src));
+
+        const B = 'Blue';
+        const R = 'Red';
+        const _ = null;
+
+        const board1 = new Board({parent: 'gamePanel1'})
+
+        board1.pieces = [
+                    [_,_,_,_,_],
+                    [_,_,_,_,_],
+                    [_,R,B,_,_],
+                    [_,_,_,_,_],
+                    [_,_,_,_,_],
+                ];
+        board1.addSelected(new Position(1,1));
+        board1.show();
+
+        const board2 = new Board({parent: 'gamePanel2'})
+
+        board2.pieces = [
+                    [_,_,_,_,_],
+                    [_,_,_,_,_],
+                    [_,_,B,_,_],
+                    [_,R,_,_,_],
+                    [_,_,_,_,_],
+                ];
+        board2.addSelected(new Position(1,1));
+        board2.show();
+
+   })
+  .catch(console.error);
+}
+</script>
+
+* Penalidade por falta de captura: adversário **pode** soprar 1 peça
+* Sopro ocorre no **início** da jogada, antes de mover ou capturar
+* O sopro da peça do adversário ocorre se esta
+    * poderia ter realizado uma captura mas foi movida <span class=little>(esta peça ou outra)</span>
+    * fez uma captura mas uma captura múltipla era possível
+* Peça soprada é definitivamente **retirada** do tabuleiro
+* Mesmo se várias peças poderiam capturar, **apenas** 1 é soprada
+
+<div class="foot">
+   Acima, a peça vermelha foi movida da posição assinalada,<br>
+    por movimento <span class=little>(à esquerda)</span>
+    e por captura <span class=little>(à direita)</span>, e pode ser "soprada"
+    </div>

@@ -1,0 +1,9 @@
+## Pedidos ##
+
+O servidor deverá implementar as **funções** com as **propriedades / parâmetros**
+definidas na secção
+<a href="../fase2/pedidos">Pedidos</a> do enunciado da entrega anterior.
+
+O servidor deverá **verificar** que os todos os propriedade / parâmetros requeridos por
+cada função foram enviados. Tem ainda que verificar que os argumentos
+têm os tipos e estão nos intervalos indicados nesse enunciado.

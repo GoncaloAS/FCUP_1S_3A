@@ -1184,6 +1184,24 @@ A propriedade `opacity` (de `0`, transparente, a `1`, opaco) aplica-se ao
 **elemento inteiro**, com conteúdo e descendentes. Um `rgba(..., 0.5)` no
 `background-color` só torna o fundo transparente†; o texto fica opaco.
 
+**Gradientes**: uma passagem gradual entre 2 ou mais cores. São uma
+**imagem**, por isso são valor de `background-image` (não de
+`background-color`). `linear-gradient(direção, cor1 [posição], cor2 [posição], ...)`:
+o primeiro argumento é a direção, `to` + lado (`to right`,
+`to bottom right`) ou um ângulo (`120deg`); depois vêm as cores (nome ou
+`#FF442A`), cada uma com uma posição opcional (`50%`). Há mais duas
+variantes: `radial-gradient(...)` (a partir de um centro, em círculos) e
+`conic-gradient(...)` (à volta de um centro, como um relógio).
+
+```css
+background-image: linear-gradient(to right, green, yellow, red);   /* semáforo da esquerda para a direita */
+background-image: linear-gradient(10deg, grey 49%, black 50%, grey 51%); /* risco preto fino a 10° */
+background-image: linear-gradient(to bottom right, blue, white, gold);  /* na diagonal */
+```
+
+No segundo, as cores mudam quase de repente (49 %, 50 %, 51 %), por isso
+vê-se uma linha fina preta em vez de uma passagem suave.
+
 ::: definicao
 - `word-spacing` / `letter-spacing`: espaço extra entre **palavras** /
   **letras** (comprimento, ex. `3mm`, ou `normal`).

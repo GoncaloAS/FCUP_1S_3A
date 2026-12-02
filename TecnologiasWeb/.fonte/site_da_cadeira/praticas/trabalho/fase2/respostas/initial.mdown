@@ -1,0 +1,7 @@
+## `initial`##
+
+*String* com o nick do jogador inicial, cujas peças no começo do jogo 
+estão nas posições iniciais.
+
+O jogador inicial tem a sua fila inicial no último índice (4) do
+*array* bidimensional com as peças, dado pela propriedade [`pieces`](pieces.mdown).

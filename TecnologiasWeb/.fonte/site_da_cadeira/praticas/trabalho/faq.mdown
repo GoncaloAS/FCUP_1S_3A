@@ -22,7 +22,7 @@ dt {
 	pessoas.
 </dd>
 
-
+<!--
 <dt>
    Os tamanhos de tabuleiro são definidos pelo jogador?
    Ou devem ser tamanhos fixos de tabuleiro?
@@ -37,6 +37,7 @@ Os tabuleiros devem ser gerados em JavaScript, sendo o seu tamanho passado à fu
 A formatação do tabuleiro em HTML pode ajudar numa fase inicial. Deste modo, podem ser estudadas as formatações das células, usando CSS para posicionamento e formatação gráfica.
 
 </dd>
+-->
 
 <dt>
     Posso usar a <i>framework</i> XPTO no trabalho?
@@ -50,7 +51,7 @@ A formatação do tabuleiro em HTML pode ajudar numa fase inicial. Deste modo, p
 	Quero usar a <i>feature</i> XPTO no CSS mas o validador reporta um erro! 
 </dt>
 <dd>
-A ser o caso, essa <i>feature</i>i> não é aconselhável porque não terá um comportamento consistente na generalidade dos navegadores. Por isso deve ser evitado.
+A ser o caso, essa <i>feature</i> não é aconselhável porque não terá um comportamento consistente na generalidade dos navegadores. Por isso deve ser evitado.
 
 Convém lembrar que os erros de CSS serão penalizados na avaliação do trabalho.
 

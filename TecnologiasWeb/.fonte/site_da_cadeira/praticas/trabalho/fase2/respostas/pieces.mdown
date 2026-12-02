@@ -1,0 +1,20 @@
+## `pieces` ##
+
+Um *array* bidimensional representando as peças do tabuleiro.
+O *array* externo contem 5 elementos, as linhas, como *arrays*.
+Cada *array* interno contem a cor da peça na respetiva posição,
+que será `"Blue"`, `"Red"`, ou `null`, se a a posição estiver vazia.
+O lado do jogador inicial <span class=little>(dado pela propriedade [initial](initial.mdown))</span>
+é o da última linha <span class=little>(índice 4)</span> e a do seu oponente a primeira
+<span class=little>(indice 0)</span>
+
+Por exemplo, a posição inicial quando `initial: "Blue"` é
+```
+[
+  [ "Red",  "Red",   "Red",  "Red",  "Red" ]
+  [ "Red",  "Red",   "Red",  "Red",  "Red" ]
+  [ "Red",  "Red",    null, "Blue", "Blue" ]
+  [ "Blue", "Blue", "Blue", "Blue", "Blue" ]
+  [ "Blue", "Blue", "Blue", "Blue", "Blue" ]
+]
+```

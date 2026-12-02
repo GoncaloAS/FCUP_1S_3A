@@ -1,0 +1,12 @@
+## `selected` ##
+
+*Array* com objetos representando as posições das casas envolvidas na última modificação,
+e que poderão ser destacadas no tabuleiro.
+
+As posições objetos semelhantes aos da propriedade
+ [`position`](position.mdown).
+
+As posições selecionadas incluem as posições inicial e final da
+peça movimentada, podendo ter também uma ou mais posições intermédias,
+no caso de capturas múltiplas
+

@@ -1,0 +1,44 @@
+## Mover - movimentos simples ##
+
+<link rel="stylesheet" href="../table.css" type="text/css">	
+
+<table width="100%" class=dense>
+
+<tr>
+	<th>URL</th>
+	<th>Objeto no pedido</th>
+	<th>Objeto na resposta </th>
+	<th>Observações
+</tr>	   
+
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{"nick": "zp", "password": "secret", "game": "2fd9d...", <b>"position": {"row": 3, "column": 2} </b>  }
+	<td class=code>{}
+	<td>Jogada válida
+
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ <b>"position": {"row": 3, "column": 2}, "selected": [ {"row": 3, "column": 2} ], "initial": "zp"</b>,  turn: "zp" "pieces": [ ... ], ... }
+	<td>Mantém turno para selecionar destino
+
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{"nick": "zp", "password": "secret", "game": "2fd9d...", <b>"position": {"row": 2, "column": 2}  </b>  }
+	<td class=code>{}
+	<td>Jogada válida
+
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ <b>"position": {"row": 2, "column": 2}, "selected: [ {"row": 3, "column": 2}, {"row": 2, "column": 2}], turn: "jpleal",</b> "pieces": [ ... ], ... }
+	<td>Turno muda para adversário
+
+
+
+</table>

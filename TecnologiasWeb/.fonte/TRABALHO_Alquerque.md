@@ -2,7 +2,7 @@
 
 <!-- Fonte: https://www.dcc.fc.up.pt/~zp/SeWenta/TW-26-27/ → Práticas → Trabalho
      (regras/, entrega1/, envio, faq, grupos, apresenta) + Geral → Avaliação.
-     Lido a 8 out 2026. Este ano o jogo é o Alquerque; o Tâb era o de 2025/26. -->
+     Lido a 8 out 2026; 2ª entrega (§4) a 2 dez 2026. Este ano o jogo é o Alquerque; o Tâb era o de 2025/26. -->
 
 ```{=latex}
 \newcommand{\alq}[1]{\begin{tikzpicture}[scale=0.5,baseline=(current bounding box.center)]
@@ -30,8 +30,8 @@
 
 - **Frequência:** precisas de pelo menos 1 entrega com ≥ 25% da cotação.
 - Depois de cada entrega há uma **apresentação/discussão** (ver §5).
-- **Agora** só interessa a 1ª entrega: o enunciado da 2ª ainda **não foi
-  publicado** para o Alquerque (ver §4).
+- **Agora** está em curso a 2ª entrega: a especificação completa está na
+  §4 (pedidos, respostas, exemplos, servidor Node, submissão).
 
 ## 1. Regras do Alquerque
 
@@ -269,55 +269,325 @@ zip trabalho.zip index.html *.{css,js}
   **Accepted**; se aparecer **Compile Time Error**, clica na mensagem para
   ver a causa.
 
-## 4. 2ª entrega — o que já se sabe
+## 4. 2ª entrega — especificação completa
 
-O enunciado do Alquerque para esta entrega **ainda não está publicado**:
-no site os itens "Segunda fase" e "Terceira fase" não têm link. As páginas
-antigas ainda existem no servidor, mas descrevem o **protocolo do Tâb**
-(com `roll`, `dice` e `pass`), por isso os pedidos concretos vão mudar. O
-que é geral e deve manter-se:
+<!-- Fonte: site da cadeira → Práticas → Trabalho → Segunda fase (pedidos/,
+     respostas/, exemplos/, valorizacoes/) e Terceira fase (+ servidor/).
+     Lido a 2 dez 2026 (páginas atualizadas a 12, 13 e 26 nov). -->
 
-**Fase 2 — jogo distribuído.** Dois jogadores em computadores diferentes
-jogam através de um servidor de testes do professor
-(`http://twserver.alunos.dcc.fc.up.pt:8008/`). Os pedidos são feitos com
-`fetch` em **POST** com JSON; as atualizações do jogo chegam por
-**Server-Sent Events** (`update`, em GET). Os pedidos do ano passado eram
-`register`, `join`, `leave`, `notify`, `update` e `ranking` (mais `roll` e
-`pass`, específicos do Tâb), com os argumentos `group` (n.º do grupo),
-`nick`, `password` e `game` (o identificador devolvido pelo `join`).
-Quando não há jogo à espera, o `join` deixa-te à espera de adversário; se
-não jogares durante 2 minutos, perdes o jogo.
+A 2ª entrega junta **duas fases** do site, entregues no mesmo ZIP até
+**sex 11 dez 2026** (tolerância seg 14 dez, 10:00), 5 valores:
 
-**Fase 3 — servidor próprio em Node.js** que substitui o do professor:
+| Fase | O quê | Onde corre |
+|---|---|---|
+| **2** | O **cliente** (o jogo da 1ª entrega) passa a jogar **contra outra pessoa**, noutro computador, através do servidor do professor | navegador + servidor do professor (§4.1) |
+| **3** | Um **servidor próprio em Node.js** que faz o mesmo que o do professor e o substitui | `twserver`, porta `81XX` do grupo |
 
-- ficheiro principal `index.js`, organizado em módulos, que implementa os
-  mesmos pedidos e respostas e valida todos os argumentos;
-- códigos HTTP: `200` OK, `400` pedido inválido, `401` nick/password
-  errados, `404` pedido desconhecido;
-- persistência em ficheiros JSON com o módulo `fs` (sem base de dados);
-- identificador do jogo gerado com MD5, e passwords cifradas antes de as
-  guardar, ambos com o módulo `crypto`:
-  `crypto.createHash('md5').update(valor).digest('hex')`;
-- **mínimo:** `register` e `ranking`. O resto (`join`, `leave`, `notify`,
-  `update`) é valorização, e a integração com o cliente é particularmente
-  valorizada;
-- publicado em `twserver.alunos.dcc.fc.up.pt`, porta `81XX` (XX = n.º do
-  grupo), com as credenciais LDAP do LabCC:
+Primeiro faz-se o cliente contra o servidor do professor (fase 2); depois
+escreve-se o servidor Node (fase 3) e muda-se o cliente para ele.
 
-```bash
-ssh -J up<nº>@ssh.alunos.dcc.fc.up.pt up<nº>@twserver-be
-scp -J up<nº>@ssh.alunos.dcc.fc.up.pt * up<nº>@twserver-be:pasta
+### 4.1 Fase 2 — o servidor do professor
+
+- URL base: `http://twserver.alunos.dcc.fc.up.pt/` (porta 80). Fora da
+  **Eduroam** também responde em `http://twserver.alunos.dcc.fc.up.pt:8008/`.
+- Cada **função** é um caminho: `.../register`, `.../join`, `.../update`...
+- Todas as funções, **exceto `update`**, são `POST` com `fetch` (ou
+  `XMLHttpRequest`) e mandam no corpo um **objeto JSON** com as
+  propriedades dessa função.
+- O `update` é o único `GET`: é um ***Server-Sent Events*** (`EventSource`),
+  com os argumentos na *query string* em *urlencoded*.
+- Todas as respostas são **objetos JSON**. Se o código HTTP não for 200,
+  a resposta traz `{"error": "mensagem"}`. Sucesso sem dados é `{}`.
+
+**Propriedades (argumentos) dos pedidos.**
+
+| Propriedade | Tipo | O que é |
+|---|---|---|
+| `group` | inteiro positivo | n.º do grupo (o da 1ª entrega). Evita emparelhar com jogos de outros grupos enquanto se testa; cada grupo tem também a sua tabela classificativa |
+| `nick` | *string* | identificador do jogador |
+| `password` | *string* | senha do jogador; vai com o `nick` sempre que é preciso autenticar |
+| `game` | *string* | identificador do jogo (um *hash*), devolvido pelo `join` |
+| `position` | objeto `{row, column}` | uma casa do tabuleiro, inteiros com `0 ≤ row < 5` e `0 ≤ column < 5` |
+
+**As funções.**
+
+| Função | Método | Envia | Responde (se correr bem) | Faz |
+|---|---|---|---|---|
+| `register` | POST | `nick`, `password` | `{}` | regista o jogador com essa senha |
+| `join` | POST | `group`, `nick`, `password` | `{"game": "..."}` | emparelha 2 jogadores para um jogo |
+| `leave` | POST | `nick`, `password`, `game` | `{}` | desiste do jogo (ou da espera) |
+| `draw` | POST | `nick`, `password`, `game` | `{}` | propõe / aceita o empate |
+| `notify` | POST | `nick`, `password`, `game`, `position` | `{}` | indica uma casa que faz parte da jogada |
+| `update` | GET (SSE) | `nick`, `game` (na URL) | eventos com o estado do jogo | recebe as alterações do jogo |
+| `ranking` | POST | `group` | `{"ranking": [...]}` | tabela classificativa do grupo |
+
+#### `register`
+
+- Regista o `nick` com a `password`. Se o `nick` já existe com **outra**
+  senha, dá erro; com a **mesma** senha, sucede.
+- Por isso serve também de **login**: chama-se ao iniciar sessão para
+  confirmar a senha.
+- Erros: propriedades em falta ou que não são *strings*; `nick` registado
+  com outra senha (`"User registered with a different password"`).
+
+#### `join`
+
+- Se já há um jogador **do mesmo grupo** à espera, emparelha logo. Senão,
+  o jogador fica registado à espera de adversário.
+- Retorna **logo** nos dois casos, com o `game`. O emparelhamento chega
+  depois, pelo `update`.
+- Logo a seguir ao `join`, o cliente abre o `update` desse jogo.
+- Erros: propriedade em falta, valores inválidos, `nick`/`password` que
+  não correspondem a um jogador registado.
+
+#### `leave`
+
+- Durante a **espera** por adversário: cancela, sem consequências (o
+  `update` recebe `{"winner": null}`).
+- Com o jogo **a decorrer**: o adversário **ganha**.
+- **Timeout de 2 minutos**: se o jogador com a vez não joga em 2 min, o
+  servidor faz um `leave` automático por ele (o adversário ganha).
+- Erros: propriedade em falta, autenticação falhada, `game` inválido.
+
+#### `draw`
+
+- Propõe o empate. Pode ser feito **a qualquer momento**, mesmo **fora da
+  vez**.
+- Retorna logo; os dois jogadores recebem `acceptedDraw` pelo `update`.
+- Quando os **dois** fizeram `draw`, o jogo acaba empatado
+  (`"winner": null`). Aceitar o empate é fazer também `draw`.
+- Erros: propriedade em falta, valores inválidos, autenticação falhada.
+
+#### `notify`
+
+Uma jogada **não** é um só pedido: cada clique numa casa é um `notify`
+com essa `position`, por esta ordem:
+
+1. *(opcional)* a peça do adversário a **soprar**;
+2. a peça do jogador a **mover**;
+3. a casa livre para onde vai. Num **movimento simples**, a jogada acaba
+   aqui;
+4. *(capturas múltiplas)* outra casa livre, para cada salto seguinte;
+5. a **repetição** da última casa, para **terminar** uma captura.
+
+- Clicar outra vez na peça já selecionada **anula** a seleção (volta-se a
+  escolher a peça).
+- Cada `notify` retorna logo `{}`; o resultado chega aos dois pelo
+  `update`.
+- Erros: propriedade em falta, valores inválidos, autenticação falhada,
+  **fora da vez**, jogada contra as regras.
+- Mensagens de exemplo: `"not your turn to play"`,
+  `"position is missing column"`, `"row position is negative"`,
+  `"final position already occupied"`.
+
+#### `update` (Server-Sent Events)
+
+```js
+const url = base + "update?nick=" + encodeURIComponent(nick)
+                 + "&game=" + encodeURIComponent(game);
+const fonte = new EventSource(url);
+fonte.onmessage = (e) => { const dados = JSON.parse(e.data); /* atualizar o jogo */ };
+// no fim de CADA jogo (winner recebido, leave, empate):
+fonte.close();
 ```
 
-**Valorizações** (sem elas não se tem a nota máxima):
+- Argumentos: `nick` e `game`, em *urlencoded* na URL.
+- Erro se o `game` for inválido (`"Invalid game reference"`).
+- O `EventSource` **tem de ser fechado no fim de cada jogo**.
 
-- **WebStorage** para guardar as classificações dos jogos contra o
-  computador, que persistem mesmo depois de reiniciar o navegador;
-- **Canvas** para melhorar a apresentação (por exemplo, animações).
+**Propriedades das mensagens do `update`** (cada mensagem traz só algumas):
 
-**ZIP da 2ª entrega:** os módulos do servidor com `index.js` na raiz, mais
-o `index.html`, CSS e JS do cliente, já configurados para falar com o
-servidor Node **do vosso grupo**. A 1ª entrega não é reavaliada.
+| Propriedade | Tipo | Significado |
+|---|---|---|
+| `pieces` | *array* 5×5 | o tabuleiro: cada casa é `"Blue"`, `"Red"` ou `null` (vazia) |
+| `initial` | *string* | `nick` do jogador inicial. As peças dele começam nas **últimas** linhas: a sua fila de partida é a **linha 4**; a do adversário é a **linha 0** |
+| `players` | objeto | `{"nick1": "Blue", "nick2": "Red"}`: a cor de cada jogador |
+| `turn` | *string* | `nick` de quem tem a vez; só se aceitam jogadas dele |
+| `position` | `{row, column}` | a última casa que participou numa jogada |
+| `selected` | *array* de posições | casas envolvidas na última alteração, para destacar: a de partida, a de chegada e, nas capturas múltiplas, as intermédias. `[]` quando a jogada acaba ou a seleção é anulada |
+| `acceptedDraw` | *array* de *nicks* | quem já aceitou o empate; com os dois, acaba empatado |
+| `winner` | *string* ou `null` | quem ganhou. `null`: sem vencedor (saiu durante a espera, ou empate aceite pelos dois) |
+
+O tabuleiro inicial, com o jogador inicial a azul (a casa do meio, `[2][2]`,
+fica vazia):
+
+```
+[ ["Red", "Red", "Red", "Red", "Red"],
+  ["Red", "Red", "Red", "Red", "Red"],
+  ["Red", "Red", null, "Blue", "Blue"],
+  ["Blue","Blue","Blue","Blue","Blue"],
+  ["Blue","Blue","Blue","Blue","Blue"] ]
+```
+
+#### `ranking`
+
+- Envia `{"group": 99}`; recebe no máximo **10** jogadores desse grupo,
+  por ordem **decrescente de vitórias**:
+  `{"ranking": [{"nick": "jpleal", "victories": 2, "games": 2}, ...]}`.
+- Erros: grupo em falta (`"Undefined group"`) ou inválido
+  (`"Invalid group '3 of us'"`).
+
+### 4.2 Sequências de exemplo (do site)
+
+**Registo e início** (pedido → resposta):
+
+1. `register` `{"nick":"zp","password":"secret"}` → `{}`.
+2. `register` `{"nick":"zp","password":"just checking"}` →
+   `{"error":"User registered with a different password"}`.
+3. `join` `{"group":99,"nick":"zp","password":"secret"}` →
+   `{"game":"fa93b40..."}`; `zp` fica à espera.
+4. `zp` abre `update?nick=zp&game=fa93b40...` e espera.
+5. `join` `{"group":99,"nick":"jpleal","password":"another"}` →
+   `{"game":"fa93b40..."}`: o mesmo jogo, emparelhado.
+6. Os dois recebem pelo `update`:
+
+```
+{"pieces": [...], "initial": "zp", "turn": "zp",
+ "players": {"zp": "Blue", "jpleal": "Red"}}
+```
+
+**Movimento simples** (vez de `zp`):
+
+| `notify` com | `update` aos dois |
+|---|---|
+| `{row:3, column:2}` (peça) | `position` (3,2), `selected` [(3,2)], `turn` "zp" (mantém a vez) |
+| `{row:2, column:2}` (destino) | `position` (2,2), `selected` [(3,2),(2,2)], `turn` "jpleal" (muda a vez) |
+
+**Captura**: depois de selecionar a peça e saltar, a vez **mantém-se**
+(pode haver captura múltipla). Repetir a casa final termina:
+`selected: []` e a vez muda. Um destino ocupado dá
+`"final position already occupied"`.
+
+**Soprar + captura múltipla**: `notify` na peça do adversário (sopro) →
+na peça a mover → 1.º salto → 2.º salto → **repetir** a última casa. Só
+neste último o tabuleiro muda e a vez passa ao adversário.
+
+**Fim do jogo**: o `update` traz `winner` (por captura da última peça,
+`leave`, *timeout* de 2 min, ou `null` por empate). Fecha-se sempre o
+`EventSource`.
+
+### 4.3 Fase 2 — o que fazer no cliente
+
+- Área de **identificação**: `nick` + senha → `register`; mostrar o `nick`
+  e permitir terminar sessão.
+- **Configuração**: escolher jogar contra o computador (1ª entrega) ou
+  contra outro jogador (servidor).
+- **Comandos**: iniciar (`join` + abrir `update`), desistir (`leave`),
+  propor/aceitar empate (`draw`), ver classificações (`ranking`).
+- **Tabuleiro**: cada clique numa casa → `notify`; **só** se redesenha
+  com o que chega pelo `update` (`pieces`, `selected` para destacar,
+  `turn` para a mensagem "é a tua vez").
+- **Mensagens**: à espera de adversário, vez de quem, erro do servidor
+  (`error`), proposta de empate (`acceptedDraw`), vencedor.
+- **Classificações**: dos jogos em rede vêm do `ranking`; dos jogos contra
+  o computador vêm do **WebStorage** (valorização abaixo).
+
+**Valorizações da fase 2** (sem elas não se tem a nota máxima):
+
+- **WebStorage** (`localStorage`) para guardar as classificações dos
+  jogos contra o computador; têm de sobreviver a reiniciar o navegador;
+- **Canvas** para melhorar a apresentação, por exemplo animar o
+  movimento das peças.
+
+### 4.4 Fase 3 — o servidor em Node.js
+
+**O que implementa.** As **mesmas funções**, com as mesmas propriedades e
+as mesmas respostas da fase 2. Verifica que **todos** os argumentos
+obrigatórios vieram, com o **tipo** e o **intervalo** certos.
+
+**Códigos de estado** obrigatórios:
+
+| Código | Quando |
+|---|---|
+| `200` | pedido bem sucedido |
+| `400` | erro no pedido (ex.: argumento em falta ou inválido) |
+| `401` | não autorizado (par `nick`/`password` inválido) |
+| `404` | pedido desconhecido (função que não existe) |
+
+**Estruturação.** Em **módulos** (`require` / `module.exports`). O ficheiro
+principal chama-se **`index.js`**: carrega os módulos, define a função que
+processa os pedidos e põe o servidor à escuta.
+
+**Persistência.** Os dados (utilizadores, classificações) guardam-se em
+ficheiros **JSON** com o módulo **`fs`**. (Numa aplicação real seria uma
+base de dados, NoSQL como o Redis ou SQL como o MySQL/MariaDB; fora do
+âmbito da UC.)
+
+**Hash e cifras** (módulo `crypto`):
+
+- o `game` gera-se a partir de dados do jogo, **incluindo o tempo**, com
+  um *hash* **MD5** em hexadecimal;
+- as **senhas** cifram-se (com *hash*) **antes** de as guardar.
+
+```js
+const crypto = require('crypto');
+const hash = crypto.createHash('md5').update(value).digest('hex');
+```
+
+**Mínimo e valorização.**
+
+- Mínimo: **`register`** e **`ranking`**. Só com estas duas tem-se
+  **um pouco menos de 50%**.
+- Valorização (só depois das duas): `join`, `leave`, `notify`, `update`
+  (e `draw`, para o jogo ficar completo).
+- **Particularmente valorizado**: o servidor Node servir também os
+  ficheiros **estáticos** do cliente (HTML, CSS, JS), no `twserver`.
+
+**Publicar no `twserver`.**
+
+- Cada grupo usa a porta **`81XX`** (XX = n.º do grupo).
+- O servidor fica acessível em:
+  - `http://twserver.alunos.dcc.fc.up.pt:81XX/` — fora da **Eduroam**;
+  - `http://twserver.alunos.dcc.fc.up.pt/grupoXX/` — em qualquer rede.
+- O servidor real chama-se **`twserver-be`** (*back-end*, rede interna).
+  Chega-se a ele **através** do *jump server* `ssh.alunos.dcc.fc.up.pt`.
+  As contas SSH (nos dois) usam as credenciais **LDAP do LabCC**. Pede a
+  senha **duas vezes** (*jump server* e `twserver-be`).
+
+```bash
+# shell no back-end
+ssh -J up999999999@ssh.alunos.dcc.fc.up.pt up999999999@twserver-be
+# copiar os ficheiros da pasta atual para "pasta" no back-end
+scp -J up999999999@ssh.alunos.dcc.fc.up.pt * up999999999@twserver-be:pasta
+```
+
+- O desenvolvimento pode ser feito no computador pessoal; as versões
+  **estáveis** publicam-se no `twserver`.
+
+### 4.5 Submissão da 2ª entrega
+
+O ZIP (submetido como na §3) contém:
+
+- os módulos JS do **servidor**, com o **`index.js` na raiz**;
+- o **`index.html`**, os **CSS** e os **JS do cliente** da 1ª entrega,
+  com o cliente **configurado para o servidor Node do grupo** (no
+  `twserver`, porta 81XX), não para o do professor.
+
+A 1ª entrega **não é reavaliada**. Depois do prazo há apresentação (§5),
+na semana de 14 a 18 dez.
+
+### 4.6 Lista de verificação
+
+- [ ] `register` como login; `nick` mostrado na identificação
+- [ ] `join` → guardar `game` → abrir `EventSource` do `update`
+- [ ] tabuleiro desenhado **só** a partir de `pieces`; `selected` destacado
+- [ ] `notify` por clique: sopro, peça, destino, saltos, repetir a última
+- [ ] mensagens para `turn`, `error`, `acceptedDraw`, `winner`
+- [ ] `leave` e `draw` ligados aos comandos; fechar o `EventSource` no fim
+- [ ] `ranking` com o `group` na tabela de classificações
+- [ ] WebStorage para as classificações locais; Canvas na apresentação
+- [ ] servidor: `index.js` + módulos; `register` e `ranking` primeiro
+- [ ] validação de argumentos com 400/401/404; dados em JSON com `fs`
+- [ ] MD5 do `game` com o tempo; senhas cifradas com `crypto`
+- [ ] servidor a servir os estáticos; publicado na porta 81XX
+- [ ] cliente apontado ao servidor do grupo; ZIP com `index.js` na raiz
+
+**Incoerências no site** (seguimos os exemplos):
+
+- a tabela das Respostas marca `game` na coluna do `leave`, mas o texto e
+  os exemplos mostram que é o **`join`** que o devolve;
+- a página do `ranking` fala em "tamanho de tabuleiro", que já não
+  existe (o tabuleiro é sempre 5×5): só se envia o `group`.
 
 ## 5. Grupos, apresentação e regras gerais
 

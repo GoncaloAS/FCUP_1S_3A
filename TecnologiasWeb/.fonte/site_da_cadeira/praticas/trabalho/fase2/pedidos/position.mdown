@@ -1,0 +1,14 @@
+
+##Propriedade `position` ##
+
+Objeto representando uma posição no tabuleiro, com as propriedades:
+
+* `row` - inteiro com o número da linha <span class=little>(0 &le; row &lt; 5)</span>
+* `column` - inteiro com o número da linha <span class=little>(0 &le; column &lt; 5)</span>
+
+Uma única jogada requer várias posições, cada uma no seu [`notify`](notify.mdown):
+* posição da peça do adversário a *soprar* <span class=little>(opcional)</span>
+* posição da peça do jogador a movimentar
+* posição livre para onde a peça é movida <span class=little>(termina aqui se for movimento simples)</span>
+* outra posição livre, parte do movimento <span class=little>(se houver captura múltipla)</span>
+* repetição da posição anterior <span class=little>(para terminar o movimento)</span>

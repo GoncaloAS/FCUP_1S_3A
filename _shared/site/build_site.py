@@ -66,6 +66,10 @@ QUIZZES = {
          "Guia do 1.º teste em PDF", "o mesmo guia, para imprimir"),
     ],
     "TecnologiasWeb": [
+        ("quizrama/tw2.html", "Quiz do 2.º teste", "HTTP, AJAX, SSE/WebSockets, Web Storage, Canvas, Node.js, CGI e a 2.ª entrega, pela ordem da matéria, com nota /20"),
+        ("quizrama/guia_tw_teste2.html", "Guia do 2.º teste", "a matéria, ligada às perguntas"),
+        ("ver.html?f=ficheiros/Quizrama/guia_tw_teste2.pdf&d=TecnologiasWeb&t=Guia%20do%202.%C2%BA%20teste",
+         "Guia do 2.º teste em PDF", "o mesmo guia, para imprimir"),
         ("quizrama/tw.html", "Quiz do 1.º teste", "HTML, CSS, JavaScript e a 1.ª entrega, com nota /20"),
         ("quizrama/guia_tw_teste1.html", "Guia do 1.º teste", "a matéria, ligada às perguntas"),
         ("ver.html?f=ficheiros/Quizrama/guia_tw_teste1.pdf&d=TecnologiasWeb&t=Guia%20do%201.%C2%BA%20teste",

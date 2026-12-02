@@ -1,0 +1,37 @@
+## Peças
+
+<link rel="stylesheet" href="board.css">
+<div id="gamePanel" style="transform: scale(0.7); margin: -3em;"></div>
+<script>
+window._update = async function() {
+
+fetch("praticas/trabalho/regras_alquerque/alquerque_board.js")
+  .then(response => response.text())
+  .then(src => {
+        eval((src));
+
+        const B = 'Blue';
+        const R = 'Red';
+        const _ = null;
+
+        const board = new Board({parent: 'gamePanel'})
+
+        board.pieces = [
+            [_,_,_,_,_],
+            [_,_,R,_,_],
+            [_,_,_,_,_],
+            [_,_,B,_,_],
+            [_,_,_,_,_],
+        ];
+        board.show();
+
+   })
+  .catch(console.error);
+
+}
+</script>
+
+* As **peças** são circulares e coloridas
+* Existem em **2 cores** distintas, como azul e vermelho <span class="little">(por exemplo)</span>
+* São colocadas nas interceções das linhas do tabuleiro - **posições**
+* Ao longo do jogo, algumas posições podem estar sem peças

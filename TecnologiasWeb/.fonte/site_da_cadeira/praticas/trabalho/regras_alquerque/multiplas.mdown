@@ -1,0 +1,73 @@
+## Capturas múltiplas</span>
+
+<link rel="stylesheet" href="board.css">
+<div style="display: flex; justify-content: center; transform: scale(0.5); margin: -5em;">
+<div id="gamePanel1"></div><div id="gamePanel2"></div><div id="gamePanel3"></div>
+</div>
+<script>
+window._update = async function() {
+
+fetch("praticas/trabalho/regras_alquerque/alquerque_board.js")
+  .then(response => response.text())
+  .then(src => {
+        eval((src));
+
+        const B = 'Blue';
+        const R = 'Red';
+        const _ = null;
+
+        const board1 = new Board({parent: 'gamePanel1'})
+
+        board1.pieces = [
+            [_,_,_,_,_],
+            [_,R,_,R,_],
+            [_,_,_,_,_],
+            [_,R,_,R,_],
+            [_,B,R,_,_],
+        ];
+        board1.addSelected(new Position(2,1));
+        board1.addSelected(new Position(0,1));
+        board1.show();
+
+        const board2 = new Board({parent: 'gamePanel2'})
+
+        board2.pieces = [
+            [_,_,_,_,_],
+            [R,R,_,_,_],
+            [B,_,_,_,_],
+            [_,_,_,_,_],
+            [_,_,_,_,_],
+        ];
+        board2.addSelected(new Position(0,0));
+        board2.addSelected(new Position(2,2));
+        board2.show();
+
+        const board3 = new Board({parent: 'gamePanel3'})
+
+        board3.pieces = [
+            [_,_,_,_,_],
+            [_,R,_,R,_],
+            [B,_,_,_,_],
+            [_,R,_,R,_],
+            [_,_,_,_,_],
+        ];
+        board3.addSelected(new Position(0,2));
+        board3.addSelected(new Position(2,4));
+        board3.addSelected(new Position(4,2));
+        board3.show();
+
+
+   })
+  .catch(console.error);
+
+}
+</script>
+
+* Podem ser feitas capturas **multiplas** no mesmo turno
+    * e as direções de salto podem variar a cada captura
+    * mas a peça não pode passar 2 vezes na mesma posição
+    * nem capturar 2 vezes uma peça adversária
+* Havendo vários percursos alternativos de captura
+    * pode ser escolhido um **qualquer**
+    * **não** tem de ser o que captura mais peças
+* No caminho escolhido, é **obrigatório** capturar <span class=little>(sujeito a [sopro](sopro.mdown) do adversário)</span>

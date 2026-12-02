@@ -2,9 +2,6 @@
 
 
 * [Folhas de trabalho individuais](folhas)
-* Enunciados do trabalho de grupo
+* [Enunciados do trabalho de grupo](trabalho)
 
-<!--
-    * [Enunciados do trabalho de grupo](trabalho)
-    -->
 

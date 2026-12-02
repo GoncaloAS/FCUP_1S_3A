@@ -1,0 +1,10 @@
+## Mensagens ##
+
+Esta área destina-se a apresentar a mensagens durante o decorrer do jogo.
+Exemplos de situações do jogo que poderão requerer mensagens são:
+
+* É a vez do jogador de mover ou capturar peça(s)
+* A jogada realizada é inválida
+* O jogo terminou com vitória de um dos jogadores
+* O adversário propôs o empate <span class=little>(e o jogador pode aceitar com um [comando](comandos.mdown), ou não)</span>
+* O jogador desistiu <span class=little>(e perdeu)</span>

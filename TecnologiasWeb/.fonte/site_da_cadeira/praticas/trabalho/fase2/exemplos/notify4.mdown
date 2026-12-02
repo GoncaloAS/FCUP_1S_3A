@@ -1,0 +1,93 @@
+## Jogar - soprar e capturas múltiplas
+
+<link rel="stylesheet" href="../table.css" type="text/css">	
+
+<table width="100%" class=dense>
+
+<tr>
+	<th>URL</th>
+	<th>Objeto no pedido</th>
+	<th>Objeto na resposta </th>
+	<th>Observações
+</tr>	   
+
+<!--
+{"pieces":[["Red","Red","Red","Red","Red"],["Red","Red","Red","Red","Red"],["Red","Red",null,"Blue","Blue"],["Blue","Blue","Blue","Blue","Blue"],["Blue","Blue","Blue","Blue","Blue"]],"initial":"zp","turn":"zp","players":{"zp":"Blue","other":"Red"}}
+{"pieces":[["Red",null,null,null,null,null],[null,null,null,null,"Red",null],[null,null,"Blue","Red",null,null],[null,null,null,null,null,null],[null,null,null,null,null,null]],"initial":"zp","turn":"zp","players":{"zp":"Blue","other":"Red"}}
+{"position":{"row":0,"column":0},"selected":[{"row":0,"column":0}],"pieces":[["Red",null,null,null,null,null],[null,null,null,null,"Red",null],[null,null,"Blue","Red",null,null],[null,null,null,null,null,null],[null,null,null,null,null,null]],"initial":"zp","turn":"zp","players":{"zp":"Blue","other":"Red"}}
+{"position":{"row":2,"column":2},"selected":[{"row":2,"column":2}],"pieces":[["Red",null,null,null,null,null],[null,null,null,null,"Red",null],[null,null,"Blue","Red",null,null],[null,null,null,null,null,null],[null,null,null,null,null,null]],"initial":"zp","turn":"zp","players":{"zp":"Blue","other":"Red"}}
+{"position":{"row":2,"column":4},"selected":[{"row":2,"column":4}],"pieces":[["Red",null,null,null,null,null],[null,null,null,null,"Red",null],[null,null,"Blue","Red",null,null],[null,null,null,null,null,null],[null,null,null,null,null,null]],"initial":"zp","turn":"zp","players":{"zp":"Blue","other":"Red"}}
+{"position":{"row":0,"column":4},"selected":[{"row":0,"column":4}],"pieces":[["Red",null,null,null,null,null],[null,null,null,null,"Red",null],[null,null,"Blue","Red",null,null],[null,null,null,null,null,null],[null,null,null,null,null,null]],"initial":"zp","turn":"zp","players":{"zp":"Blue","other":"Red"}}
+{"position":{"row":0,"column":4},"selected":[],"pieces":[[null,null,null,null,"Blue",null],[null,null,null,null,null,null],[null,null,null,null,null,null],[null,null,null,null,null,null],[null,null,null,null,null,null]],"initial":"zp","turn":"other","players":{"zp":"Blue","other":"Red"},"winner":"zp"}
+-->
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ <b>"turn": "zp"</b>, "pieces": [ ... ], ... }
+	<td> Jogador <b>zp</b> com a vez
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{"nick": "zp", ... <b>"position": { "row": 0, "column": 0} </b>  }
+	<td class=code>{}
+	<td>Seleciona peça do adversário a soprar
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ <b>"position": { "row": 0, "column": 0}, "selected: [{ "row": 0, "column": 0}]"</b>, ..., "turn": "zp", ,  ... }
+	<td> Notificação da seleção, sem alterar tabuleiro
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{"nick": "zp", <b>"position": { "row": 2, "column": 2} </b>  }
+	<td class=code>{}
+	<td> Seleciona peça a mover
+
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ <b>"position": { "row": 2, "column": 2}, "selected: [{ "row": 2, "column": 2}]"</b>, ..., "turn": "zp", ,  ... }
+	<td> Notificação da seleção, sem alterar tabuleiro
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{"nick": "zp", <b>"position": { "row": 2, "column": 4} </b>  }
+	<td class=code>{}
+	<td>Seleciona posição para onde saltar
+
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ <b>"position": { "row": 2, "column": 4}, "selected: [{ "row": 2, "column": 4}]"</b>, ..., "turn": "zp", ,  ... }
+	<td> Notificação da seleção, sem alterar tabuleiro
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{"nick": "zp", <b>"position": { "row": 0, "column": 4} </b>  }
+	<td class=code>{}
+	<td>Seleciona outra posição para onde saltar
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ <b>"position": { "row": 0, "column": 4}, "selected: [{ "row": 2, "column": 4}]"</b>, ..., "turn": "zp", ,  ... }
+	<td> Notificação da seleção, sem alterar tabuleiro
+
+<tr>
+	<td class=code>.../notify
+	<td class=code>{"nick": "zp", <b>"position": { "row": 0, "column": 4} </b>  }
+	<td class=code>{}
+	<td> Repete seleção da última posição, para terminar movimento
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ "position": { "row": 0, "column": 4}, <b>"selected: []"</b>, ..., <b>"turn": "jpleal"</b)>, ... }
+	<td> Tabuleiro alterado, sem seleções, muda o turno
+
+
+</table>

@@ -1,0 +1,5 @@
+## `acceptedDraw` ##
+
+*Array* com os nicks dos jogadores que já aceitaram o empate.
+
+Se forem os dois jogadores, o jogo termina com empate.

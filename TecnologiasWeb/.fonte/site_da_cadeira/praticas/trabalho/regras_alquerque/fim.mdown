@@ -1,0 +1,73 @@
+## Fim do jogo
+
+<link rel="stylesheet" href="board.css">
+<div style="display: flex; justify-content: center; transform: scale(0.45); margin: -5.5em;">
+<div id="gamePanel1"></div><div id="gamePanel2"></div><div id="gamePanel3"></div>
+</div>
+<script>
+window._update = async function() {
+
+fetch("praticas/trabalho/regras_alquerque/alquerque_board.js")
+  .then(response => response.text())
+  .then(src => {
+        eval((src));
+
+        const B = 'Blue';
+        const R = 'Red';
+        const _ = null;
+
+        const board1 = new Board({parent: 'gamePanel1'})
+
+        board1.pieces = [
+            [_,_,_,_,_],
+            [_,R,_,_,_],
+            [_,_,_,_,_],
+            [_,R,_,_,_],
+            [_,_,_,_,_],
+        ];
+
+        board1.show();
+
+        const board2 = new Board({parent: 'gamePanel2'})
+
+        board2.pieces = [
+            [_,_,_,_,_],
+            [_,_,_,_,_],
+            [_,_,_,_,_],
+            [_,_,_,_,_],
+            [_,_,R,R,B],
+        ];
+
+        board2.show();
+
+        const board3 = new Board({parent: 'gamePanel3'})
+
+        board3.pieces = [
+            [_,_,_,_,_],
+            [B,_,_,_,_],
+            [_,_,_,_,_],
+            [_,_,_,_,_],
+            [_,_,_,_,R],
+        ];
+
+        board3.show();
+
+
+   })
+  .catch(console.error);
+
+}
+</script>
+
+
+* Jogo termina, **perdendo** o jogador que
+    * não tiver peças para jogar
+    * não tiver jogadas válidas, movimentos ou capturas
+* Jogo termina em **empate** por **acordo mútuo** porque <span class=little>(por exemplo)</span>
+    * já não pode haver capturas <span class=little>(peças não podem retroceder e há uma fila de intervalo)</span>
+    * já não há capturas há muitas jogadas
+
+<div class="foot">
+    Nos exemplos à esquerda e centro, perdem as azuis.<br>
+    À direita, pode haver empate por acordo mútuo.
+    </div>

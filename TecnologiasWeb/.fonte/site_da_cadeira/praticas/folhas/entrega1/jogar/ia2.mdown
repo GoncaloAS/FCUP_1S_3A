@@ -1,0 +1,12 @@
+
+## Jogador automático II ##
+
+* Alternativas para múltiplos graus de **dificuldade**
+    * Alternância entre 2 algoritmos
+    * Algoritmo minimax
+* Alternância entre 2 algoritmos - simples e mais avançado
+    * Escolher aleatoriamente um algoritmo a cada jogada
+	* Grau de dificuldade maior &rarr; mais provavel o avançado
+* [Algoritmo minimax](https://en.wikipedia.org/wiki/Minimax)  <span class=little>(valorização)</span>
+    * Avaliação estática: diferença de número de peças
+    * Mapear dificuldade em nível máximo de profundidade

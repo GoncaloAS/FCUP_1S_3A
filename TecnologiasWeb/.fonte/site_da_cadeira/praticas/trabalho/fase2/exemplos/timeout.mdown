@@ -1,0 +1,32 @@
+## *Timeout* - Tempo esgotado
+
+
+<link rel="stylesheet" href="../table.css" type="text/css">
+
+<table width="100%" class=dense>
+
+<tr>
+	<th>URL</th>
+	<th>Objeto no pedido</th>
+	<th>Objeto na resposta </th>
+	<th>Observações
+</tr>
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ <b>"turn": "jpleal"</b>, "pieces": [...],  ... }
+	<td> Recebe a vez jpleal`
+<tr>
+    <td class=note colspan=4> ... decorrem 2 minutos ...
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ <b>"winner": "zp"</b> }
+	<td> Termina com a vitória do adverrsário
+
+</table>
+
+<div class=foot markdown=1>
+Não esquecer de fechar *server sent events* deste jogo
+</div>

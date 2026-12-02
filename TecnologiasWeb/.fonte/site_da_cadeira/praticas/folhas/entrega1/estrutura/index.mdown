@@ -1,0 +1,17 @@
+## Estrutura da interface ##
+
+1. Organização ficheiros: HTML + CSS + JS
+2. Definir em HTML e posicionar com CSS a estrutura 
+    * Areas fixas <span class=litle>(ex: autenticação, jogo, etc)</span>
+    * Areas temporárias <span class=litle>(ex: regras, pontuação)</span>
+3. Colocar conteúdo nas várias áreas
+    * Peças de jogo <span class=litle>(modelo)</span>
+    * Tabela de pontuação <span class=litle>(modelo)</span>
+    * Texto com regras do jogo
+    * *widgets* de formulários 
+         * Autenticação
+         * Configuração
+         * Comandos
+4. Formatar graficamente usando CSS
+
+<div class="foot litle">modelo: depois serão geradas usando a DOM</div>

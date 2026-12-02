@@ -1,0 +1,16 @@
+## Pedido `register` ##
+
+
+Regista um jogador e associa-lhe uma *password*. Se o jogador já está
+registado com uma *password* diferente então retorna um
+erro. Caso contrário sucede.  O objeto JSON enviado por este pedido necessita de
+seguintes propriedades:
+* <a alt=nick href="nick.mdown"><code>nick</code></a> - o identificador do jogador
+* <a alt=password href="password.mdown"><code>password</code></a> - que este escolheu
+
+Deve ser usado não apenas como registo inicial do utilizador
+mas também como forma de verificação no início de sessão.
+
+São retornados erros se:
+* as propriedades forem omitidas ou não forem *strings*
+* o *nick* já estiver registado com uma *password* diferente

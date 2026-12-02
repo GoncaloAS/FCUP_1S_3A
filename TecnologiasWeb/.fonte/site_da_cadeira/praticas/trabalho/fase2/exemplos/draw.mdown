@@ -1,0 +1,53 @@
+## Empatar ##
+
+
+<link rel="stylesheet" href="../table.css" type="text/css">	
+
+<table width="100%" class=dense>
+
+<tr>
+	<th>URL</th>
+	<th>Objeto no pedido</th>
+	<th>Objeto na resposta </th>
+	<th>Observações
+</tr>	   
+	
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ <b>"turn": "zp"</b>, "pieces": [ ... ], ... }
+	<td> A vez é de <code>zp</code>
+
+<tr>
+	<td class=code>.../draw
+	<td class=code>{ <b>"nick": "jpleal"</b>, ... }
+	<td class=code>{}
+	<td> <code>jpleal</code> propõe o empate<br> (apesar de não ser a sua vez de jogar)
+	
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ <b>"acceptedDraw": [ "jpleal"]</b>, ... }
+	<td> Comunicação da proposta
+
+
+<tr>
+	<td class=code>.../draw
+	<td class=code>{ <b>"nick": "zp"</b>, ...   }
+	<td class=code>{}
+	<td> <code>zp</code> propõe também o empate
+	
+
+<tr>
+	<td class=obs>Atualização de ambos os jogadores
+	<td>
+	<td class=code>{ <b>"acceptedDraw": [ "jpleal", "zp"], "winner": null</b>, ... }
+	<td> Terminou em empate por acordo mútuo
+
+</table>
+
+<div class=foot markdown=1>
+Não esquecer de fechar *server sent events* deste jogo
+</div>
