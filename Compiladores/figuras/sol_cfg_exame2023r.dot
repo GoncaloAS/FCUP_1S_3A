@@ -1,0 +1,19 @@
+digraph G {
+  ranksep=0.3; nodesep=0.5; margin=0;
+  node [shape=box, fontname="Helvetica", fontsize=13, height=0.3, style=rounded];
+  edge [fontname="Helvetica", fontsize=13, arrowsize=0.6];
+  in [shape=none, label="", width=0, height=0];
+  n1 [label="1  i := 0"];
+  n2 [label="2  j := 1"];
+  n5 [label="5  i := i + j"];
+  n7 [label="7  t := i * i"];
+  n8 [label="8  COND t &lt; n loop end"];
+  n10 [label="10  RETURN i"];
+  in -> n1 [label=" n"];
+  n1 -> n2 [label=" i, n"];
+  n2 -> n7 [label=" i, j, n"];
+  n5 -> n7 [label=" i, j, n"];
+  n7 -> n8 [label=" i, j, n, t"];
+  n8 -> n5 [label=" i, j, n", constraint=false];
+  n8 -> n10 [label=" i"];
+}

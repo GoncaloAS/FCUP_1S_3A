@@ -1,0 +1,36 @@
+digraph G {
+  rankdir=LR; nodesep=0.15; ranksep=0.35;
+  node [shape=box, style=rounded, fontname="Helvetica", fontsize=12, height=0.3];
+  edge [fontname="Helvetica-Bold", fontsize=12, arrowsize=0.6];
+  start [shape=point];
+  i0_0 [label="S → • T $"];
+  i0_1 [label="S → T • $"];
+  i0_2 [label="S → T $ •"];
+  i1_0 [label="T → • R"];
+  i1_1 [label="T → R •"];
+  i2_0 [label="T → • a T b"];
+  i2_1 [label="T → a • T b"];
+  i2_2 [label="T → a T • b"];
+  i2_3 [label="T → a T b •"];
+  i3_0 [label="R → • b R"];
+  i3_1 [label="R → b • R"];
+  i3_2 [label="R → b R •"];
+  i4_0 [label="R → •"];
+  start -> i0_0;
+  i0_0 -> i0_1 [label="T"];
+  i0_0 -> i1_0 [label="ε", style=dashed, fontname="Helvetica"];
+  i0_0 -> i2_0 [label="ε", style=dashed, fontname="Helvetica"];
+  acc [shape=plaintext, label="aceita"]; i0_1 -> acc [label="$"];
+  i1_0 -> i1_1 [label="R"];
+  i1_0 -> i3_0 [label="ε", style=dashed, fontname="Helvetica"];
+  i1_0 -> i4_0 [label="ε", style=dashed, fontname="Helvetica"];
+  i2_0 -> i2_1 [label="a"];
+  i2_1 -> i2_2 [label="T"];
+  i2_1 -> i1_0 [label="ε", style=dashed, fontname="Helvetica"];
+  i2_1 -> i2_0 [label="ε", style=dashed, fontname="Helvetica"];
+  i2_2 -> i2_3 [label="b"];
+  i3_0 -> i3_1 [label="b"];
+  i3_1 -> i3_2 [label="R"];
+  i3_1 -> i3_0 [label="ε", style=dashed, fontname="Helvetica"];
+  i3_1 -> i4_0 [label="ε", style=dashed, fontname="Helvetica"];
+}

@@ -1,0 +1,28 @@
+digraph G {
+  rankdir=LR; nodesep=0.15; ranksep=0.35;
+  node [shape=box, style=rounded, fontname="Helvetica", fontsize=12, height=0.3];
+  edge [fontname="Helvetica-Bold", fontsize=12, arrowsize=0.6];
+  start [shape=point];
+  i0_0 [label="S → • E $"];
+  i0_1 [label="S → E • $"];
+  i0_2 [label="S → E $ •"];
+  i1_0 [label="E → • num"];
+  i1_1 [label="E → num •"];
+  i2_0 [label="E → • E + E"];
+  i2_1 [label="E → E • + E"];
+  i2_2 [label="E → E + • E"];
+  i2_3 [label="E → E + E •"];
+  start -> i0_0;
+  i0_0 -> i0_1 [label="E"];
+  i0_0 -> i1_0 [label="ε", style=dashed, fontname="Helvetica"];
+  i0_0 -> i2_0 [label="ε", style=dashed, fontname="Helvetica"];
+  acc [shape=plaintext, label="aceita"]; i0_1 -> acc [label="$"];
+  i1_0 -> i1_1 [label="num"];
+  i2_0 -> i2_1 [label="E"];
+  i2_0 -> i1_0 [label="ε", style=dashed, fontname="Helvetica"];
+  i2_0 -> i2_0 [label="ε", style=dashed, fontname="Helvetica"];
+  i2_1 -> i2_2 [label="+"];
+  i2_2 -> i2_3 [label="E"];
+  i2_2 -> i1_0 [label="ε", style=dashed, fontname="Helvetica"];
+  i2_2 -> i2_0 [label="ε", style=dashed, fontname="Helvetica"];
+}

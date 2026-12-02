@@ -1,6 +1,6 @@
 ---
 title: "Compiladores --- Soluções dos exercícios \"Pratica agora\""
-subtitle: "Folha laboratorial 2 (Praticas/Semana_1/scanner-c), Folha laboratorial 3 (Praticas/Semana_2/gramatica) Folha laboratorial 4 (Praticas/Semana_3/Parsing) lab. ASTs (Praticas/Semana_4/Abstract_Syntax_Trees), Folha laboratorial 5 e Ficha 5 (Praticas/Semana_5) e exercícios das Aulas 7 a 15 (slides e inventados). Tenta primeiro sozinho; abre uma alínea só depois de a teres feito."
+subtitle: "Folha laboratorial 2 (Praticas/Semana_1/scanner-c), Folha laboratorial 3 (Praticas/Semana_2/gramatica) Folha laboratorial 4 (Praticas/Semana_3/Parsing) lab. ASTs (Praticas/Semana_4/Abstract_Syntax_Trees), Folha laboratorial 5 e Ficha 5 (Praticas/Semana_5) exercícios das Aulas 7 a 15 (slides e inventados) e perguntas de desenvolvimento dos exames de 2022 a 2024 (E22, E23, E23R, E24). Tenta primeiro sozinho; abre uma alínea só depois de a teres feito."
 ---
 
 ## Aula 2 --- Expressões regulares
@@ -88,6 +88,115 @@ Casos que a versão "ingénua" `"/*" .* "*/"` falha e esta acerta:
 | `/* a **/` | ok | ok (o `"*"+` final come os dois `*`) |
 | `/***/` | ok | ok (miolo vazio, `"*"+` = `**`) |
 | `/* linha 1`↵`linha 2 */` | falha: o `.` não aceita `\n` | ok (`[^*]` aceita `\n`) |
+
+### E24.1 --- Expressões regulares (Exame 2024, pergunta 1)
+
+#### (a) Hexadecimais começados por `0x`
+
+```
+0x[0-9a-fA-F]+
+```
+
+O prefixo `0x` é literal. Depois vem **pelo menos um** algarismo
+hexadecimal: o `+` exclui `0x` sozinho. A classe `[0-9a-fA-F]` aceita as
+duas caixas. Aceita `0x00`, `0x1faa99`, `0x7FF`; rejeita `0x`, `0X12` e
+`0xg`.
+
+#### (b) Número par de uns
+
+```
+0*(10*10*)*
+```
+
+Ideia: ler os uns **aos pares**.
+
+- `0*`: os zeros antes do primeiro `1`.
+- Cada repetição de `10*10*` junta exatamente **dois** uns, cada um
+  seguido dos zeros que houver até ao próximo `1`.
+- Zero repetições dá as sequências só de zeros (e a vazia, com zero uns,
+  que é par).
+
+`101` = `ε` + (`1` `0` `1` ε). `1111` = duas repetições. Verificado por
+força bruta com todas as sequências até 8 símbolos.
+
+### E23.1 --- Expressões regulares (Exame 2023, pergunta 1)
+
+#### (a) Binários positivos múltiplos de 4, sem zeros à esquerda
+
+```
+1[01]*00
+```
+
+- Um número é múltiplo de 4 = `100`₂ se e só se os **dois últimos bits**
+  são `00`: os bits mais altos valem múltiplos de 4.
+- Sem zeros à esquerda: começa por `1`. O meio é qualquer.
+- O mais pequeno é `100` = 4. O `0` não é positivo, por isso fica de fora.
+
+Verificado por força bruta até 8 bits.
+
+#### (b) Fracionários com sinal
+
+```
+[+\-]?([0-9]+\.[0-9]*|\.[0-9]+)
+```
+
+- Sinal opcional. Dentro de `[ ]` o `-` escapa-se (ou põe-se no fim:
+  `[+-]`).
+- O ponto é obrigatório: é ele que faz o número fracionário (`123` sem
+  ponto fica de fora; se o quiseres aceitar, torna o ponto opcional no
+  primeiro ramo).
+- Há sempre pelo menos um algarismo: ou há parte inteira, e a
+  fracionária pode faltar (`+123.`); ou não há, e a fracionária tem de
+  existir (`-.333`). Assim `.` e `+.` ficam de fora.
+
+### E23R.1 --- Expressões regulares (Exame 2023, recurso, pergunta 1)
+
+#### (a) Número de `b` múltiplo de 3
+
+```
+a*(ba*ba*ba*)*
+```
+
+A mesma ideia do número par de uns (E24.1, alínea b), com grupos de
+**três** `b`: `a*` antes do primeiro `b`, e cada repetição junta três `b`,
+cada um seguido dos `a` que houver. Zero repetições dá ε e `aaaa`.
+Verificado por força bruta até 8 símbolos.
+
+#### (b) Cadeias entre aspas
+
+```
+\"([A-Za-z0-9]|\\[nt])*\"
+```
+
+- Entre as aspas, qualquer número de "caracteres": uma letra ou um
+  algarismo, ou uma barra seguida de `n` ou `t`.
+- Em Flex e Alex, as aspas e a barra escapam-se: `\"` e `\\`.
+- Aceita `""`, `"Abc123"` e `"Hello\tWorld\n"`. Rejeita `"a b"` (o espaço
+  não é alfanumérico) e `"\x"`.
+
+### E22.1 --- Expressões regulares (Exame 2022, pergunta 1)
+
+#### (a) Começa por `ab`, acaba em `zz`, comprimento par
+
+```
+ab([a-z][a-z])*zz
+```
+
+`ab` e `zz` já somam 4 letras (par). Então o meio também tem de ter
+comprimento par, e escreve-se como letras **aos pares**. `abzz` tem o meio
+vazio; `abdefgzz` tem o meio `de` `fg`. `abczz` (comprimento 5) fica de
+fora.
+
+#### (b) Vírgula flutuante com expoente
+
+```
+[0-9]+\.[0-9]+[eE]-?[0-9]+
+```
+
+Mantissa com parte inteira e parte fracionária (os exemplos têm sempre as
+duas), depois `e` ou `E` e um expoente inteiro com `-` opcional. Para
+aceitar também `e+5`, troca `-?` por `[+\-]?`. Aceita os quatro exemplos;
+rejeita `1e4` (sem ponto) e `1.2` (sem expoente).
 
 ## Aula 3 --- Implementação direta de um DFA em C
 
@@ -454,6 +563,44 @@ A linguagem é a mesma: continuam a gerar-se todas as sequências de uma ou
 mais instruções, e todas as somas de uma ou mais parcelas. Só se retirou
 a escolha de agrupamento.
 
+### E24.2 --- Ambiguidade e precedência (Exame 2024, pergunta 2)
+
+$E\to E+E \mid E*E \mid (E) \mid \texttt{num}$.
+
+#### (a) Mostrar que é ambígua
+
+Uma gramática é ambígua se **uma** frase tem **duas** árvores de derivação
+(o mesmo que duas derivações mais à esquerda). Com `1+2*3`:
+
+1. $E \Rightarrow E+E \Rightarrow 1+E \Rightarrow 1+E*E \Rightarrow
+   1+2*E \Rightarrow 1+2*3$;
+2. $E \Rightarrow E*E \Rightarrow E+E*E \Rightarrow 1+E*E \Rightarrow
+   1+2*E \Rightarrow 1+2*3$.
+
+![As duas árvores de 1+2*3: à esquerda 1+(2*3), à direita (1+2)*3](figuras/sol_arv_amb_exame2024.svg){width=80%}
+
+A primeira começa por $E\to E+E$ e lê `1+(2*3)` = 7; a segunda começa por
+$E\to E*E$ e lê `(1+2)*3` = 9. Duas árvores para a mesma frase: **a
+gramática é ambígua.**
+
+#### (b) Gramática não ambígua
+
+Um não-terminal por nível de precedência, do mais fraco (o inicial) para
+o mais forte. Associatividade **à esquerda** (recursão à esquerda):
+
+$$E\to E+T \mid T \qquad T\to T*F \mid F \qquad F\to (E)\mid\texttt{num}$$
+
+- O `+` só aparece na regra de $E$ e o `*` só na de $T$. Um `*` fica
+  sempre **abaixo** de um `+` na árvore: `*` tem mais prioridade.
+- Em $E\to E+T$ o lado direito é um $T$, que não pode ter `+` sem
+  parênteses. Por isso `1+2+3` só se lê `(1+2)+3`: associatividade à
+  esquerda.
+- Os parênteses voltam a $E$ e deixam pôr qualquer expressão lá dentro.
+
+À direita seria $E\to T+E\mid T$ e $T\to F*T\mid F$. Verificado por força
+bruta: as duas gramáticas geram as mesmas frases até 7 *tokens*, e a nova
+dá no máximo uma árvore a cada uma.
+
 ## Aula 5 --- Autómato e tabela LR(0)
 
 ### Ex. 4 --- Extensão da gramática de parêntesis (Folha lab. 3)
@@ -719,6 +866,254 @@ porque `a` e `b` não estão em FOLLOW($R$): se o próximo símbolo é `a` ou
 numeração: os estados 1, 2, 3, 4 daqui são os 3, 4, 1, 2 dos slides
 (0, 5, 6, 7 coincidem). É esta a "tabela diferente mas sem conflitos"
 de que os slides falam.
+
+### E24.3 --- SLR(1) de uma gramática de tipos (Exame 2024, pergunta 3)
+
+Produções numeradas: (0) $S\to T\,\$$, (1) $T\to B\texttt{->}T$,
+(2) $T\to B$, (3) $B\to\texttt{int}$, (4) $B\to\texttt{bool}$.
+
+#### (a) NULLABLE, FIRST e FOLLOW
+
+**Equações**, uma por produção:
+
+| Produção | NULLABLE | FIRST | FOLLOW |
+|:--|:--|:--|:--|
+| $S\to T\,\$$ | $N(S)\supseteq N(T)\wedge\text{falso}$ | $F(S)\supseteq F(T)$ | $\$\in FW(T)$ |
+| $T\to B\texttt{->}T$ | $N(T)\supseteq N(B)\wedge\text{falso}\wedge N(T)$ | $F(T)\supseteq F(B)$ | $\texttt{->}\in FW(B)$; $FW(T)\subseteq FW(T)$ |
+| $T\to B$ | $N(T)\supseteq N(B)$ | $F(T)\supseteq F(B)$ | $FW(T)\subseteq FW(B)$ |
+| $B\to\texttt{int}$ | falso | $\texttt{int}\in F(B)$ | |
+| $B\to\texttt{bool}$ | falso | $\texttt{bool}\in F(B)$ | |
+
+($N$ = NULLABLE, $F$ = FIRST, $FW$ = FOLLOW.) Em $T\to B\texttt{->}T$ só
+conta FIRST($B$), porque $B$ não é anulável.
+
+**Solução mínima:**
+
+- NULLABLE: $B$ = falso (as duas regras têm um terminal), logo $T$ =
+  falso e $S$ = falso.
+- FIRST($B$) = FIRST($T$) = FIRST($S$) = $\{\texttt{int},\texttt{bool}\}$.
+- FOLLOW($T$) = $\{\$\}$; FOLLOW($B$) = $\{\texttt{->}\}\cup$ FOLLOW($T$)
+  = $\{\texttt{->},\$\}$.
+
+#### (b) Autómatos e tabela SLR(1)
+
+**NFA:** um estado por item. Arco $X$ de $A\to\alpha\bullet X\beta$ para
+$A\to\alpha X\bullet\beta$; arco ε de $A\to\alpha\bullet B\beta$ para
+cada $B\to\bullet\gamma$.
+
+![NFA LR(0) do E24.3 (ε a tracejado)](figuras/sol_lr0_nfa_exame2024.svg){width=100%}
+
+**DFA** (construção por subconjuntos: cada estado é o fecho-ε dos itens):
+
+- **0** = fecho($S\to\bullet T\$$) = $\{S\to\bullet T\$,\ T\to\bullet
+  B\texttt{->}T,\ T\to\bullet B,\ B\to\bullet\texttt{int},\ B\to\bullet
+  \texttt{bool}\}$.
+- goto(0, $T$) = $\{S\to T\bullet\$\}$ = **1**; goto(0, $B$) =
+  $\{T\to B\bullet\texttt{->}T,\ T\to B\bullet\}$ = **2**;
+  goto(0, `int`) = $\{B\to\texttt{int}\bullet\}$ = **3**; goto(0, `bool`)
+  = $\{B\to\texttt{bool}\bullet\}$ = **4**.
+- goto(2, `->`) = fecho($T\to B\texttt{->}\bullet T$) = $\{T\to
+  B\texttt{->}\bullet T$ + os 4 itens de 0 menos o de $S\}$ = **5**.
+- goto(5, $T$) = $\{T\to B\texttt{->}T\bullet\}$ = **6**; goto(5, $B$) =
+  2, goto(5, `int`) = 3, goto(5, `bool`) = 4.
+
+![DFA LR(0) do E24.3; a rosa, o estado com conflito LR(0)](figuras/sol_lr0_dfa_exame2024.svg){width=100%}
+
+**Tabela SLR(1).** *Shift*/*goto* pelos arcos; *reduce* $A\to\gamma$ só
+nas colunas de FOLLOW($A$): r2 em FOLLOW($T$) = {\$}, r3 e r4 em
+FOLLOW($B$) = {`->`, \$}, r1 em {\$}.
+
+| | `->` | `int` | `bool` | \$ | $T$ | $B$ |
+|---|---|---|---|---|---|---|
+| 0 | | s3 | s4 | | g1 | g2 |
+| 1 | | | | a | | |
+| 2 | s5 | | | r2 | | |
+| 3 | r3 | | | r3 | | |
+| 4 | r4 | | | r4 | | |
+| 5 | | s3 | s4 | | g6 | g2 |
+| 6 | | | | r1 | | |
+
+#### (c) LR(0)? SLR(1)?
+
+- **Não é LR(0).** Na tabela LR(0) o *reduce* vai para **todas** as
+  colunas terminais. O estado 2 tem $T\to B\bullet$ (r2 em todas) e
+  $T\to B\bullet\texttt{->}T$ (s5 em `->`): conflito **shift/reduce** em
+  (2, `->`).
+- **É SLR(1).** Com FOLLOW, r2 só fica em \$, porque `->` ∉ FOLLOW($T$).
+  A tabela acima não tem nenhuma célula com duas ações.
+
+### E23.3 --- SLR(1) de listas de números (Exame 2023, pergunta 3)
+
+(0) $S\to T\,\$$, (1) $T\to\texttt{num}$, (2) $T\to(L)$, (3) $L\to LT$,
+(4) $L\to\varepsilon$.
+
+#### (a) NULLABLE, FIRST e FOLLOW
+
+| Produção | NULLABLE | FIRST | FOLLOW |
+|:--|:--|:--|:--|
+| $S\to T\,\$$ | $N(S)\supseteq N(T)\wedge\text{falso}$ | $F(S)\supseteq F(T)$ | $\$\in FW(T)$ |
+| $T\to\texttt{num}$ | falso | $\texttt{num}\in F(T)$ | |
+| $T\to(L)$ | falso | $\texttt{(}\in F(T)$ | $\texttt{)}\in FW(L)$ |
+| $L\to LT$ | $N(L)\supseteq N(L)\wedge N(T)$ | $F(L)\supseteq F(L)$; $F(L)\supseteq F(T)$ (porque $L$ é anulável) | $F(T)\subseteq FW(L)$; $FW(L)\subseteq FW(T)$ |
+| $L\to\varepsilon$ | $N(L)$ = verdadeiro | | |
+
+Em $L\to LT$: o que vem a seguir a $L$ é $T$, por isso FIRST($T$) entra
+em FOLLOW($L$); $T$ está no fim, por isso FOLLOW($L$) entra em
+FOLLOW($T$).
+
+**Solução mínima:**
+
+- NULLABLE($L$) = verdadeiro; NULLABLE($T$) = NULLABLE($S$) = falso.
+- FIRST($T$) = FIRST($L$) = FIRST($S$) = {`num`, `(`}.
+- FOLLOW($L$) = {`)`} ∪ FIRST($T$) = {`)`, `num`, `(`}.
+- FOLLOW($T$) = {\$} ∪ FOLLOW($L$) = {\$, `)`, `num`, `(`}.
+
+#### (b) Autómatos e tabela SLR(1)
+
+![NFA LR(0) do E23.3](figuras/sol_lr0_nfa_exame2023n.svg){width=100%}
+
+**DFA:**
+
+- **0** = $\{S\to\bullet T\$,\ T\to\bullet\texttt{num},\ T\to\bullet(L)\}$.
+- goto(0, $T$) = **1** $\{S\to T\bullet\$\}$; goto(0, `num`) = **2**
+  $\{T\to\texttt{num}\bullet\}$; goto(0, `(`) = **3**.
+- **3** = fecho($T\to(\bullet L)$): ponto antes de $L$, entram
+  $L\to\bullet LT$ e $L\to\bullet$; em $L\to\bullet LT$ o ponto está
+  outra vez antes de $L$ (nada de novo). $3=\{T\to(\bullet L),\
+  L\to\bullet LT,\ L\to\bullet\}$.
+- goto(3, $L$) = **4** = fecho($\{T\to(L\bullet),\ L\to L\bullet T\}$):
+  ponto antes de $T$, entram $T\to\bullet\texttt{num}$ e $T\to\bullet(L)$.
+- goto(4, `)`) = **5** $\{T\to(L)\bullet\}$; goto(4, $T$) = **6**
+  $\{L\to LT\bullet\}$; goto(4, `num`) = 2; goto(4, `(`) = 3.
+
+![DFA LR(0) do E23.3](figuras/sol_lr0_dfa_exame2023n.svg){width=100%}
+
+**Tabela SLR(1):** r1 e r2 em FOLLOW($T$) = {`num`, `(`, `)`, \$}; r3 e
+r4 em FOLLOW($L$) = {`num`, `(`, `)`}.
+
+| | `num` | `(` | `)` | \$ | $T$ | $L$ |
+|---|---|---|---|---|---|---|
+| 0 | s2 | s3 | | | g1 | |
+| 1 | | | | a | | |
+| 2 | r1 | r1 | r1 | r1 | | |
+| 3 | r4 | r4 | r4 | | | g4 |
+| 4 | s2 | s3 | s5 | | g6 | |
+| 5 | r2 | r2 | r2 | r2 | | |
+| 6 | r3 | r3 | r3 | | | |
+
+Sem conflitos: **é SLR(1)**. Também é LR(0): nenhum estado junta um item
+completo com outro item (o 3 só tem um *reduce* e um *goto*).
+
+### E23R.3 --- Uma gramática que não é SLR(1) (Exame 2023, recurso, pergunta 3)
+
+(0) $S\to T\,\$$, (1) $T\to R$, (2) $T\to aTb$, (3) $R\to bR$,
+(4) $R\to\varepsilon$.
+
+#### (a) NULLABLE, FIRST e FOLLOW
+
+| Produção | NULLABLE | FIRST | FOLLOW |
+|:--|:--|:--|:--|
+| $S\to T\,\$$ | $N(S)\supseteq N(T)\wedge\text{falso}$ | $F(S)\supseteq F(T)\cup\{\$\}$ (porque $T$ é anulável) | $\$\in FW(T)$ |
+| $T\to R$ | $N(T)\supseteq N(R)$ | $F(T)\supseteq F(R)$ | $FW(T)\subseteq FW(R)$ |
+| $T\to aTb$ | falso | $a\in F(T)$ | $b\in FW(T)$ |
+| $R\to bR$ | falso | $b\in F(R)$ | $FW(R)\subseteq FW(R)$ |
+| $R\to\varepsilon$ | $N(R)$ = verdadeiro | | |
+
+**Solução mínima:** NULLABLE($R$) = NULLABLE($T$) = verdadeiro;
+FIRST($R$) = {$b$}, FIRST($T$) = {$a$, $b$}, FIRST($S$) = {$a$, $b$, \$}; FOLLOW($T$) = {\$, $b$} e
+FOLLOW($R$) = FOLLOW($T$) = {\$, $b$}.
+
+#### (b) Autómatos e tabela SLR(1)
+
+![NFA LR(0) do E23R.3](figuras/sol_lr0_nfa_exame2023r.svg){width=100%}
+
+**DFA** (o do Ex. 3, alínea b, com $b$ no lugar de $c$ e outra numeração):
+
+- **0** = $\{S\to\bullet T\$,\ T\to\bullet R,\ T\to\bullet aTb,\
+  R\to\bullet bR,\ R\to\bullet\}$.
+- goto(0, $T$) = **1** $\{S\to T\bullet\$\}$; goto(0, $R$) = **2**
+  $\{T\to R\bullet\}$; goto(0, $a$) = **3**; goto(0, $b$) = **4**.
+- **3** = fecho($T\to a\bullet Tb$) = $\{T\to a\bullet Tb,\ T\to\bullet R,\
+  T\to\bullet aTb,\ R\to\bullet bR,\ R\to\bullet\}$.
+- **4** = fecho($R\to b\bullet R$) = $\{R\to b\bullet R,\ R\to\bullet bR,\
+  R\to\bullet\}$.
+- goto(3, $T$) = **5** $\{T\to aT\bullet b\}$; goto(3, $R$) = 2;
+  goto(3, $a$) = 3; goto(3, $b$) = 4.
+- goto(4, $R$) = **6** $\{R\to bR\bullet\}$; goto(4, $b$) = 4.
+- goto(5, $b$) = **7** $\{T\to aTb\bullet\}$.
+
+![DFA LR(0) do E23R.3; a rosa, os estados com conflitos SLR(1)](figuras/sol_lr0_dfa_exame2023r.svg){width=100%}
+
+**Tabela SLR(1):** r1 e r2 em FOLLOW($T$) = {$b$, \$}; r3 e r4 em
+FOLLOW($R$) = {$b$, \$}.
+
+| | $a$ | $b$ | \$ | $T$ | $R$ |
+|---|---|---|---|---|---|
+| 0 | s3 | **s4, r4** | r4 | g1 | g2 |
+| 1 | | | a | | |
+| 2 | | r1 | r1 | | |
+| 3 | s3 | **s4, r4** | r4 | g5 | g2 |
+| 4 | | **s4, r4** | r4 | | g6 |
+| 5 | | s7 | | | |
+| 6 | | r3 | r3 | | |
+| 7 | | r2 | r2 | | |
+
+#### (c) É SLR(1)? E a linguagem?
+
+**A gramática não é SLR(1):** há três conflitos shift/reduce, nas
+células (0, $b$), (3, $b$) e (4, $b$). Por exemplo, no estado 3 (depois
+de um $a$) com $b$ à entrada: o $b$ pode começar um $R\to bR$ (*shift*)
+ou fechar o $aTb$ com $R$ vazio (*reduce* r4). O r4 aparece na coluna
+$b$ porque $b\in$ FOLLOW($R$), que vem de $T\to aTb$ e $T\to R$. No
+Ex. 3, alínea b, o último símbolo era $c\notin$ FOLLOW($R$) e não havia
+conflito.
+
+**A linguagem é SLR(1)** †. A gramática gera $a^nb^m$ com $m\ge n$: $R$
+dá $b^k$ e cada $aTb$ junta um $a$ e um $b$. A mesma linguagem tem uma
+gramática SLR(1): $S\to XB\,\$$, $X\to aXb\mid\varepsilon$,
+$B\to Bb\mid\varepsilon$. Primeiro os $a^nb^n$, depois os $b$ que sobram;
+a recursão à esquerda em $B$ evita decidir cedo onde acaba o $X$. Ser
+SLR(1) é uma propriedade da gramática; uma linguagem é SLR(1) se alguma
+gramática dela o for. Verificado por programa: a tabela desta gramática
+não tem conflitos e gera as mesmas frases.
+
+### E22.3 --- SLR(1) de uma gramática ambígua (Exame 2022, pergunta 3)
+
+(0) $S\to E\,\$$, (1) $E\to\texttt{num}$, (2) $E\to E+E$. FOLLOW($E$) =
+{`+`, \$}: $\$$ por (0) e `+` por (2), porque o primeiro $E$ de $E+E$ é
+seguido de `+`.
+
+#### (b) Autómatos e tabela SLR(1)
+
+![NFA LR(0) do E22.3](figuras/sol_lr0_nfa_exame2022.svg){width=90%}
+
+**DFA:**
+
+- **0** = $\{S\to\bullet E\$,\ E\to\bullet\texttt{num},\ E\to\bullet E+E\}$.
+- goto(0, $E$) = **1** $\{S\to E\bullet\$,\ E\to E\bullet+E\}$; goto(0,
+  `num`) = **2** $\{E\to\texttt{num}\bullet\}$.
+- goto(1, `+`) = **3** = fecho($E\to E+\bullet E$) = $\{E\to E+\bullet E,\
+  E\to\bullet\texttt{num},\ E\to\bullet E+E\}$.
+- goto(3, $E$) = **4** $\{E\to E+E\bullet,\ E\to E\bullet+E\}$;
+  goto(3, `num`) = 2; goto(4, `+`) = 3.
+
+![DFA LR(0) do E22.3; a rosa, o estado com conflito](figuras/sol_lr0_dfa_exame2022.svg){width=90%}
+
+| | `num` | `+` | \$ | $E$ |
+|---|---|---|---|---|
+| 0 | s2 | | | g1 |
+| 1 | | s3 | a | |
+| 2 | | r1 | r1 | |
+| 3 | s2 | | | g4 |
+| 4 | | **s3, r2** | r2 | |
+
+#### (c) É SLR(1)?
+
+**Não.** A célula (4, `+`) tem s3 e r2: conflito shift/reduce. No estado
+4 já se leu $E+E$ e vem outro `+`. Reduzir agrupa `(1+2)+3`; fazer
+*shift* agrupa `1+(2+3)`. O conflito vem de a gramática ser **ambígua**
+(`1+2+3` tem duas árvores), e uma gramática ambígua nunca é SLR(1). Em
+Bison, `%left '+'` resolve-o a favor do *reduce*.
 
 ## Aula 6 --- Ações semânticas
 
@@ -1572,6 +1967,82 @@ exec env (CompoundStm s1 s2) = exec (exec env s1) s2
 com `runghc`). O exemplo dos slides (`a = 5+3; b = a-2`) dá
 `[("b",6),("a",8)]`.
 
+### E23.2 --- AST e precedências de expressões booleanas (Exame 2023, pergunta 2)
+
+$E\to\texttt{id}\mid E\,\texttt{\&\&}\,E\mid E\,\texttt{||}\,E\mid\texttt{!}E\mid(E)$.
+
+#### (a) Tipos para a AST
+
+Um construtor por forma de expressão. Os **parênteses não entram** na
+AST: só servem para agrupar, e a forma da árvore já guarda o agrupamento.
+
+```haskell
+data BExp = Id String       -- identificador
+          | And BExp BExp   -- e1 && e2
+          | Or  BExp BExp   -- e1 || e2
+          | Not BExp        -- !e
+```
+
+`!x||(y&&z)` fica `Or (Not (Id "x")) (And (Id "y") (Id "z"))`.
+
+Em C: uma etiqueta (`kind`), uma `union` com os campos de cada caso e uma
+construtora por caso.
+
+```c
+typedef enum { ID, AND, OR, NOT } Kind;
+
+typedef struct BExp {
+  Kind kind;
+  union {
+    char *id;                                  /* ID      */
+    struct { struct BExp *left, *right; } bin; /* AND, OR */
+    struct BExp *arg;                          /* NOT     */
+  } u;
+} BExp;
+
+BExp *mk_id(char *name) {
+  BExp *e = malloc(sizeof(BExp));
+  e->kind = ID;  e->u.id = strdup(name);
+  return e;
+}
+BExp *mk_bin(Kind k, BExp *l, BExp *r) {
+  BExp *e = malloc(sizeof(BExp));
+  e->kind = k;  e->u.bin.left = l;  e->u.bin.right = r;
+  return e;
+}
+BExp *mk_and(BExp *l, BExp *r) { return mk_bin(AND, l, r); }
+BExp *mk_or (BExp *l, BExp *r) { return mk_bin(OR,  l, r); }
+BExp *mk_not(BExp *a) {
+  BExp *e = malloc(sizeof(BExp));
+  e->kind = NOT;  e->u.arg = a;
+  return e;
+}
+```
+
+Compilado com `gcc -Wall`. Com uma função de impressão,
+`mk_or(mk_not(mk_id("x")), mk_and(mk_id("y"), mk_id("z")))` escreve
+`(!x || (y && z))`.
+
+#### (b) Gramática não ambígua
+
+Um não-terminal por nível, do mais fraco (`||`, o inicial) para o mais
+forte (`!`), com recursão à esquerda (associatividade à esquerda):
+
+$$E\to E\,\texttt{||}\,A\mid A \qquad A\to A\,\texttt{\&\&}\,N\mid N
+\qquad N\to\texttt{!}N\mid\texttt{id}\mid(E)$$
+
+- O `||` só aparece em $E$, o `&&` só em $A$, e um `!` aplica-se a um $N$.
+  Assim `!` prende mais do que `&&`, e `&&` mais do que `||`.
+- `!x||y&&z`: $E\Rightarrow E\,\texttt{||}\,A$. À esquerda,
+  $E\Rightarrow A\Rightarrow N\Rightarrow\texttt{!}N\Rightarrow\texttt{!x}$.
+  À direita, $A\Rightarrow A\,\texttt{\&\&}\,N\Rightarrow
+  \texttt{y\&\&z}$. A raiz é o `||`: `(!x)||(y&&z)`.
+- `!` com $N\to\texttt{!}N$ (e não `!E`): `!x||y` não se pode ler
+  `!(x||y)` sem parênteses.
+
+Verificado por força bruta: mesmas frases que a gramática original até 7
+*tokens*, e no máximo uma árvore por frase.
+
 ## Aula 7 --- Descida recursiva
 
 ### Ex. E --- Traçar o analisador Haskell (inventado)
@@ -1875,6 +2346,102 @@ uma produção por entrada, **é LL(1)**.
 | $b\,\$$ | `b$` | consumir $b$ |
 | \$ | `$` | consumir \$ |
 | $\varepsilon$ | $\varepsilon$ | aceitação |
+
+### E23R.2 --- Árvores e descida recursiva (Exame 2023, recurso, pergunta 2)
+
+#### (a) Árvores de derivação
+
+Cada $E'$ e $T'$ que "acaba" usa a produção vazia (folha ε).
+
+![Árvore de derivação de 1+2*3](figuras/sol_arv_exame2023r_a.svg){width=75%}
+
+![Árvore de derivação de (3+4)*5](figuras/sol_arv_exame2023r_b.svg){width=95%}
+
+Em `1+2*3`, o `*` fica dentro do $T$ do segundo termo, por baixo do `+`:
+a gramática dá a precedência certa. Em `(3+4)*5`, a soma está dentro de
+$F\to(E)$.
+
+#### (b) *Parser* por descida recursiva
+
+Uma função por não-terminal: recebe a lista de *tokens*, consome o
+início que corresponde ao não-terminal e devolve o resto. A produção
+escolhe-se pelo próximo *token* (a gramática é LL(1)); em $E'$ e $T'$, um
+*token* que não seja `+`/`*` escolhe a produção vazia.
+
+```haskell
+data Token = NUM Int | PLUS | TIMES | LPAREN | RPAREN
+  deriving (Eq, Show)
+
+parseE, parseE', parseT, parseT', parseF :: [Token] -> [Token]
+parseE  ts = parseE' (parseT ts)               -- E  -> T E'
+parseE' (PLUS : ts) = parseE' (parseT ts)      -- E' -> + T E'
+parseE' ts          = ts                       -- E' -> (vazio)
+parseT  ts = parseT' (parseF ts)               -- T  -> F T'
+parseT' (TIMES : ts) = parseT' (parseF ts)     -- T' -> * F T'
+parseT' ts           = ts                      -- T' -> (vazio)
+parseF (NUM _ : ts)  = ts                      -- F  -> num
+parseF (LPAREN : ts) = case parseE ts of       -- F  -> ( E )
+                         (RPAREN : rest) -> rest
+                         _ -> error "esperava )"
+parseF _ = error "esperava num ou ("
+
+accept :: [Token] -> Bool
+accept ts = null (parseE ts)   -- aceita se consumiu tudo
+```
+
+Corrido com `runghc`: `1+2*3` e `(3+4)*5` dão `True`; `1+2)` dá `False`
+(sobra o `)`).
+
+### E22.2 --- FIRST/FOLLOW e descida recursiva (Exame 2022, pergunta 2)
+
+$E\to\texttt{id}\,(L)$, $E\to\texttt{num}$, $L\to ER$, $R\to\,;L$,
+$R\to\varepsilon$, mais $S\to E\,\$$.
+
+#### (a) NULLABLE, FIRST e FOLLOW
+
+| Produção | NULLABLE | FIRST | FOLLOW |
+|:--|:--|:--|:--|
+| $S\to E\,\$$ | falso | $F(S)\supseteq F(E)$ | $\$\in FW(E)$ |
+| $E\to\texttt{id}\,(L)$ | falso | $\texttt{id}\in F(E)$ | $\texttt{)}\in FW(L)$ |
+| $E\to\texttt{num}$ | falso | $\texttt{num}\in F(E)$ | |
+| $L\to ER$ | $N(L)\supseteq N(E)\wedge N(R)$ | $F(L)\supseteq F(E)$ | $F(R)\subseteq FW(E)$; $FW(L)\subseteq FW(E)$ (porque $R$ é anulável); $FW(L)\subseteq FW(R)$ |
+| $R\to\,;L$ | falso | $\texttt{;}\in F(R)$ | $FW(R)\subseteq FW(L)$ |
+| $R\to\varepsilon$ | $N(R)$ = verdadeiro | | |
+
+**Solução mínima:**
+
+- NULLABLE: $R$ = verdadeiro; $E$ = falso; $L$ = $N(E)\wedge N(R)$ =
+  falso.
+- FIRST($E$) = FIRST($L$) = {`id`, `num`}; FIRST($R$) = {`;`}.
+- FOLLOW($L$) = {`)`} e FOLLOW($R$) = FOLLOW($L$) = {`)`}.
+- FOLLOW($E$) = {\$} ∪ FIRST($R$) ∪ FOLLOW($L$) = {\$, `;`, `)`}.
+
+#### (b) *Parser* por descida recursiva
+
+```haskell
+data Token = ID String | NUM Int | LPAR | RPAR | SEMI
+  deriving (Eq, Show)
+
+consume :: Token -> [Token] -> [Token]       -- tira um token esperado
+consume t (t' : ts) | t == t' = ts
+consume t _ = error ("esperava " ++ show t)
+
+parseE, parseL, parseR :: [Token] -> [Token]
+parseE (ID _ : ts) = consume RPAR (parseL (consume LPAR ts))  -- E -> id ( L )
+parseE (NUM _ : ts) = ts                                      -- E -> num
+parseE _ = error "esperava id ou num"
+parseL ts = parseR (parseE ts)                                -- L -> E R
+parseR (SEMI : ts) = parseL ts                                -- R -> ; L
+parseR ts = ts                                                -- R -> (vazio)
+
+accept :: [Token] -> Bool
+accept ts = null (parseE ts)
+```
+
+Em `parseR`, o *token* `;` escolhe $R\to\,;L$ e qualquer outro escolhe a
+produção vazia. É o FOLLOW($R$) = {`)`} da alínea (a): o `)` é depois
+consumido por `parseE`. Corrido com `runghc`: `f(1;g(2;3))` e `7` são
+aceites; `f(1;)` dá o erro `esperava id ou num`.
 
 ## Aula 8 --- Âmbitos
 
@@ -2243,6 +2810,170 @@ fact(t0) [
 
 O `JUMP L3` a seguir a `RETURN t3` nunca executa: o esquema gera-o
 porque não sabe que o ramo acaba num `return`.
+
+## Aula 10 --- Funções nos exames
+
+### E24.4 --- power para três endereços (Exame 2024, pergunta 4)
+
+#### Resposta
+
+**Tabela:** `x ↦ t0`, `n ↦ t1` (parâmetros, pela ordem), `r ↦ t2`
+(local); os intermédios começam em `t3`. Os temporários e etiquetas
+seguem a ordem do esquema: num `while`, `newLabel` dá L1, L2, L3 antes de
+se traduzir a condição.
+
+```
+power(t0, t1):
+  t2 := 1                 # r = 1
+  LABEL L1                # while: início
+  t3 := t1
+  t4 := 0
+  COND t3 > t4 L2 L3      # n > 0
+  LABEL L2                # corpo
+  t7 := t1                # if: t5, t6 para a comparação;
+  t8 := 2                 #     t7, t8 para n % 2
+  t5 := t7 % t8
+  t6 := 0
+  COND t5 != t6 L4 L5     # n%2 != 0
+  LABEL L4
+  t9 := t2
+  t10 := t0
+  t2 := t9 * t10          # r = r*x
+  LABEL L5
+  t11 := t0
+  t12 := t0
+  t0 := t11 * t12         # x = x*x
+  t13 := t1
+  t14 := 2
+  t1 := t13 / t14         # n = n/2
+  JUMP L1
+  LABEL L3
+  t15 := t2
+  RETURN t15              # return r
+```
+
+Sem as cópias de variáveis, como nos slides, ficava por exemplo
+`COND t1 > t3 L2 L3` com `t3 := 0`, ou `t2 := t2 * t0`; as duas formas
+são corretas. Verificado com um interpretador de código de três
+endereços: dá $x^n$ para $x$ de −3 a 4 e $n$ de 0 a 7.
+
+### E23.4 --- collatz para três endereços (Exame 2023, pergunta 4)
+
+#### Resposta
+
+**Tabela:** `n ↦ t0`; a variável de resultado `collatz ↦ t1`.
+
+```
+collatz(t0):
+  t1 := 0                 # collatz := 0
+  LABEL L1
+  t2 := t0
+  t3 := 1
+  COND t2 != t3 L2 L3     # n <> 1
+  LABEL L2
+  t4 := t1
+  t5 := 1
+  t1 := t4 + t5           # collatz := collatz+1
+  t8 := t0                # if-then-else: L4, L5, L6
+  t9 := 2
+  t6 := t8 % t9
+  t7 := 0
+  COND t6 == t7 L4 L5     # n%2 = 0
+  LABEL L4
+  t10 := t0
+  t11 := 2
+  t0 := t10 / t11         # n := n/2
+  JUMP L6
+  LABEL L5
+  t14 := 3
+  t15 := t0
+  t12 := t14 * t15
+  t13 := 1
+  t0 := t12 + t13         # n := 3*n+1
+  LABEL L6
+  JUMP L1
+  LABEL L3
+  RETURN t1               # resultado da função
+```
+
+O `=` de Pascal é o `==` do código intermédio e o `<>` é o `!=`.
+Verificado: dá o número de passos de Collatz para $n$ de 1 a 59.
+
+### E23R.4 --- is_prime para três endereços (Exame 2023, recurso, pergunta 4)
+
+#### Resposta
+
+**Tabela:** `n ↦ t0`, `is_prime ↦ t1`, `k ↦ t2`. Os booleanos são
+inteiros: `false` = 0, `true` = 1.
+
+```
+is_prime(t0):
+  t1 := 0                 # is_prime := false
+  t2 := 2                 # k := 2
+  LABEL L1
+  t5 := t2
+  t6 := t2
+  t3 := t5 * t6           # k*k
+  t4 := t0
+  COND t3 <= t4 L2 L3     # k*k <= n
+  LABEL L2
+  t9 := t0
+  t10 := t2
+  t7 := t9 % t10          # n%k
+  t8 := 0
+  COND t7 == t8 L4 L5
+  LABEL L4
+  t1 := 1                 # is_prime := true
+  LABEL L5
+  t11 := t2
+  t12 := 1
+  t2 := t11 + t12         # k := k+1
+  JUMP L1
+  LABEL L3
+  RETURN t1
+```
+
+Traduz-se o programa como está, embora devolva `true` quando $n$ **tem**
+um divisor. Verificado para $n$ de 2 a 79.
+
+### E22.4 --- sumsq para três endereços (Exame 2022, pergunta 4)
+
+#### Resposta
+
+**Tabela:** `n ↦ t0`, `s ↦ t1`, `i ↦ t2`. O valor do `let` é `s`, por
+isso termina em `RETURN t1`.
+
+```
+sumsq(t0):
+  t1 := 0                 # var s := 0
+  t2 := 1                 # var i := 1
+  LABEL L1
+  t3 := t2
+  t4 := t0
+  COND t3 <= t4 L2 L3     # i <= n
+  LABEL L2
+  t7 := t2
+  t8 := 2
+  t5 := t7 % t8
+  t6 := 1
+  COND t5 == t6 L4 L5     # i%2 == 1
+  LABEL L4
+  t9 := t1
+  t11 := t2
+  t12 := t2
+  t10 := t11 * t12        # i*i
+  t1 := t9 + t10          # s := s + i*i
+  LABEL L5
+  t13 := t2
+  t14 := 1
+  t2 := t13 + t14         # i := i+1
+  JUMP L1
+  LABEL L3
+  RETURN t1
+```
+
+A condição é `<=`, como no enunciado (não `<`). Verificado: dá a soma dos
+quadrados dos ímpares até $n$, para $n$ de 0 a 19.
 
 ## Aula 10 --- Operadores lógicos
 
@@ -2759,6 +3490,206 @@ empilha-se `i` (vizinhos n, r), `n` (r), `r` (nenhum); a seleção dá
 Não há interferências "extra": cada aresta liga duas variáveis vivas ao
 mesmo tempo (por exemplo, à saída de 4 estão as três), e não há
 nenhuma instrução `x := y`.
+
+## Aula 14 --- Liveness, interferência e MIPS nos exames
+
+### E24.5 --- Liveness, interferência e MIPS (Exame 2024, pergunta 5)
+
+Instruções numeradas de 1 a 10 pela ordem do código.
+
+#### (a) gen, kill e succ
+
+| | Instrução | *gen* | *kill* | *succ* |
+|--:|:--|:--|:--|:--|
+| 1 | `i := 0` | ∅ | {i} | {2} |
+| 2 | `j := k` | {k} | {j} | {3} |
+| 3 | `JUMP cond` | ∅ | ∅ | {6} |
+| 4 | `LABEL loop` | ∅ | ∅ | {5} |
+| 5 | `i := i+j` | {i, j} | {i} | {6} |
+| 6 | `LABEL cond` | ∅ | ∅ | {7} |
+| 7 | `t := i*i` | {i} | {t} | {8} |
+| 8 | `COND t < n loop end` | {t, n} | ∅ | {4, 9} |
+| 9 | `LABEL end` | ∅ | ∅ | {10} |
+| 10 | `RETURN i` | {i} | ∅ | ∅ |
+
+#### (b) Grafo de fluxo com liveness
+
+$in[k] = gen[k]\cup(out[k]\setminus kill[k])$ e $out[k]$ = união dos $in$
+dos sucessores, de trás para a frente até nada mudar (3 passagens). No
+grafo omitem-se os `LABEL` e o `JUMP`, que não mudam nada; cada arco leva
+as variáveis vivas nesse ponto.
+
+![Grafo de fluxo do E24.5 com as variáveis vivas em cada arco](figuras/sol_cfg_exame2024.svg){width=40%}
+
+Ideias-chave: `n` está viva em todo o ciclo (o `COND` lê-a sempre); `j`
+também, porque o arco de volta leva a `i := i+j`; `k` só está viva até
+`j := k`.
+
+#### (c) j e k podem partilhar um registo?
+
+**Sim.** $x$ interfere com $y$ se alguma instrução define $x$ ($x\in
+kill$) com $y$ viva à saída ($y\in out$), exceto numa cópia `x := y`.
+
+- `j` só é definida em 2: $out[2]$ = {i, j, n} não tem `k` (e a
+  instrução é a cópia `j := k`, que nunca conta).
+- `k` não é definida no corpo (é argumento): à entrada estão vivas {k, n}
+  e `j` não.
+
+Logo `j` e `k` não interferem e podem ficar no mesmo registo (a cópia
+`j := k` até desaparece).
+
+#### (d) MIPS
+
+Argumentos na pilha: `n` em `0($sp)` e `k` em `4($sp)`. Registos: `n ↦
+$t0`, `k ↦ $t1`, `i ↦ $t2`, `j ↦ $t3`, `t ↦ $t4`.
+
+```
+fun:  lw   $t0, 0($sp)      # n
+      lw   $t1, 4($sp)      # k
+      li   $t2, 0           # i := 0
+      move $t3, $t1         # j := k
+      j    cond             # JUMP cond
+loop: add  $t2, $t2, $t3    # i := i+j
+cond: mul  $t4, $t2, $t2    # t := i*i
+      blt  $t4, $t0, loop   # COND t < n loop end (a seguir vem end)
+end:  move $v0, $t2         # RETURN i
+      jr   $ra
+```
+
+O `COND` é seguido de `LABEL end`, por isso basta o salto para `loop`. O
+MARS não está instalado; corrido num simulador próprio, coincide com o
+código intermédio para $n$ de 0 a 39 e $k$ de 1 a 4 (`fun(10, 2)` = 4).
+
+### E23.5 --- Liveness, interferência e MIPS do mdc (Exame 2023, pergunta 5)
+
+Instruções numeradas de 1 (`LABEL loop`) a 12 (`RETURN a`).
+
+#### (b) Grafo de fluxo com liveness
+
+| | Instrução | *gen* | *kill* | *out* |
+|--:|:--|:--|:--|:--|
+| 2 | `COND a<b next swap` | {a, b} | ∅ | {a, b} |
+| 4 | `t := a` | {a} | {t} | {b, t} |
+| 5 | `a := b` | {b} | {a} | {a, t} |
+| 6 | `b := t` | {t} | {b} | {a, b} |
+| 8 | `z := 0` | ∅ | {z} | {a, b, z} |
+| 9 | `b := b-a` | {a, b} | {b} | {a, b, z} |
+| 10 | `COND b!=z loop end` | {b, z} | ∅ | {a, b} |
+| 12 | `RETURN a` | {a} | ∅ | ∅ |
+
+![Grafo de fluxo do E23.5 com as variáveis vivas em cada arco](figuras/sol_cfg_exame2023.svg){width=45%}
+
+#### (c) t e z podem partilhar um registo?
+
+**Sim.** `t` só é definida em 4, com $out[4]$ = {b, t}: não tem `z`. `z`
+só é definida em 8, com $out[8]$ = {a, b, z}: não tem `t`. Nenhuma
+definição de uma encontra a outra viva, por isso não interferem. Faz
+sentido: `t` morre em `b := t`, antes de `z` nascer.
+
+#### (d) MIPS
+
+`a ↦ $t0`, `b ↦ $t1`, e `t` e `z` partilham `$t2` (alínea c).
+
+```
+mdc:  move $t0, $a0         # a
+      move $t1, $a1         # b
+loop: blt  $t0, $t1, next   # COND a<b next swap (a seguir vem swap)
+swap: move $t2, $t0         # t := a
+      move $t0, $t1         # a := b
+      move $t1, $t2         # b := t
+next: li   $t2, 0           # z := 0
+      sub  $t1, $t1, $t0    # b := b-a
+      bne  $t1, $t2, loop   # COND b!=z loop end (a seguir vem end)
+end:  move $v0, $t0         # RETURN a
+      jr   $ra
+```
+
+Corrido no simulador: dá o máximo divisor comum para $a, b$ de 1 a 24
+(`mdc(12, 18)` = 6).
+
+### E23R.5 --- Liveness, interferência e MIPS (Exame 2023, recurso, pergunta 5)
+
+O código do E24.5 com `j := 1` e só o argumento `n`.
+
+#### (a) gen, kill e succ
+
+Igual à tabela do E24.5, exceto a instrução 2, `j := 1`: *gen* = ∅,
+*kill* = {j}, *succ* = {3}.
+
+#### (b) Grafo de fluxo com liveness
+
+![Grafo de fluxo do E23R.5](figuras/sol_cfg_exame2023r.svg){width=40%}
+
+À entrada só `n` está viva (já não há `k`).
+
+#### (c) t e j podem partilhar um registo?
+
+**Não.** A instrução 7, `t := i*i`, define `t`, e $out[7]$ = {i, j, n, t}
+contém `j`: `j` continua viva porque o ciclo pode voltar a `i := i+j`.
+Logo `t` e `j` interferem e precisam de registos diferentes.
+
+#### (d) MIPS
+
+`n` fica em `$a0`; `i ↦ $t0`, `j ↦ $t1`, `t ↦ $t2`.
+
+```
+fun:  li   $t0, 0           # i := 0
+      li   $t1, 1           # j := 1
+      j    cond
+loop: add  $t0, $t0, $t1    # i := i+j
+cond: mul  $t2, $t0, $t0    # t := i*i
+      blt  $t2, $a0, loop   # COND t<n loop end
+end:  move $v0, $t0         # RETURN i
+      jr   $ra
+```
+
+Corrido no simulador: devolve o menor $i$ com $i^2\ge n$ ($n$ de 0 a 49;
+`fun(10)` = 4).
+
+### E22.5 --- Liveness, interferência e MIPS (Exame 2022, pergunta 5)
+
+Instruções numeradas de 1 (`i := n`) a 12 (`RETURN r`).
+
+#### (b) Grafo de fluxo com liveness
+
+| | Instrução | *gen* | *kill* | *out* |
+|--:|:--|:--|:--|:--|
+| 1 | `i := n` | {n} | {i} | {i} |
+| 2 | `r := 1` | ∅ | {r} | {i, r} |
+| 3 | `j := 1` | ∅ | {j} | {i, j, r} |
+| 4 | `z := 0` | ∅ | {z} | {i, j, r, z} |
+| 7 | `r := r * i` | {i, r} | {r} | {i, j, r, z} |
+| 8 | `i := i - j` | {i, j} | {i} | {i, j, r, z} |
+| 10 | `COND i > z loop end` | {i, z} | ∅ | {i, j, r, z} |
+| 12 | `RETURN r` | {r} | ∅ | ∅ |
+
+![Grafo de fluxo do E22.5](figuras/sol_cfg_exame2022.svg){width=40%}
+
+#### (c) i e n podem partilhar um registo?
+
+**Sim.** `i` é definida em 1 e em 8. Em 1, $out[1]$ = {i} não tem `n` (e
+é a cópia `i := n`); em 8, $out[8]$ = {i, j, r, z} também não. `n` não é
+definida no corpo. Não interferem: `n` morre exatamente onde `i` nasce.
+
+#### (d) MIPS
+
+`n` em `$a0`; `i ↦ $t0`, `r ↦ $t1`, `j ↦ $t2`, `z ↦ $t3`.
+
+```
+fun:  move $t0, $a0         # i := n
+      li   $t1, 1           # r := 1
+      li   $t2, 1           # j := 1
+      li   $t3, 0           # z := 0
+      j    cond
+loop: mul  $t1, $t1, $t0    # r := r*i
+      sub  $t0, $t0, $t2    # i := i-j
+cond: bgt  $t0, $t3, loop   # COND i > z loop end
+end:  move $v0, $t1         # RETURN r
+      jr   $ra
+```
+
+Pela alínea (c), `i` podia usar o próprio `$a0` e o `move` desaparecia.
+Corrido no simulador: é o fatorial ($n$ de 0 a 9; `fun(5)` = 120).
 
 ## Aula 14 --- Coloração e spilling
 

@@ -9,6 +9,19 @@ date: "Atualizado: Semana 12 (Aulas 1--15)"
 *O sinal † marca matéria que não está nos slides mas faz falta para as
 práticas.*
 
+**Treino para o exame.** O exame tem 2 h e 5 perguntas de 20%, sempre
+dos mesmos tipos (2022--2024). As perguntas dos exames estão nas caixas
+"Pratica agora" como `E24.N` (2024), `E23.N` (2023), `E23R.N` (recurso de
+2023) e `E22.N` (2022), onde `N` é o número da pergunta:
+
+| Pergunta | O que pede | Caixa |
+|:--|:----------|:-------|
+| 1 | duas expressões regulares | Aula 2, Expressões regulares |
+| 2 | ambiguidade e precedências; tipos da AST; descida recursiva com FIRST/FOLLOW | Aula 4, Ambiguidade; Aula 6, ASTs; Aula 7, LL(1) |
+| 3 | NULLABLE/FIRST/FOLLOW, autómatos LR(0), tabela SLR(1) | Aula 5, SLR(1) |
+| 4 | uma função → código de três endereços | Aula 10, Funções nos exames |
+| 5 | *gen*/*kill*, *liveness*, interferência, MIPS sem *frame* | Aula 14, fim de Interferência |
+
 # Aula 1 --- Introdução e fases de um compilador
 
 ## O que é um compilador
@@ -165,7 +178,7 @@ ao último `*/`. A técnica é proibir o terminador no meio. Para
 seja `-`, ou um `-` que não seja seguido de outro `-`). Para `*/` a ideia
 é a mesma.
 
-::: {.pratica title="--- Expressões regulares (Folha lab. 2, Exercício 2)"}
+::: {.pratica title="--- Expressões regulares (Folha lab. 2, Exercício 2, e exames)"}
 Papel e lápis, com as perguntas acima:
 
 - **(a)** --- expressões regulares para todos os tokens do `scanner-c`
@@ -176,6 +189,40 @@ Papel e lápis, com as perguntas acima:
   `1e-12`, `123.4E+9`): repara que em `1e-12` não há ponto.
 - **(c)** --- comentários `// ...` e `/* ... */`. Para o multi-linha usa a
   técnica "parar no primeiro terminador", adaptada a `*/`.
+
+**Exames (pergunta 1).** Notação do Alex ou do Flex; cada alínea vale 10%.
+
+**E24.1** (Exame 2024)
+
+- **(a)** Numerais hexadecimais começados por `0x`, com algarismos de
+  `0` a `9` ou de `A` a `F` (minúsculas ou maiúsculas): `0x00`,
+  `0x1faa99`, `0x7FF`.
+- **(b)** Sequências de `0` e `1` com um número **par** de uns: `000`,
+  `101`, `1111`.
+
+**E23.1** (Exame 2023)
+
+- **(a)** Números binários positivos, múltiplos de 4 e sem zeros à
+  esquerda: `100`, `10100`, `11111100`.
+- **(b)** Números fracionários com sinal, sem expoente: `123.456`,
+  `+1.5`, `-.333`, `+123.`.
+
+**E23R.1** (Exame 2023, recurso)
+
+- **(a)** Sequências de `a` e `b` em que o número de `b` é múltiplo de 3
+  (com qualquer número de `a`): ε, `aaaa`, `aaabbbaa`.
+- **(b)** Cadeias delimitadas por aspas, com letras, algarismos ou `\`
+  seguido de `n` ou `t`: `""`, `"Abc123"`, `"Hello\tWorld\n"`.
+
+**E22.1** (Exame 2022)
+
+- **(a)** Sequências das letras de `a` a `z` que começam por `ab`,
+  terminam em `zz` e têm comprimento par: `abzz`, `ababzz`, `abdefgzz`.
+- **(b)** Números em vírgula flutuante com mantissa fracionária e
+  expoente inteiro: `1.2e4`, `123.456E-5`, `0.5e-10`.
+
+Pista para "número par de uns" e "múltiplo de 3": agrupa os símbolos que
+contam (aos pares, aos três) e deixa os outros soltos entre eles.
 :::
 
 ## Autómatos finitos: DFA e NFA
@@ -860,7 +907,7 @@ $F\to 3$. O `*` fica no ramo direito do `+`: o valor é sempre
 $1+(2\times3)=7$.
 :::
 
-::: {.pratica title="--- Ambiguidade em programas sequenciais (Folha lab. 3, Exercício 2)"}
+::: {.pratica title="--- Ambiguidade (Folha lab. 3, Exercício 2, e Exame 2024)"}
 Gramática de "programas sequenciais" (também um exercício dos slides):
 $S \to S;S \mid \texttt{ident}=E \mid \texttt{ident}{+}{+}$ e
 $E \to \texttt{ident} \mid \texttt{num} \mid E+E$.
@@ -873,6 +920,13 @@ forma que `E→E+E`, por isso tem o mesmo problema de associatividade.
 
 **Ex. 2(b)** Reescreve a gramática sem ambiguidade. Usa a recursão à
 esquerda de `E→E+T|T` acima, aplicada nos dois sítios (também a `S`).
+
+**E24.2** (Exame 2024, pergunta 2) Expressões com os terminais `num`,
+`+`, `*`, `(` e `)`: $E\to E+E \mid E*E \mid (E) \mid \texttt{num}$.
+
+- **(a)** Mostra que a gramática é ambígua.
+- **(b)** Escreve uma gramática equivalente, não ambígua, em que `*` tem
+  mais prioridade do que `+`. Escolhe a associatividade e diz qual é.
 :::
 
 ## O problema do "dangling else"
@@ -1466,7 +1520,7 @@ No primeiro passo (estado 0 com `(`), onde a LR(0) tinha conflito, a
 SLR(1) diz s2.
 :::
 
-::: {.pratica title="--- SLR(1) (Folha lab. 3, Exercício 3(b)) = Exercício 2 dos slides"}
+::: {.pratica title="--- SLR(1) (Folha lab. 3, Exercício 3(b), e exames)"}
 **Ex. 3(b)** Mostra que $T\to R$, $T\to aTc$, $R\to\varepsilon$,
 $R\to bR$ é SLR(1): constrói o autómato e a tabela. Justifica que **não**
 é LR(0) mostrando os conflitos da tabela LR(0).
@@ -1475,6 +1529,25 @@ Pista: é a gramática da "Tabela dos slides", por isso podes comparar no
 fim. Os slides avisam que a tua numeração dos estados pode sair diferente,
 mas sem conflitos. Calcula FOLLOW($T$) e FOLLOW($R$) primeiro (a produção
 $T\to R$ faz com que FOLLOW($T$) entre em FOLLOW($R$)).
+
+**Exames (pergunta 3).** Em cada gramática: **(a)** NULLABLE, FIRST e
+FOLLOW dos não-terminais, justificados com as equações de cada produção;
+**(b)** o autómato LR(0) não determinístico (um estado por item), o
+determinístico e a tabela SLR(1); **(c)** "é LR(0)? é SLR(1)?",
+justificado com a tabela.
+
+- **E24.3** (Exame 2024) Tipos, com os terminais `int`, `bool` e `->`:
+  $S\to T\,\$$, $T\to B\texttt{->}T$, $T\to B$, $B\to\texttt{int}$,
+  $B\to\texttt{bool}$. Alíneas **(a)**, **(b)** e **(c)**.
+- **E23.3** (Exame 2023) Listas de números, com os terminais `num`, `(`
+  e `)`: $S\to T\,\$$, $T\to\texttt{num}$, $T\to(L)$, $L\to LT$,
+  $L\to\varepsilon$. Alíneas **(a)** e **(b)**.
+- **E23R.3** (Exame 2023, recurso) $S\to T\,\$$, $T\to R$, $T\to aTb$,
+  $R\to bR$, $R\to\varepsilon$. Alíneas **(a)**, **(b)** e **(c)**; em
+  (c), diz também se a **linguagem** é SLR(1). Compara com o Ex. 3, alínea b (o mesmo, com `c` no
+  lugar do último `b`).
+- **E22.3** (Exame 2022) $S\to E\,\$$, $E\to\texttt{num}$,
+  $E\to E+E$. Só **(b)** e **(c)** (aqui sem NULLABLE).
 :::
 
 ## Conflitos e como resolvê-los
@@ -2238,7 +2311,7 @@ Kotlin, Swift e Rust têm tipos algébricos e encaixe de padrões. **Para
 ASTs prefere-se a abordagem funcional**: o compilador avisa se faltar um
 caso; em C é preciso disciplina com a `union`, e em Java ficam os *casts*.
 
-::: {.pratica title="--- Construir e processar ASTs (lab. ASTs e exercícios inventados)"}
+::: {.pratica title="--- Construir e processar ASTs (lab. ASTs, inventados e Exame 2023)"}
 Lab em `Praticas/Semana_4/Abstract_Syntax_Trees` (C, Flex e Bison 3:
 `PATH=/opt/homebrew/opt/bison/bin:$PATH make`). Antes de mais, define o
 `root` em falta (ver acima).
@@ -2275,6 +2348,17 @@ programas sequenciais: `exec :: Env -> Stm -> Env`, com
 de padrões, como no `process` acima, e uma função auxiliar
 `evalExp :: Env -> Exp -> Int`. Testa com o programa do Ex. C: no fim
 deve dar `x = 2` e `y = 5`.
+
+**E23.2** (Exame 2023, pergunta 2; usa também a Aula 4) Expressões
+booleanas com os terminais `id`, `&&`, `||`, `!`, `(` e `)`:
+$E\to\texttt{id}\mid E\,\texttt{\&\&}\,E\mid E\,\texttt{||}\,E\mid
+\texttt{!}E\mid(E)$.
+
+- **(a)** Define tipos para as AST desta linguagem, em Haskell ou em C
+  (em C, também as funções construtoras).
+- **(b)** Reescreve a gramática numa equivalente e não ambígua, com as
+  precedências `!` > `&&` > `||`: `!x||y&&z` tem de ficar
+  `(!x)||(y&&z)`. Escolhe a associatividade.
 :::
 
 # Aula 7 --- Análise sintática *top-down* (LL)
@@ -2663,7 +2747,7 @@ Pilha com o topo à esquerda.
 | $\varepsilon$ | $\varepsilon$ | aceitação |
 :::
 
-::: {.pratica title="--- Gramáticas LL(1) (exercício dos slides e inventados)"}
+::: {.pratica title="--- Gramáticas LL(1) e descida recursiva (slides, inventados e exames)"}
 **Ex. G** (Exercício dos slides) Implementa em Haskell o analisador por
 descida recursiva da gramática das expressões **transformada** (uma
 função por não-terminal, `accepted` no fim). Testa com `1+2*3`,
@@ -2684,6 +2768,23 @@ com a pilha explícita.
 - **(a)** mostra que não é LL(1);
 - **(b)** fatoriza-a à esquerda, mostra que o resultado é LL(1) e faz o
   *parsing* de `aabb` com a tabela.
+
+**E23R.2** (Exame 2023, recurso, pergunta 2) A gramática transformada
+das expressões ($E\to TE'$, $E'\to{+}TE'\mid\varepsilon$, $T\to FT'$,
+$T'\to{*}FT'\mid\varepsilon$, $F\to\texttt{num}\mid(E)$):
+
+- **(a)** desenha as árvores de derivação de `1+2*3` e de `(3+4)*5`;
+- **(b)** implementa um *parser* por descida recursiva que só reconhece a
+  linguagem (Haskell ou C). É o Ex. G.
+
+**E22.2** (Exame 2022, pergunta 2) Alfabeto `id`, `num`, `(`, `)` e `;`,
+símbolo inicial $E$: $E\to\texttt{id}\,(L)$, $E\to\texttt{num}$,
+$L\to ER$, $R\to\,;L$, $R\to\varepsilon$.
+
+- **(a)** NULLABLE, FIRST e FOLLOW, com as equações de cada regra
+  (acrescenta $S\to E\,\$$);
+- **(b)** um *parser* por descida recursiva que só decide se aceita a
+  frase, com um tipo para os *tokens* (sem o analisador lexical).
 :::
 
 # Aula 8 --- Âmbitos e tabelas de símbolos
@@ -3597,6 +3698,72 @@ int fact(int n) {
 
 **Ex. 2(b)** Traduz
 `int fact(int n) { if (n > 1) return n * fact(n-1); else return 1; }`.
+
+:::
+
+::: {.pratica title="--- Funções nos exames (pergunta 4)"}
+**Exames (pergunta 4, 20%).** Traduz para código de três endereços, pelo
+esquema das aulas, e diz que temporário fica com cada variável. Numa
+função Pascal o resultado é a variável com o nome da função; devolve-se
+com `RETURN` no fim †.
+
+**E24.4** (Exame 2024, C0)
+
+```c
+int power(int x, int n) {
+  int r;
+  r = 1;
+  while (n>0) {
+    if (n%2!=0) r = r*x;
+    x = x*x;
+    n = n/2;
+  }
+  return r;
+}
+```
+
+**E23.4** (Exame 2023, Pascal-0)
+
+```pascal
+function collatz(n: integer) : integer;
+begin
+  collatz := 0;
+  while n <> 1 do
+  begin
+    collatz := collatz+1;
+    if n%2 = 0 then n := n/2
+    else n := 3*n+1
+  end;
+end
+```
+
+**E23R.4** (Exame 2023, recurso, Pascal-0)
+
+```pascal
+function is_prime(n: integer) : boolean;
+begin
+  var k : integer;
+  is_prime := false;
+  k := 2;
+  while k*k<=n do
+  begin
+    if n%k=0 then is_prime := true;
+    k := k+1;
+  end;
+end
+```
+
+**E22.4** (Exame 2022, Tiger-0; o valor do `let` é o de `s`)
+
+```
+function sumsq(n: int): int =
+  let var s := 0
+      var i := 1
+  in while i <= n do
+       (if i%2==1 then s := s + i*i;
+        i := i+1);
+     s
+```
 :::
 
 ## Operadores lógicos
@@ -4556,6 +4723,78 @@ isso podem ter a mesma).
 **Ex. V** Com o resultado do Ex. U, escreve a tabela das interferências
 e o grafo. Colore-o com 3 cores. Há alguma interferência que não venha de
 as variáveis estarem vivas ao mesmo tempo?
+
+:::
+
+::: {.pratica title="--- Liveness, interferência e MIPS nos exames (pergunta 5)"}
+**Exames (pergunta 5, 20%; usa também a Aula 12).** Para cada função em
+código de três endereços:
+
+- **(a)** os conjuntos *gen*, *kill* e *succ* de cada instrução;
+- **(b)** o grafo de fluxo com a *liveness* nos arcos (sem tabelar as
+  iterações);
+- **(c)** "os temporários indicados podem partilhar um registo?",
+  justificado com a definição de interferência;
+- **(d)** o MIPS, sem criar *stack frame* (a função não chama outras).
+
+**E24.5** (Exame 2024) Argumentos **na pilha**; em (c), `j` e `k`.
+Alíneas **(a)** a **(d)**.
+
+```
+fun(n, k):
+  i := 0
+  j := k
+  JUMP cond
+  LABEL loop
+  i := i+j
+  LABEL cond
+  t := i*i
+  COND t < n loop end
+  LABEL end
+  RETURN i
+```
+
+**E23.5** (Exame 2023) Argumentos em `$a0` e `$a1`. Só **(b)**,
+**(c)** (com `t` e `z`) e **(d)**.
+
+```
+mdc(a, b):
+  LABEL loop
+  COND a<b next swap
+  LABEL swap
+  t := a
+  a := b
+  b := t
+  LABEL next
+  z := 0
+  b := b-a
+  COND b!=z loop end
+  LABEL end
+  RETURN a
+```
+
+**E23R.5** (Exame 2023, recurso) O código do E24.5 com `j := 1` em vez
+de `j := k` e só o argumento `n`, em `$a0`. Alíneas **(a)** a **(d)**,
+com `t` e `j` em (c).
+
+**E22.5** (Exame 2022) Argumento `n` em `$a0`. Só **(b)**, **(c)** (com
+`i` e `n`) e **(d)**.
+
+```
+fun(n):
+  i := n
+  r := 1
+  j := 1
+  z := 0
+  JUMP cond
+  LABEL loop
+  r := r * i
+  i := i - j
+  LABEL cond
+  COND i > z loop end
+  LABEL end
+  RETURN r
+```
 :::
 
 ## Alocação com *spilling*

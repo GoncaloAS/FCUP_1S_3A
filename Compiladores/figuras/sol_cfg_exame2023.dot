@@ -1,0 +1,24 @@
+digraph G {
+  ranksep=0.3; nodesep=0.5; margin=0;
+  node [shape=box, fontname="Helvetica", fontsize=13, height=0.3, style=rounded];
+  edge [fontname="Helvetica", fontsize=13, arrowsize=0.6];
+  in [shape=none, label="", width=0, height=0];
+  n2 [label="2  COND a &lt; b next swap"];
+  n4 [label="4  t := a"];
+  n5 [label="5  a := b"];
+  n6 [label="6  b := t"];
+  n8 [label="8  z := 0"];
+  n9 [label="9  b := b-a"];
+  n10 [label="10  COND b != z loop end"];
+  n12 [label="12  RETURN a"];
+  in -> n2 [label=" a, b"];
+  n2 -> n4 [label=" a, b"];
+  n2 -> n8 [label=" a, b"];
+  n4 -> n5 [label=" b, t"];
+  n5 -> n6 [label=" a, t"];
+  n6 -> n8 [label=" a, b"];
+  n8 -> n9 [label=" a, b, z"];
+  n9 -> n10 [label=" a, b, z"];
+  n10 -> n2 [label=" a, b", constraint=false];
+  n10 -> n12 [label=" a"];
+}
