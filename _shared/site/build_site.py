@@ -53,6 +53,12 @@ EXCLUIR = [
 
 
 QUIZZES = {
+    "Logica": [
+        ("quizrama/logica2.html", "Quiz do 2.º teste (história)", "lógica de 1.ª ordem (Aulas 11–19), da sintaxe à resolução, pela ordem: cada resposta ensina a seguinte"),
+        ("ver.html?f=ficheiros/Quizrama/guia_logica_teste2.pdf&d=Logica&t=Guia%20do%202.%C2%BA%20teste",
+         "A história do 2.º teste em PDF", "as mesmas perguntas e explicações, para ler de seguida"),
+        ("quizrama/guia_logica.html", "A matéria (guia)", "o resumo sem os exercícios, ligado às perguntas"),
+    ],
     "Redes": [
         ("quizrama/redes3.html", "Quiz do 3.º teste (história)", "Rede (endereçamento a broadcast) e Ligação de Dados, pela ordem: cada resposta ensina a seguinte"),
         ("ver.html?f=ficheiros/Quizrama/guia_redes_teste3.pdf&d=Redes&t=Guia%20do%203.%C2%BA%20teste",

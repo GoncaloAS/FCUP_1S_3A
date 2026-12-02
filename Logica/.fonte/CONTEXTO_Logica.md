@@ -54,3 +54,9 @@ ficam para quando a teórica as der). Nas SOLUCOES (HTML) escreve-se
 `\not\models`, não `\nmodels` (o conversor não conhece a macro). Os
 ficheiros das aulas vêm do Moodle como `Aula_16-17` e `Aula_18-19` (não
 há `Aula_15`).
+
+**Quiz do 2.º teste** (02/12): `Quizrama/logica2.html`, em modo história,
+gerado por `Quizrama/tools/logica-guide/perguntas.py` (o `build.py` faz o
+`guia_logica.html` das âncoras; o `fechar.sh` corre os dois). Cobre as Aulas
+11--19. Quando a teórica der Horn/SLD/Prolog, acrescenta um capítulo 13 no
+fim, com a ficha 5 (5.10, 5.15, 5.16) como desenvolvimento.

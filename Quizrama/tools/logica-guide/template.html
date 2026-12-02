@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title$</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/guia.css">
+<style>
+table.fitch { border-collapse: collapse; margin: 12px 0; width: auto; background: none; }
+table.fitch td { border: none; padding: 0; height: 1.9em; vertical-align: middle; }
+table.fitch td.n { opacity: .65; text-align: right; padding-right: 14px; }
+table.fitch td.b { width: 0.8em; min-width: 0.8em; background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 1.5px 100%; }
+table.fitch td.b.s { background-size: 1.5px calc(100% - 6px); }
+table.fitch td.f { padding-right: 28px; white-space: nowrap; }
+table.fitch td.f.hyp span { border-bottom: 1.5px solid currentColor; padding: 0 14px 2px 0.7em; margin-left: -0.7em; }
+table.fitch td.j { opacity: .65; white-space: nowrap; }
+.arvore svg { max-width: 100%; height: auto; background: #fff; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="logica2.html">↩ Voltar ao quiz</a>
+  <span class="g-title">$title$</span>
+</header>
+<div class="g-shell">
+<nav class="g-toc" aria-label="Índice">
+<p class="g-toc-h">Índice</p>
+$toc$
+</nav>
+<main class="g-sheet">
+<p class="g-lead">Gerado a partir do resumo de Lógica Computacional (sem as caixas de exercícios). As dicas do quiz trazem-te diretamente à secção onde está a teoria de cada pergunta.</p>
+$body$
+</main>
+</div>
+</body>
+</html>
