@@ -37,3 +37,7 @@ Aulas 12--13 testado no MARS); entrega `COMP_TP2.zip` + `README.pdf` até
 6 dez 2026; demonstração nas práticas de 7--11 dez 2026.
 
 **Suplementar.** `Teoricas/Extra_*.pdf` (Debray, 3 endereços → MIPS; Monads em Haskell) é material de apoio do Moodle, não são aulas: não entram na numeração nem no resumo.
+
+**REVISAO:** pode ter **4 páginas** (decisão do Gonçalo, 2026-12-02: são 15
+aulas e as receitas do código intermédio, MIPS e análises de fluxo ocupam
+uma página). A regra geral das 2--3 páginas não se aplica aqui.
