@@ -114,5 +114,5 @@ posição da certa sorteada e equilibrada (nunca quase sempre a B), e a certa **
 Objetivo: quem faz o treino chega ao teste modelo e consegue fazer tudo, incluindo
 as perguntas de desenvolvimento. Por isso o treino inclui perguntas de resposta aberta
 com os exercícios das fichas que usam as mesmas técnicas, e o teste modelo tem as de
-desenvolvimento. Enunciado da ficha/teste; resolução tirada do `SOLUCOES_<D>.md`
+desenvolvimento. **Formato preferido (02/12/2026): modo história.** As perguntas têm ordem fixa e cada uma continua a anterior; a explicação da certa ensina a matéria, e há um guia PDF com a mesma história. O modelo é o `perguntas3.py` de Redes (ver `CONTEXTO_Redes`). Enunciado da ficha/teste; resolução tirada do `SOLUCOES_<D>.md`
 (a mesma do site); lista em `ABERTAS` no `perguntas.py`.
