@@ -223,6 +223,16 @@ a.teoria:hover { background: var(--marker); }
 .btn.mal { color: var(--pen); border-color: var(--pen); }
 .aberta-marca { font: 700 1.3rem/1 var(--hand); }
 .aberta-marca.ok { color: var(--ok); } .aberta-marca.mal { color: var(--pen); }
+/* quiz-história (redes3.html): abertura de capítulo e explicação longa da certa */
+.story-open { margin: 0 0 12px; padding: 10px 14px; border-left: 3px solid var(--ok); background: var(--wash-ok); border-radius: var(--radius); font-style: italic; }
+.story-step { font-family: var(--mono); color: var(--ok); }
+.exp-text .sol-story { white-space: normal; margin-top: 6px; }
+.exp-text .sol-story p { margin: 0 0 10px; }
+.exp-text .sol-story table { border-collapse: collapse; margin: 8px 0; font-variant-numeric: tabular-nums; }
+.exp-text .sol-story th, .exp-text .sol-story td { padding: 4px 10px; border-bottom: 1px solid var(--rule); text-align: left; }
+.exp-text .sol-story img { max-width: 100%; height: auto; display: block; margin: 10px auto; background: #fff; border-radius: var(--radius); padding: 8px; }
+.exp-text .sol-story code { font-family: var(--mono); font-size: .88em; }
+.exp-text .sol-story ol, .exp-text .sol-story ul { margin: 0 0 10px; padding-left: 20px; }
 .exp-text .sol-aberta { white-space: normal; }
 .exp-text .sol-aberta p { margin: 0 0 10px; }
 .exp-text .sol-aberta math[display="block"] { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }

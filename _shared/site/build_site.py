@@ -54,6 +54,9 @@ EXCLUIR = [
 
 QUIZZES = {
     "Redes": [
+        ("quizrama/redes3.html", "Quiz do 3.º teste (história)", "Rede (endereçamento a broadcast) e Ligação de Dados, pela ordem: cada resposta ensina a seguinte"),
+        ("ver.html?f=ficheiros/Quizrama/guia_redes_teste3.pdf&d=Redes&t=Guia%20do%203.%C2%BA%20teste",
+         "A história do 3.º teste em PDF", "as mesmas perguntas e explicações, para ler de seguida"),
         ("quizrama/redes2.html", "Quiz do 2.º teste", "Transporte e Rede até à fragmentação, com nota /20"),
         ("ver.html?f=ficheiros/Quizrama/guia_redes_teste2.pdf&d=Redes&t=Guia%20do%202.%C2%BA%20teste",
          "Guia do 2.º teste em PDF", "a matéria do teste em frases curtas, com receitas e exemplos"),

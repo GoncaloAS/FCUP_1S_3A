@@ -11,7 +11,7 @@ SOLUCOES_Redes.md, a mesma do site.
 
 Corre sozinho no fim do perguntas.py (e por isso no fechar.sh). Uso: python3 tools/redes-guide/perguntas2.py
 """
-import json, random, re, shutil, subprocess
+import json, random, re, shutil, subprocess, sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -1232,3 +1232,6 @@ h = pagina.read_text()
 tags = "\n".join(f'<script src="assets/js/data/questions-redes2/{f}.js"></script>' for f in ficheiros)
 h = re.sub(r'(?:<script src="assets/js/data/questions-redes2/[^"]+"></script>\n)+', tags + "\n", h)
 pagina.write_text(h)
+
+# o quiz-história do 3.º teste (redes3.html) gera-se a seguir
+subprocess.run([sys.executable, str(Path(__file__).with_name("perguntas3.py"))], check=True)

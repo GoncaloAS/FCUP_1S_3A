@@ -46,6 +46,16 @@ F10.3, ler o RFC do OSPF, fica de fora); Cap. 5 ainda sem ficha:
 exercícios inventados `C5.x`. Contagens DV nas soluções: em rondas
 síncronas (todos enviam, todos recalculam).
 
+**Quiz do 3.º teste em modo história (decisão do Gonçalo, 02/12/2026).** Não
+são tópicos soltos: as perguntas têm ordem fixa e cada uma continua a
+anterior. A explicação da certa ensina a matéria toda, para que fazer o quiz
+de seguida substitua ler o resumo. Fonte em
+`Quizrama/tools/redes-guide/perguntas3.py`, gerado no fim do `perguntas2.py`.
+Saem `redes3.html` (`QUIZ_SHUFFLE=false`) e `guia_redes_teste3.pdf`, que é a
+mesma história em texto. Os capítulos 1--14 seguem a ordem dos slides. As
+abertas usam as resoluções do SOLUCOES (F9.2, F8.4, F9.3, F8.3e, F10.1,
+F10.2, C4.7, C5.1, C5.10).
+
 **Convenções dos Cap. 3--4.** Exercícios inventados `C3.x`/`C4.x`;
 escolha múltipla de exames antigos `EA.x` (fonte: `~/Desktop/universidade 2/3ºano/Redes de Comunicação/Testes e Exames/.../RC - múltiplas.pdf`,
 sem respostas oficiais). RTT/timeout: o DevRTT usa o EstimatedRTT
