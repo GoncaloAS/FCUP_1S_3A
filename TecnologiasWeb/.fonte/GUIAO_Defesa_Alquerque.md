@@ -313,7 +313,7 @@ a função herdada de `Object`: um só `GET /update?game=constructor` dava um
 `TypeError` e parava o servidor, e o nick `constructor` dava "registado com
 outra senha" sem nunca ter sido registado.
 
-**Testes.** `node --test testes/` arranca o servidor numa porta e numa
+**Testes.** `node --test` (na raiz do projeto) arranca o servidor numa porta e numa
 pasta de dados temporárias (variáveis `PORTA` e `DADOS`) e testa estes
 casos: nomes como `constructor`/`__proto__`, o Entrar que não cria contas,
 a espera "fantasma" e o `join` de quem já está num jogo.
