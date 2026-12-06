@@ -47,3 +47,5 @@ ordem da matéria; a teoria só pelo link da dica. Banco em
 site a 2 dez 2026 (no site: Trabalho → Segunda fase e Terceira fase; o
 `structure` do SeWenta lista as páginas: `.../TW-26-27/structure`, e cada
 página é `<caminho>.mdown`). Cópia local em `site_da_cadeira/`.
+
+**Grupo 11.** Servidor Node na porta 8111 (`http://twserver.alunos.dcc.fc.up.pt:8111/` fora da Eduroam, `.../grupo11/` em qualquer rede). Código da 2.ª entrega no ramo `entrega2` do repositório do grupo (pasta local `Tec-web-entrega2`).
