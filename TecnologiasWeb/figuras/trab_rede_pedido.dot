@@ -1,0 +1,19 @@
+digraph Pedido {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.25; ranksep=0.22;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10.5, width=4.6];
+  edge [fontname="Helvetica", fontsize=9];
+  a1 [label="1  clique num círculo · listener de criarPosicao  (interface.js:136)", fillcolor="#dbe9ff"];
+  a2 [label="2  OnlineGame.cliqueCasa: é a minha vez?  (rede.js:163)\nnão → \"Não é a tua vez.\" e não envia nada", fillcolor="#dbe9ff"];
+  a3 [label="3  pedido(\"notify\", {nick, password, game, position})\nfetch POST com corpo JSON  (js/servidor.js:3)", fillcolor="#dbe9ff"];
+  s1 [label="4  index.js processar: tira /grupo11, POST de função conhecida,\nlerCorpo + JSON.parse  (index.js:31–58)", fillcolor="#ffe8cf"];
+  s2 [label="5  pedidos.notify: autenticado → jogoValido → verificarPosicao\nerro → 400/401 com {error}  (pedidos.js:142)", fillcolor="#ffe8cf"];
+  s3 [label="6  jogos.notify: a vez, a máquina de estados, as regras  (jogos.js:164)\nerro → devolve a mensagem → 400", fillcolor="#ffe8cf"];
+  s4 [label="7  mostrar / acabarJogada → enviar: res.write(\"data: …\\n\\n\")\na CADA jogador ligado  (jogos.js:81)", fillcolor="#ffe8cf"];
+  s5 [label="8  responder(res, 200, {}) ao fetch  (pedidos.js:156)", fillcolor="#ffe8cf"];
+  b1 [label="9  nos DOIS navegadores: EventSource.onmessage → receber(dados)\n(rede.js:56, 68): lerPecas, selected, turn, winner", fillcolor="#e3f2e7"];
+  b2 [label="10  desenharTabuleiro(): canvas (linhas + caminho) e 25 div  (interface.js:56)", fillcolor="#e3f2e7"];
+  a1 -> a2 -> a3 -> s1 -> s2 -> s3 -> s4 -> s5;
+  s4 -> b1 [label=" o resultado vai pelo SSE, não pela resposta do fetch", style=dashed];
+  b1 -> b2;
+  {rank=same; s5; b1}
+}

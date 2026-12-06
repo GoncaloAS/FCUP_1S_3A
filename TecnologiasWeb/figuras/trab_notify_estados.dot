@@ -1,0 +1,19 @@
+digraph Notify {
+  rankdir=LR; fontname="Helvetica"; nodesep=0.5; ranksep=0.7;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10.5];
+  edge [fontname="Helvetica", fontsize=9];
+  ini [label="INÍCIO DA VEZ\ncaminho = []\n(sopro ainda possível)", fillcolor="#dbe9ff"];
+  esc [label="PEÇA ESCOLHIDA\ncaminho = [origem]", fillcolor="#dbe9ff"];
+  cap [label="A CAPTURAR\ncaminho = [origem, s1, …]\ncapturadas = [p1, …]", fillcolor="#fff3c4"];
+  fim [label="acabarJogada()\nsopraveis · aplica a jogada\nvez ao adversário · timer", fillcolor="#e3f2e7"];
+  win [label="terminar(jogo, vencedor)\nwinner · fecha SSE", fillcolor="#fde2de"];
+  ini -> ini [label="peça do adversário em sopraveis\n→ sopro (1 por vez), selected [pos]"];
+  ini -> esc [label="peça minha com jogadas\nselected [origem]"];
+  esc -> ini [label="a mesma casa → anula\nselected []"];
+  esc -> fim [label="casa vizinha livre\n(movimento simples)"];
+  esc -> cap [label="salto válido\nselected = caminho"];
+  cap -> cap [label="outro salto"];
+  cap -> fim [label="repete a última casa"];
+  fim -> ini [label="adversário pode jogar:\ncomeça a vez dele", constraint=false];
+  fim -> win [label="adversário sem jogadas\n→ ganha quem jogou"];
+}

@@ -21,12 +21,16 @@ trabalho; o HTTP fica de fora. Treino em `Quizrama/tw.html` (guia e banco
 em `Quizrama/tools/tecnologiasweb-guide/`), sem perguntas abertas.
 
 **Defesa da 1.ª entrega.** Não há apresentação: o professor testa o jogo à
-frente do grupo e pergunta sobre o site todo. Guião em
-`GUIAO_Defesa_1aEntrega` (esquema do site, o que ele vai testar,
-perguntas e respostas), feito do repositório do grupo
-(github.com/hugobolotoreis-wq/Tec-web, commit 297b5be); substitui o
-guião da apresentação. HTML e os 5 CSS validados no W3C a 3 nov 2026:
-0 erros, 0 avisos.
+frente do grupo e pergunta sobre o site todo; na 1.ª defesa abriu o
+código e perguntou "onde é que fazem X?". HTML e os 5 CSS da 1.ª entrega
+validados no W3C a 3 nov 2026 (0 erros, 0 avisos; repetir na 2.ª).
+
+**Guião da defesa** (um só, para o projeto todo): `GUIAO_Defesa_Alquerque`
+(sai em `Trabalho/`), feito do ramo `entrega2`, commit 7289838: esquema
+cliente/servidor, fluxos com ficheiro:linha, servidor por dentro, índice
+"onde fica X?", perguntas difíceis, limitações, publicar e ZIP. Substituiu
+o `GUIAO_Defesa_1aEntrega` (commit 297b5be). Código novo → atualizar as
+linhas e o hash.
 
 **2.º teste (14 dez 2026, a confirmar; 8 valores).** Escolha múltipla em
 computador, como o 1.º. Matéria assumida: o que foi dado depois do 1.º
