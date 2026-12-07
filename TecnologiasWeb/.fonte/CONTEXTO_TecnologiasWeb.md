@@ -33,7 +33,9 @@ o `GUIAO_Defesa_1aEntrega` (commit 297b5be). Código novo → atualizar as
 linhas e o hash.
 
 **2.º teste (14 dez 2026, a confirmar; 8 valores).** Escolha múltipla em
-computador, como o 1.º. Matéria assumida: o que foi dado depois do 1.º
+computador, como o 1.º. Matéria confirmada pelo professor (aviso de 7 dez
+2026: «comunicação cliente-servidor e servidor» + 2.ª e 3.ª fases do
+projeto): o que foi dado depois do 1.º
 teste = Temas 7–11 (HTTP, comunicação assíncrona, Web Storage e Canvas,
 Node.js, CGI; aulas 12–23) e a 2.ª entrega do trabalho. Se o professor
 avisar no Slack que é cumulativo, junta-se o `tw.html`. O 1.º teste
