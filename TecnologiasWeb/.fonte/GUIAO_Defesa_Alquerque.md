@@ -4,14 +4,14 @@ subtitle: "O projeto todo (cliente, rede e servidor Node): esquema, fluxos com f
 ---
 
 <!-- Fonte: ramo entrega2 do repositório do grupo 11 (pasta local
-     Tec-web-entrega2), commit 0a7b676 (0a7b676676b32514b9c9a588c04d51ca23e4b541),
+     Tec-web-entrega2), commit 4744216 (4744216676b32514b9c9a588c04d51ca23e4b541),
      6 dez 2026 (linhas em quadrados e destaques em rede; servidor como no d15c939). Substitui o GUIAO_Defesa_1aEntrega (commit 297b5be).
      Servidor testado com curl a 6 dez 2026: as mensagens e os códigos
      citados aqui são os que ele devolve. -->
 
 ## Como usar este documento
 
-Código: commit **`0a7b676`** do ramo `entrega2`. As referências são
+Código: commit **`4744216`** do ramo `entrega2`. As referências são
 `ficheiro:linha` desse commit. Ficheiros do **servidor**: `index.js` (raiz)
 e `servidor/` (`pedidos.js`, `jogos.js`, `regras.js`, `dados.js`,
 `estaticos.js`). Ficheiros do **cliente**: `index.html`, `css/` e `js/`.
@@ -67,11 +67,11 @@ Três coisas a dizer:
   pelo SSE, aos **dois** jogadores ao mesmo tempo. Assim o adversário não
   precisa de perguntar ("polling"): o servidor empurra.
 - **O tabuleiro em rede só muda quando chega um `update`** (`receber`,
-  `rede.js:81`): `lerPecas` constrói um `Board` novo a partir de `pieces`
-  (`rede.js:233`). Não há cópia local "otimista".
+  `rede.js:87`): `lerPecas` constrói um `Board` novo a partir de `pieces`
+  (`rede.js:314`). Não há cópia local "otimista".
 - **Erro:** o `.then` de `pedido` vê `json.error` e lança
   (`js/servidor.js:12`); o `.catch` do `notify` mostra "Jogada inválida:
-  …" com a mensagem do servidor (`rede.js:298`).
+  …" com a mensagem do servidor (`rede.js:383`).
 
 ## 1.3 O que acontece quando a página abre
 
@@ -95,7 +95,7 @@ saber de que classe é. As duas classes têm os mesmos nomes:
 | O ecrã usa | `Game` (computador) | `OnlineGame` (rede) |
 |---|---|---|
 | `jogo.tabuleiro`, `jogo.modo` | matriz alterada localmente | `Board` refeito de `pieces` |
-| `jogo.cliqueCasa(l, c)` | valida e joga (`jogo.js:163`) | manda `notify` (`rede.js:284`) |
+| `jogo.cliqueCasa(l, c)` | valida e joga (`jogo.js:163`) | manda `notify` (`rede.js:365`) |
 | `jogo.caminhoParaDesenhar()` | captura em curso ou última jogada | `selected` do servidor |
 | `jogo.proporEmpate()`, `desistir()` | decide localmente | `draw`, `leave` |
 
@@ -110,7 +110,7 @@ Onde as distinguimos: `jogo instanceof OnlineGame` em `iniciarJogo`
 |---|---|---|
 | Nick e senha da sessão | `nomeJogador`, `senhaJogador` (`comandos.js:71–72`), em memória | F5 ou Sair |
 | Estado de um jogo local | o objeto `Game` | F5 ou novo jogo |
-| Identificador do jogo em rede | `jogo.jogoId` (`rede.js:54`) | F5 ou novo jogo |
+| Identificador do jogo em rede | `jogo.jogoId` (`rede.js:59`) | F5 ou novo jogo |
 | Classificações contra o computador | `localStorage["alquerqueClassificacoes"]` (JSON) | apagar os dados do navegador |
 | Jogos em rede a decorrer | objeto `jogos` em memória do servidor (`jogos.js:11`) | fim do jogo ou reiniciar o servidor |
 | Contas (nick → senha cifrada) | `dados/utilizadores.json` | sempre |
@@ -152,8 +152,8 @@ protocolo não tem sessões nem *tokens*).
 | Passo | Jogador A (entra primeiro) | Servidor | Jogador B |
 |---|---|---|---|
 | 1 | Iniciar com "Outro jogador": `new OnlineGame().iniciar()` (`comandos.js:14`), modo `esperaAdversario` | | |
-| 2 | `join {group: 11, nick, password}` (`rede.js:52`) | `pedidos.join` (`:110`): grupo, autenticação → `jogos.join` (`jogos.js:35`): ninguém à espera → cria o jogo, `id` = MD5, `aEspera[11] = id` → `{game}` | |
-| 3 | `abrirUpdate` (`rede.js:64`): `new EventSource(".../update?nick=A&game=id")` | `jogos.update` (`:87`): cabeçalhos SSE, guarda o `res` em `jogo.respostas.A`; não envia nada (`vez` ainda `null`) | |
+| 2 | `join {group: 11, nick, password}` (`rede.js:57`) | `pedidos.join` (`:110`): grupo, autenticação → `jogos.join` (`jogos.js:35`): ninguém à espera → cria o jogo, `id` = MD5, `aEspera[11] = id` → `{game}` | |
+| 3 | `abrirUpdate` (`rede.js:69`): `new EventSource(".../update?nick=A&game=id")` | `jogos.update` (`:87`): cabeçalhos SSE, guarda o `res` em `jogo.respostas.A`; não envia nada (`vez` ainda `null`) | |
 | 4 | | `join` de B: há `aEspera[11]` e não é o A → tira-o da espera, junta B, **`comecar`** (`jogos.js:61`): A = `Blue` e com a vez, B = `Red`, tabuleiro inicial, `enviar` o estado a quem está ligado (o A), arranca o *timer* | `join` → recebe o **mesmo** `game` |
 | 5 | recebe `{pieces, initial, turn, players, selected}` → modo `rede`, "É a tua vez" | | abre o seu `update`: como o jogo já começou, o servidor manda logo o estado (`jogos.js:120–122`) |
 
@@ -174,15 +174,23 @@ Quem fecha a página **à espera** deixa de estar à espera: ao fechar o
 | a peça (3,2) | `escolherPeca` (`jogos.js:230`): é dele e tem jogadas → `caminho = [(3,2)]` | `selected [(3,2)]`, `turn` A (a vez mantém-se) |
 | o destino (2,2) | casa vizinha livre e em `movimentos` (`jogos.js:212`) → `acabarJogada` | `pieces` novas, `selected [(3,2),(2,2)]`, `turn` B |
 
-No cliente, `selected` vira `ultimoCaminho` (`rede.js:100`) e o canvas
-risca o caminho a tracejado amarelo. Os destaques são os do jogo contra o
+No cliente, `selected` vira `ultimoCaminho` (`rede.js:148`). Antes de se
+aplicar, cada passo **desliza** como contra o computador: `receber` põe a
+mensagem numa fila (`processarFila`), `passoAAnimar` vê se ela acrescenta um
+passo (fim de um movimento `[origem, fim]` ou mais um salto) e chama
+`animarPeca`; só depois de `ANIMACAO` se aplica (`aplicar`). Enquanto
+desliza, os cliques são ignorados (`aAnimar`). O canvas risca a tracejado
+amarelo a jogada em curso ou a última acabada (`caminhoFeito`, guardado em
+`mudarVez`: numa captura o servidor manda `selected []`, por isso o caminho
+é o da vez anterior). Os destaques são os do jogo contra o
 computador, calculados no cliente com as regras do `Board`
 (`marcarDestaquesRede`, `interface.js:173`): na minha vez, sem peça
 escolhida, as peças com jogadas ficam `temJogada` (ou `podeCapturar`); a
 meio de uma jogada (o `selected` começa numa peça minha, `jogadaEmCurso`,
-`rede.js:191`) a origem fica `selecionada` e as casas seguintes `destino`
-(`destinos`, `rede.js:213`: movimentos e 1.º salto com só a origem, depois
-só saltos). Fora da minha vez, as casas do `selected` ficam `selecionada`.
+`rede.js:272`) a peça que joga fica `selecionada` e as casas seguintes `destino`
+(`destinos`, `rede.js:294`: movimentos e 1.º salto com só a origem, depois
+só saltos). Fora da minha vez, só a peça que o adversário está a jogar fica
+`selecionada` (nunca a casa vazia de onde saiu).
 O servidor continua a ser o árbitro: o cliente só mostra.
 
 ## 2.4 Captura múltipla terminada ao repetir a última casa
@@ -192,16 +200,21 @@ O servidor continua a ser o árbitro: o cliente só mostra.
    `regras.saltos` (`jogos.js:217`) → `caminho.push`, `capturadas.push`,
    `selected` = caminho; **`turn` continua a ser o A** e `pieces` não muda.
 3. Mais saltos: igual. O cliente mostra "Continua a captura, ou clica outra
-   vez na última casa para terminar" (`jogadaEmCurso`, `rede.js:191`). As
+   vez na última casa para terminar" (`jogadaEmCurso`, `rede.js:272`). As
    capturadas são as casas do meio do caminho (`casasDoMeio`, `rede.js:21`)
-   e ficam cinzentas (`capturada`); a última casa fica clicável.
+   e ficam cinzentas (`capturada`); a peça desenha-se já na casa onde está
+   (`lerJogadaEmCurso` separa `pecas`, o tabuleiro do servidor, de
+   `tabuleiro`, o que se desenha). A última casa fica clicável.
 4. Clique **outra vez na última casa** → `regras.igual(pos, atual)` com
    `caminho.length > 1` → `acabarJogada` (`jogos.js:200–206`): tira a peça
    da origem, põe-na no fim, apaga as capturadas, `selected []`, vez ao B.
 
 Porque o servidor não termina sozinho a captura quando não há mais saltos:
 **o protocolo manda repetir a casa**, e é assim que o jogador escolhe
-parar a meio (arriscando o sopro).
+parar a meio (arriscando o sopro). Quando já não há saltos, é o **cliente**
+que manda esse clique (`terminarCapturaSemSaltos`, com `aTerminar` para não
+o mandar duas vezes), como contra o computador, onde a captura acaba
+sozinha. Antes, outro clique dava `final position already occupied`.
 
 ## 2.5 Sopro
 
@@ -215,27 +228,27 @@ parar a meio (arriscando o sopro).
   ainda consegue jogar**; marca `jogo.sopro`, `selected [pos]`.
 - A peça soprada só sai no fim da jogada: `pecasDaJogada` (`jogos.js:174`)
   dá uma cópia do tabuleiro sem ela, e é essa cópia que fica no fim.
-- **No cliente** (`mudarVez`, `rede.js:124`): quando a vez passa para mim,
+- **No cliente** (`mudarVez`, `rede.js:187`): quando a vez passa para mim,
   repete a regra de `acabarJogada` no tabuleiro de antes (guardado antes
   de ler o `pieces` novo). `selected []` = ele capturou: o caminho é o
   `selected` anterior e, se ainda podia saltar, a casa onde parou é
   `sopravel`. `selected [origem, fim]` = não capturou: as peças que podiam
   capturar (a origem passa a ser o fim). Depois de eu soprar
-  (`selected [peça dele]`, `lerJogadaEmCurso`, `rede.js:160`) essa peça
+  (`selected [peça dele]`, `lerJogadaEmCurso`, `rede.js:233`) essa peça
   fica cinzenta e conta como vazia nos destinos.
 
 ## 2.6 Empate (`draw`)
 
-Botão Propor empate → `proporEmpate` (`rede.js:306`) → `draw`. Servidor
+Botão Propor empate → `proporEmpate` (`rede.js:396`) → `draw`. Servidor
 (`jogos.js:157`): junta o nick a `jogo.empate`; com **dois** →
 `terminar(jogo, null)`; com um → envia o estado com `acceptedDraw`. O
 cliente do outro vê "X propôs empate" e o botão muda para **Aceitar
-empate** (`rede.js:103`, `interface.js:101`); aceitar é fazer também `draw`.
+empate** (`rede.js:151`, `interface.js:101`); aceitar é fazer também `draw`.
 Pode ser fora da vez. Antes do emparelhamento → 400 `"game has not started"`.
 
 ## 2.7 Desistir (`leave`)
 
-`desistir` (`rede.js:323`) → `leave`. Servidor (`jogos.js:147`):
+`desistir` (`rede.js:413`) → `leave`. Servidor (`jogos.js:147`):
 
 - **À espera** (`vez === null`): sai da espera, `terminar(jogo, null)` →
   `{winner: null}` → "Saíste da espera. Não houve jogo." Não conta no ranking.
@@ -261,7 +274,7 @@ de uma jogada não reiniciam o relógio: são 2 minutos para a jogada toda.
 2. envia o último estado com `winner` (nick ou `null`);
 3. `res.end()` a cada ligação SSE e `delete jogos[id]`.
 
-No cliente, `receber` vê `winner` → `terminar` (`rede.js:268`):
+No cliente, `receber` vê `winner` → `terminar` (`rede.js:349`):
 **`this.fonte.close()`**, modo `fimDeJogo`, "Ganhaste!" / "X ganhou." /
 empate. O tabuleiro final fica à vista (veio no mesmo evento).
 
@@ -492,7 +505,7 @@ nível, 3 nov 2026): no Fácil propõe em ~90 % dos jogos por volta da jogada
   `left`/`top` e põe `aMover` (`z-index`); `animarEDepois` (`jogo.js:271`)
   espera `ANIMACAO` = 300 ms e só então muda a matriz e redesenha.
 - **Mensagem a pulsar:** `@keyframes pulsar` (`mensagens.css:20`) na
-  classe `destaque`. `mostrarMensagem` (`interface.js:216`) tira a classe,
+  classe `destaque`. `mostrarMensagem` (`interface.js:219`) tira a classe,
   lê `offsetWidth` (força o *reflow*) e volta a pô-la, para a animação
   recomeçar. `mostrarVez` não pulsa.
 - `self = this` antes de cada `setTimeout`, porque dentro de uma
@@ -551,9 +564,9 @@ redesenhar à mão cada fotograma.
 | Onde se valida a jogada (rede)? | `jogos.js:183` `notify` + `regras.js` (`movimentos` :99, `saltos` :126) |
 | Onde se valida a jogada (local)? | `jogo.js:315` `procurarJogada` sobre `gerarJogadas` (`tabuleiro.js:134`) |
 | Onde se validam os argumentos? | `pedidos.js:14–86` (`verificar*`, `autenticado`, `jogoValido`) |
-| Onde se abre o `EventSource`? | `rede.js:67` (`abrirUpdate`), logo depois da resposta do `join` (:55) |
-| Onde se fecha o `EventSource`? | `rede.js:270` (`terminar`); no servidor `res.end()` em `jogos.js:142` |
-| Onde se trata cada mensagem do `update`? | `rede.js:81` `receber` |
+| Onde se abre o `EventSource`? | `rede.js:72` (`abrirUpdate`), logo depois da resposta do `join` (:55) |
+| Onde se fecha o `EventSource`? | `rede.js:351` (`terminar`); no servidor `res.end()` em `jogos.js:142` |
+| Onde se trata cada mensagem do `update`? | `rede.js:87` `receber` |
 | Onde se envia o SSE? | `jogos.js:95` `enviar`; cabeçalhos em `jogos.js:103` |
 | Onde se troca a vez? | rede: `jogos.js:305` (`acabarJogada`); local: `jogo.js:103` (`terminarJogada`) |
 | Onde se decide quem ganha? | rede: `jogos.js:306` (sem jogadas), `:153` (`leave`), `:128` (*timeout*), `:166` (empate); local: `jogo.js:59`, `:380` |
@@ -572,15 +585,15 @@ redesenhar à mão cada fotograma.
 | Onde está o `fetch`? | `js/servidor.js:4` (o único) |
 | Onde está a IA? | `ia.js`; escolha do nível em `jogo.js:423` |
 | Onde se gera o tabuleiro? | dados: `tabuleiro.js:14`, `regras.js:8`; ecrã: `interface.js:53` (`div`), `:8` (linhas) e `:28` (canvas) |
-| Onde se lê o tabuleiro do servidor? | `rede.js:233` `lerPecas` (cores: `corDoServidor` :4) |
-| Onde se trata o clique? | `interface.js:133` → `jogo.js:163` ou `rede.js:284` |
+| Onde se lê o tabuleiro do servidor? | `rede.js:314` `lerPecas` (cores: `corDoServidor` :4) |
+| Onde se trata o clique? | `interface.js:133` → `jogo.js:163` ou `rede.js:365` |
 | Onde está o sopro? | rede: `jogos.js:234`, `:269`; local: `jogo.js:107`, `:292`, `:345` |
-| Onde está o empate? | rede: `rede.js:306`, `jogos.js:157`; local: `jogo.js:440` |
+| Onde está o empate? | rede: `rede.js:396`, `jogos.js:157`; local: `jogo.js:440` |
 | Onde se escolhe computador/rede? | `comandos.js:9` (`iniciarJogo`) |
 | Onde está o login? | `identificacao.js:27` `entrar` → `verificarConta` (`:52`, um `leave` sem jogo) · registo: `:69` `registar` → `pedidos.js:88` `register` |
 | Onde estão as classificações locais? | `classificacoes.js:13` (grava), `:60` (tabela) |
 | Onde se desenha o caminho a amarelo? | `interface.js:28` `desenharCaminho` |
-| Onde estão os destaques? | `interface.js:139` `marcarDestaques` (rede: `:173` `marcarDestaquesRede`, com `rede.js:124–231`) |
+| Onde estão os destaques? | `interface.js:139` `marcarDestaques` (rede: `:173` `marcarDestaquesRede`, com `rede.js:187–312`) |
 
 # Parte 7 — Perguntas e respostas
 
@@ -591,14 +604,14 @@ O Node corre o nosso código numa só *thread*: os pedidos entram numa fila
 e cada `notify` corre do princípio ao fim sem ser interrompido (não há
 `await` entre verificar e alterar). O de quem não tem a vez recebe 400
 `"not your turn to play"` (`jogos.js:188`); aliás o cliente nem o envia
-(`rede.js:289`). Dois cliques rápidos do mesmo jogador na mesma peça:
+(`rede.js:370`). Dois cliques rápidos do mesmo jogador na mesma peça:
 o 1.º escolhe-a, o 2.º anula (é a regra "clicar outra vez anula").
 
 **P: E se o servidor reiniciar?**
 Contas e ranking ficam (ficheiros JSON, relidos no arranque). Os jogos
 estavam em memória e perdem-se. O `EventSource` tenta religar sozinho,
 o servidor responde 400 `"Invalid game reference"`, a ligação fecha e o
-cliente mostra "Perdeu-se a ligação ao servidor." (`rede.js:72–77`). Para
+cliente mostra "Perdeu-se a ligação ao servidor." (`rede.js:77–82`). Para
 sobreviver teríamos de gravar também os jogos.
 
 **P: E se alguém mandar JSON inválido, ou uma posição fora do tabuleiro?**
@@ -752,7 +765,7 @@ esquerda fixa, a do jogo com `flex: 1`. Separadores do login também flex.
 - **Voltar a correr os validadores W3C** sobre esta versão (o HTML mudou:
   canvas, novo texto das instruções, tabela do ranking): o resultado de 3
   nov (0 erros) era da 1.ª entrega.
-- VS Code aberto no commit `0a7b676`, com este guião ao lado.
+- VS Code aberto no commit `4744216`, com este guião ao lado.
 
 ## 8.2 O que ele vai provavelmente experimentar
 
@@ -763,10 +776,10 @@ esquerda fixa, a do jogo com `flex: 1`. Separadores do login também flex.
 | Registar um nick que já existe | "Esse nome já está registado." | `identificacao.js:69` |
 | Registar um nick novo | fica registado e entra | `register` |
 | Rede sem ter entrado | "Para jogar contra outro jogador tens de entrar primeiro" | `comandos.js:10` |
-| Iniciar em rede num só computador | "À procura de adversário…" e etiqueta "À espera de adversário" | `rede.js:49`, `interface.js:78` |
+| Iniciar em rede num só computador | "À procura de adversário…" e etiqueta "À espera de adversário" | `rede.js:54`, `interface.js:78` |
 | Desistir durante a espera | "Saíste da espera. Não houve jogo." | `jogos.js:149` |
 | Dois computadores, os dois em rede | emparelham; quem entrou primeiro é azul e começa | `jogos.js:61` |
-| Clica fora da vez | "Não é a tua vez." (nem chega ao servidor) | `rede.js:289` |
+| Clica fora da vez | "Não é a tua vez." (nem chega ao servidor) | `rede.js:370` |
 | Clica numa casa vazia para começar | "Jogada inválida: select one of your pieces" | `jogos.js:232` |
 | Escolhe uma peça e depois outra peça sua | "final position already occupied": tem de clicar outra vez na 1.ª para anular | `jogos.js:209` |
 | Movimento para trás | "invalid move" | `regras.js:91` |
@@ -787,7 +800,6 @@ esquerda fixa, a do jogo com `flex: 1`. Separadores do login também flex.
 |---|---|
 | F5 a meio de um jogo em rede | Perde a sessão (nick e senha em memória). Entrar de novo e Iniciar em rede devolve o mesmo jogo (`jogoDe`), com o estado pelo `update`. |
 | Reiniciar o servidor perde os jogos a decorrer | Estão em memória (§7.1). Contas e ranking ficam. |
-| Em rede as peças não deslizam | O tabuleiro só muda com o `update`; mostramos o caminho a amarelo no canvas. Animar era comparar o `pieces` novo com o anterior. |
 | Para trocar de peça em rede é preciso anular primeiro | É o protocolo: clicar outra vez na peça anula; outra casa ocupada é "final position already occupied". |
 | O vermelho vê as suas peças em cima | §7.2. |
 | A proposta de empate fica válida até ao fim do jogo | O enunciado não diz que expira. |
@@ -807,7 +819,7 @@ O servidor real é o `twserver-be`, só acessível pelo *jump server*; pede a
 senha LDAP do LabCC duas vezes. `upXXXXXXXXX` = o nosso utilizador.
 
 ```bash
-cd ~/"Personal Projects/Universidade/Tec-web-entrega2"   # no commit 0a7b676
+cd ~/"Personal Projects/Universidade/Tec-web-entrega2"   # no commit 4744216
 J=upXXXXXXXXX@ssh.alunos.dcc.fc.up.pt
 B=upXXXXXXXXX@twserver-be
 ssh -J $J $B 'mkdir -p alquerque'

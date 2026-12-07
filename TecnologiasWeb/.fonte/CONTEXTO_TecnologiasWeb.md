@@ -49,3 +49,8 @@ site a 2 dez 2026 (no site: Trabalho → Segunda fase e Terceira fase; o
 página é `<caminho>.mdown`). Cópia local em `site_da_cadeira/`.
 
 **Grupo 11.** Servidor Node na porta 8111 (`http://twserver.alunos.dcc.fc.up.pt:8111/` fora da Eduroam, `.../grupo11/` em qualquer rede). Código da 2.ª entrega no ramo `entrega2` do repositório do grupo (pasta local `Tec-web-entrega2`).
+Repositório `hugobolotoreis-wq/Tec-web` (público): o `main` ainda é a 1.ª entrega e é o que o GitHub mostra; a 2.ª está só no `entrega2` (7 dez 2026).
+
+**Verificado a 7 dez 2026 (commit 0a7b676, ramo entrega2 em 8292427).** W3C: `index.html` e os 5 CSS com 0 erros e 0 avisos. Sopro de uma peça que capturou e parou podendo saltar: testado num jogo em rede em servidor local (vermelho captura (1,3)→(3,3) e para; o cliente marca-a como soprável, o azul sopra-a, fica cinzenta e sai no fim da jogada). ZIP da submissão feito: `Personal Projects/Universidade/alquerque_g11.zip` (index.html e index.js na raiz, cliente para `/grupo11/`). Falta: publicar no twserver (§9.1; a 7 dez `/grupo11/` dava 502) e submeter no Mooshak.
+
+**7 dez 2026, commit 4744216 (entrega2):** em rede as peças deslizam como contra a IA, a captura sem mais saltos termina sozinha, sem anel na casa vazia de origem e com tracejado depois das capturas (testes em `testes/cliente-rede.test.js`, 13 a passar). ZIP refeito deste commit. O guião ainda cita 0a7b676: atualizar linhas e hash.
