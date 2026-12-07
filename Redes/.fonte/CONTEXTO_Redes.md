@@ -27,7 +27,7 @@ fim. 1.º teste: 75 min, sem calculadora (contas em potências de 10).
 `moodle-refresh` passa-as a `Praticas/Semana_N/ficha_N_<tema>.pdf` (soluções:
 `solucoes_ficha_N.pdf`), com a fonte em `.fonte/moodle/`. As fichas 5 e 6 e o
 trabalho foram feitos à mão antes da skill (`.fonte/moodle/gerar.py` + `conteudo.py`).
-O trabalho prático está em `Trabalho/` (enunciado, guia passo a passo, esqueletos).
+O trabalho prático está em `Trabalho/` (enunciado, guia passo a passo, esqueletos). A solução (`Trabalho/codigo/`) e o relatório (`.fonte/TRABALHO_Redes.md` → `Trabalho/TRABALHO_Redes.pdf`) ficam **fora do git** (decisão de 04/12/2026: o repo é público e o código de honra proíbe fornecer código a outros grupos).
 
 **2.º teste (25/11/2026, 16:30, FC2 009).** Matéria: Camada de Transporte
 (Cap. 3, `Aula_04`) e Camada de Rede até à fragmentação IP inclusive
