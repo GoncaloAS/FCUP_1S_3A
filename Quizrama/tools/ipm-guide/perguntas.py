@@ -6,6 +6,7 @@ Cada pergunta parte do ponto onde a anterior acabou, e a correção da certa ENS
 linguagem simples). Quem faz as perguntas todas pela ordem e lê as correções percorre a matéria
 inteira sem precisar do resumo. As de desenvolvimento usam a resolução do SOLUCOES_IPM.md.
 O texto da história está em historia_a.py (Aulas 1-3), historia_b.py (4-7) e historia_c.py (8-13).
+O historia_d.py traz perguntas acrescentadas depois: cada uma entra a seguir à pergunta que indica.
 
 Regras de sempre: posição da certa sorteada e equilibrada; a certa não é a opção mais comprida em mais
 de 30% das perguntas; sem "todas/nenhuma das anteriores". Os textos escrevem-se em markdown (pandoc).
@@ -25,7 +26,7 @@ TITULO = {i: re.sub(r"<[^>]+>", "", t).strip() for i, t in re.findall(r'<h[1-3] 
 SOL = (IPM / ".fonte" / "SOLUCOES_IPM.md").read_text()
 
 S = {
- "ipm": "o-que-é-a-ipm", "aval": "avaliação", "t14": "visão-geral-as-quatro-tarefas-t1-t4",
+ "ipm": "o-que-é-a-ipm", "t14": "visão-geral-as-quatro-tarefas-t1-t4",
  "stk": "t1-identificar-utilizadores-e-stakeholders", "ucd": "desenho-centrado-no-utilizador-user-centred-design",
  "eixos": "como-os-utilizadores-se-definem-e-diferem-entre-si", "pericia": "níveis-de-perícia-do-utilizador",
  "metodos": "métodos-para-investigar-utilizadores", "perguntas": "perguntar-aos-utilizadores-perguntas-boas-e-más",
@@ -72,6 +73,10 @@ S = {
  "fitts": "a-lei-de-fitts", "metodo": "escolher-um-método-e-a-fase-3", "processo": "o-processo-de-desenho-ao-longo-do-projeto",
  "scrum": "cascata-ou-ágil-o-scrum", "spotify": "como-a-spotify-constrói-produtos",
  "fases_sp": "quatro-fases-think-it-build-it-ship-it-tweak-it", "patentes": "patentes-de-interface",
+ "t2": "t2-estudos-iniciais",
+ "turbina": "exemplo-de-projeto-de-anos-anteriores-a-turbina-eólica-offshore",
+ "invest": "investimento-em-ipm-de-onde-vem-o-próximo-crescimento", "marcos": "alguns-marcos-da-história-da-ipm",
+ "interd": "a-ipm-é-interdisciplinar", "doet": "the-design-of-everyday-things-don-norman",
 }
 for k, v in S.items():
     assert v in TITULO, f"secção {k} ({v}) não existe no guia"
@@ -93,9 +98,16 @@ def A(qid, sec, num, alineas, enunciado, lembrar):
     return dict(tipo="aberta", id=qid, sec=sec, num=num, alineas=alineas, texto=enunciado, lembrar=lembrar)
 
 sys.path.insert(0, str(Path(__file__).parent))
-import historia_a, historia_b, historia_c
+import historia_a, historia_b, historia_c, historia_d
 for h in (historia_a, historia_b, historia_c):
     h.escrever(cap, Q, A)
+
+# perguntas acrescentadas: cada lista entra logo a seguir à pergunta com esse id
+for h in (historia_d,):
+    for depois, itens in h.novas(Q).items():
+        its, i = next(((its, i) for _, _, _, its in CAPITULOS for i, it in enumerate(its) if it["id"] == depois), (None, None))
+        assert its is not None, f"não há pergunta {depois} para acrescentar a seguir"
+        its[i + 1:i + 1] = itens
 
 # ═══════════════════════ gerar ═══════════════════════
 ITENS = [it for _, _, _, its in CAPITULOS for it in its]
@@ -149,9 +161,20 @@ for (it, k, i, inline), h in zip(campos, pedacos):
 
 # posição da certa: equilibrada em todo o quiz, sorteada com semente fixa
 mcs = [it for it in ITENS if it["tipo"] == "mc"]
-pos = [i % 4 for i in range(len(mcs))]
+base = [it["id"] for it in mcs if it["id"].startswith("I")]
+# perguntas retiradas (eram regras da cadeira, não matéria): guardam o lugar no sorteio, para as outras não mudarem de letra
+for retirada, anterior in (("I02", "I01"), ("I34", "I32")):
+    base.insert(base.index(anterior) + 1, retirada)
+pos = [i % 4 for i in range(len(base))]
 random.Random(20261203).shuffle(pos)
-POS = {it["id"]: p for it, p in zip(mcs, pos)}
+POS = dict(zip(base, pos))
+# as acrescentadas (J01, J02...) sorteiam-se em grupos de 4 pelo número do id: assim, juntar mais perguntas
+# nunca muda a letra das que já existem (o progresso guardado tem a letra escolhida)
+for it in mcs:
+    if it["id"] not in POS:
+        num = int(it["id"][1:]) - 1
+        POS[it["id"]] = random.Random(20261226 + num // 4).sample(range(4), 4)[num % 4]
+pos = [POS[it["id"]] for it in mcs]
 
 txt = lambda s: re.sub(r"[`*$]", "", s)
 mais_comprida = sum(len(txt(it["certa"])) > max(len(txt(w)) for w in it["erradas"]) for it in mcs)

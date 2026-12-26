@@ -4,8 +4,8 @@ Lido pelo perguntas.py. Cada Q: (id, secção, pergunta, certa, [3 erradas], por
 
 def escrever(cap, Q, A):
     # ═══════════════════════ 1 · O que é a IPM ═══════════════════════
-    cap("01-o-que-e-ipm", "1 · O que é a IPM, e como vais ser avaliado",
-        r"Começa o semestre. Antes de desenhar seja o que for, convém saber do que trata a disciplina e o que conta para a nota.", [
+    cap("01-o-que-e-ipm", "1 · O que é a IPM",
+        r"Começa o semestre. Antes de desenhar seja o que for, convém saber do que trata a disciplina.", [
         Q("I01", "ipm", r"A **Interação Pessoa-Máquina** (IPM, em inglês *HCI*) estuda o quê?",
           r"como as pessoas usam sistemas interativos e como desenhá-los bem",
           [r"como programar interfaces gráficas mais depressa e com menos linhas de código",
@@ -21,20 +21,6 @@ Os temas do semestre são, por esta ordem: o processo de desenho, os esboços e 
            r"O hardware é engenharia eletrónica; a IPM pergunta como esse hardware serve uma pessoa.",
            r"Comunicação entre máquinas é Redes. Aqui há sempre uma pessoa no circuito."],
           r"IPM = pessoas + sistemas interativos + como desenhá-los."),
-        Q("I02", "aval", r"A nota é $R1 + PR2 + FE$ (4 + 6 + 10). Tens R1 e PR2 perfeitos e **3 valores** no exame. Passas?",
-          r"não: o exame exige pelo menos 3,5 dos seus 10 valores",
-          [r"sim: 4 + 6 + 3 = 13, acima dos 9,5 que chegam",
-           r"sim: o mínimo do exame é 3 valores, e tens 3",
-           r"só se a média dos dois relatórios passar de 18"],
-          r"""A condição é **FE ≥ 35 %**: pelo menos **3,5 dos 10** valores no próprio exame. É eliminatória por si só: com R1 e PR2 perfeitos, 3 valores no exame chumbam.
-
-O exame é **individual, no Moodle**: escolha múltipla, correspondência (*matching*) e arrastar (*drag-and-drop*), cerca de 70 a 90 minutos. Por isso esta história é feita de perguntas desse tipo.
-
-O R1 (4) e o PR2 (6) são do grupo de 4: o R1 vai até aos modelos conceptuais e à 1.ª avaliação; o PR2 é o protótipo, as outras avaliações e o relatório final.""",
-          [r"A soma não chega: o exame tem uma nota mínima própria.",
-           r"O mínimo é 35 % de 10 = 3,5, não 3.",
-           r"Não há compensação pelas práticas: a regra é só sobre o exame."],
-          r"FE ≥ 3,5/10, senão chumba; exame no Moodle, individual."),
     ])
 
     # ═══════════════════════ 2 · O processo e os stakeholders ═══════════════════════
@@ -517,20 +503,18 @@ Os *flows* tornam-se as **missões** do *walkthrough* e dos testes: os avaliador
     # ═══════════════════════ 7 · O procedimento e o 10x10 ═══════════════════════
     cap("07-procedimento-10x10", "7 · O procedimento completo e o método 10x10",
         r"A Aula 3 junta tudo numa sequência de etapas, e dá o método para gerar e reduzir ideias.", [
-        Q("I34", "proc", r"O procedimento tem **oito etapas**, da formação do grupo ao relatório final. Onde acaba o R1 e começa o PR2?",
-          r"R1 até aos modelos conceptuais; PR2 a partir do protótipo",
-          [r"o R1 vai até às personas; o PR2 começa nos modelos conceptuais",
-           r"o R1 vai até ao protótipo; o PR2 é só a avaliação e o relatório",
-           r"o R1 é a investigação teórica; o PR2 é todo o desenho prático"],
-          r"""As oito etapas: **1** formar o grupo; **2** estudos exploratórios, *stakeholders*, marcos; **3** recolher dados, agregar, concluir; **4** estudar o utilizador, personas, tecnologia; **5** modelos conceptuais e decisões; **6** protótipo; **7** avaliação de usabilidade; **8** relatório final.
+        Q("J41", "proc", r"Criar uma IPM é um processo com várias etapas. Qual é a ordem certa?",
+          r"recolher dados → personas → modelos conceptuais → protótipo → avaliação de usabilidade",
+          [r"personas → protótipo → recolher dados → modelos conceptuais → avaliação de usabilidade",
+           r"recolher dados → modelos conceptuais → personas → avaliação de usabilidade → protótipo",
+           r"protótipo → avaliação de usabilidade → personas → recolher dados → modelos conceptuais"],
+          r"""O procedimento completo tem oito etapas: **1** formar o grupo; **2** estudos exploratórios, *stakeholders*, marcos; **3** recolher dados, agregar, concluir; **4** estudar o utilizador, personas, tecnologia; **5** modelos conceptuais e decisões; **6** protótipo; **7** avaliação de usabilidade; **8** relatório final.
 
-**Fronteira**: o R1 vai até à **etapa 5**; o PR2 começa no **protótipo** (6). No COL o R1 inclui também o *walkthrough* sobre os esboços: não contradiz, porque avalia o **conceito** (esboços), não um protótipo.
-
-Cada passo **produz evidência para o seguinte**. E no meio (entre os modelos e o protótipo) criam-se muitas soluções: é aí que entra o **10x10**.""",
-          [r"As personas são a etapa 4; o R1 ainda inclui os modelos conceptuais.",
-           r"O protótipo (etapa 6) já é do PR2.",
-           r"Os dois são práticos; a divisão é pela etapa 5/6."],
-          r"8 etapas; R1 até à 5 (modelos), PR2 a partir da 6 (protótipo)."),
+Não é um salto do problema para a solução: cada passo **produz evidência para o seguinte**. E no meio (entre os modelos e o protótipo) criam-se muitas soluções: é aí que entra o **10x10**.""",
+          [r"O protótipo concretiza um modelo conceptual, e as personas saem dos dados.",
+           r"Os modelos desenham-se para as personas, e só se testa o que já tem protótipo.",
+           r"Começar pelo protótipo é saltar a parte de perceber o problema."],
+          r"dados → personas → modelos → protótipo → avaliação; cada passo dá evidência ao seguinte."),
         Q("I35", "10x10", r"O método **10x10**: o que são as duas “dezenas”?",
           r"10 conceitos diferentes; depois 10 variações do mais promissor",
           [r"10 esboços por pessoa; depois 10 votos do grupo",

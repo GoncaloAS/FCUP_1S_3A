@@ -32,4 +32,5 @@ Exemplo-modelo: `SOLUCOES_IPM.md`, `### P.5` (l. ~424).
 
 ## Quiz (Quizrama)
 
-- Quiz-história da matéria toda: `Quizrama/ipm.html` (gerado por `Quizrama/tools/ipm-guide/perguntas.py`; o texto está em `historia_a/b/c.py`, por aulas). Ordem fixa e sem desconto nas erradas: o desconto do exame no Moodle não é conhecido. O PDF é `Quizrama/guia_ipm_historia.pdf`. Matéria nova → um capítulo novo no fim de `historia_c.py`.
+- Quiz-história da matéria toda: `Quizrama/ipm.html` (gerado por `Quizrama/tools/ipm-guide/perguntas.py`; o texto está em `historia_a/b/c.py`, por aulas; `historia_d.py` tem as acrescentadas `J..`, Módulos 2-4, cada uma a seguir à pergunta que indica; 144 de escolha múltipla + 15 abertas). Ordem fixa e sem desconto nas erradas: o desconto do exame no Moodle não é conhecido. O PDF é `Quizrama/guia_ipm_historia.pdf`. Matéria nova → um capítulo novo no fim de `historia_c.py`.
+- **Só matéria das teóricas no quiz** (Gonçalo, 26/12): nada de regras da cadeira que aparecem nos slides (assiduidade, nota, R1/PR2, uso de IA nos trabalhos, organização dos grupos).
