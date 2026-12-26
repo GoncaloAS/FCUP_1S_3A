@@ -1,0 +1,24 @@
+digraph sld {
+  rankdir=TB; ranksep=0.28; nodesep=0.12; margin=0;
+  node [shape=box, style=rounded, fontname="Helvetica", fontsize=12, margin="0.06,0.03", height=0.3, width=0.2];
+  edge [fontname="Helvetica", fontsize=12, arrowsize=0.6];
+  r  [label="← q(y,b), q(b,z)"];
+  a  [label="← p(y,b), q(b,z)"];
+  b  [label="← p(y,w), p(w,b), q(b,z)"];
+  r -> a [label=" 1"]; r -> b [label=" 2"];
+  d  [label="← q(b,z)"]; e [label="← q(b,z)"];
+  a -> d [label=" 5: d/y"]; a -> e [label=" 6: e/y"];
+  b1 [label="← p(a,b),\nq(b,z)\nfalha"];
+  b2 [label="← p(a,b),\nq(b,z)\nfalha"];
+  b3 [label="← p(b,b),\nq(b,z)\nfalha"];
+  b4 [label="← p(b,b),\nq(b,z)\nfalha"];
+  b -> b1 [label="3"]; b -> b2 [label="4"]; b -> b3 [label="5"]; b -> b4 [label="6"];
+  d1 [label="← p(b,z)"]; d2 [label="← p(b,w),\np(w,z)"];
+  e1 [label="← p(b,z)"]; e2 [label="← p(b,w),\np(w,z)"];
+  d -> d1 [label=" 1"]; d -> d2 [label=" 2"];
+  e -> e1 [label=" 1"]; e -> e2 [label=" 2"];
+  ds [label="ε\n[d/y, a/z]"]; es [label="ε\n[e/y, a/z]"];
+  df [label="← p(a,z)\nfalha"]; ef [label="← p(a,z)\nfalha"];
+  d1 -> ds [label=" 3: a/z"]; d2 -> df [label=" 3: a/w"];
+  e1 -> es [label=" 3: a/z"]; e2 -> ef [label=" 3: a/w"];
+}

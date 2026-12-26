@@ -49,8 +49,14 @@ no bloco.
 **Fichas 4 e 5.** `Praticas/Semana_10/folproofs.pdf` (cap. 4, DN de 1.ª
 ordem, correção/completude; usadas 4.3, 4.4, 4.6, 4.9, 4.10) e
 `Praticas/Semana_12/logicprog.pdf` (cap. 5, programação lógica; usadas
-5.1, 5.3, 5.5, 5.6, 5.11 nas Aulas 18--19; Horn/SLD (5.9, 5.10, 5.12--5.16)
-ficam para quando a teórica as der). Nas SOLUCOES (HTML) escreve-se
+5.1, 5.3, 5.5, 5.6, 5.11 nas Aulas 18--19 e 5.9, 5.10, 5.12--5.16 nas
+Aulas 20--23; exercícios nossos das Aulas 22--23: `A22.U/T/R/C`).
+Oficiais (`folproofs_resolv.pdf`, `logicprog_resolv.pdf`): juntam dois
+$\exists$ num só antes de skolemizar (5.1 b); escrevem a refutação como
+cadeia objetivo / cláusula / $\sigma_i$ e a resposta restrita às variáveis
+de $G$. Não têm 5.9 nem 5.14. Gralhas: $Lenght$ por $Length$; na 5.10 (d) a
+linha 11 cita a 9 (é a 10) e na (f) i) falta o $\neg$ no objetivo; na
+4.6 (e) a última linha repete $\lor$ onde é $\land$. Nas SOLUCOES (HTML) escreve-se
 `\not\models`, não `\nmodels` (o conversor não conhece a macro). Os
 ficheiros das aulas vêm do Moodle como `Aula_16-17` e `Aula_18-19` (não
 há `Aula_15`).
@@ -58,5 +64,10 @@ há `Aula_15`).
 **Quiz do 2.º teste** (02/12): `Quizrama/logica2.html`, em modo história,
 gerado por `Quizrama/tools/logica-guide/perguntas.py` (o `build.py` faz o
 `guia_logica.html` das âncoras; o `fechar.sh` corre os dois). Cobre as Aulas
-11--19. Quando a teórica der Horn/SLD/Prolog, acrescenta um capítulo 13 no
-fim, com a ficha 5 (5.10, 5.15, 5.16) como desenvolvimento.
+11--19. Falta um capítulo 13 (Horn/SLD, Aulas 20--23) no fim, com a ficha 5
+(5.10, 5.15, 5.16) como desenvolvimento.
+
+**Treino do 2.º teste** (26/12): `Testes/Treino_2o_teste.html`, fontes em
+`.fonte/testes/treino2/0*.md` (cartões `.ex` com `.sol` e `{{ler:Aula N/Título}}`).
+Gerar: `python3 -B _shared/template/build_treino.py Logica treino2 Treino_2o_teste.html`.
+Correr outra vez sempre que o RESUMO mudar (as páginas do "Lê antes" saem do PDF).

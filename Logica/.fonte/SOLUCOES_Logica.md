@@ -3052,24 +3052,23 @@ Absurdo. Logo $\Delta$ é consistente.
 **1. Prenex.**
 $$\begin{aligned}
 &(\neg\forall x\,P(x)\lor\exists x\,Q(x))\land\forall z\,(\neg P(z)\land Q(z)) && \phi\to\psi\Leftrightarrow\neg\phi\lor\psi\\
-&(\neg\forall x\,P(x)\lor\exists y\,Q(y))\land\forall z\,(\neg P(z)\land Q(z)) && \text{renomeia o 2.º } x \text{ para } y\\
-&(\exists x\,\neg P(x)\lor\exists y\,Q(y))\land\forall z\,(\neg P(z)\land Q(z)) && \neg\forall\to\exists\neg\\
-&\exists x\exists y\forall z\,((\neg P(x)\lor Q(y))\land\neg P(z)\land Q(z)) && \text{puxa } \exists x,\exists y \text{ e depois } \forall z
+&(\exists x\,\neg P(x)\lor\exists x\,Q(x))\land\forall z\,(\neg P(z)\land Q(z)) && \neg\forall\to\exists\neg\\
+&\exists x\,(\neg P(x)\lor Q(x))\land\forall z\,(\neg P(z)\land Q(z)) && \exists x\,\phi\lor\exists x\,\psi\Leftrightarrow\exists x\,(\phi\lor\psi)\\
+&\exists x\forall z\,((\neg P(x)\lor Q(x))\land\neg P(z)\land Q(z)) && \text{puxa } \exists x \text{ e depois } \forall z
 \end{aligned}$$
-**2. Skolemiza.** Nenhum $\forall$ antes de $\exists x$ nem de $\exists y$:
-$x\mapsto a$, $y\mapsto b$ (constantes novas, diferentes).
-$\forall z\,((\neg P(a)\lor Q(b))\land\neg P(z)\land Q(z))$.
+**2. Skolemiza.** Nenhum $\forall$ antes de $\exists x$: $x\mapsto a$.
+$\forall z\,((\neg P(a)\lor Q(a))\land\neg P(z)\land Q(z))$.
 
 **3. FNC.** A matriz já está em FNC.
 
-**4. Distribui.** $(\neg P(a)\lor Q(b))\land\forall z\,\neg P(z)\land\forall z\,Q(z)$
+**4. Distribui.** $(\neg P(a)\lor Q(a))\land\forall z\,\neg P(z)\land\forall z\,Q(z)$
 ($z$ não ocorre na 1.ª cláusula, o $\forall z$ cai).
 
-**5. Notação clausal.** $Q(b)\leftarrow P(a)$; $\leftarrow P(z)$;
+**5. Notação clausal.** $Q(a)\leftarrow P(a)$; $\leftarrow P(z)$;
 $Q(z)\leftarrow$.
 
-(Puxar primeiro $\forall z$ também está certo, mas dava
-$x\mapsto f(z)$, $y\mapsto g(z)$.)
+(Juntar primeiro os dois $\exists$ poupa uma constante. Com duas
+constantes, $a$ e $b$, também está certo.)
 
 #### (c) $\forall y\,(\exists x\,(P(x,y)\to(Q(x)\lor Q(f(x)))))$
 
@@ -3176,9 +3175,10 @@ mesmo argumento com as posições 1 e 3.)
 
 - $\sigma_0=\iota$. $D_0=\{x,g(u)\}$: $\sigma_1=[g(u)/x]$.
   $S\sigma_1=\{R(f(g(u),g(u))),R(f(g(u),g(z)))\}$.
-- $D_1=\{u,z\}$: $\sigma_2=[g(u)/x][z/u]=[g(z)/x,z/u]$ (na composição,
-  $g(u)$ passa a $g(z)$). $S\sigma_2=\{R(f(g(z),g(z)))\}$.
-- Um só elemento: **unificável**, umg $[g(z)/x,z/u]$.
+- $D_1=\{u,z\}$: $\sigma_2=[g(u)/x][u/z]=[g(u)/x,u/z]$.
+  $S\sigma_2=\{R(f(g(u),g(u)))\}$.
+- Um só elemento: **unificável**, umg $[g(u)/x,u/z]$ (como na folha
+  oficial; $[g(z)/x,z/u]$ também é umg, é uma variante).
 
 #### (f) $S=\{P(x,f(z)),P(f(z),y),P(y,z)\}$
 
@@ -3242,3 +3242,291 @@ variáveis.
 Nenhuma é $\mathbf{F}$: tal como na proposicional, só se resolve um par
 de cada vez. (E o conjunto é satisfazível: $P$ verdadeiro e $Q$ falso em
 todo o lado satisfaz as duas.)
+
+## Aulas 20--21 --- Cláusulas de Horn
+
+### 5.12 --- logicprog.pdf
+
+#### (1) Há um $\Phi$ de Horn universais fechadas equivalente a qualquer proposição $\phi$?
+
+**Falso.** Seja $\phi=P(a)\lor Q(a)$ e suponha-se $\Phi$ nas condições
+dadas. Tomem-se as estruturas de domínio $\{0\}$, $a=0$:
+
+- $\mathcal{A}_1$ com $P=\{0\}$, $Q=\emptyset$, e $\mathcal{A}_2$ com
+  $P=\emptyset$, $Q=\{0\}$. Ambas satisfazem $\phi$, logo satisfazem
+  $\Phi$ (porque $\phi\models\psi$ para cada $\psi\in\Phi$).
+- A interseção $\mathcal{B}$, com $P=Q=\emptyset$, também satisfaz cada
+  cláusula de Horn de $\Phi$. Numa cláusula positiva
+  $\alpha\leftarrow\bar\beta$: se o corpo vale em $\mathcal{B}$, vale em
+  $\mathcal{A}_1$ e $\mathcal{A}_2$, logo $\alpha$ vale nas duas, logo em
+  $\mathcal{B}$. Numa negativa $\leftarrow\bar\beta$: se o corpo valesse em
+  $\mathcal{B}$, valia em $\mathcal{A}_1$, que não a satisfazia.
+- Então $\mathcal{B}\models\Phi$ mas $\mathcal{B}\not\models\phi$, contra
+  $\Phi\models\phi$.
+
+(A forma clausal só preserva a satisfazibilidade e pode dar cláusulas com
+dois positivos, como esta.)
+
+#### (2) Uma fórmula de Horn é positiva ou negativa
+
+**Verdadeiro.** Tem no máximo um literal positivo: se tem um é positiva, se
+tem zero é negativa.
+
+#### (3) Todo o conjunto de Horn positivas é satisfazível
+
+**Verdadeiro.** Seja $\mathcal{A}$ de domínio $\{0\}$ em que todos os
+predicados são verdadeiros: $R^{\mathcal{A}}=\{(0,\dots,0)\}$. Cada
+cláusula tem um literal positivo (a cabeça), que é verdadeiro em
+$\mathcal{A}$. Logo $\mathcal{A}$ é modelo (linguagem sem igualdade).
+
+#### (4) Todo o conjunto de Horn negativas é satisfazível
+
+**Verdadeiro**, se cada cláusula tem pelo menos um literal. Seja
+$\mathcal{A}$ em que todos os predicados são vazios. Cada cláusula
+$\neg\beta_1\lor\dots\lor\neg\beta_n$ ($n\ge1$) tem $\neg\beta_1$ verdadeiro.
+(A folha oficial diz o mesmo: sem cabeças não se constrói refutação.)
+
+#### (5) Todo o conjunto de Horn é satisfazível
+
+**Falso.** $\{P(a)\leftarrow,\ \leftarrow P(a)\}$, ou seja
+$\{P(a),\neg P(a)\}$: nenhuma estrutura satisfaz as duas.
+
+## Aulas 20--21 --- Programas como fórmulas
+
+### 5.9 --- logicprog.pdf
+
+#### Resposta
+
+Cada cláusula é o fecho universal de (corpo $\to$ cabeça):
+
+1. $\forall x\,\forall y\,((S(x)\land R(y))\to S(f(x)))$
+2. $R(b)$
+3. $\forall x\,(R(x)\to R(f(x)))$
+
+## Aulas 20--21 --- Refutação SLD
+
+### 5.10 --- logicprog.pdf
+
+#### (a) $G=\;\leftarrow Q(f(f(a)))$
+
+**Fórmulas.** $\forall x\,(P(a)\lor\neg P(x)\lor\neg Q(x))$,
+$\forall x\,(P(f(x))\lor\neg P(x))$, $Q(a)$,
+$\forall x\,(Q(f(x))\lor\neg Q(x))$ e o objetivo $\neg Q(f(f(a)))$. (Com
+implicações também serve: $\forall x\,((P(x)\land Q(x))\to P(a))$, etc.)
+
+**Dedução de $\mathbf{F}$**, como na folha oficial:
+
+```{.fitch seq="forall x (P(a) \/ ~P(x) \/ ~Q(x)), forall x (P(f(x)) \/ ~P(x)), Q(a), forall x (Q(f(x)) \/ ~Q(x)), ~Q(f(f(a))) |- F"}
+forall x (P(a) \/ ~P(x) \/ ~Q(x))
+forall x (P(f(x)) \/ ~P(x))
+Q(a)
+forall x (Q(f(x)) \/ ~Q(x))
+~Q(f(f(a)))
+---
+Q(f(f(a))) \/ ~Q(f(a)) ; AE, 4
+|> Q(f(f(a)))
+|  F ; FI, 7, 5
+|> ~Q(f(a))
+|  Q(f(a)) \/ ~Q(a) ; AE, 4
+||> Q(f(a))
+||  F ; FI, 11, 9
+||> ~Q(a)
+||  F ; FI, 3, 13
+|  F ; vE, 10, 11-12, 13-14
+F ; vE, 6, 7-8, 9-15
+```
+
+### 5.15 --- logicprog.pdf
+
+#### Resposta
+
+Cláusulas: (1) $P(a,b)\leftarrow$; (2) $P(x,z)\leftarrow P(x,y),P(y,z)$;
+(3) $P(x,y)\leftarrow P(y,x)$.
+
+| $i$ | Cláusula renomeada | $\theta_i$ | $G_i$ |
+|:-:|:------------|:----------|:------------|
+| 0 | | | $\leftarrow P(x,x)$ |
+| 1 | (2) $P(x_1,z_1)\leftarrow P(x_1,y_1),P(y_1,z_1)$ | $[x/x_1,x/z_1]$ | $\leftarrow P(x,y_1),P(y_1,x)$ |
+| 2 | (1) $P(a,b)\leftarrow$ | $[a/x,b/y_1]$ | $\leftarrow P(b,a)$ |
+| 3 | (3) $P(x_2,y_2)\leftarrow P(y_2,x_2)$ | $[b/x_2,a/y_2]$ | $\leftarrow P(a,b)$ |
+| 4 | (1) $P(a,b)\leftarrow$ | $[\,]$ | $\varepsilon$ |
+
+Resposta calculada: $\theta_1\theta_2\theta_3\theta_4$ restrita a $\{x\}$,
+isto é, $[a/x]$.
+
+### 5.16 --- logicprog.pdf
+
+#### (a) $G=\;\leftarrow Add(s(0),x,s(s(y)))$
+
+Fórmulas: $\forall x\,Add(x,0,x)$;
+$\forall x\forall y\forall z\,(Add(x,y,z)\to Add(x,s(y),s(z)))$; objetivo
+$\forall x\forall y\,\neg Add(s(0),x,s(s(y)))$.
+
+1. $G_0=\;\leftarrow Add(s(0),x,s(s(y)))$.
+2. Com $Add(x_1,s(y_1),s(z_1))\leftarrow Add(x_1,y_1,z_1)$:
+   $\theta_1=[s(0)/x_1,s(y_1)/x,s(y)/z_1]$;
+   $G_1=\;\leftarrow Add(s(0),y_1,s(y))$.
+3. Com $Add(x_2,0,x_2)\leftarrow$: $\theta_2=[s(0)/x_2,0/y_1,0/y]$;
+   $G_2=\varepsilon$.
+
+Resposta: $\theta_1\theta_2$ restrita a $\{x,y\}$ é $[s(0)/x,0/y]$
+($x=s(y_1)$ com $y_1=0$). Árvore: a cadeia $G_0\to G_1\to\varepsilon$. Há
+mais respostas por outros ramos ($[s(s(0))/x,s(0)/y]$, ...).
+
+#### (b) $G=\;\leftarrow Length(x,s(s(y)))$
+
+(A folha escreve $Lenght$ em alguns sítios; é gralha.) Fórmulas:
+$Length(nil,0)$;
+$\forall x\forall y\forall z\,(Length(y,z)\to Length(cons(x,y),s(z)))$;
+objetivo $\forall x\forall y\,\neg Length(x,s(s(y)))$.
+
+1. $G_0=\;\leftarrow Length(x,s(s(y)))$.
+2. Regra com índice 1: $\theta_1=[cons(x_1,y_1)/x,s(y)/z_1]$;
+   $G_1=\;\leftarrow Length(y_1,s(y))$.
+3. Regra com índice 2: $\theta_2=[cons(x_2,y_2)/y_1,y/z_2]$;
+   $G_2=\;\leftarrow Length(y_2,y)$.
+4. Facto: $\theta_3=[nil/y_2,0/y]$; $G_3=\varepsilon$.
+
+Resposta: $[cons(x_1,cons(x_2,nil))/x,\ 0/y]$ (uma lista qualquer com dois
+elementos).
+
+#### (f) $G=\;\leftarrow P(s(x),a)$
+
+Fórmulas: $\forall x\forall y\forall z\,((I(y,z)\land P(x,z))\to P(s(x),y))$;
+$\forall y\,(Fi(y)\to P(nil,y))$; $I(a,b)$; $I(b,c)$; $I(c,b)$; $Fi(b)$;
+objetivo $\forall x\,\neg P(s(x),a)$.
+
+1. $P(s(x_1),y_1)\leftarrow I(y_1,z_1),P(x_1,z_1)$:
+   $\theta_1=[x/x_1,a/y_1]$; $G_1=\;\leftarrow I(a,z_1),P(x,z_1)$.
+2. $I(a,b)\leftarrow$: $\theta_2=[b/z_1]$; $G_2=\;\leftarrow P(x,b)$.
+3. $P(nil,y_2)\leftarrow Fi(y_2)$: $\theta_3=[nil/x,b/y_2]$;
+   $G_3=\;\leftarrow Fi(b)$.
+4. $Fi(b)\leftarrow$: $\theta_4=[\,]$; $G_4=\varepsilon$.
+
+Resposta: $[nil/x]$. No passo 3, escolher a primeira regra para $P(x,b)$
+dá outras respostas ($x=s(s(nil))$, ...).
+
+## Aulas 20--21 --- Árvore SLD
+
+### 5.14 --- logicprog.pdf
+
+#### Resposta
+
+Pergunta-se se $P\cup\{\leftarrow Max(s(x),x,s(x))\}$ tem refutação.
+
+- Raiz $\leftarrow Max(s(x),x,s(x))$. Com a 1.ª cláusula,
+  $Max(x_1,y_1,x_1)$: $[s(x)/x_1,x/y_1]$, filho $\leftarrow Leq(x,s(x))$.
+- Com a 2.ª, $Max(y_1,x_1,x_1)$: pede $y_1=s(x)$, $x_1=x$ e $x_1=s(x)$,
+  isto é $x=s(x)$: falha o *occurs check*. Não há filho.
+- $\leftarrow Leq(x,s(x))$ tem dois filhos. Com $Leq(0,x_2)\leftarrow$:
+  $[0/x,s(0)/x_2]$, **sucesso**. Com
+  $Leq(s(x_2),s(y_2))\leftarrow Leq(x_2,y_2)$: $[s(x_2)/x,s(x_2)/y_2]$,
+  filho $\leftarrow Leq(x_2,s(x_2))$, igual ao nó anterior.
+
+A árvore é infinita, com um ramo de sucesso em cada nível
+($x=0,s(0),s(s(0)),\dots$). Há refutação: com $\theta_1=[s(x)/x_1,x/y_1]$ e
+$\theta_2=[0/x,s(0)/x_2]$, a resposta é $[0/x]$. Logo, pela correção,
+$P\models\exists x\,Max(s(x),x,s(x))$.
+
+### 5.16 --- logicprog.pdf
+
+#### (d) $G=\;\leftarrow Member(x,cons(y,cons(x,z)))$
+
+(1) $Member(x,cons(x,y))\leftarrow$; (2)
+$Member(x,cons(y,z))\leftarrow Member(x,z)$.
+
+- Raiz $G$. Com (1), $Member(x_1,cons(x_1,y_1))$:
+  $[x/x_1,x/y,cons(x,z)/y_1]$, **sucesso** com resposta $[x/y]$.
+- Com (2): $G_1=\;\leftarrow Member(x,cons(x,z))$.
+- De $G_1$, com (1): **sucesso** com a resposta vazia $[\,]$.
+- De $G_1$, com (2): $\leftarrow Member(x,z)$, com $z$ livre.
+- De $\leftarrow Member(x,z)$, com (1): $z=cons(x,y_3)$, **sucesso**; com
+  (2): $z=cons(y_3,z_3)$ e volta a $\leftarrow Member(x,z_3)$.
+
+A árvore é infinita: o último nó repete-se e há um sucesso em cada nível.
+A primeira refutação (a da folha) dá $[x/y]$.
+
+## Aulas 22--23 --- Universo e base de Herbrand
+
+### A22.U --- programa da 5.10 (a)
+
+#### Resposta
+
+$U_P=\{a,f(a),f(f(a)),\dots\}=\{f^n(a)\mid n\ge0\}$.
+$B_P=\{P(t),Q(t)\mid t\in U_P\}$.
+
+$I=\{Q(a)\}$ **não** é modelo: a instância fechada
+$Q(f(a))\leftarrow Q(a)$ tem o corpo em $I$ e a cabeça fora, isto é,
+$T_P(I)\not\subseteq I$.
+
+## Aulas 22--23 --- Modelo mínimo
+
+### 5.13 --- logicprog.pdf
+
+#### (a) $G=\;\leftarrow Q(f(f(a)))$
+
+Fórmulas: $\forall x\,((P(x)\land Q(x))\to P(a))$;
+$\forall x\,(P(x)\to P(f(x)))$; $Q(b)$; $\forall x\,(Q(x)\to Q(f(x)))$;
+$\neg Q(f(f(a)))$.
+
+Seja $\mathcal{A}$ a estrutura de Herbrand (universo $f^n(a)$, $f^n(b)$)
+com $Q^{\mathcal{A}}=\{f^n(b)\mid n\ge0\}$ e $P^{\mathcal{A}}=\emptyset$.
+
+- $Q(b)$ vale; se $Q(t)$ vale, $t=f^n(b)$ e $Q(f(t))$ vale.
+- As duas cláusulas de $P$ têm $P(x)$ no corpo, sempre falso: valem.
+- $Q(f(f(a)))$ é falso, logo $G$ vale.
+
+Assim $\mathcal{A}\models P\cup\{G\}$: é **satisfazível**. Na árvore SLD:
+$Q(f(f(a)))\to Q(f(a))\to Q(a)$, e $Q(a)$ não unifica com $Q(b)$ nem com
+$Q(f(x))$: falha finita, não há termos a dar.
+
+## Aulas 22--23 --- Operador TP
+
+### A22.T --- programa da 5.10 (a)
+
+#### Resposta
+
+- $T_P\uparrow0=\emptyset$.
+- $T_P\uparrow1=\{Q(a)\}$.
+- $T_P\uparrow2=\{Q(a),Q(f(a))\}$.
+- $T_P\uparrow3=\{Q(a),Q(f(a)),Q(f(f(a)))\}$.
+
+As regras de $P$ pedem um $P(t)$ no corpo e não há factos de $P$: nunca
+entra nenhum $P(t)$. Logo $M_P=T_P\uparrow\omega=\{Q(f^n(a))\mid n\ge0\}$.
+Como $Q(f(f(a)))\in M_P$, $P\models Q(f(f(a)))$, de acordo com a 5.10 (a).
+
+## Aulas 22--23 --- Respostas
+
+### A22.R --- programa Add
+
+#### Resposta
+
+**(i)** $\leftarrow Add(x,0,z)$ só unifica com o facto
+$Add(x_1,0,x_1)$ (a regra pede $s(y)$ no 2.º argumento):
+$\theta_1=[x/x_1,x/z]$, $G_1=\varepsilon$. Calculada: $\sigma=[x/z]$.
+
+**(ii)** Sim: $Add(s(0),0,s(0))$ é instância do facto, logo
+$P\models Add(s(0),0,s(0))$.
+
+**(iii)** $\gamma=[s(0)/x]$: $\sigma\gamma=[s(0)/z,s(0)/x]=\theta$.
+
+**(iv)** Não: $[s(0)/x]$ deixa $z$ livre e pede
+$\forall z\,Add(s(0),0,z)$, falso por exemplo para $z=0$ (não está no
+modelo mínimo).
+
+## Aulas 22--23 --- Correção e completude
+
+### A22.C --- árvore infinita
+
+#### Resposta
+
+**(i)** $\leftarrow q(a)$ só unifica com $q(x_1)\leftarrow q(x_1)$, que dá
+outra vez $\leftarrow q(a)$: a árvore é um único ramo **infinito**, sem
+folhas.
+
+**(ii)** $T_P\uparrow1=\{r(a)\}$ e $T_P\uparrow2=\{r(a)\}$:
+$M_P=Suc(P)=\{r(a)\}$.
+
+**(iii)** Sim. $q(a)\notin M_P$, logo $\leftarrow q(a)$ é verdadeiro no
+modelo mínimo. Pela correção e completude não há refutação, mas a procura em
+profundidade nunca o descobre: corre para sempre.

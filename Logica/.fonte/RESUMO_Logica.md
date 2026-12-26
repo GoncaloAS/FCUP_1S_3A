@@ -1,10 +1,10 @@
 ---
 title: "Lógica Computacional --- Resumo Teórico"
 author: "Gonçalo Sousa"
-date: "Atualizado: Semana 12 (Aulas 1--19)"
+date: "Atualizado: Semana 14 (Aulas 1--23)"
 ---
 
-<!-- processado: Teoricas/Aula_01.pdf, Teoricas/Aula_02.pdf, Teoricas/Aula_03.pdf, Teoricas/Aula_04.pdf, Teoricas/Aula_05-06.pdf, Teoricas/Aula_07.pdf, Teoricas/Aula_08.pdf, Teoricas/Aula_09-10.pdf, Teoricas/Aula_11.pdf, Teoricas/Aula_12.pdf, Teoricas/Aula_13.pdf, Teoricas/Aula_14.pdf, Teoricas/Aula_16-17.pdf, Teoricas/Aula_18-19.pdf -->
+<!-- processado: Teoricas/Aula_01.pdf, Teoricas/Aula_02.pdf, Teoricas/Aula_03.pdf, Teoricas/Aula_04.pdf, Teoricas/Aula_05-06.pdf, Teoricas/Aula_07.pdf, Teoricas/Aula_08.pdf, Teoricas/Aula_09-10.pdf, Teoricas/Aula_11.pdf, Teoricas/Aula_12.pdf, Teoricas/Aula_13.pdf, Teoricas/Aula_14.pdf, Teoricas/Aula_16-17.pdf, Teoricas/Aula_18-19.pdf, Teoricas/Aula_20-21.pdf, Teoricas/Aula_22-23.pdf -->
 
 *O sinal † marca matéria que não está nos slides mas faz falta para as
 práticas.*
@@ -4894,4 +4894,606 @@ Técnica: a regra geral (unificar, aplicar, juntar).
 - **Aulas 18--19, slide 30** Calcula todas as resolventes de
   $\{P(x),Q(x)\}$ e $\{\neg P(f(y)),\neg Q(y)\}$ com $L_1$, $L_2$ de um só
   literal. Alguma é $\mathbf{F}$?
+:::
+
+# Aulas 20--21 --- Programação lógica: cláusulas de Horn e resolução SLD
+
+A resolução geral (Aulas 18--19) deixa escolher quaisquer duas cláusulas e
+qualquer número de literais. Se as cláusulas tiverem no máximo um literal
+positivo, basta uma procura muito mais dirigida, a **resolução SLD**, que é
+a que o Prolog executa.
+
+## Cláusulas de Horn
+
+Na proposicional já apareceram as fórmulas de Horn (Aula 3): uma FNC em que
+cada cláusula tem **no máximo um literal positivo**, ou seja, é uma
+implicação $(p_1\land\dots\land p_n)\to p$, um objetivo
+$(p_1\land\dots\land p_n)\to\mathbf{F}$ ou um facto $\mathbf{V}\to p$. Em
+1.ª ordem a ideia é a mesma, com átomos e $\forall$.
+
+::: {.definicao title="--- Cláusula de Horn"}
+Uma cláusula é **de Horn** se tem no máximo um literal positivo.
+
+- **Positiva** (um positivo):
+  $\forall x_1\dots\forall x_s\,(\alpha\lor\neg\beta_1\lor\dots\lor\neg\beta_n)$,
+  escrita $\alpha\leftarrow\beta_1,\dots,\beta_n$. $\alpha$ é a **cabeça** e
+  $\beta_1,\dots,\beta_n$ o **corpo**. Com corpo vazio ($\alpha\leftarrow$)
+  diz-se **unitária** (um facto).
+- **Negativa** ou **objetivo** (nenhum positivo):
+  $\forall x_1\dots\forall x_s\,(\neg\beta_1\lor\dots\lor\neg\beta_n)$, que é
+  $\neg\exists x_1\dots\exists x_s\,(\beta_1\land\dots\land\beta_n)$,
+  escrita $\leftarrow\beta_1,\dots,\beta_n$.
+- A **cláusula vazia**, $\varepsilon$ ou $[\,]$, não tem cabeça nem corpo: é
+  a contradição $\mathbf{F}$.
+:::
+
+::: {.exemplo title="--- É de Horn? (Aulas 20-21, slide 5)"}
+Passa-se a notação clausal: positivos à esquerda, negados à direita.
+
+| Fórmula (todas fechadas com $\forall x\forall y\forall z$) | Notação clausal | Tipo |
+|:--------------|:------------|:---------|
+| $P(x,z)\lor Q(x,y)\lor\neg Q(x,z)$ | $P(x,z),Q(x,y)\leftarrow Q(x,z)$ | não é de Horn |
+| $P(x,z)\lor\neg Q(x,y)\lor\neg Q(x,z)$ | $P(x,z)\leftarrow Q(x,y),Q(x,z)$ | positiva |
+| $P(x,z)$ | $P(x,z)\leftarrow$ | unitária |
+| $\neg P(x,z)\lor\neg Q(x,y)$ | $\leftarrow P(x,z),Q(x,y)$ | objetivo |
+:::
+
+::: {.pratica title="--- Cláusulas de Horn (logicprog.pdf, 5.12)"}
+Verdadeiro ou falso, com justificação (linguagem de 1.ª ordem). Falso:
+um contraexemplo. Verdadeiro sobre satisfazibilidade: constrói uma
+estrutura.
+
+- **5.12 (1)** Para toda a proposição $\phi$ há um conjunto finito $\Phi$ de
+  fórmulas de Horn universais fechadas com $\Phi\models\phi$ e
+  $\phi\models\psi$ para cada $\psi\in\Phi$.
+- **5.12 (2)** Uma fórmula de Horn é positiva ou negativa.
+- **5.12 (3)** Todo o conjunto de fórmulas de Horn positivas é
+  satisfazível.
+- **5.12 (4)** Todo o conjunto de fórmulas de Horn negativas é
+  satisfazível.
+- **5.12 (5)** Todo o conjunto de fórmulas de Horn é satisfazível.
+:::
+
+## Programas definidos
+
+::: {.definicao title="--- Programa definido"}
+Um **programa definido** é um conjunto **finito** de cláusulas de Horn
+**positivas** (factos e regras). As cláusulas cuja cabeça usa o predicado
+$P$ formam a **definição** de $P$. A pergunta que se faz ao programa é um
+**objetivo** $G$ (cláusula negativa).
+:::
+
+Executar o programa $P$ com o objetivo $G=\;\leftarrow\beta_1,\dots,\beta_n$,
+de variáveis $y_1,\dots,y_r$, é perguntar se há valores que tornam os
+$\beta_i$ verdadeiros.
+
+::: {.definicao title="--- Proposição (porquê refutar)"}
+$P\models\exists y_1\dots\exists y_r\,(\beta_1\land\dots\land\beta_n)$
+**sse** $P\cup\{G\}$ é insatisfazível.
+:::
+
+**Prova.** $G$ é
+$\forall y_1\dots\forall y_r(\neg\beta_1\lor\dots\lor\neg\beta_n)$, que é
+equivalente a
+$\neg\exists y_1\dots\exists y_r(\beta_1\land\dots\land\beta_n)$. E
+$P\models\phi$ sse $P\cup\{\neg\phi\}$ é insatisfazível.
+
+Por isso basta procurar uma **refutação**, $P\cup\{G\}\vdash\mathbf{F}$. A
+substituição $\theta$ que a refutação constrói é a resposta:
+$P\models(\beta_1\land\dots\land\beta_n)\theta$.
+
+::: {.exemplo title="--- O programa slowsort (Aulas 20-21, slides 6 a 8)"}
+Linguagem sem igualdade com $\mathcal{F}_0=\{0,nil\}$,
+$\mathcal{F}_1=\{s\}$, $\mathcal{F}_2=\{cons\}$,
+$\mathcal{R}_1=\{sorted\}$, $\mathcal{R}_2=\{slowsort,perm,less\_eq\}$,
+$\mathcal{R}_3=\{delete\}$. O inteiro $n$ é o termo $s(\dots s(0)\dots)$ com
+$n$ símbolos $s$; a lista é $nil$ ou $cons(\text{cabeça},\text{cauda})$, e
+$[2,1,3]$ é $cons(s(s(0)),cons(s(0),cons(s(s(s(0))),nil)))$.
+
+```
+slowsort(x, y) <- perm(x, y), sorted(y)
+sorted(nil) <-
+sorted(cons(x, nil)) <-
+sorted(cons(x, cons(y, z))) <- less_eq(x, y), sorted(cons(y, z))
+perm(nil, nil) <-
+perm(cons(x, y), cons(u, v)) <- delete(u, cons(x, y), z), perm(z, v)
+delete(x, cons(x, y), y) <-
+delete(x, cons(y, z), cons(y, w)) <- delete(x, z, w)
+less_eq(0, x) <-
+less_eq(s(x), s(y)) <- less_eq(x, y)
+```
+
+Lê-se: ordenar $x$ é encontrar uma permutação $y$ de $x$ que esteja
+ordenada. `delete(u, l, z)` diz que $z$ é a lista $l$ sem uma ocorrência de
+$u$; assim, uma permutação começa por um elemento $u$ tirado da lista e
+continua com uma permutação do resto. O objetivo
+$\leftarrow slowsort([2,1,3],y)$ devolve em $y$ a lista $[1,2,3]$.
+:::
+
+::: {.pratica title="--- Programas como fórmulas (logicprog.pdf, 5.9)"}
+Técnica: repor os $\forall$ e trocar $\leftarrow$ por $\to$ (corpo $\to$
+cabeça).
+
+- **5.9** Escreve sem notação clausal o programa $S(f(x))\leftarrow
+  S(x),R(y)$; $R(b)\leftarrow$; $R(f(x))\leftarrow R(x)$.
+:::
+
+## Resolução SLD
+
+**SLD** (*Selective Linear resolution for Definite clauses*): parte-se do
+objetivo e, em cada passo, resolve-se **o objetivo atual** com **uma
+cláusula do programa**. O resultado é outro objetivo.
+
+::: {.definicao title="--- Passo de resolução SLD"}
+Seja $P$ um programa, $R$ uma **regra de computação** (escolhe o literal do
+objetivo) e
+$G_i=\;\leftarrow\beta_1,\dots,\beta_i,\beta_{i+1},\dots,\beta_n$.
+Escolhe-se $\beta_i$ por $R$ e uma cláusula
+$C_i=\alpha\leftarrow\alpha_1,\dots,\alpha_k$ de $P$, **com variáveis
+novas**, tal que $\alpha$ e $\beta_i$ têm umg $\theta_i$
+($\alpha\theta_i=\beta_i\theta_i$). Então
+$$G_{i+1}=\;\leftarrow(\beta_1,\dots,\beta_{i-1},\ \alpha_1,\dots,\alpha_k,\ \beta_{i+1},\dots,\beta_n)\,\theta_i.$$
+
+Uma **derivação SLD** é a sequência $G_0=G,G_1,G_2,\dots$ Uma **refutação
+SLD** é uma derivação que chega a $\varepsilon$; se $G_n=\varepsilon$, tem
+**comprimento** $n$.
+:::
+
+Há duas escolhas em cada passo: a **regra de computação** diz que literal
+se resolve (o Prolog toma o mais à esquerda) e a **estratégia de pesquisa**
+diz que cláusula se tenta primeiro (o Prolog segue a ordem do programa e
+volta atrás quando falha).
+
+**Procedimento para escrever uma refutação†.**
+
+1. Escreve $G_0$, o objetivo dado.
+2. Escolhe o literal (o mais à esquerda, se não disserem outra coisa).
+3. Escolhe uma cláusula cuja cabeça tenha o mesmo predicado. Copia-a com
+   variáveis novas: índice 1 no passo 1, índice 2 no passo 2, etc.
+4. Unifica o literal com a cabeça (Robinson) e escreve $\theta_i$. Se não
+   unifica, tenta outra cláusula.
+5. No objetivo, **troca** o literal pelo corpo da cláusula (um facto tem
+   corpo vazio: o literal desaparece) e aplica $\theta_i$ a **todo** o
+   objetivo.
+6. Repete até $\varepsilon$. Se não houver cláusula, volta à última escolha.
+7. Resposta: compõe $\theta_1\theta_2\dots\theta_n$ e fica só com as
+   variáveis de $G_0$ (Aulas 22--23).
+
+::: {.exemplo title="--- Refutação de Max (Aulas 20-21, slide 16)"}
+$P$: (1) $Max(x,y,x)\leftarrow Leq(y,x)$; (2) $Max(x,y,y)\leftarrow
+Leq(x,y)$; (3) $Leq(0,x)\leftarrow$; (4) $Leq(s(x),s(y))\leftarrow
+Leq(x,y)$. Objetivo $G_0=\;\leftarrow Max(s(0),x,s(s(0)))$.
+
+**Passo 1.** Cláusula (2), renomeada $Max(x_1,y_1,y_1)\leftarrow
+Leq(x_1,y_1)$. Unificar com $Max(s(0),x,s(s(0)))$: $x_1=s(0)$, $x=y_1$,
+$y_1=s(s(0))$, logo $\theta_1=[s(0)/x_1,s(s(0))/x,s(s(0))/y_1]$.
+$G_1=\;\leftarrow Leq(s(0),s(s(0)))$.
+
+**Passo 2.** Cláusula (4): $Leq(s(x_2),s(y_2))\leftarrow Leq(x_2,y_2)$,
+$\theta_2=[0/x_2,s(0)/y_2]$. $G_2=\;\leftarrow Leq(0,s(0))$.
+
+**Passo 3.** Cláusula (3): $Leq(0,x_3)\leftarrow$,
+$\theta_3=[s(0)/x_3]$. $G_3=\varepsilon$.
+
+É uma refutação de comprimento 3, e a resposta é $x=s(s(0))$. A cláusula
+(1) no passo 1 pedia $x_1=s(0)$ e $x_1=s(s(0))$ ao mesmo tempo: não
+unifica.
+:::
+
+::: {.exemplo title="--- Refutação com dois literais (Aulas 20-21, slides 11 e 12)"}
+$P$: (1) $q(x,y)\leftarrow p(x,y)$; (2) $q(x,y)\leftarrow p(x,z),p(z,y)$;
+(3) $p(b,a)\leftarrow$; (4) $p(c,a)\leftarrow$; (5) $p(d,b)\leftarrow$;
+(6) $p(e,b)\leftarrow$. Objetivo $\leftarrow q(y,b),q(b,z)$.
+
+| $i$ | Literal e cláusula | $\theta_i$ | $G_i$ |
+|:-:|:----------------|:------------|:-------------|
+| 1 | $q(y,b)$ com (1): $q(x_1,y_1)\leftarrow p(x_1,y_1)$ | $[y/x_1,b/y_1]$ | $\leftarrow p(y,b),q(b,z)$ |
+| 2 | $p(y,b)$ com (5): $p(d,b)\leftarrow$ | $[d/y]$ | $\leftarrow q(b,z)$ |
+| 3 | $q(b,z)$ com (1): $q(x_2,y_2)\leftarrow p(x_2,y_2)$ | $[b/x_2,z/y_2]$ | $\leftarrow p(b,z)$ |
+| 4 | $p(b,z)$ com (3): $p(b,a)\leftarrow$ | $[a/z]$ | $\varepsilon$ |
+
+A resposta é $[d/y,a/z]$: $P\models q(d,b)\land q(b,a)$, e portanto
+$P\models\exists y\exists z\,(q(y,b)\land q(b,z))$.
+:::
+
+::: {.pratica title="--- Refutação SLD (logicprog.pdf, 5.10, 5.15 e 5.16)"}
+Técnica: o procedimento acima; na 5.10, as fórmulas de 5.9 e dedução
+natural. Em cada passo escreve a cláusula renomeada, $\theta_i$ e $G_i$.
+
+- **5.10 (a)** $P$: $P(a)\leftarrow P(x),Q(x)$; $P(f(x))\leftarrow P(x)$;
+  $Q(a)\leftarrow$; $Q(f(x))\leftarrow Q(x)$. $G=\;\leftarrow Q(f(f(a)))$.
+  Escreve $P$ e $G$ sem notação clausal e mostra
+  $P\cup\{G\}\vdash\mathbf{F}$ em dedução natural.
+- **5.15** $G=\;\leftarrow P(x,x)$; $P$: $P(a,b)\leftarrow$;
+  $P(x,z)\leftarrow P(x,y),P(y,z)$; $P(x,y)\leftarrow P(y,x)$. Refutação e
+  resposta. Pista: começa pela transitividade.
+- **5.16 (a)** $Add(x,0,x)\leftarrow$; $Add(x,s(y),s(z))\leftarrow
+  Add(x,y,z)$; $G=\;\leftarrow Add(s(0),x,s(s(y)))$.
+- **5.16 (b)** $Length(nil,0)\leftarrow$;
+  $Length(cons(x,y),s(z))\leftarrow Length(y,z)$;
+  $G=\;\leftarrow Length(x,s(s(y)))$.
+- **5.16 (f)** $P(s(x),y)\leftarrow I(y,z),P(x,z)$; $P(nil,y)\leftarrow
+  Fi(y)$; $I(a,b)\leftarrow$; $I(b,c)\leftarrow$; $I(c,b)\leftarrow$;
+  $Fi(b)\leftarrow$; $G=\;\leftarrow P(s(x),a)$.
+
+As outras alíneas da 5.10 e da 5.16 são a mesma técnica.
+:::
+
+## Árvore SLD
+
+::: {.definicao title="--- Árvore SLD"}
+Dados $P$, a regra de computação e $G$, a **árvore SLD** junta todas as
+derivações: a raiz é $G$; cada nó é um objetivo $G_i$ e tem **um filho por
+cada cláusula** cuja cabeça unifica com o literal escolhido. Uma folha
+$\varepsilon$ é um **nó de sucesso** (dá uma solução); qualquer outra folha
+é uma **falha**. Cada ramo é de sucesso, de falha ou **infinito** (uma
+derivação que nunca acaba).
+:::
+
+Para a desenhar, em cada nó percorre **todas** as cláusulas pela ordem do
+programa, mesmo depois de já teres um sucesso.
+
+::: {.exemplo title="--- Árvore SLD completa (Aulas 20-21, slide 19)"}
+Programa (1)--(6) do exemplo anterior, objetivo $\leftarrow
+q(y,b),q(b,z)$, literal mais à esquerda. Nos ramos está o número da
+cláusula e o que ela fixa.
+
+::: center
+![](figuras/sld_arvore_q.pdf){width=92%}
+:::
+
+- Há **dois ramos de sucesso**, $[d/y,a/z]$ e $[e/y,a/z]$, e todos os
+  outros falham. Não há ramos infinitos.
+- Na raiz, a cláusula (1) dá $p(y,b)$, que só unifica com (5) e (6).
+- A cláusula (2) na raiz dá $p(y,w)$: os factos fixam $w=a$ (com (3), (4))
+  ou $w=b$ (com (5), (6)), e depois $p(w,b)$ não unifica com nada.
+:::
+
+::: {.pratica title="--- Árvore SLD (logicprog.pdf, 5.14 e 5.16)"}
+Técnica: um filho por cláusula que unifica; marca sucessos, falhas e ramos
+infinitos.
+
+- **5.14** $Max(x,y,x)\leftarrow Leq(y,x)$; $Max(y,x,x)\leftarrow Leq(y,x)$;
+  $Leq(0,x)\leftarrow$; $Leq(s(x),s(y))\leftarrow Leq(x,y)$. Verifica se
+  $P\models\exists x\,Max(s(x),x,s(x))$. Pista: olha para o *occurs check*.
+- **5.16 (d)** Desenha a árvore SLD de
+  $\leftarrow Member(x,cons(y,cons(x,z)))$ no programa
+  $Member(x,cons(x,y))\leftarrow$;
+  $Member(x,cons(y,z))\leftarrow Member(x,z)$.
+:::
+
+# Aulas 22--23 --- Programação lógica: modelos de Herbrand, correção e completude da SLD
+
+Falta justificar que refutar por SLD responde mesmo à pergunta
+$P\models\exists\dots$. Para mostrar que um conjunto de fórmulas é
+insatisfazível há que ver que **nenhuma** estrutura é modelo. Com cláusulas
+basta olhar para um tipo de estruturas, as **de Herbrand**, feitas só com os
+termos da linguagem; com cláusulas de Horn basta **uma** delas, o modelo
+mínimo. Nestas aulas a linguagem é **sem igualdade**†.
+
+## Estruturas de Herbrand
+
+::: {.definicao title="--- Estrutura de Herbrand"}
+$\mathcal{A}=(A,\cdot^{\mathcal{A}})$ é uma **estrutura de Herbrand** de
+$\mathcal{L}$ se:
+
+- $A=T_0$, o conjunto dos termos fechados de $\mathcal{L}$;
+- $c^{\mathcal{A}}=c$, para cada constante $c$;
+- $f^{\mathcal{A}}(t_1,\dots,t_n)=f(t_1,\dots,t_n)$, para cada $f$ de
+  aridade $n>0$.
+
+Cada termo vale ele próprio. Todas as estruturas de Herbrand têm o mesmo
+domínio e as mesmas funções: só diferem nos **predicados**. Se
+$\mathcal{L}$ não tem constantes, junta-se uma, $c$.
+:::
+
+::: {.exemplo title="--- Universos de Herbrand (Aulas 22-23, slides 5 e 6)"}
+- Linguagem do slowsort: $A=\{0,nil,s(0),s(nil),cons(0,0),cons(0,nil),$
+  $cons(nil,0),\dots\}$, com $s^{\mathcal{A}}(0)=s(0)$. Há termos sem
+  sentido para o programa, como $s(nil)$: o domínio tem todos os termos.
+- $\mathcal{F}_1=\{f,g\}$, sem constantes: junta-se $c$ e
+  $A=\{c,f(c),g(c),f(f(c)),f(g(c)),g(f(c)),g(g(c)),\dots\}$.
+:::
+
+::: {.definicao title="--- Satisfação de uma cláusula"}
+Seja $\phi=\alpha_1,\dots,\alpha_k\leftarrow\beta_1,\dots,\beta_n$ com
+variáveis $x_1,\dots,x_s$. $\mathcal{A}\models\phi$ sse para todos
+$a_1,\dots,a_s\in A$ há um literal
+$\lambda\in\{\alpha_1,\dots,\alpha_k,\neg\beta_1,\dots,\neg\beta_n\}$ com
+$\mathcal{A}\models_s\lambda$, onde $s(x_i)=a_i$.
+:::
+
+Numa estrutura de Herbrand os $a_i$ são termos fechados: satisfazer uma
+cláusula é satisfazer **todas as suas instâncias fechadas**.
+
+::: {.definicao title="--- Teorema de Herbrand"}
+Um conjunto de cláusulas $\Phi$ é satisfazível **sse** tem um modelo de
+Herbrand. (Em particular vale para cláusulas de Horn.)
+:::
+
+**Prova.** ($\Leftarrow$) Um modelo de Herbrand é um modelo.
+($\Rightarrow$) Seja $\mathcal{A}\models\Phi$. Define-se a estrutura de
+Herbrand $\mathcal{A}_H$ com
+$$R^{\mathcal{A}_H}=\{(t_1,\dots,t_n)\in T_0^n\mid(t_1^{\mathcal{A}},\dots,t_n^{\mathcal{A}})\in R^{\mathcal{A}}\}.$$
+Seja $\forall(\lambda_1\lor\dots\lor\lambda_m)\in\Phi$ e $s_H$ uma
+interpretação em $\mathcal{A}_H$. Toma-se $s(x)=t^{\mathcal{A}}$ quando
+$s_H(x)=t$. Como $\mathcal{A}$ é modelo, há $k$ com
+$\mathcal{A}\models_s\lambda_k$; por construção,
+$\mathcal{A}\models_s\lambda_i$ sse $\mathcal{A}_H\models_{s_H}\lambda_i$,
+logo $\mathcal{A}_H\models_{s_H}\lambda_k$.
+
+Só vale para cláusulas. $\{P(c),\exists x\,\neg P(x)\}$, com
+$\mathcal{F}_0=\{c\}$, é satisfazível (domínio $\{0,1\}$, $c^{\mathcal{A}}=0$,
+$P^{\mathcal{A}}=\{0\}$), mas $T_0=\{c\}$ e as duas únicas estruturas de
+Herbrand, $P=\emptyset$ e $P=\{c\}$, não são modelos.
+
+::: {.definicao title="--- Universo, base e interpretação de um programa"}
+Seja $P$ um programa definido.
+
+- $\mathcal{L}_P$: a linguagem dos símbolos não lógicos de $P$ (mais uma
+  constante $c$, se não houver nenhuma).
+- **Universo de Herbrand** $U_P$: os termos fechados de $\mathcal{L}_P$.
+- **Base de Herbrand** $B_P$: os átomos fechados de $\mathcal{L}_P$.
+- Uma estrutura de Herbrand $\mathcal{A}$ identifica-se com o conjunto
+  $I_{\mathcal{A}}\subseteq B_P$ dos átomos verdadeiros:
+  $R(t_1,\dots,t_n)\in I_{\mathcal{A}}$ sse
+  $(t_1,\dots,t_n)\in R^{\mathcal{A}}$.
+:::
+
+::: {.exemplo title="--- Universo, base e uma estrutura (Aulas 22-23, slide 14)"}
+$P$: $p(x)\leftarrow q(f(x),g(x))$; $r(x)\leftarrow$. Não há constantes:
+junta-se $c$.
+
+- $U_P=\{c,f(c),g(c),f(f(c)),f(g(c)),g(f(c)),g(g(c)),\dots\}$.
+- $B_P=\{p(c),r(c),q(c,c),p(f(c)),p(g(c)),q(f(c),c),\dots\}$.
+- Seja $p^{\mathcal{A}}=r^{\mathcal{A}}=\{c,f(c),g(c)\}$ e
+  $q^{\mathcal{A}}=\emptyset$:
+  $I_{\mathcal{A}}=\{p(c),p(f(c)),p(g(c)),r(c),r(f(c)),r(g(c))\}$.
+  $\mathcal{A}\not\models P$: a cláusula $r(x)\leftarrow$ pede $r(t)$ para
+  todo $t\in U_P$, e $r(f(f(c)))$ falha.
+:::
+
+::: {.pratica title="--- Universo e base de Herbrand (programa da 5.10 a)"}
+Técnica: termos fechados; átomos fechados.
+
+- **A22.U** Para $P$: $P(a)\leftarrow P(x),Q(x)$; $P(f(x))\leftarrow P(x)$;
+  $Q(a)\leftarrow$; $Q(f(x))\leftarrow Q(x)$, dá $U_P$ e $B_P$. A estrutura
+  com $I=\{Q(a)\}$ é modelo de $P$?
+:::
+
+## Modelo mínimo de Herbrand
+
+::: {.definicao title="--- Modelo mínimo"}
+Dado um conjunto $\Phi$ de cláusulas de Horn, o **modelo mínimo de
+Herbrand** $\mathcal{A}_\Phi$ é a estrutura de Herbrand com
+$$R^{\mathcal{A}_\Phi}=\{(t_1,\dots,t_n)\in T_0^n\mid\Phi\vdash R(t_1,\dots,t_n)\}.$$
+
+**Teorema.** Se $\Phi$ é satisfazível, então $\mathcal{A}_\Phi\models\Phi$
+e, para qualquer modelo de Herbrand $\mathcal{A}_H$ de $\Phi$ e qualquer
+$R$, $R^{\mathcal{A}_\Phi}\subseteq R^{\mathcal{A}_H}$.
+:::
+
+Ou seja: é verdadeiro no modelo mínimo **só o que se é obrigado a aceitar**.
+A inclusão vem da correção: se $\Phi\vdash R(\bar t)$, então $R(\bar t)$ é
+verdadeiro em todos os modelos.
+
+::: {.definicao title="--- Teorema (perguntas existenciais)"}
+Sejam $\Phi$ um conjunto de cláusulas de Horn e $\alpha_0,\dots,\alpha_l$
+átomos, com $\exists x_1\dots\exists x_n(\alpha_0\land\dots\land\alpha_l)$
+fechada. São equivalentes:
+
+1. $\Phi\vdash\exists x_1\dots\exists x_n\,(\alpha_0\land\dots\land\alpha_l)$;
+2. $\mathcal{A}_\Phi\models\exists x_1\dots\exists x_n\,(\alpha_0\land\dots\land\alpha_l)$;
+3. há $t_1,\dots,t_n\in T_0$ com
+   $\Phi\vdash(\alpha_0\land\dots\land\alpha_l)[t_1/x_1,\dots,t_n/x_n]$.
+:::
+
+**Prova.** ($1\Rightarrow2$) Correção da lógica de 1.ª ordem. ($2\Rightarrow3$)
+Há $s$ com $s(x_i)=t_i\in T_0$ e $\mathcal{A}_\Phi\models_s\alpha_j$ para
+todo $j$. Pela definição de $\mathcal{A}_\Phi$,
+$\Phi\vdash\alpha_j[\bar t/\bar x]$ para todo $j$; com $\land$I ($l$ vezes)
+sai (3). ($3\Rightarrow1$) $\exists$I, $n$ vezes.
+
+Consequência: $P\cup\{G\}$ é insatisfazível **sse** $G$ é falso no modelo
+mínimo de $P$. Para mostrar que $P\cup\{G\}$ é **satisfazível**, basta dar o
+modelo mínimo e ver que lá $G$ é verdadeiro.
+
+::: {.pratica title="--- Modelo mínimo (logicprog.pdf, 5.13)"}
+Técnica: calcular os átomos que são consequência de $P$ e ver se o do
+objetivo está lá.
+
+- **5.13 (a)** $P$: $P(a)\leftarrow P(x),Q(x)$; $P(f(x))\leftarrow P(x)$;
+  $Q(b)\leftarrow$; $Q(f(x))\leftarrow Q(x)$; $G=\;\leftarrow Q(f(f(a)))$.
+  Mostra que $P\cup\{G\}$ é satisfazível.
+:::
+
+## Operador TP
+
+O operador $T_P$ calcula o modelo mínimo por etapas: começa sem nada e
+junta, de cada vez, as cabeças das regras cujo corpo já se tem.
+
+::: {.definicao title="--- Operador de consequência imediata"}
+Para um programa definido $P$ e $I\subseteq B_P$:
+$$T_P(I)=\{\alpha\in B_P\mid\alpha\leftarrow\beta_1,\dots,\beta_n\text{ é instância fechada de uma cláusula de }P\text{ e }\{\beta_1,\dots,\beta_n\}\subseteq I\}.$$
+$T_P\uparrow 0=\emptyset$; $T_P\uparrow n=T_P(T_P\uparrow(n-1))$;
+$T_P\uparrow\omega=\bigcup_{n\in\mathbb{N}}T_P\uparrow n$. Em particular,
+$T_P\uparrow 1=T_P(\emptyset)$ são as instâncias fechadas dos factos.
+:::
+
+**Procedimento†.** Para cada etapa, percorre **todas** as cláusulas. Num
+facto, entram todas as suas instâncias fechadas. Numa regra, procura
+valores das variáveis que ponham **todo** o corpo no conjunto da etapa
+anterior, e junta a cabeça. Para quando duas etapas seguidas forem iguais.
+
+::: {.exemplo title="--- Uma aplicação de TP (Aulas 22-23, slide 16)"}
+$P$: (1) $S(f(x))\leftarrow P(x,y),Q(y)$; (2) $P(a,g(a))\leftarrow$;
+(3) $P(b,g(b))\leftarrow$; (4) $P(g(x),x)\leftarrow Q(x)$;
+(5) $Q(a)\leftarrow$; (6) $Q(c)\leftarrow$. $I=\{P(a,b),Q(b)\}$.
+
+- (1): $P(x,y),Q(y)\in I$ com $x=a$, $y=b$: entra $S(f(a))$.
+- (4): $Q(x)\in I$ com $x=b$: entra $P(g(b),b)$.
+- Factos (2), (3), (5), (6): entram sempre.
+
+$T_P(I)=\{S(f(a)),P(g(b),b),P(a,g(a)),P(b,g(b)),Q(a),Q(c)\}$. Os átomos de
+$I$ não passam: só entra o que uma cláusula produz.
+:::
+
+::: {.exemplo title="--- TP até ao ponto fixo (Aulas 22-23, slide 17)"}
+O mesmo programa. $F=\{Q(a),Q(c),P(a,g(a)),P(b,g(b))\}$.
+
+- $T_P\uparrow0=\emptyset$.
+- $T_P\uparrow1=F$ (só os factos).
+- $T_P\uparrow2=F\cup\{P(g(a),a),P(g(c),c)\}$ (regra 4 com $Q(a)$, $Q(c)$).
+  A regra 1 ainda não dá nada: pedia $Q(g(a))$ ou $Q(g(b))$.
+- $T_P\uparrow3=T_P\uparrow2\cup\{S(f(g(a))),S(f(g(c)))\}$ (regra 1 com
+  $P(g(a),a),Q(a)$ e $P(g(c),c),Q(c)$).
+- $T_P\uparrow4=T_P\uparrow3$: ponto fixo, e
+  $T_P\uparrow\omega=T_P\uparrow3$.
+:::
+
+::: {.exemplo title="--- TP sem ponto fixo finito (Aulas 22-23, slide 18)"}
+$Double(0,0)\leftarrow$; $Double(s(x),s(s(y)))\leftarrow Double(x,y)$.
+
+- $T_P\uparrow1=\{Double(0,0)\}$.
+- $T_P\uparrow2=\{Double(0,0),Double(s(0),s(s(0)))\}$.
+- $T_P\uparrow3$ junta $Double(s(s(0)),s(s(s(s(0)))))$.
+
+Cada etapa acrescenta um átomo novo, para sempre:
+$T_P\uparrow\omega=\{Double(s^n(0),s^{2n}(0))\mid n\ge0\}$, onde $s^n(0)$
+tem $n$ símbolos $s$.
+:::
+
+::: {.definicao title="--- Propriedades de TP"}
+1. $T_P\uparrow k\subseteq T_P\uparrow(k+1)$, para $k\ge0$.
+2. $T_P(T_P\uparrow\omega)=T_P\uparrow\omega$: é um **ponto fixo**.
+3. Uma estrutura de Herbrand $\mathcal{A}$ é modelo de $P$ **sse**
+   $T_P(I_{\mathcal{A}})\subseteq I_{\mathcal{A}}$.
+4. $M_P=T_P\uparrow\omega$, onde $M_P=I_{\mathcal{A}_P}$ são os átomos
+   verdadeiros no modelo mínimo.
+:::
+
+**Prova de 3.** $\mathcal{A}\models P$ sse, para cada instância fechada
+$\alpha\leftarrow\beta_1,\dots,\beta_n$, se
+$\beta_1,\dots,\beta_n\in I_{\mathcal{A}}$ então
+$\alpha\in I_{\mathcal{A}}$; isto é, sse tudo o que está em
+$T_P(I_{\mathcal{A}})$ está em $I_{\mathcal{A}}$.
+
+**Prova de 4.** ($\subseteq$) Por 2 e 3, $T_P\uparrow\omega$ é um modelo de
+$P$, e $M_P$ está contido em todos. ($\supseteq$) Por indução em $n$, cada
+$\alpha\in T_P\uparrow n$ é consequência de $P$ (a cabeça sai de uma
+instância da cláusula e dos átomos do corpo, já consequências).
+
+::: {.pratica title="--- Operador TP (programa da 5.10 a)"}
+Técnica: o procedimento, etapa a etapa.
+
+- **A22.T** Para o programa da 5.10 (a), calcula $T_P\uparrow n$ para
+  $n=0,\dots,3$, diz o que é $M_P$ e usa-o para decidir se
+  $P\models Q(f(f(a)))$.
+:::
+
+## Resposta correta e resposta calculada
+
+::: {.definicao title="--- Respostas"}
+Seja $G=\;\leftarrow\beta_1,\dots,\beta_k$ ($k\ge1$).
+
+- Uma **resposta** para $P\cup\{G\}$ é uma substituição $\theta$ das
+  variáveis de $G$.
+- $\theta$ é **correta** se
+  $P\models\forall x_1\dots\forall x_s\,((\beta_1\land\dots\land\beta_k)\theta)$,
+  com $x_1,\dots,x_s$ as variáveis que restam depois de aplicar $\theta$.
+  É o mesmo que $P\cup\{\neg\forall x_1\dots\forall x_s((\beta_1\land\dots\land\beta_k)\theta)\}$
+  ser insatisfazível.
+- A resposta **calculada** por uma refutação SLD com umg
+  $\theta_1,\dots,\theta_n$ é a composição $\theta_1\theta_2\dots\theta_n$
+  **restringida às variáveis de $G$**.
+:::
+
+A correta é uma noção **semântica**; a calculada é o que o algoritmo
+devolve.
+
+::: {.exemplo title="--- Correta ou não (Aulas 22-23, slide 21)"}
+Programa $Double$, objetivo $\leftarrow Double(x,s(y))$.
+
+- $[s(0)/x]$ é uma resposta, mas **não** correta: pede
+  $\forall y\,Double(s(0),s(y))$, falso para $y=0$.
+- $[s(0)/x,s(0)/y]$ é **correta**: $Double(s(0),s(s(0)))$ está em $M_P$.
+- $[s(z)/x,s(z)/y]$ **não** é correta: pede
+  $\forall z\,Double(s(z),s(s(z)))$, que falha com $z=s(0)$.
+:::
+
+::: {.exemplo title="--- Resposta calculada (Aulas 22-23, slide 25)"}
+Na refutação de Max (Aulas 20--21):
+$\theta_1=[s(0)/x_1,s(s(0))/x,s(s(0))/y_1]$, $\theta_2=[0/x_2,s(0)/y_2]$,
+$\theta_3=[s(0)/x_3]$.
+
+- $\theta_1\theta_2$: os termos de $\theta_1$ são fechados, não mudam;
+  juntam-se os pares de $\theta_2$:
+  $[s(0)/x_1,s(s(0))/x,s(s(0))/y_1,0/x_2,s(0)/y_2]$.
+- $(\theta_1\theta_2)\theta_3$: junta-se $s(0)/x_3$.
+- Restringir a $\{x\}$, a única variável de $G$: $\theta=[s(s(0))/x]$.
+:::
+
+::: {.definicao title="--- Teorema (respostas fechadas e modelo mínimo)"}
+Se $(\beta_1\land\dots\land\beta_k)\theta$ é **fechada**, são equivalentes:
+
+1. $\theta$ é uma resposta correta;
+2. $\mathcal{A}\models(\beta_1\land\dots\land\beta_k)\theta$ para todo o
+   modelo de Herbrand $\mathcal{A}$ de $P$;
+3. $\mathcal{A}_P\models(\beta_1\land\dots\land\beta_k)\theta$.
+:::
+
+**Prova.** $1\Rightarrow2$ é a definição de $\models$; $2\Rightarrow3$ porque
+$\mathcal{A}_P$ é um modelo de Herbrand. $3\Rightarrow1$: o que é verdadeiro
+no mínimo é verdadeiro em todos os modelos de Herbrand; logo
+$P\cup\{\neg(\beta_1\land\dots\land\beta_k)\theta\}$ não tem modelos de
+Herbrand e, como $\neg(\beta_1\land\dots\land\beta_k)\theta$ é uma cláusula,
+pelo teorema de Herbrand é insatisfazível.
+
+Na prática: para uma $\theta$ fechada, basta ver se os átomos de
+$G\theta$ estão em $T_P\uparrow\omega$.
+
+::: {.pratica title="--- Respostas (programa Add, 5.16 a)"}
+Técnica: as definições; para respostas com variáveis, a definição com
+$\forall$.
+
+- **A22.R** $Add(x,0,x)\leftarrow$; $Add(x,s(y),s(z))\leftarrow Add(x,y,z)$;
+  $G=\;\leftarrow Add(x,0,z)$. (i) Que resposta calcula a SLD?
+  (ii) $\theta=[s(0)/x,s(0)/z]$ é correta? (iii) Encontra $\gamma$ com
+  $\theta=\sigma\gamma$, sendo $\sigma$ a calculada. (iv)
+  $[s(0)/x]$ é correta?
+:::
+
+## Correção e completude da resolução SLD
+
+::: {.definicao title="--- Correção"}
+**Teorema.** Toda a resposta **calculada** para $P\cup\{G\}$ é **correta**.
+
+**Corolário.** Se há uma refutação SLD de $P\cup\{G\}$, então $P\cup\{G\}$ é
+insatisfazível.
+
+O **conjunto de sucesso** de $P$ é
+$Suc(P)=\{\alpha\in B_P\mid\text{há uma refutação de }P\cup\{\leftarrow\alpha\}\}$,
+e $Suc(P)=M_P$.
+:::
+
+::: {.definicao title="--- Completude"}
+**Teorema.** Se $P\cup\{G\}$ é insatisfazível, há uma refutação SLD de
+$P\cup\{G\}$.
+
+**Teorema (respostas).** Para toda a resposta **correta** $\theta$ há uma
+resposta **calculada** $\sigma$ e uma substituição $\gamma$ com
+$\theta=\sigma\gamma$.
+:::
+
+A SLD calcula as respostas **mais gerais**, porque usa umg; todas as
+corretas saem delas instanciando. A completude garante que a refutação
+**existe** na árvore, não que o Prolog a encontre†: a procura em
+profundidade pode perder-se num ramo infinito antes de lá chegar.
+
+::: {.pratica title="--- Correção e completude (sobre a árvore infinita)"}
+Técnica: a árvore SLD, o modelo mínimo e os dois teoremas.
+
+- **A22.C** $P$: $q(x)\leftarrow q(x)$; $r(a)\leftarrow$. (i) Descreve a
+  árvore SLD de $\leftarrow q(a)$. (ii) Calcula $M_P$ e $Suc(P)$. (iii)
+  $P\cup\{\leftarrow q(a)\}$ é satisfazível?
 :::

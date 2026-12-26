@@ -1,7 +1,7 @@
 ---
 title: "Lógica Computacional --- Folha de revisão"
 author: "Gonçalo Sousa"
-date: "Aulas 1--19. As receitas do resumo, sem exemplos: para rever antes do exame."
+date: "Aulas 1--23. As receitas do resumo, sem exemplos: para rever antes do exame."
 ---
 
 ## Sintaxe e semântica
@@ -242,20 +242,27 @@ consistente é fechado para $\vdash$.
 \text{ à esquerda})$, símbolo **novo**; sem $\forall$ antes → constante)
 → FNC da matriz → $\forall x(\phi\land\psi)\to\forall x\phi\land\forall
 x\psi$ → $\alpha_1,\dots\leftarrow\beta_1,\dots$ (positivos à esquerda).
-Preserva só a satisfazibilidade. Puxa os $\exists$ primeiro.
-
+Só preserva satisfazibilidade; puxa os $\exists$ primeiro.
 **Instância** $E\sigma$: troca simultânea. **Composição** $\theta\sigma$:
 aplica $\sigma$ aos termos de $\theta$, junta os pares de $\sigma$, tira
 $x/x$ e os pares de $\sigma$ cujas variáveis $\theta$ já trata.
 **Variantes**: renomeações nos dois sentidos; não são se uma repete uma
 posição que a outra não repete.
 
-**Robinson**: $\sigma_0=\iota$; enquanto $S\sigma_k$ tem >1 elemento,
-$D_k$ = subexpressões na 1.ª posição diferente; variável $v$ e termo $t$
-sem $v$ → $\sigma_{k+1}=\sigma_k[t/v]$ (compor!); senão não unificável
-(símbolos diferentes ou *occurs check*). Escreve $\sigma_i$, $D_i$,
-$S\sigma_i$ em cada passo.
+**Robinson**: $\sigma_0=\iota$; $D_k$ = 1.ª diferença; variável $v$, termo
+$t$ sem $v$ → $\sigma_{k+1}=\sigma_k[t/v]$ (compor); senão não unificável.
+Escreve $\sigma_i$, $D_i$, $S\sigma_i$.
 
 **Resolução geral**: renomeia para não partilharem variáveis; umg $\sigma$
 de $L_1\cup\tilde L_2$; $(C_1\sigma\setminus L_1\sigma)\cup(C_2\sigma\setminus
 L_2\sigma)$. Pode não terminar.
+
+**Horn** ($\le1$ positivo); programa = factos + regras; objetivo
+$\leftarrow\bar\beta$. **SLD**: cláusula com variáveis **novas**, umg
+$\theta_i$, troca o literal pelo corpo, aplica $\theta_i$, até
+$\varepsilon$. **Árvore**: um filho por cláusula que unifica. Calculada
+$\theta_1\dots\theta_n$ (só variáveis de $G$) é correta; toda a correta é
+calculada$\,\gamma$.
+
+**Herbrand**: domínio = termos fechados;
+$M_P=T_P\uparrow\omega=Suc(P)$; $T_P(I)$ = cabeças com corpo em $I$.

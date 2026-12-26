@@ -300,6 +300,37 @@ Robinson)</a></li>
 <li><a href="#resolução-com-variáveis"
 id="toc-resolução-com-variáveis">Resolução com variáveis</a></li>
 </ul></li>
+<li><a
+href="#aulas-2021-programação-lógica-cláusulas-de-horn-e-resolução-sld"
+id="toc-aulas-2021-programação-lógica-cláusulas-de-horn-e-resolução-sld">Aulas
+20–21 — Programação lógica: cláusulas de Horn e resolução SLD</a>
+<ul>
+<li><a href="#cláusulas-de-horn" id="toc-cláusulas-de-horn">Cláusulas de
+Horn</a></li>
+<li><a href="#programas-definidos"
+id="toc-programas-definidos">Programas definidos</a></li>
+<li><a href="#resolução-sld" id="toc-resolução-sld">Resolução
+SLD</a></li>
+<li><a href="#árvore-sld" id="toc-árvore-sld">Árvore SLD</a></li>
+</ul></li>
+<li><a
+href="#aulas-2223-programação-lógica-modelos-de-herbrand-correção-e-completude-da-sld"
+id="toc-aulas-2223-programação-lógica-modelos-de-herbrand-correção-e-completude-da-sld">Aulas
+22–23 — Programação lógica: modelos de Herbrand, correção e completude
+da SLD</a>
+<ul>
+<li><a href="#estruturas-de-herbrand"
+id="toc-estruturas-de-herbrand">Estruturas de Herbrand</a></li>
+<li><a href="#modelo-mínimo-de-herbrand"
+id="toc-modelo-mínimo-de-herbrand">Modelo mínimo de Herbrand</a></li>
+<li><a href="#operador-tp" id="toc-operador-tp">Operador TP</a></li>
+<li><a href="#resposta-correta-e-resposta-calculada"
+id="toc-resposta-correta-e-resposta-calculada">Resposta correta e
+resposta calculada</a></li>
+<li><a href="#correção-e-completude-da-resolução-sld"
+id="toc-correção-e-completude-da-resolução-sld">Correção e completude da
+resolução SLD</a></li>
+</ul></li>
 </ul>
 </nav>
 <main class="g-sheet">
@@ -8047,7 +8078,8 @@ sse
 sse
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>…</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msup><mi>R</mi><mi mathvariant="script">𝒜</mi></msup></mrow><annotation encoding="application/x-tex">(s(t_1),\dots,s(t_n))\in R^{\mathcal{A}}</annotation></semantics></math>;</li>
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mi>s</mi></msub><mo>¬</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\models_s\neg\phi</annotation></semantics></math>
-sse <span class="math inline">$\mathcal{A}\nmodels_s\phi$</span>;</li>
+sse
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊭</mo><mi>s</mi></msub><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\not\models_s\phi</annotation></semantics></math>;</li>
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mi>s</mi></msub><mi>ϕ</mi><mo>∧</mo><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\models_s\phi\land\psi</annotation></semantics></math>
 sse
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mi>s</mi></msub><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\models_s\phi</annotation></semantics></math>
@@ -8059,7 +8091,9 @@ sse
 ou
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mi>s</mi></msub><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\models_s\psi</annotation></semantics></math>;</li>
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mi>s</mi></msub><mi>ϕ</mi><mo>→</mo><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\models_s\phi\to\psi</annotation></semantics></math>
-sse <span class="math inline">$\mathcal{A}\nmodels_s\phi$</span> ou
+sse
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊭</mo><mi>s</mi></msub><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\not\models_s\phi</annotation></semantics></math>
+ou
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mi>s</mi></msub><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\models_s\psi</annotation></semantics></math>;</li>
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mi>s</mi></msub><mo>∀</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\models_s\forall x\,\phi</annotation></semantics></math>
 sse para <strong>todo</strong>
@@ -8111,8 +8145,8 @@ Para os
 <th style="text-align: left;"></th>
 <th
 style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\mathcal{A}\models_s</annotation></semantics></math></th>
-<th style="text-align: left;"><span
-class="math inline">$\mathcal{A}\nmodels_s$</span></th>
+<th
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊭</mo><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\mathcal{A}\not\models_s</annotation></semantics></math></th>
 </tr>
 </thead>
 <tbody>
@@ -8125,7 +8159,8 @@ dá
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>⊨</mo><mrow><mi>s</mi><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mi>/</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\models_{s[a/x]}\phi</annotation></semantics></math></td>
 <td style="text-align: left;"><strong>existe</strong>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
-com <span class="math inline">$\nmodels_{s[a/x]}\phi$</span>
+com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>⊭</mo><mrow><mi>s</mi><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mi>/</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\not\models_{s[a/x]}\phi</annotation></semantics></math>
 (contraexemplo)</td>
 </tr>
 <tr>
@@ -8138,7 +8173,8 @@ com
 (testemunha)</td>
 <td style="text-align: left;">todo o
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
-dá <span class="math inline">$\nmodels_{s[a/x]}\phi$</span></td>
+dá
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>⊭</mo><mrow><mi>s</mi><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mi>/</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\not\models_{s[a/x]}\phi</annotation></semantics></math></td>
 </tr>
 </tbody>
 </table>
@@ -8262,8 +8298,9 @@ não há testemunha.</p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi mathvariant="script">𝒜</mi></msup><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a^{\mathcal{A}}=2</annotation></semantics></math>
 é par, logo
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><mo>⊨</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{A}\models R(a)</annotation></semantics></math>
-e <span class="math inline">$\mathcal{A}\nmodels\neg R(a)$</span> (regra
-3); pela regra 6 a
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><mo>⊭</mo><mo>¬</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{A}\not\models\neg R(a)</annotation></semantics></math>
+(regra 3); pela regra 6 a
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
 é verdadeira (antecedente falso).</p>
 </div>
@@ -8413,7 +8450,9 @@ ou para nenhuma. Escreve-se
 “<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒜</mi><annotation encoding="application/x-tex">\mathcal{A}</annotation></semantics></math>
 é <strong>modelo</strong> de
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>”)
-ou <span class="math inline">$\mathcal{A}\nmodels\phi$</span> (“falsa em
+ou
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><mo>⊭</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\not\models\phi</annotation></semantics></math>
+(“falsa em
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒜</mi><annotation encoding="application/x-tex">\mathcal{A}</annotation></semantics></math>”).
 Para um conjunto de proposições
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Σ</mi><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math>:
@@ -8499,8 +8538,10 @@ e
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math>,
 logo a
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
-é verdadeira). Logo <span class="math inline">$\nmodels\phi$</span> e
-<span class="math inline">$\nmodels\neg\phi$</span>.</p>
+é verdadeira). Logo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⊭</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\not\models\phi</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⊭</mo><mo>¬</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\not\models\neg\phi</annotation></semantics></math>.</p>
 </div>
 <h2 id="equivalência-semântica">Equivalência semântica</h2>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>⇔</mo><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\phi\Leftrightarrow\psi</annotation></semantics></math>
@@ -8618,20 +8659,16 @@ Sejam
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒜</mi><annotation encoding="application/x-tex">\mathcal{A}</annotation></semantics></math>
 e
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
-quaisquer. <span class="math display">$$\begin{aligned}
+quaisquer.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mi>s</mi></msub><mo>¬</mo><mo>∀</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>ϕ</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> sse </mtext><mspace width="0.333em"></mspace></mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊭</mo><mi>s</mi></msub><mo>∀</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>ϕ</mi></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo stretchy="false" form="prefix">(</mo><mrow><mtext mathvariant="normal">regra </mtext><mspace width="0.333em"></mspace></mrow><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> sse não é verdade que, para todo </mtext><mspace width="0.333em"></mspace></mrow><mi>a</mi><mo>∈</mo><mi>A</mi><mo>,</mo><mspace width="0.222em"></mspace><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mrow><mi>s</mi><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mi>/</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mi>ϕ</mi></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo stretchy="false" form="prefix">(</mo><mrow><mtext mathvariant="normal">regra </mtext><mspace width="0.333em"></mspace></mrow><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> sse existe </mtext><mspace width="0.333em"></mspace></mrow><mi>a</mi><mo>∈</mo><mi>A</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> com </mtext><mspace width="0.333em"></mspace></mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊭</mo><mrow><mi>s</mi><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mi>/</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mi>ϕ</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> sse existe </mtext><mspace width="0.333em"></mspace></mrow><mi>a</mi><mo>∈</mo><mi>A</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> com </mtext><mspace width="0.333em"></mspace></mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mrow><mi>s</mi><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mi>/</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mo>¬</mo><mi>ϕ</mi></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo stretchy="false" form="prefix">(</mo><mrow><mtext mathvariant="normal">regra </mtext><mspace width="0.333em"></mspace></mrow><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> sse </mtext><mspace width="0.333em"></mspace></mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mi>s</mi></msub><mo>∃</mo><mi>x</mi><mspace width="0.167em"></mspace><mo>¬</mo><mi>ϕ</mi></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo stretchy="false" form="prefix">(</mo><mrow><mtext mathvariant="normal">regra </mtext><mspace width="0.333em"></mspace></mrow><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 \mathcal{A}\models_s\neg\forall x\,\phi
-&amp;\text{ sse } \mathcal{A}\nmodels_s\forall x\,\phi &amp;&amp;
-(\text{regra }3)\\
-&amp;\text{ sse não é verdade que, para todo } a\in A,\
-\mathcal{A}\models_{s[a/x]}\phi &amp;&amp; (\text{regra }7)\\
-&amp;\text{ sse existe } a\in A \text{ com }
-\mathcal{A}\nmodels_{s[a/x]}\phi\\
-&amp;\text{ sse existe } a\in A \text{ com }
-\mathcal{A}\models_{s[a/x]}\neg\phi &amp;&amp; (\text{regra }3)\\
-&amp;\text{ sse } \mathcal{A}\models_s\exists x\,\neg\phi &amp;&amp;
-(\text{regra }8)
-\end{aligned}$$</span> Como é “sse” em todos os passos, dá as duas
-consequências. A outra lei
+&amp;\text{ sse } \mathcal{A}\not\models_s\forall x\,\phi &amp;&amp; (\text{regra }3)\\
+&amp;\text{ sse não é verdade que, para todo } a\in A,\ \mathcal{A}\models_{s[a/x]}\phi &amp;&amp; (\text{regra }7)\\
+&amp;\text{ sse existe } a\in A \text{ com } \mathcal{A}\not\models_{s[a/x]}\phi\\
+&amp;\text{ sse existe } a\in A \text{ com } \mathcal{A}\models_{s[a/x]}\neg\phi &amp;&amp; (\text{regra }3)\\
+&amp;\text{ sse } \mathcal{A}\models_s\exists x\,\neg\phi &amp;&amp; (\text{regra }8)
+\end{aligned}</annotation></semantics></math> Como é “sse” em todos os
+passos, dá as duas consequências. A outra lei
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mo>∃</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>ϕ</mi><mo>⇔</mo><mo>∀</mo><mi>x</mi><mspace width="0.167em"></mspace><mo>¬</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\neg\exists x\,\phi\Leftrightarrow\forall x\,\neg\phi</annotation></semantics></math>)
 é igual, com as regras 8 e 7 trocadas.</p>
 </div>
@@ -9497,7 +9534,9 @@ com
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mi>s</mi></msub><msub><mi>ϕ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mathcal{A}\models_s\phi_i</annotation></semantics></math>
 para todo o
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
-e <span class="math inline">$\mathcal{A}\nmodels_s\psi$</span>, então
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊭</mo><mi>s</mi></msub><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\not\models_s\psi</annotation></semantics></math>,
+então
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>ϕ</mi><mi>n</mi></msub><mo>⊬</mo><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\phi_1,\dots,\phi_n\nvdash\psi</annotation></semantics></math>.
 Para mostrar que uma fórmula <strong>não é teorema</strong>, escolhe
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>,
@@ -9515,23 +9554,23 @@ com
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mi mathvariant="script">𝒜</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">P^{\mathcal{A}}=\{1\}</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mi mathvariant="script">𝒜</mi></msup><mo>=</mo><mi>∅</mi></mrow><annotation encoding="application/x-tex">Q^{\mathcal{A}}=\emptyset</annotation></semantics></math>.</p>
 <ul>
-<li><span class="math inline">$\mathcal{A}\nmodels_s\forall
-x\,P(x)$</span>: com
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊭</mo><mi>s</mi></msub><mo>∀</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{A}\not\models_s\forall x\,P(x)</annotation></semantics></math>:
+com
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a=2</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>∉</mo><msup><mi>P</mi><mi mathvariant="script">𝒜</mi></msup></mrow><annotation encoding="application/x-tex">2\notin P^{\mathcal{A}}</annotation></semantics></math>.
 Logo
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mi>s</mi></msub><mo>∀</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mo>∀</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{A}\models_s\forall x\,P(x)\to\forall x\,Q(x)</annotation></semantics></math>
 (antecedente falso).</li>
-<li><span class="math inline">$\mathcal{A}\nmodels_s\forall x\,(P(x)\to
-Q(x))$</span>: com
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊭</mo><mi>s</mi></msub><mo>∀</mo><mi>x</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{A}\not\models_s\forall x\,(P(x)\to Q(x))</annotation></semantics></math>:
+com
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=1</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>∈</mo><msup><mi>P</mi><mi mathvariant="script">𝒜</mi></msup></mrow><annotation encoding="application/x-tex">1\in P^{\mathcal{A}}</annotation></semantics></math>
 e
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>∉</mo><msup><mi>Q</mi><mi mathvariant="script">𝒜</mi></msup></mrow><annotation encoding="application/x-tex">1\notin Q^{\mathcal{A}}</annotation></semantics></math>.</li>
 </ul>
-<p>A implicação tem antecedente verdadeiro e consequente falso: <span
-class="math inline">$\mathcal{A}\nmodels_s$</span> a fórmula. Não é
-válida e, pela correção, não é teorema.</p>
+<p>A implicação tem antecedente verdadeiro e consequente falso:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊭</mo><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\mathcal{A}\not\models_s</annotation></semantics></math>
+a fórmula. Não é válida e, pela correção, não é teorema.</p>
 </div>
 <h2 id="conjuntos-consistentes">Conjuntos consistentes</h2>
 <div class="definicao" title="--- Consistente, inconsistente, maximal">
@@ -9948,7 +9987,9 @@ sse
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">R(t_1,\dots,t_n)\in\Delta</annotation></semantics></math>.</li>
 <li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\neg\phi</annotation></semantics></math>:</strong>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⊨</mo><mo>¬</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\models\neg\phi</annotation></semantics></math>
-sse <span class="math inline">$\nmodels\phi$</span> sse (h.i.)
+sse
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⊭</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\not\models\phi</annotation></semantics></math>
+sse (h.i.)
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>∉</mo><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\phi\notin\Delta</annotation></semantics></math>
 sse
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>
@@ -9980,7 +10021,9 @@ por
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∨</mi><annotation encoding="application/x-tex">\lor</annotation></semantics></math>E.)</li>
 <li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>→</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\phi\to\theta</annotation></semantics></math>:</strong>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⊨</mo><mi>ϕ</mi><mo>→</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\models\phi\to\theta</annotation></semantics></math>
-sse <span class="math inline">$\nmodels\phi$</span> ou
+sse
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⊭</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\not\models\phi</annotation></semantics></math>
+ou
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⊨</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\models\theta</annotation></semantics></math>
 sse (h.i.)
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>∉</mo><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\phi\notin\Delta</annotation></semantics></math>
@@ -9997,29 +10040,28 @@ sentido
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
 com
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∃</mo><mi>x</mi><mspace width="0.167em"></mspace><mo>¬</mo><mi>ϕ</mi><mo>→</mo><mo>¬</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">[</mo><mi>c</mi><mi>/</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mo>∈</mo><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\exists x\,\neg\phi\to\neg\phi[c/x]\in\Delta</annotation></semantics></math>.
-Então <span class="math display">$$\forall x\,\phi\notin\Delta \iff
-\neg\forall x\,\phi\in\Delta \iff
+Então
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>ϕ</mi><mo>∉</mo><mi mathvariant="normal">Δ</mi><mo>⇔</mo><mo>¬</mo><mo>∀</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>ϕ</mi><mo>∈</mo><mi mathvariant="normal">Δ</mi><mo>⇔</mo><mo>∃</mo><mi>x</mi><mspace width="0.167em"></mspace><mo>¬</mo><mi>ϕ</mi><mo>∈</mo><mi mathvariant="normal">Δ</mi><mspace width="0.278em"></mspace><mo>⇒</mo><mspace width="0.278em"></mspace><mo>¬</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">[</mo><mi>c</mi><mi>/</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mo>∈</mo><mi mathvariant="normal">Δ</mi><mo>⇔</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">[</mo><mi>c</mi><mi>/</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mo>∉</mo><mi mathvariant="normal">Δ</mi><mover><mo>⇔</mo><mtext mathvariant="normal">h.i.</mtext></mover><msub><mi mathvariant="script">𝒜</mi><mi mathvariant="normal">Δ</mi></msub><msub><mo>⊭</mo><msub><mi>s</mi><mi mathvariant="normal">Δ</mi></msub></msub><mi>ϕ</mi><mo stretchy="false" form="prefix">[</mo><mi>c</mi><mi>/</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\forall x\,\phi\notin\Delta \iff \neg\forall x\,\phi\in\Delta \iff
 \exists x\,\neg\phi\in\Delta \;\Rightarrow\; \neg\phi[c/x]\in\Delta \iff
 \phi[c/x]\notin\Delta \overset{\text{h.i.}}{\iff}
-\mathcal{A}_\Delta\nmodels_{s_\Delta}\phi[c/x],$$</span> (a 2.ª pelo
-fecho para
+\mathcal{A}_\Delta\not\models_{s_\Delta}\phi[c/x],</annotation></semantics></math>
+(a 2.ª pelo fecho para
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⊢</mo><annotation encoding="application/x-tex">\vdash</annotation></semantics></math>
 e
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mo>∀</mo><mo>⊣</mo><mo>⊢</mo><mo>∃</mo><mo>¬</mo></mrow><annotation encoding="application/x-tex">\neg\forall\dashv\vdash\exists\neg</annotation></semantics></math>;
 a 3.ª por
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>E
-com a testemunha), logo <span
-class="math inline">$\mathcal{A}_\Delta\nmodels_{s_\Delta}\forall
-x\,\phi$</span>.</li>
+com a testemunha), logo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">𝒜</mi><mi mathvariant="normal">Δ</mi></msub><msub><mo>⊭</mo><msub><mi>s</mi><mi mathvariant="normal">Δ</mi></msub></msub><mo>∀</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}_\Delta\not\models_{s_\Delta}\forall x\,\phi</annotation></semantics></math>.</li>
 <li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\forall x\,\phi</annotation></semantics></math>,
 sentido
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⇐</mo><annotation encoding="application/x-tex">\Leftarrow</annotation></semantics></math></strong>
-(também pela contrarrecíproca). Se <span
-class="math inline">$\mathcal{A}_\Delta\nmodels_{s_\Delta}\forall
-x\,\phi$</span>, há um elemento
+(também pela contrarrecíproca). Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">𝒜</mi><mi mathvariant="normal">Δ</mi></msub><msub><mo>⊭</mo><msub><mi>s</mi><mi mathvariant="normal">Δ</mi></msub></msub><mo>∀</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}_\Delta\not\models_{s_\Delta}\forall
+x\,\phi</annotation></semantics></math>, há um elemento
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>t</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[t]</annotation></semantics></math>
-com <span
-class="math inline">$\mathcal{A}_\Delta\nmodels_{s_\Delta[[t]/x]}\phi$</span>.
+com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">𝒜</mi><mi mathvariant="normal">Δ</mi></msub><msub><mo>⊭</mo><mrow><msub><mi>s</mi><mi mathvariant="normal">Δ</mi></msub><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">[</mo><mi>t</mi><mo stretchy="false" form="postfix">]</mo><mi>/</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}_\Delta\not\models_{s_\Delta[[t]/x]}\phi</annotation></semantics></math>.
 Renomeando as ligadas, há
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
 equivalente a
@@ -10028,8 +10070,8 @@ onde
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
 é substituível por
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>;
-então <span
-class="math inline">$\mathcal{A}_\Delta\nmodels_{s_\Delta}\theta[t/x]$</span>
+então
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">𝒜</mi><mi mathvariant="normal">Δ</mi></msub><msub><mo>⊭</mo><msub><mi>s</mi><mi mathvariant="normal">Δ</mi></msub></msub><mi>θ</mi><mo stretchy="false" form="prefix">[</mo><mi>t</mi><mi>/</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathcal{A}_\Delta\not\models_{s_\Delta}\theta[t/x]</annotation></semantics></math>
 e, pela h.i.,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo stretchy="false" form="prefix">[</mo><mi>t</mi><mi>/</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mo>∉</mo><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\theta[t/x]\notin\Delta</annotation></semantics></math>.
 Logo
@@ -10840,6 +10882,1021 @@ renomeia-se para
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
 é insatisfazível.</p>
 </div>
+<h1
+id="aulas-2021-programação-lógica-cláusulas-de-horn-e-resolução-sld">Aulas
+20–21 — Programação lógica: cláusulas de Horn e resolução SLD</h1>
+<p>A resolução geral (Aulas 18–19) deixa escolher quaisquer duas
+cláusulas e qualquer número de literais. Se as cláusulas tiverem no
+máximo um literal positivo, basta uma procura muito mais dirigida, a
+<strong>resolução SLD</strong>, que é a que o Prolog executa.</p>
+<h2 id="cláusulas-de-horn">Cláusulas de Horn</h2>
+<p>Na proposicional já apareceram as fórmulas de Horn (Aula 3): uma FNC
+em que cada cláusula tem <strong>no máximo um literal positivo</strong>,
+ou seja, é uma implicação
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>p</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">(p_1\land\dots\land p_n)\to p</annotation></semantics></math>,
+um objetivo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>p</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mi mathvariant="bold-italic">𝑭</mi></mrow><annotation encoding="application/x-tex">(p_1\land\dots\land p_n)\to\mathbf{F}</annotation></semantics></math>
+ou um facto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑽</mi><mo>→</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">\mathbf{V}\to p</annotation></semantics></math>.
+Em 1.ª ordem a ideia é a mesma, com átomos e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∀</mo><annotation encoding="application/x-tex">\forall</annotation></semantics></math>.</p>
+<div class="definicao" title="--- Cláusula de Horn">
+<p>Uma cláusula é <strong>de Horn</strong> se tem no máximo um literal
+positivo.</p>
+<ul>
+<li><strong>Positiva</strong> (um positivo):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><msub><mi>x</mi><mn>1</mn></msub><mi>…</mi><mo>∀</mo><msub><mi>x</mi><mi>s</mi></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo>∨</mo><mo>¬</mo><msub><mi>β</mi><mn>1</mn></msub><mo>∨</mo><mi>…</mi><mo>∨</mo><mo>¬</mo><msub><mi>β</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\forall x_1\dots\forall x_s\,(\alpha\lor\neg\beta_1\lor\dots\lor\neg\beta_n)</annotation></semantics></math>,
+escrita
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>←</mo><msub><mi>β</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>β</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\alpha\leftarrow\beta_1,\dots,\beta_n</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+é a <strong>cabeça</strong> e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>β</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\beta_1,\dots,\beta_n</annotation></semantics></math>
+o <strong>corpo</strong>. Com corpo vazio
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>←</mo></mrow><annotation encoding="application/x-tex">\alpha\leftarrow</annotation></semantics></math>)
+diz-se <strong>unitária</strong> (um facto).</li>
+<li><strong>Negativa</strong> ou <strong>objetivo</strong> (nenhum
+positivo):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><msub><mi>x</mi><mn>1</mn></msub><mi>…</mi><mo>∀</mo><msub><mi>x</mi><mi>s</mi></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>¬</mo><msub><mi>β</mi><mn>1</mn></msub><mo>∨</mo><mi>…</mi><mo>∨</mo><mo>¬</mo><msub><mi>β</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\forall x_1\dots\forall x_s\,(\neg\beta_1\lor\dots\lor\neg\beta_n)</annotation></semantics></math>,
+que é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mo>∃</mo><msub><mi>x</mi><mn>1</mn></msub><mi>…</mi><mo>∃</mo><msub><mi>x</mi><mi>s</mi></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>1</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>β</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\neg\exists x_1\dots\exists x_s\,(\beta_1\land\dots\land\beta_n)</annotation></semantics></math>,
+escrita
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>←</mo><msub><mi>β</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>β</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\leftarrow\beta_1,\dots,\beta_n</annotation></semantics></math>.</li>
+<li>A <strong>cláusula vazia</strong>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+ou
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[\,]</annotation></semantics></math>,
+não tem cabeça nem corpo: é a contradição
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑭</mi><annotation encoding="application/x-tex">\mathbf{F}</annotation></semantics></math>.</li>
+</ul>
+</div>
+<div class="exemplo" title="--- É de Horn? (Aulas 20-21, slide 5)">
+<p>Passa-se a notação clausal: positivos à esquerda, negados à
+direita.</p>
+<table>
+<colgroup>
+<col style="width: 39%" />
+<col style="width: 34%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Fórmula (todas fechadas com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mo>∀</mo><mi>y</mi><mo>∀</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">\forall x\forall y\forall z</annotation></semantics></math>)</th>
+<th style="text-align: left;">Notação clausal</th>
+<th style="text-align: left;">Tipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>∨</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>∨</mo><mo>¬</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(x,z)\lor Q(x,y)\lor\neg Q(x,z)</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(x,z),Q(x,y)\leftarrow Q(x,z)</annotation></semantics></math></td>
+<td style="text-align: left;">não é de Horn</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>∨</mo><mo>¬</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>∨</mo><mo>¬</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(x,z)\lor\neg Q(x,y)\lor\neg Q(x,z)</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(x,z)\leftarrow Q(x,y),Q(x,z)</annotation></semantics></math></td>
+<td style="text-align: left;">positiva</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(x,z)</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">P(x,z)\leftarrow</annotation></semantics></math></td>
+<td style="text-align: left;">unitária</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>∨</mo><mo>¬</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\neg P(x,z)\lor\neg Q(x,y)</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>←</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\leftarrow P(x,z),Q(x,y)</annotation></semantics></math></td>
+<td style="text-align: left;">objetivo</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="programas-definidos">Programas definidos</h2>
+<div class="definicao" title="--- Programa definido">
+<p>Um <strong>programa definido</strong> é um conjunto
+<strong>finito</strong> de cláusulas de Horn <strong>positivas</strong>
+(factos e regras). As cláusulas cuja cabeça usa o predicado
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+formam a <strong>definição</strong> de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+A pergunta que se faz ao programa é um <strong>objetivo</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+(cláusula negativa).</p>
+</div>
+<p>Executar o programa
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+com o objetivo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mspace width="0.278em"></mspace><mo>←</mo><msub><mi>β</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>β</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">G=\;\leftarrow\beta_1,\dots,\beta_n</annotation></semantics></math>,
+de variáveis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>y</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">y_1,\dots,y_r</annotation></semantics></math>,
+é perguntar se há valores que tornam os
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\beta_i</annotation></semantics></math>
+verdadeiros.</p>
+<div class="definicao" title="--- Proposição (porquê refutar)">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⊨</mo><mo>∃</mo><msub><mi>y</mi><mn>1</mn></msub><mi>…</mi><mo>∃</mo><msub><mi>y</mi><mi>r</mi></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>1</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>β</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P\models\exists y_1\dots\exists y_r\,(\beta_1\land\dots\land\beta_n)</annotation></semantics></math>
+<strong>sse</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>G</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">P\cup\{G\}</annotation></semantics></math>
+é insatisfazível.</p>
+</div>
+<p><strong>Prova.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><msub><mi>y</mi><mn>1</mn></msub><mi>…</mi><mo>∀</mo><msub><mi>y</mi><mi>r</mi></msub><mo stretchy="false" form="prefix">(</mo><mo>¬</mo><msub><mi>β</mi><mn>1</mn></msub><mo>∨</mo><mi>…</mi><mo>∨</mo><mo>¬</mo><msub><mi>β</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\forall y_1\dots\forall y_r(\neg\beta_1\lor\dots\lor\neg\beta_n)</annotation></semantics></math>,
+que é equivalente a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mo>∃</mo><msub><mi>y</mi><mn>1</mn></msub><mi>…</mi><mo>∃</mo><msub><mi>y</mi><mi>r</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>1</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>β</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\neg\exists y_1\dots\exists y_r(\beta_1\land\dots\land\beta_n)</annotation></semantics></math>.
+E
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⊨</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">P\models\phi</annotation></semantics></math>
+sse
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mo>¬</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">P\cup\{\neg\phi\}</annotation></semantics></math>
+é insatisfazível.</p>
+<p>Por isso basta procurar uma <strong>refutação</strong>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>G</mi><mo stretchy="false" form="postfix">}</mo><mo>⊢</mo><mi mathvariant="bold-italic">𝑭</mi></mrow><annotation encoding="application/x-tex">P\cup\{G\}\vdash\mathbf{F}</annotation></semantics></math>.
+A substituição
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+que a refutação constrói é a resposta:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⊨</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>1</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>β</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">P\models(\beta_1\land\dots\land\beta_n)\theta</annotation></semantics></math>.</p>
+<div class="exemplo"
+title="--- O programa slowsort (Aulas 20-21, slides 6 a 8)">
+<p>Linguagem sem igualdade com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℱ</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>n</mi><mi>i</mi><mi>l</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{F}_0=\{0,nil\}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℱ</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>s</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{F}_1=\{s\}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℱ</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>c</mi><mi>o</mi><mi>n</mi><mi>s</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{F}_2=\{cons\}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℛ</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>s</mi><mi>o</mi><mi>r</mi><mi>t</mi><mi>e</mi><mi>d</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{R}_1=\{sorted\}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℛ</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>s</mi><mi>l</mi><mi>o</mi><mi>w</mi><mi>s</mi><mi>o</mi><mi>r</mi><mi>t</mi><mo>,</mo><mi>p</mi><mi>e</mi><mi>r</mi><mi>m</mi><mo>,</mo><mi>l</mi><mi>e</mi><mi>s</mi><mi>s</mi><mi>_</mi><mi>e</mi><mi>q</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{R}_2=\{slowsort,perm,less\_eq\}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℛ</mi><mn>3</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>d</mi><mi>e</mi><mi>l</mi><mi>e</mi><mi>t</mi><mi>e</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{R}_3=\{delete\}</annotation></semantics></math>.
+O inteiro
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+é o termo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>…</mi><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>…</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s(\dots s(0)\dots)</annotation></semantics></math>
+com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+símbolos
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>;
+a lista é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>i</mi><mi>l</mi></mrow><annotation encoding="application/x-tex">nil</annotation></semantics></math>
+ou
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">cabeça</mtext><mo>,</mo><mtext mathvariant="normal">cauda</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">cons(\text{cabeça},\text{cauda})</annotation></semantics></math>,
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2,1,3]</annotation></semantics></math>
+é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>c</mi><mi>o</mi><mi>n</mi><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>c</mi><mi>o</mi><mi>n</mi><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>n</mi><mi>i</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">cons(s(s(0)),cons(s(0),cons(s(s(s(0))),nil)))</annotation></semantics></math>.</p>
+<pre><code>slowsort(x, y) &lt;- perm(x, y), sorted(y)
+sorted(nil) &lt;-
+sorted(cons(x, nil)) &lt;-
+sorted(cons(x, cons(y, z))) &lt;- less_eq(x, y), sorted(cons(y, z))
+perm(nil, nil) &lt;-
+perm(cons(x, y), cons(u, v)) &lt;- delete(u, cons(x, y), z), perm(z, v)
+delete(x, cons(x, y), y) &lt;-
+delete(x, cons(y, z), cons(y, w)) &lt;- delete(x, z, w)
+less_eq(0, x) &lt;-
+less_eq(s(x), s(y)) &lt;- less_eq(x, y)</code></pre>
+<p>Lê-se: ordenar
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+é encontrar uma permutação
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+que esteja ordenada. <code>delete(u, l, z)</code> diz que
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+é a lista
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>
+sem uma ocorrência de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>;
+assim, uma permutação começa por um elemento
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+tirado da lista e continua com uma permutação do resto. O objetivo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>←</mo><mi>s</mi><mi>l</mi><mi>o</mi><mi>w</mi><mi>s</mi><mi>o</mi><mi>r</mi><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\leftarrow slowsort([2,1,3],y)</annotation></semantics></math>
+devolve em
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+a lista
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1,2,3]</annotation></semantics></math>.</p>
+</div>
+<h2 id="resolução-sld">Resolução SLD</h2>
+<p><strong>SLD</strong> (<em>Selective Linear resolution for Definite
+clauses</em>): parte-se do objetivo e, em cada passo, resolve-se
+<strong>o objetivo atual</strong> com <strong>uma cláusula do
+programa</strong>. O resultado é outro objetivo.</p>
+<div class="definicao" title="--- Passo de resolução SLD">
+<p>Seja
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+um programa,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+uma <strong>regra de computação</strong> (escolhe o literal do objetivo)
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>i</mi></msub><mo>=</mo><mspace width="0.278em"></mspace><mo>←</mo><msub><mi>β</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>β</mi><mi>i</mi></msub><mo>,</mo><msub><mi>β</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>β</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">G_i=\;\leftarrow\beta_1,\dots,\beta_i,\beta_{i+1},\dots,\beta_n</annotation></semantics></math>.
+Escolhe-se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\beta_i</annotation></semantics></math>
+por
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+e uma cláusula
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>i</mi></msub><mo>=</mo><mi>α</mi><mo>←</mo><msub><mi>α</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>α</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">C_i=\alpha\leftarrow\alpha_1,\dots,\alpha_k</annotation></semantics></math>
+de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+<strong>com variáveis novas</strong>, tal que
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\beta_i</annotation></semantics></math>
+têm umg
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\theta_i</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><msub><mi>θ</mi><mi>i</mi></msub><mo>=</mo><msub><mi>β</mi><mi>i</mi></msub><msub><mi>θ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\alpha\theta_i=\beta_i\theta_i</annotation></semantics></math>).
+Então
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mspace width="0.278em"></mspace><mo>←</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>β</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>α</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>α</mi><mi>k</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>β</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>β</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>θ</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">G_{i+1}=\;\leftarrow(\beta_1,\dots,\beta_{i-1},\ \alpha_1,\dots,\alpha_k,\ \beta_{i+1},\dots,\beta_n)\,\theta_i.</annotation></semantics></math></p>
+<p>Uma <strong>derivação SLD</strong> é a sequência
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>0</mn></msub><mo>=</mo><mi>G</mi><mo>,</mo><msub><mi>G</mi><mn>1</mn></msub><mo>,</mo><msub><mi>G</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">G_0=G,G_1,G_2,\dots</annotation></semantics></math>
+Uma <strong>refutação SLD</strong> é uma derivação que chega a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>;
+se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>n</mi></msub><mo>=</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">G_n=\varepsilon</annotation></semantics></math>,
+tem <strong>comprimento</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.</p>
+</div>
+<p>Há duas escolhas em cada passo: a <strong>regra de
+computação</strong> diz que literal se resolve (o Prolog toma o mais à
+esquerda) e a <strong>estratégia de pesquisa</strong> diz que cláusula
+se tenta primeiro (o Prolog segue a ordem do programa e volta atrás
+quando falha).</p>
+<p><strong>Procedimento para escrever uma refutação†.</strong></p>
+<ol type="1">
+<li>Escreve
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>0</mn></msub><annotation encoding="application/x-tex">G_0</annotation></semantics></math>,
+o objetivo dado.</li>
+<li>Escolhe o literal (o mais à esquerda, se não disserem outra
+coisa).</li>
+<li>Escolhe uma cláusula cuja cabeça tenha o mesmo predicado. Copia-a
+com variáveis novas: índice 1 no passo 1, índice 2 no passo 2, etc.</li>
+<li>Unifica o literal com a cabeça (Robinson) e escreve
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\theta_i</annotation></semantics></math>.
+Se não unifica, tenta outra cláusula.</li>
+<li>No objetivo, <strong>troca</strong> o literal pelo corpo da cláusula
+(um facto tem corpo vazio: o literal desaparece) e aplica
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\theta_i</annotation></semantics></math>
+a <strong>todo</strong> o objetivo.</li>
+<li>Repete até
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>.
+Se não houver cláusula, volta à última escolha.</li>
+<li>Resposta: compõe
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>1</mn></msub><msub><mi>θ</mi><mn>2</mn></msub><mi>…</mi><msub><mi>θ</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\theta_1\theta_2\dots\theta_n</annotation></semantics></math>
+e fica só com as variáveis de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>0</mn></msub><annotation encoding="application/x-tex">G_0</annotation></semantics></math>
+(Aulas 22–23).</li>
+</ol>
+<div class="exemplo"
+title="--- Refutação de Max (Aulas 20-21, slide 16)">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>:
+(1)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>a</mi><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo><mi>L</mi><mi>e</mi><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Max(x,y,x)\leftarrow Leq(y,x)</annotation></semantics></math>;
+(2)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>a</mi><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo><mi>L</mi><mi>e</mi><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Max(x,y,y)\leftarrow
+Leq(x,y)</annotation></semantics></math>; (3)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>e</mi><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">Leq(0,x)\leftarrow</annotation></semantics></math>;
+(4)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>e</mi><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>←</mo><mi>L</mi><mi>e</mi><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Leq(s(x),s(y))\leftarrow
+Leq(x,y)</annotation></semantics></math>. Objetivo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>0</mn></msub><mo>=</mo><mspace width="0.278em"></mspace><mo>←</mo><mi>M</mi><mi>a</mi><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>x</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G_0=\;\leftarrow Max(s(0),x,s(s(0)))</annotation></semantics></math>.</p>
+<p><strong>Passo 1.</strong> Cláusula (2), renomeada
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>a</mi><mi>x</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>y</mi><mn>1</mn></msub><mo>,</mo><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>←</mo><mi>L</mi><mi>e</mi><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Max(x_1,y_1,y_1)\leftarrow
+Leq(x_1,y_1)</annotation></semantics></math>. Unificar com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>a</mi><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>x</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Max(s(0),x,s(s(0)))</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x_1=s(0)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x=y_1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y_1=s(s(0))</annotation></semantics></math>,
+logo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>x</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\theta_1=[s(0)/x_1,s(s(0))/x,s(s(0))/y_1]</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>1</mn></msub><mo>=</mo><mspace width="0.278em"></mspace><mo>←</mo><mi>L</mi><mi>e</mi><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G_1=\;\leftarrow Leq(s(0),s(s(0)))</annotation></semantics></math>.</p>
+<p><strong>Passo 2.</strong> Cláusula (4):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>e</mi><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>←</mo><mi>L</mi><mi>e</mi><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Leq(s(x_2),s(y_2))\leftarrow Leq(x_2,y_2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mi>/</mi><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\theta_2=[0/x_2,s(0)/y_2]</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>2</mn></msub><mo>=</mo><mspace width="0.278em"></mspace><mo>←</mo><mi>L</mi><mi>e</mi><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G_2=\;\leftarrow Leq(0,s(0))</annotation></semantics></math>.</p>
+<p><strong>Passo 3.</strong> Cláusula (3):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>e</mi><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">Leq(0,x_3)\leftarrow</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>3</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\theta_3=[s(0)/x_3]</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>3</mn></msub><mo>=</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">G_3=\varepsilon</annotation></semantics></math>.</p>
+<p>É uma refutação de comprimento 3, e a resposta é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x=s(s(0))</annotation></semantics></math>.
+A cláusula (1) no passo 1 pedia
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x_1=s(0)</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x_1=s(s(0))</annotation></semantics></math>
+ao mesmo tempo: não unifica.</p>
+</div>
+<div class="exemplo"
+title="--- Refutação com dois literais (Aulas 20-21, slides 11 e 12)">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>:
+(1)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(x,y)\leftarrow p(x,y)</annotation></semantics></math>;
+(2)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(x,y)\leftarrow p(x,z),p(z,y)</annotation></semantics></math>;
+(3)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">p(b,a)\leftarrow</annotation></semantics></math>;
+(4)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">p(c,a)\leftarrow</annotation></semantics></math>;
+(5)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">p(d,b)\leftarrow</annotation></semantics></math>;
+(6)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">p(e,b)\leftarrow</annotation></semantics></math>.
+Objetivo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>←</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\leftarrow q(y,b),q(b,z)</annotation></semantics></math>.</p>
+<table>
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 36%" />
+<col style="width: 27%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr>
+<th
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></th>
+<th style="text-align: left;">Literal e cláusula</th>
+<th
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\theta_i</annotation></semantics></math></th>
+<th
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>i</mi></msub><annotation encoding="application/x-tex">G_i</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(y,b)</annotation></semantics></math>
+com (1):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>←</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(x_1,y_1)\leftarrow p(x_1,y_1)</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>y</mi><mi>/</mi><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>b</mi><mi>/</mi><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[y/x_1,b/y_1]</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>←</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\leftarrow p(y,b),q(b,z)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(y,b)</annotation></semantics></math>
+com (5):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">p(d,b)\leftarrow</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>d</mi><mi>/</mi><mi>y</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[d/y]</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>←</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\leftarrow q(b,z)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(b,z)</annotation></semantics></math>
+com (1):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>←</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(x_2,y_2)\leftarrow p(x_2,y_2)</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>b</mi><mi>/</mi><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mi>z</mi><mi>/</mi><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[b/x_2,z/y_2]</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>←</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\leftarrow p(b,z)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(b,z)</annotation></semantics></math>
+com (3):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">p(b,a)\leftarrow</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mi>/</mi><mi>z</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a/z]</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>A resposta é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>d</mi><mi>/</mi><mi>y</mi><mo>,</mo><mi>a</mi><mi>/</mi><mi>z</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[d/y,a/z]</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⊨</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P\models q(d,b)\land q(b,a)</annotation></semantics></math>,
+e portanto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⊨</mo><mo>∃</mo><mi>y</mi><mo>∃</mo><mi>z</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P\models\exists y\exists z\,(q(y,b)\land q(b,z))</annotation></semantics></math>.</p>
+</div>
+<h2 id="árvore-sld">Árvore SLD</h2>
+<div class="definicao" title="--- Árvore SLD">
+<p>Dados
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+a regra de computação e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>,
+a <strong>árvore SLD</strong> junta todas as derivações: a raiz é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>;
+cada nó é um objetivo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>i</mi></msub><annotation encoding="application/x-tex">G_i</annotation></semantics></math>
+e tem <strong>um filho por cada cláusula</strong> cuja cabeça unifica
+com o literal escolhido. Uma folha
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+é um <strong>nó de sucesso</strong> (dá uma solução); qualquer outra
+folha é uma <strong>falha</strong>. Cada ramo é de sucesso, de falha ou
+<strong>infinito</strong> (uma derivação que nunca acaba).</p>
+</div>
+<p>Para a desenhar, em cada nó percorre <strong>todas</strong> as
+cláusulas pela ordem do programa, mesmo depois de já teres um
+sucesso.</p>
+<div class="exemplo"
+title="--- Árvore SLD completa (Aulas 20-21, slide 19)">
+<p>Programa (1)–(6) do exemplo anterior, objetivo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>←</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\leftarrow
+q(y,b),q(b,z)</annotation></semantics></math>, literal mais à esquerda.
+Nos ramos está o número da cláusula e o que ela fixa.</p>
+<div class="center">
+<p><img src="assets/guia-logica/sld_arvore_q.svg" /></p>
+</div>
+<ul>
+<li>Há <strong>dois ramos de sucesso</strong>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>d</mi><mi>/</mi><mi>y</mi><mo>,</mo><mi>a</mi><mi>/</mi><mi>z</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[d/y,a/z]</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>e</mi><mi>/</mi><mi>y</mi><mo>,</mo><mi>a</mi><mi>/</mi><mi>z</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[e/y,a/z]</annotation></semantics></math>,
+e todos os outros falham. Não há ramos infinitos.</li>
+<li>Na raiz, a cláusula (1) dá
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(y,b)</annotation></semantics></math>,
+que só unifica com (5) e (6).</li>
+<li>A cláusula (2) na raiz dá
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(y,w)</annotation></semantics></math>:
+os factos fixam
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">w=a</annotation></semantics></math>
+(com (3), (4)) ou
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">w=b</annotation></semantics></math>
+(com (5), (6)), e depois
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(w,b)</annotation></semantics></math>
+não unifica com nada.</li>
+</ul>
+</div>
+<h1
+id="aulas-2223-programação-lógica-modelos-de-herbrand-correção-e-completude-da-sld">Aulas
+22–23 — Programação lógica: modelos de Herbrand, correção e completude
+da SLD</h1>
+<p>Falta justificar que refutar por SLD responde mesmo à pergunta
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⊨</mo><mo>∃</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">P\models\exists\dots</annotation></semantics></math>.
+Para mostrar que um conjunto de fórmulas é insatisfazível há que ver que
+<strong>nenhuma</strong> estrutura é modelo. Com cláusulas basta olhar
+para um tipo de estruturas, as <strong>de Herbrand</strong>, feitas só
+com os termos da linguagem; com cláusulas de Horn basta
+<strong>uma</strong> delas, o modelo mínimo. Nestas aulas a linguagem é
+<strong>sem igualdade</strong>†.</p>
+<h2 id="estruturas-de-herbrand">Estruturas de Herbrand</h2>
+<div class="definicao" title="--- Estrutura de Herbrand">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>,</mo><msup><mo>⋅</mo><mi mathvariant="script">𝒜</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{A}=(A,\cdot^{\mathcal{A}})</annotation></semantics></math>
+é uma <strong>estrutura de Herbrand</strong> de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℒ</mi><annotation encoding="application/x-tex">\mathcal{L}</annotation></semantics></math>
+se:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">A=T_0</annotation></semantics></math>,
+o conjunto dos termos fechados de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℒ</mi><annotation encoding="application/x-tex">\mathcal{L}</annotation></semantics></math>;</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi mathvariant="script">𝒜</mi></msup><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">c^{\mathcal{A}}=c</annotation></semantics></math>,
+para cada constante
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>;</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mi mathvariant="script">𝒜</mi></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f^{\mathcal{A}}(t_1,\dots,t_n)=f(t_1,\dots,t_n)</annotation></semantics></math>,
+para cada
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+de aridade
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n&gt;0</annotation></semantics></math>.</li>
+</ul>
+<p>Cada termo vale ele próprio. Todas as estruturas de Herbrand têm o
+mesmo domínio e as mesmas funções: só diferem nos
+<strong>predicados</strong>. Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℒ</mi><annotation encoding="application/x-tex">\mathcal{L}</annotation></semantics></math>
+não tem constantes, junta-se uma,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.</p>
+</div>
+<div class="exemplo"
+title="--- Universos de Herbrand (Aulas 22-23, slides 5 e 6)">
+<ul>
+<li>Linguagem do slowsort:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>n</mi><mi>i</mi><mi>l</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>i</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>c</mi><mi>o</mi><mi>n</mi><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>c</mi><mi>o</mi><mi>n</mi><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>n</mi><mi>i</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">A=\{0,nil,s(0),s(nil),cons(0,0),cons(0,nil),</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>i</mi><mi>l</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">cons(nil,0),\dots\}</annotation></semantics></math>,
+com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mi mathvariant="script">𝒜</mi></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s^{\mathcal{A}}(0)=s(0)</annotation></semantics></math>.
+Há termos sem sentido para o programa, como
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>i</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s(nil)</annotation></semantics></math>:
+o domínio tem todos os termos.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℱ</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>f</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{F}_1=\{f,g\}</annotation></semantics></math>,
+sem constantes: junta-se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>c</mi><mo>,</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">A=\{c,f(c),g(c),f(f(c)),f(g(c)),g(f(c)),g(g(c)),\dots\}</annotation></semantics></math>.</li>
+</ul>
+</div>
+<div class="definicao" title="--- Satisfação de uma cláusula">
+<p>Seja
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><msub><mi>α</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>α</mi><mi>k</mi></msub><mo>←</mo><msub><mi>β</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>β</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\phi=\alpha_1,\dots,\alpha_k\leftarrow\beta_1,\dots,\beta_n</annotation></semantics></math>
+com variáveis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">x_1,\dots,x_s</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><mo>⊨</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\models\phi</annotation></semantics></math>
+sse para todos
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>s</mi></msub><mo>∈</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">a_1,\dots,a_s\in A</annotation></semantics></math>
+há um literal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>α</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>α</mi><mi>k</mi></msub><mo>,</mo><mo>¬</mo><msub><mi>β</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><mo>¬</mo><msub><mi>β</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\lambda\in\{\alpha_1,\dots,\alpha_k,\neg\beta_1,\dots,\neg\beta_n\}</annotation></semantics></math>
+com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mi>s</mi></msub><mi>λ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\models_s\lambda</annotation></semantics></math>,
+onde
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">s(x_i)=a_i</annotation></semantics></math>.</p>
+</div>
+<p>Numa estrutura de Herbrand os
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math>
+são termos fechados: satisfazer uma cláusula é satisfazer <strong>todas
+as suas instâncias fechadas</strong>.</p>
+<div class="definicao" title="--- Teorema de Herbrand">
+<p>Um conjunto de cláusulas
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>
+é satisfazível <strong>sse</strong> tem um modelo de Herbrand. (Em
+particular vale para cláusulas de Horn.)</p>
+</div>
+<p><strong>Prova.</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⇐</mo><annotation encoding="application/x-tex">\Leftarrow</annotation></semantics></math>)
+Um modelo de Herbrand é um modelo.
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⇒</mo><annotation encoding="application/x-tex">\Rightarrow</annotation></semantics></math>)
+Seja
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><mo>⊨</mo><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\models\Phi</annotation></semantics></math>.
+Define-se a estrutura de Herbrand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">𝒜</mi><mi>H</mi></msub><annotation encoding="application/x-tex">\mathcal{A}_H</annotation></semantics></math>
+com
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><msub><mi mathvariant="script">𝒜</mi><mi>H</mi></msub></msup><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msubsup><mi>T</mi><mn>0</mn><mi>n</mi></msubsup><mo>∣</mo><mo stretchy="false" form="prefix">(</mo><msubsup><mi>t</mi><mn>1</mn><mi mathvariant="script">𝒜</mi></msubsup><mo>,</mo><mi>…</mi><mo>,</mo><msubsup><mi>t</mi><mi>n</mi><mi mathvariant="script">𝒜</mi></msubsup><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msup><mi>R</mi><mi mathvariant="script">𝒜</mi></msup><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">R^{\mathcal{A}_H}=\{(t_1,\dots,t_n)\in T_0^n\mid(t_1^{\mathcal{A}},\dots,t_n^{\mathcal{A}})\in R^{\mathcal{A}}\}.</annotation></semantics></math>
+Seja
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>∨</mo><mi>…</mi><mo>∨</mo><msub><mi>λ</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">\forall(\lambda_1\lor\dots\lor\lambda_m)\in\Phi</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>H</mi></msub><annotation encoding="application/x-tex">s_H</annotation></semantics></math>
+uma interpretação em
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">𝒜</mi><mi>H</mi></msub><annotation encoding="application/x-tex">\mathcal{A}_H</annotation></semantics></math>.
+Toma-se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>t</mi><mi mathvariant="script">𝒜</mi></msup></mrow><annotation encoding="application/x-tex">s(x)=t^{\mathcal{A}}</annotation></semantics></math>
+quando
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>H</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">s_H(x)=t</annotation></semantics></math>.
+Como
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒜</mi><annotation encoding="application/x-tex">\mathcal{A}</annotation></semantics></math>
+é modelo, há
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mi>s</mi></msub><msub><mi>λ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\mathcal{A}\models_s\lambda_k</annotation></semantics></math>;
+por construção,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><msub><mo>⊨</mo><mi>s</mi></msub><msub><mi>λ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mathcal{A}\models_s\lambda_i</annotation></semantics></math>
+sse
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">𝒜</mi><mi>H</mi></msub><msub><mo>⊨</mo><msub><mi>s</mi><mi>H</mi></msub></msub><msub><mi>λ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mathcal{A}_H\models_{s_H}\lambda_i</annotation></semantics></math>,
+logo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">𝒜</mi><mi>H</mi></msub><msub><mo>⊨</mo><msub><mi>s</mi><mi>H</mi></msub></msub><msub><mi>λ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\mathcal{A}_H\models_{s_H}\lambda_k</annotation></semantics></math>.</p>
+<p>Só vale para cláusulas.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo>∃</mo><mi>x</mi><mspace width="0.167em"></mspace><mo>¬</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{P(c),\exists x\,\neg P(x)\}</annotation></semantics></math>,
+com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℱ</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>c</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{F}_0=\{c\}</annotation></semantics></math>,
+é satisfazível (domínio
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,1\}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi mathvariant="script">𝒜</mi></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c^{\mathcal{A}}=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mi mathvariant="script">𝒜</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">P^{\mathcal{A}}=\{0\}</annotation></semantics></math>),
+mas
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>c</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">T_0=\{c\}</annotation></semantics></math>
+e as duas únicas estruturas de Herbrand,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>∅</mi></mrow><annotation encoding="application/x-tex">P=\emptyset</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>c</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">P=\{c\}</annotation></semantics></math>,
+não são modelos.</p>
+<div class="definicao"
+title="--- Universo, base e interpretação de um programa">
+<p>Seja
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+um programa definido.</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">ℒ</mi><mi>P</mi></msub><annotation encoding="application/x-tex">\mathcal{L}_P</annotation></semantics></math>:
+a linguagem dos símbolos não lógicos de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+(mais uma constante
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>,
+se não houver nenhuma).</li>
+<li><strong>Universo de Herbrand</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>P</mi></msub><annotation encoding="application/x-tex">U_P</annotation></semantics></math>:
+os termos fechados de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">ℒ</mi><mi>P</mi></msub><annotation encoding="application/x-tex">\mathcal{L}_P</annotation></semantics></math>.</li>
+<li><strong>Base de Herbrand</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>P</mi></msub><annotation encoding="application/x-tex">B_P</annotation></semantics></math>:
+os átomos fechados de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">ℒ</mi><mi>P</mi></msub><annotation encoding="application/x-tex">\mathcal{L}_P</annotation></semantics></math>.</li>
+<li>Uma estrutura de Herbrand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒜</mi><annotation encoding="application/x-tex">\mathcal{A}</annotation></semantics></math>
+identifica-se com o conjunto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi mathvariant="script">𝒜</mi></msub><mo>⊆</mo><msub><mi>B</mi><mi>P</mi></msub></mrow><annotation encoding="application/x-tex">I_{\mathcal{A}}\subseteq B_P</annotation></semantics></math>
+dos átomos verdadeiros:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msub><mi>I</mi><mi mathvariant="script">𝒜</mi></msub></mrow><annotation encoding="application/x-tex">R(t_1,\dots,t_n)\in I_{\mathcal{A}}</annotation></semantics></math>
+sse
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msup><mi>R</mi><mi mathvariant="script">𝒜</mi></msup></mrow><annotation encoding="application/x-tex">(t_1,\dots,t_n)\in R^{\mathcal{A}}</annotation></semantics></math>.</li>
+</ul>
+</div>
+<div class="exemplo"
+title="--- Universo, base e uma estrutura (Aulas 22-23, slide 14)">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(x)\leftarrow q(f(x),g(x))</annotation></semantics></math>;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">r(x)\leftarrow</annotation></semantics></math>.
+Não há constantes: junta-se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>P</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>c</mi><mo>,</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">U_P=\{c,f(c),g(c),f(f(c)),f(g(c)),g(f(c)),g(g(c)),\dots\}</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>P</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">B_P=\{p(c),r(c),q(c,c),p(f(c)),p(g(c)),q(f(c),c),\dots\}</annotation></semantics></math>.</li>
+<li>Seja
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi mathvariant="script">𝒜</mi></msup><mo>=</mo><msup><mi>r</mi><mi mathvariant="script">𝒜</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>c</mi><mo>,</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">p^{\mathcal{A}}=r^{\mathcal{A}}=\{c,f(c),g(c)\}</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi mathvariant="script">𝒜</mi></msup><mo>=</mo><mi>∅</mi></mrow><annotation encoding="application/x-tex">q^{\mathcal{A}}=\emptyset</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi mathvariant="script">𝒜</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">I_{\mathcal{A}}=\{p(c),p(f(c)),p(g(c)),r(c),r(f(c)),r(g(c))\}</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><mo>⊭</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\not\models P</annotation></semantics></math>:
+a cláusula
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">r(x)\leftarrow</annotation></semantics></math>
+pede
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r(t)</annotation></semantics></math>
+para todo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><msub><mi>U</mi><mi>P</mi></msub></mrow><annotation encoding="application/x-tex">t\in U_P</annotation></semantics></math>,
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r(f(f(c)))</annotation></semantics></math>
+falha.</li>
+</ul>
+</div>
+<h2 id="modelo-mínimo-de-herbrand">Modelo mínimo de Herbrand</h2>
+<div class="definicao" title="--- Modelo mínimo">
+<p>Dado um conjunto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>
+de cláusulas de Horn, o <strong>modelo mínimo de Herbrand</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">𝒜</mi><mi mathvariant="normal">Φ</mi></msub><annotation encoding="application/x-tex">\mathcal{A}_\Phi</annotation></semantics></math>
+é a estrutura de Herbrand com
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><msub><mi mathvariant="script">𝒜</mi><mi mathvariant="normal">Φ</mi></msub></msup><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msubsup><mi>T</mi><mn>0</mn><mi>n</mi></msubsup><mo>∣</mo><mi mathvariant="normal">Φ</mi><mo>⊢</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">R^{\mathcal{A}_\Phi}=\{(t_1,\dots,t_n)\in T_0^n\mid\Phi\vdash R(t_1,\dots,t_n)\}.</annotation></semantics></math></p>
+<p><strong>Teorema.</strong> Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>
+é satisfazível, então
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">𝒜</mi><mi mathvariant="normal">Φ</mi></msub><mo>⊨</mo><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}_\Phi\models\Phi</annotation></semantics></math>
+e, para qualquer modelo de Herbrand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">𝒜</mi><mi>H</mi></msub><annotation encoding="application/x-tex">\mathcal{A}_H</annotation></semantics></math>
+de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>
+e qualquer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><msub><mi mathvariant="script">𝒜</mi><mi mathvariant="normal">Φ</mi></msub></msup><mo>⊆</mo><msup><mi>R</mi><msub><mi mathvariant="script">𝒜</mi><mi>H</mi></msub></msup></mrow><annotation encoding="application/x-tex">R^{\mathcal{A}_\Phi}\subseteq R^{\mathcal{A}_H}</annotation></semantics></math>.</p>
+</div>
+<p>Ou seja: é verdadeiro no modelo mínimo <strong>só o que se é obrigado
+a aceitar</strong>. A inclusão vem da correção: se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo>⊢</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>t</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Phi\vdash R(\bar t)</annotation></semantics></math>,
+então
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>t</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R(\bar t)</annotation></semantics></math>
+é verdadeiro em todos os modelos.</p>
+<div class="definicao" title="--- Teorema (perguntas existenciais)">
+<p>Sejam
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>
+um conjunto de cláusulas de Horn e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>α</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_0,\dots,\alpha_l</annotation></semantics></math>
+átomos, com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∃</mo><msub><mi>x</mi><mn>1</mn></msub><mi>…</mi><mo>∃</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mn>0</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>α</mi><mi>l</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exists x_1\dots\exists x_n(\alpha_0\land\dots\land\alpha_l)</annotation></semantics></math>
+fechada. São equivalentes:</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo>⊢</mo><mo>∃</mo><msub><mi>x</mi><mn>1</mn></msub><mi>…</mi><mo>∃</mo><msub><mi>x</mi><mi>n</mi></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mn>0</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>α</mi><mi>l</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Phi\vdash\exists x_1\dots\exists x_n\,(\alpha_0\land\dots\land\alpha_l)</annotation></semantics></math>;</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">𝒜</mi><mi mathvariant="normal">Φ</mi></msub><mo>⊨</mo><mo>∃</mo><msub><mi>x</mi><mn>1</mn></msub><mi>…</mi><mo>∃</mo><msub><mi>x</mi><mi>n</mi></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mn>0</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>α</mi><mi>l</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{A}_\Phi\models\exists x_1\dots\exists x_n\,(\alpha_0\land\dots\land\alpha_l)</annotation></semantics></math>;</li>
+<li>há
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub><mo>∈</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">t_1,\dots,t_n\in T_0</annotation></semantics></math>
+com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo>⊢</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mn>0</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>α</mi><mi>l</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mn>1</mn></msub><mi>/</mi><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub><mi>/</mi><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\Phi\vdash(\alpha_0\land\dots\land\alpha_l)[t_1/x_1,\dots,t_n/x_n]</annotation></semantics></math>.</li>
+</ol>
+</div>
+<p><strong>Prova.</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⇒</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1\Rightarrow2</annotation></semantics></math>)
+Correção da lógica de 1.ª ordem.
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⇒</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2\Rightarrow3</annotation></semantics></math>)
+Há
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>t</mi><mi>i</mi></msub><mo>∈</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">s(x_i)=t_i\in T_0</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">𝒜</mi><mi mathvariant="normal">Φ</mi></msub><msub><mo>⊨</mo><mi>s</mi></msub><msub><mi>α</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\mathcal{A}_\Phi\models_s\alpha_j</annotation></semantics></math>
+para todo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>.
+Pela definição de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">𝒜</mi><mi mathvariant="normal">Φ</mi></msub><annotation encoding="application/x-tex">\mathcal{A}_\Phi</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo>⊢</mo><msub><mi>α</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">[</mo><mover><mi>t</mi><mo accent="true">‾</mo></mover><mi>/</mi><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\Phi\vdash\alpha_j[\bar t/\bar x]</annotation></semantics></math>
+para todo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>;
+com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∧</mi><annotation encoding="application/x-tex">\land</annotation></semantics></math>I
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>
+vezes) sai (3).
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>⇒</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3\Rightarrow1</annotation></semantics></math>)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∃</mo><annotation encoding="application/x-tex">\exists</annotation></semantics></math>I,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+vezes.</p>
+<p>Consequência:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>G</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">P\cup\{G\}</annotation></semantics></math>
+é insatisfazível <strong>sse</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+é falso no modelo mínimo de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+Para mostrar que
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>G</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">P\cup\{G\}</annotation></semantics></math>
+é <strong>satisfazível</strong>, basta dar o modelo mínimo e ver que lá
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+é verdadeiro.</p>
+<h2 id="operador-tp">Operador TP</h2>
+<p>O operador
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>P</mi></msub><annotation encoding="application/x-tex">T_P</annotation></semantics></math>
+calcula o modelo mínimo por etapas: começa sem nada e junta, de cada
+vez, as cabeças das regras cujo corpo já se tem.</p>
+<div class="definicao" title="--- Operador de consequência imediata">
+<p>Para um programa definido
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>⊆</mo><msub><mi>B</mi><mi>P</mi></msub></mrow><annotation encoding="application/x-tex">I\subseteq B_P</annotation></semantics></math>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>α</mi><mo>∈</mo><msub><mi>B</mi><mi>P</mi></msub><mo>∣</mo><mi>α</mi><mo>←</mo><msub><mi>β</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>β</mi><mi>n</mi></msub><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> é instância fechada de uma cláusula de </mtext><mspace width="0.333em"></mspace></mrow><mi>P</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> e </mtext><mspace width="0.333em"></mspace></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>β</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>β</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">}</mo><mo>⊆</mo><mi>I</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">T_P(I)=\{\alpha\in B_P\mid\alpha\leftarrow\beta_1,\dots,\beta_n\text{ é instância fechada de uma cláusula de }P\text{ e }\{\beta_1,\dots,\beta_n\}\subseteq I\}.</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mn>0</mn><mo>=</mo><mi>∅</mi></mrow><annotation encoding="application/x-tex">T_P\uparrow 0=\emptyset</annotation></semantics></math>;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mi>n</mi><mo>=</mo><msub><mi>T</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T_P\uparrow n=T_P(T_P\uparrow(n-1))</annotation></semantics></math>;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mi>ω</mi><mo>=</mo><msub><mo>⋃</mo><mrow><mi>n</mi><mo>∈</mo><mi mathvariant="double-struck">ℕ</mi></mrow></msub><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">T_P\uparrow\omega=\bigcup_{n\in\mathbb{N}}T_P\uparrow n</annotation></semantics></math>.
+Em particular,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mn>1</mn><mo>=</mo><msub><mi>T</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>∅</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T_P\uparrow 1=T_P(\emptyset)</annotation></semantics></math>
+são as instâncias fechadas dos factos.</p>
+</div>
+<p><strong>Procedimento†.</strong> Para cada etapa, percorre
+<strong>todas</strong> as cláusulas. Num facto, entram todas as suas
+instâncias fechadas. Numa regra, procura valores das variáveis que
+ponham <strong>todo</strong> o corpo no conjunto da etapa anterior, e
+junta a cabeça. Para quando duas etapas seguidas forem iguais.</p>
+<div class="exemplo"
+title="--- Uma aplicação de TP (Aulas 22-23, slide 16)">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>:
+(1)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>←</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(f(x))\leftarrow P(x,y),Q(y)</annotation></semantics></math>;
+(2)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">P(a,g(a))\leftarrow</annotation></semantics></math>;
+(3)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">P(b,g(b))\leftarrow</annotation></semantics></math>;
+(4)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(g(x),x)\leftarrow Q(x)</annotation></semantics></math>;
+(5)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">Q(a)\leftarrow</annotation></semantics></math>;
+(6)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">Q(c)\leftarrow</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">I=\{P(a,b),Q(b)\}</annotation></semantics></math>.</p>
+<ul>
+<li>(1):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">P(x,y),Q(y)\in I</annotation></semantics></math>
+com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x=a</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=b</annotation></semantics></math>:
+entra
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(f(a))</annotation></semantics></math>.</li>
+<li>(4):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">Q(x)\in I</annotation></semantics></math>
+com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">x=b</annotation></semantics></math>:
+entra
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(g(b),b)</annotation></semantics></math>.</li>
+<li>Factos (2), (3), (5), (6): entram sempre.</li>
+</ul>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">T_P(I)=\{S(f(a)),P(g(b),b),P(a,g(a)),P(b,g(b)),Q(a),Q(c)\}</annotation></semantics></math>.
+Os átomos de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+não passam: só entra o que uma cláusula produz.</p>
+</div>
+<div class="exemplo"
+title="--- TP até ao ponto fixo (Aulas 22-23, slide 17)">
+<p>O mesmo programa.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">F=\{Q(a),Q(c),P(a,g(a)),P(b,g(b))\}</annotation></semantics></math>.</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mn>0</mn><mo>=</mo><mi>∅</mi></mrow><annotation encoding="application/x-tex">T_P\uparrow0=\emptyset</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mn>1</mn><mo>=</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">T_P\uparrow1=F</annotation></semantics></math>
+(só os factos).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mn>2</mn><mo>=</mo><mi>F</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">T_P\uparrow2=F\cup\{P(g(a),a),P(g(c),c)\}</annotation></semantics></math>
+(regra 4 com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q(a)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q(c)</annotation></semantics></math>).
+A regra 1 ainda não dá nada: pedia
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q(g(a))</annotation></semantics></math>
+ou
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q(g(b))</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mn>3</mn><mo>=</mo><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mn>2</mn><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">T_P\uparrow3=T_P\uparrow2\cup\{S(f(g(a))),S(f(g(c)))\}</annotation></semantics></math>
+(regra 1 com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(g(a),a),Q(a)</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(g(c),c),Q(c)</annotation></semantics></math>).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mn>4</mn><mo>=</mo><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">T_P\uparrow4=T_P\uparrow3</annotation></semantics></math>:
+ponto fixo, e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mi>ω</mi><mo>=</mo><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">T_P\uparrow\omega=T_P\uparrow3</annotation></semantics></math>.</li>
+</ul>
+</div>
+<div class="exemplo"
+title="--- TP sem ponto fixo finito (Aulas 22-23, slide 18)">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>o</mi><mi>u</mi><mi>b</mi><mi>l</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>←</mo></mrow><annotation encoding="application/x-tex">Double(0,0)\leftarrow</annotation></semantics></math>;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>o</mi><mi>u</mi><mi>b</mi><mi>l</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>←</mo><mi>D</mi><mi>o</mi><mi>u</mi><mi>b</mi><mi>l</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Double(s(x),s(s(y)))\leftarrow Double(x,y)</annotation></semantics></math>.</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mn>1</mn><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>D</mi><mi>o</mi><mi>u</mi><mi>b</mi><mi>l</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">T_P\uparrow1=\{Double(0,0)\}</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mn>2</mn><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>D</mi><mi>o</mi><mi>u</mi><mi>b</mi><mi>l</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>D</mi><mi>o</mi><mi>u</mi><mi>b</mi><mi>l</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">T_P\uparrow2=\{Double(0,0),Double(s(0),s(s(0)))\}</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">T_P\uparrow3</annotation></semantics></math>
+junta
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>o</mi><mi>u</mi><mi>b</mi><mi>l</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Double(s(s(0)),s(s(s(s(0)))))</annotation></semantics></math>.</li>
+</ul>
+<p>Cada etapa acrescenta um átomo novo, para sempre:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mi>ω</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>D</mi><mi>o</mi><mi>u</mi><mi>b</mi><mi>l</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>s</mi><mi>n</mi></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msup><mi>s</mi><mrow><mn>2</mn><mi>n</mi></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><mi>n</mi><mo>≥</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">T_P\uparrow\omega=\{Double(s^n(0),s^{2n}(0))\mid n\ge0\}</annotation></semantics></math>,
+onde
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mi>n</mi></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s^n(0)</annotation></semantics></math>
+tem
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+símbolos
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>.</p>
+</div>
+<div class="definicao" title="--- Propriedades de TP">
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mi>k</mi><mo>⊆</mo><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T_P\uparrow k\subseteq T_P\uparrow(k+1)</annotation></semantics></math>,
+para
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k\ge0</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">T_P(T_P\uparrow\omega)=T_P\uparrow\omega</annotation></semantics></math>:
+é um <strong>ponto fixo</strong>.</li>
+<li>Uma estrutura de Herbrand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒜</mi><annotation encoding="application/x-tex">\mathcal{A}</annotation></semantics></math>
+é modelo de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+<strong>sse</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi mathvariant="script">𝒜</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>⊆</mo><msub><mi>I</mi><mi mathvariant="script">𝒜</mi></msub></mrow><annotation encoding="application/x-tex">T_P(I_{\mathcal{A}})\subseteq I_{\mathcal{A}}</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>P</mi></msub><mo>=</mo><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">M_P=T_P\uparrow\omega</annotation></semantics></math>,
+onde
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>P</mi></msub><mo>=</mo><msub><mi>I</mi><msub><mi mathvariant="script">𝒜</mi><mi>P</mi></msub></msub></mrow><annotation encoding="application/x-tex">M_P=I_{\mathcal{A}_P}</annotation></semantics></math>
+são os átomos verdadeiros no modelo mínimo.</li>
+</ol>
+</div>
+<p><strong>Prova de 3.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><mo>⊨</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\models P</annotation></semantics></math>
+sse, para cada instância fechada
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>←</mo><msub><mi>β</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>β</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\alpha\leftarrow\beta_1,\dots,\beta_n</annotation></semantics></math>,
+se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>β</mi><mi>n</mi></msub><mo>∈</mo><msub><mi>I</mi><mi mathvariant="script">𝒜</mi></msub></mrow><annotation encoding="application/x-tex">\beta_1,\dots,\beta_n\in I_{\mathcal{A}}</annotation></semantics></math>
+então
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><msub><mi>I</mi><mi mathvariant="script">𝒜</mi></msub></mrow><annotation encoding="application/x-tex">\alpha\in I_{\mathcal{A}}</annotation></semantics></math>;
+isto é, sse tudo o que está em
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi mathvariant="script">𝒜</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T_P(I_{\mathcal{A}})</annotation></semantics></math>
+está em
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi mathvariant="script">𝒜</mi></msub><annotation encoding="application/x-tex">I_{\mathcal{A}}</annotation></semantics></math>.</p>
+<p><strong>Prova de 4.</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⊆</mo><annotation encoding="application/x-tex">\subseteq</annotation></semantics></math>)
+Por 2 e 3,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">T_P\uparrow\omega</annotation></semantics></math>
+é um modelo de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>P</mi></msub><annotation encoding="application/x-tex">M_P</annotation></semantics></math>
+está contido em todos.
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⊇</mo><annotation encoding="application/x-tex">\supseteq</annotation></semantics></math>)
+Por indução em
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+cada
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\alpha\in T_P\uparrow n</annotation></semantics></math>
+é consequência de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+(a cabeça sai de uma instância da cláusula e dos átomos do corpo, já
+consequências).</p>
+<h2 id="resposta-correta-e-resposta-calculada">Resposta correta e
+resposta calculada</h2>
+<div class="definicao" title="--- Respostas">
+<p>Seja
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mspace width="0.278em"></mspace><mo>←</mo><msub><mi>β</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>β</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">G=\;\leftarrow\beta_1,\dots,\beta_k</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge1</annotation></semantics></math>).</p>
+<ul>
+<li>Uma <strong>resposta</strong> para
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>G</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">P\cup\{G\}</annotation></semantics></math>
+é uma substituição
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+das variáveis de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+é <strong>correta</strong> se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⊨</mo><mo>∀</mo><msub><mi>x</mi><mn>1</mn></msub><mi>…</mi><mo>∀</mo><msub><mi>x</mi><mi>s</mi></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>1</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>β</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P\models\forall x_1\dots\forall x_s\,((\beta_1\land\dots\land\beta_k)\theta)</annotation></semantics></math>,
+com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">x_1,\dots,x_s</annotation></semantics></math>
+as variáveis que restam depois de aplicar
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>.
+É o mesmo que
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mo>¬</mo><mo>∀</mo><msub><mi>x</mi><mn>1</mn></msub><mi>…</mi><mo>∀</mo><msub><mi>x</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>1</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>β</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">P\cup\{\neg\forall x_1\dots\forall x_s((\beta_1\land\dots\land\beta_k)\theta)\}</annotation></semantics></math>
+ser insatisfazível.</li>
+<li>A resposta <strong>calculada</strong> por uma refutação SLD com umg
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>θ</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\theta_1,\dots,\theta_n</annotation></semantics></math>
+é a composição
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>1</mn></msub><msub><mi>θ</mi><mn>2</mn></msub><mi>…</mi><msub><mi>θ</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\theta_1\theta_2\dots\theta_n</annotation></semantics></math>
+<strong>restringida às variáveis de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math></strong>.</li>
+</ul>
+</div>
+<p>A correta é uma noção <strong>semântica</strong>; a calculada é o que
+o algoritmo devolve.</p>
+<div class="exemplo" title="--- Correta ou não (Aulas 22-23, slide 21)">
+<p>Programa
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>o</mi><mi>u</mi><mi>b</mi><mi>l</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">Double</annotation></semantics></math>,
+objetivo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>←</mo><mi>D</mi><mi>o</mi><mi>u</mi><mi>b</mi><mi>l</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\leftarrow Double(x,s(y))</annotation></semantics></math>.</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[s(0)/x]</annotation></semantics></math>
+é uma resposta, mas <strong>não</strong> correta: pede
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>y</mi><mspace width="0.167em"></mspace><mi>D</mi><mi>o</mi><mi>u</mi><mi>b</mi><mi>l</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\forall y\,Double(s(0),s(y))</annotation></semantics></math>,
+falso para
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>x</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>y</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[s(0)/x,s(0)/y]</annotation></semantics></math>
+é <strong>correta</strong>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>o</mi><mi>u</mi><mi>b</mi><mi>l</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Double(s(0),s(s(0)))</annotation></semantics></math>
+está em
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>P</mi></msub><annotation encoding="application/x-tex">M_P</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>x</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>y</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[s(z)/x,s(z)/y]</annotation></semantics></math>
+<strong>não</strong> é correta: pede
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>z</mi><mspace width="0.167em"></mspace><mi>D</mi><mi>o</mi><mi>u</mi><mi>b</mi><mi>l</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\forall z\,Double(s(z),s(s(z)))</annotation></semantics></math>,
+que falha com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z=s(0)</annotation></semantics></math>.</li>
+</ul>
+</div>
+<div class="exemplo"
+title="--- Resposta calculada (Aulas 22-23, slide 25)">
+<p>Na refutação de Max (Aulas 20–21):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>x</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\theta_1=[s(0)/x_1,s(s(0))/x,s(s(0))/y_1]</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mi>/</mi><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\theta_2=[0/x_2,s(0)/y_2]</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>3</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\theta_3=[s(0)/x_3]</annotation></semantics></math>.</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>1</mn></msub><msub><mi>θ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\theta_1\theta_2</annotation></semantics></math>:
+os termos de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\theta_1</annotation></semantics></math>
+são fechados, não mudam; juntam-se os pares de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\theta_2</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>x</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>y</mi><mn>1</mn></msub><mo>,</mo><mn>0</mn><mi>/</mi><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[s(0)/x_1,s(s(0))/x,s(s(0))/y_1,0/x_2,s(0)/y_2]</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mn>1</mn></msub><msub><mi>θ</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>θ</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">(\theta_1\theta_2)\theta_3</annotation></semantics></math>:
+junta-se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>x</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">s(0)/x_3</annotation></semantics></math>.</li>
+<li>Restringir a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{x\}</annotation></semantics></math>,
+a única variável de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\theta=[s(s(0))/x]</annotation></semantics></math>.</li>
+</ul>
+</div>
+<div class="definicao"
+title="--- Teorema (respostas fechadas e modelo mínimo)">
+<p>Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>1</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>β</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">(\beta_1\land\dots\land\beta_k)\theta</annotation></semantics></math>
+é <strong>fechada</strong>, são equivalentes:</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+é uma resposta correta;</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><mo>⊨</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>1</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>β</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}\models(\beta_1\land\dots\land\beta_k)\theta</annotation></semantics></math>
+para todo o modelo de Herbrand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒜</mi><annotation encoding="application/x-tex">\mathcal{A}</annotation></semantics></math>
+de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>;</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">𝒜</mi><mi>P</mi></msub><mo>⊨</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>1</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>β</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\mathcal{A}_P\models(\beta_1\land\dots\land\beta_k)\theta</annotation></semantics></math>.</li>
+</ol>
+</div>
+<p><strong>Prova.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⇒</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1\Rightarrow2</annotation></semantics></math>
+é a definição de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⊨</mo><annotation encoding="application/x-tex">\models</annotation></semantics></math>;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⇒</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2\Rightarrow3</annotation></semantics></math>
+porque
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">𝒜</mi><mi>P</mi></msub><annotation encoding="application/x-tex">\mathcal{A}_P</annotation></semantics></math>
+é um modelo de Herbrand.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>⇒</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3\Rightarrow1</annotation></semantics></math>:
+o que é verdadeiro no mínimo é verdadeiro em todos os modelos de
+Herbrand; logo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mo>¬</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>1</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>β</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>θ</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">P\cup\{\neg(\beta_1\land\dots\land\beta_k)\theta\}</annotation></semantics></math>
+não tem modelos de Herbrand e, como
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>1</mn></msub><mo>∧</mo><mi>…</mi><mo>∧</mo><msub><mi>β</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\neg(\beta_1\land\dots\land\beta_k)\theta</annotation></semantics></math>
+é uma cláusula, pelo teorema de Herbrand é insatisfazível.</p>
+<p>Na prática: para uma
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+fechada, basta ver se os átomos de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">G\theta</annotation></semantics></math>
+estão em
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>P</mi></msub><mo>↑</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">T_P\uparrow\omega</annotation></semantics></math>.</p>
+<h2 id="correção-e-completude-da-resolução-sld">Correção e completude da
+resolução SLD</h2>
+<div class="definicao" title="--- Correção">
+<p><strong>Teorema.</strong> Toda a resposta <strong>calculada</strong>
+para
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>G</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">P\cup\{G\}</annotation></semantics></math>
+é <strong>correta</strong>.</p>
+<p><strong>Corolário.</strong> Se há uma refutação SLD de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>G</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">P\cup\{G\}</annotation></semantics></math>,
+então
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>G</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">P\cup\{G\}</annotation></semantics></math>
+é insatisfazível.</p>
+<p>O <strong>conjunto de sucesso</strong> de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>u</mi><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>α</mi><mo>∈</mo><msub><mi>B</mi><mi>P</mi></msub><mo>∣</mo><mrow><mtext mathvariant="normal">há uma refutação de </mtext><mspace width="0.333em"></mspace></mrow><mi>P</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mo>←</mo><mi>α</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">Suc(P)=\{\alpha\in B_P\mid\text{há uma refutação de }P\cup\{\leftarrow\alpha\}\}</annotation></semantics></math>,
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>u</mi><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>M</mi><mi>P</mi></msub></mrow><annotation encoding="application/x-tex">Suc(P)=M_P</annotation></semantics></math>.</p>
+</div>
+<div class="definicao" title="--- Completude">
+<p><strong>Teorema.</strong> Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>G</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">P\cup\{G\}</annotation></semantics></math>
+é insatisfazível, há uma refutação SLD de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>G</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">P\cup\{G\}</annotation></semantics></math>.</p>
+<p><strong>Teorema (respostas).</strong> Para toda a resposta
+<strong>correta</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+há uma resposta <strong>calculada</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+e uma substituição
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>
+com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>σ</mi><mi>γ</mi></mrow><annotation encoding="application/x-tex">\theta=\sigma\gamma</annotation></semantics></math>.</p>
+</div>
+<p>A SLD calcula as respostas <strong>mais gerais</strong>, porque usa
+umg; todas as corretas saem delas instanciando. A completude garante que
+a refutação <strong>existe</strong> na árvore, não que o Prolog a
+encontre†: a procura em profundidade pode perder-se num ramo infinito
+antes de lá chegar.</p>
 </main>
 </div>
 </body>

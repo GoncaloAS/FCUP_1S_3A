@@ -78,5 +78,14 @@
  "forma-clausal-skolemização",
  "substituições",
  "unificação-algoritmo-de-robinson",
- "resolução-com-variáveis"
+ "resolução-com-variáveis",
+ "cláusulas-de-horn",
+ "programas-definidos",
+ "resolução-sld",
+ "árvore-sld",
+ "estruturas-de-herbrand",
+ "modelo-mínimo-de-herbrand",
+ "operador-tp",
+ "resposta-correta-e-resposta-calculada",
+ "correção-e-completude-da-resolução-sld"
 ]
