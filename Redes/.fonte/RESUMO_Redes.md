@@ -1,7 +1,7 @@
 ---
 title: "Redes de Comunicação --- Resumo Teórico"
 author: "Gonçalo Sousa"
-date: "Atualizado: Semana 12 (Cap. 4 completo e Cap. 5 Ligação de Dados: 3.º teste)"
+date: "Atualizado: 3.º teste (Cap. 4 e 5, com a Ficha 11)"
 ---
 
 <!-- processado: Teoricas/Aula_01.pdf, Teoricas/Aula_02.pdf, Teoricas/Aula_03.pdf, Teoricas/Aula_04.pdf, Teoricas/Aula_05.pdf, Teoricas/Aula_06.pdf -->
@@ -4448,7 +4448,28 @@ destinos. Por isso **duplica-se na rede**, nos *routers*:
   árvore serve qualquer origem: um *broadcast* iniciado em A ou em D usa
   as mesmas ligações.
 
-::: {.pratica title="Broadcast (inventado)"}
+| técnica | um nó recebe várias cópias? | envia várias pela mesma ligação? |
+|:--|:--|:--|
+| inundação simples | sim | sim |
+| inundação controlada | sim | não |
+| árvore de cobertura | não | não |
+
+**Dijkstra não dá a árvore de cobertura mínima.** Os caminhos mais curtos
+de um nó para todos também formam uma árvore de cobertura, mas o objetivo é
+outro. O Dijkstra minimiza **cada caminho** a partir da origem, e a árvore
+muda com a origem. A **árvore de cobertura mínima** (MST) minimiza a **soma
+dos custos** das ligações usadas, seja qual for a origem.
+
+::: {.pratica title="Broadcast (Ficha 11, Ex. 1, e inventado)"}
+**F11.1** Difusão (*broadcast*).
+
+- **(a)** Na inundação, na inundação controlada e na árvore de cobertura:
+  pode um nó receber várias cópias do mesmo pacote? E enviar várias cópias
+  pela mesma ligação de saída?
+- **(b)** A união dos caminhos que o Dijkstra dá a partir de um nó é uma
+  árvore de cobertura, mas em geral não é a mínima. Mostra-o com um exemplo
+  e explica porquê. Pista: basta um triângulo.
+
 **C4.10** Difusão na rede.
 
 - **(a)** Porque não funciona a inundação simples numa rede com ciclos?
@@ -4519,7 +4540,9 @@ corrige melhor.
 **Paridade bidimensional.** Os dados vão numa matriz, com um bit de
 paridade por linha e por coluna. Um erro num só bit faz falhar **uma
 linha e uma coluna**; o bit errado está no cruzamento, e corrige-se
-invertendo-o. **Deteta e corrige** erros de um bit.
+invertendo-o. **Deteta e corrige** erros de um bit. Com **dois** bits
+errados deteta sempre, mas não corrige. **Quatro** erros nos cantos de um
+retângulo passam sem ser detetados: cada linha e cada coluna tem dois.
 
 ::: {.exemplo title="--- Paridade par bidimensional (slides)"}
 Dados `0111` / `0001` / `1010` / `1011`; a última coluna e a última linha
@@ -4602,7 +4625,21 @@ No fim, os registos têm o CRC, **`011`**. Para verificar, em vez dos 3
 zeros entram os 3 bits de CRC recebidos; no fim os registos ficam a
 **000** se não houve erro.
 
-::: {.pratica title="Deteção de erros (inventado)"}
+::: {.pratica title="Deteção de erros (Ficha 11, Ex. 2, e inventado)"}
+**F11.2** Pacote com os bits `1010101010101011`.
+
+- **(a)** Calcula o bit de paridade par.
+- **(b)** Introduz um erro num bit e confirma que é detetado.
+- **(c)** Que padrões de erro deteta um bit de paridade?
+- **(d)** Calcula os bits EDC da paridade par bidimensional, com o menor
+  EDC possível.
+- **(e)** Introduz um erro num bit: deteta-o e corrige-o.
+- **(f)** Introduz erros em dois bits: deteta-os, mas mostra que não os
+  consegues corrigir.
+- **(g)** Mostra que isso acontece com quaisquer dois bits errados.
+- **(h)** Introduz um erro que não se consiga detetar.
+- **(i)** Calcula o CRC com o gerador $x^4+x+1$ (`10011`).
+
 **C5.1** CRC com $D$ = `1101011011` e $G$ = `10011`.
 
 - **(a)** Quantos bits tem o CRC? Calcula-o pela divisão longa.
@@ -4776,7 +4813,19 @@ $$d_{trans} > 2\,d_{prop,max}$$
 | acesso aleatório | ALOHA, *slotted* ALOHA, CSMA, **CSMA/CD (Ethernet)**, **CSMA/CA (802.11)** |
 | por turnos | *polling* (de um nó central), passagem de testemunho: Bluetooth, FDDI, IBM Token Ring |
 
-::: {.pratica title="Acesso múltiplo (inventado)"}
+::: {.pratica title="Acesso múltiplo (Ficha 11, Ex. 3, e inventado)"}
+**F11.3** Segmento CSMA/CD com A numa ponta, B na outra e C no meio. O
+atraso de propagação entre A e B é $\tau$.
+
+- **(a)** Dá instantes e durações de trama em que A e B colidem em C sem
+  que nenhum dos dois se aperceba.
+- **(b)** No pior caso, quanto tempo passa desde que um nó começa a
+  transmitir até detetar uma colisão?
+- **(c)** Se houver mais nós em qualquer ponto do segmento, qual é a menor
+  duração de trama que garante que todos detetam uma colisão?
+- **(d)** Porque cresce a eficiência com o tamanho das tramas e diminui com
+  o atraso de propagação?
+
 **C5.3** *Slotted* ALOHA com $N = 4$ nós, todos sempre com tramas.
 
 - **(a)** Que $p$ maximiza a eficiência? Qual é a eficiência máxima?
@@ -5132,6 +5181,25 @@ um tempo **SIFS** (mais curto do que o DIFS, para o ACK passar à frente
 †). O ACK é preciso porque o emissor não consegue detetar colisões.
 :::
 
+::: {.exemplo title="--- Backoff que pára e retoma, e o ACK (slides)"}
+![](figuras/csma_ca.pdf){width=92%}
+
+Seta = chegada de um pacote. DIFS = 2, dados = 6, SIFS = 1, ACK = 2
+(unidades de tempo inventadas).
+
+**Em cima.** S1 vê o canal livre durante DIFS e transmite de 2 a 8. S2 e S3
+encontram-no ocupado e sorteiam *backoff* 4 e 6.
+
+1. Aos 8 o canal fica livre. S2 e S3 esperam DIFS, até aos 10, e contam.
+2. Aos 14, S2 chega a 0 e transmite. S3 gastou 4 e **pára em** $6-4=2$.
+3. Aos 20 acaba S2. S3 espera **outra vez DIFS** e conta só os **2 que
+   faltavam**, sem novo sorteio. Transmite aos $20+2+2=24$.
+
+**Em baixo.** Depois dos dados de S1 (aos 8), o AP espera **SIFS** e envia o
+ACK, de 9 a 11. S2 só começa o DIFS quando o ACK acaba. Como SIFS < DIFS, o
+ACK passa sempre à frente dos dados.
+:::
+
 **Refinamento: RTS/CTS.** O emissor pode **reservar o canal** antes de
 uma trama longa:
 
@@ -5169,4 +5237,11 @@ B.
 - **(a)** Qual é a frequência central do canal 6?
 - **(b)** Três APs vizinhos: que canais lhes dás? Há outra escolha
   possível na Europa?
+
+**C5.15** CSMA/CA com DIFS = 2 e dados = 5, sem contar os ACK. O canal
+fica livre em $t=10$. X e Y estão à espera, com *backoff* 3 e 7.
+
+- **(a)** Quando transmite X? Com quanto fica o *backoff* de Y?
+- **(b)** Quando transmite Y?
+- **(c)** Porque é o SIFS mais curto do que o DIFS?
 :::

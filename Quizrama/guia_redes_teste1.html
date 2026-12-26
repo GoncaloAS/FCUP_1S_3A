@@ -6120,6 +6120,44 @@ enviam cópias pelas ligações da árvore. <strong>Nenhum nó recebe cópias
 redundantes.</strong> A mesma árvore serve qualquer origem: um
 <em>broadcast</em> iniciado em A ou em D usa as mesmas ligações.</li>
 </ul>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">técnica</th>
+<th style="text-align: left;">um nó recebe várias cópias?</th>
+<th style="text-align: left;">envia várias pela mesma ligação?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">inundação simples</td>
+<td style="text-align: left;">sim</td>
+<td style="text-align: left;">sim</td>
+</tr>
+<tr>
+<td style="text-align: left;">inundação controlada</td>
+<td style="text-align: left;">sim</td>
+<td style="text-align: left;">não</td>
+</tr>
+<tr>
+<td style="text-align: left;">árvore de cobertura</td>
+<td style="text-align: left;">não</td>
+<td style="text-align: left;">não</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dijkstra não dá a árvore de cobertura mínima.</strong> Os
+caminhos mais curtos de um nó para todos também formam uma árvore de
+cobertura, mas o objetivo é outro. O Dijkstra minimiza <strong>cada
+caminho</strong> a partir da origem, e a árvore muda com a origem. A
+<strong>árvore de cobertura mínima</strong> (MST) minimiza a
+<strong>soma dos custos</strong> das ligações usadas, seja qual for a
+origem.</p>
 <h1 id="aula-5-camada-de-ligação-de-dados">Aula 5 — Camada de ligação de
 dados</h1>
 <h2 id="serviços-da-camada-de-ligação">Serviços da camada de
@@ -6193,7 +6231,10 @@ bit.</p>
 com um bit de paridade por linha e por coluna. Um erro num só bit faz
 falhar <strong>uma linha e uma coluna</strong>; o bit errado está no
 cruzamento, e corrige-se invertendo-o. <strong>Deteta e corrige</strong>
-erros de um bit.</p>
+erros de um bit. Com <strong>dois</strong> bits errados deteta sempre,
+mas não corrige. <strong>Quatro</strong> erros nos cantos de um
+retângulo passam sem ser detetados: cada linha e cada coluna tem
+dois.</p>
 <div class="exemplo" title="--- Paridade par bidimensional (slides)">
 <p>Dados <code>0111</code> / <code>0001</code> / <code>1010</code> /
 <code>1011</code>; a última coluna e a última linha são a paridade.</p>
@@ -7180,6 +7221,29 @@ intervalo de onde escolhe o tempo aleatório e volta ao passo 2.</li>
 <strong>ACK</strong> depois de um tempo <strong>SIFS</strong> (mais
 curto do que o DIFS, para o ACK passar à frente †). O ACK é preciso
 porque o emissor não consegue detetar colisões.</p>
+</div>
+<div class="exemplo"
+title="--- Backoff que pára e retoma, e o ACK (slides)">
+<p><img src="assets/guia-redes/csma_ca.svg" /></p>
+<p>Seta = chegada de um pacote. DIFS = 2, dados = 6, SIFS = 1, ACK = 2
+(unidades de tempo inventadas).</p>
+<p><strong>Em cima.</strong> S1 vê o canal livre durante DIFS e
+transmite de 2 a 8. S2 e S3 encontram-no ocupado e sorteiam
+<em>backoff</em> 4 e 6.</p>
+<ol type="1">
+<li>Aos 8 o canal fica livre. S2 e S3 esperam DIFS, até aos 10, e
+contam.</li>
+<li>Aos 14, S2 chega a 0 e transmite. S3 gastou 4 e <strong>pára
+em</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">6-4=2</annotation></semantics></math>.</li>
+<li>Aos 20 acaba S2. S3 espera <strong>outra vez DIFS</strong> e conta
+só os <strong>2 que faltavam</strong>, sem novo sorteio. Transmite aos
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">20+2+2=24</annotation></semantics></math>.</li>
+</ol>
+<p><strong>Em baixo.</strong> Depois dos dados de S1 (aos 8), o AP
+espera <strong>SIFS</strong> e envia o ACK, de 9 a 11. S2 só começa o
+DIFS quando o ACK acaba. Como SIFS &lt; DIFS, o ACK passa sempre à
+frente dos dados.</p>
 </div>
 <p><strong>Refinamento: RTS/CTS.</strong> O emissor pode
 <strong>reservar o canal</strong> antes de uma trama longa:</p>

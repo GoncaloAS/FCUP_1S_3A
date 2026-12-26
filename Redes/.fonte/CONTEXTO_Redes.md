@@ -44,8 +44,8 @@ de Ligação de Dados (Cap. 5, `Aula_06`). No RESUMO: fim da `# Aula 4`
 (depois da caixa EA) e `# Aula 5`. Fichas 9 e 10 (`F9.x`, `F10.x`; a
 F10.3, ler o RFC do OSPF, fica de fora); Cap. 5: exercícios
 inventados `C5.x`; a Ficha 11 (difusão, paridade/CRC, CSMA/CD) e as soluções
-oficiais das fichas 10 e 11 chegaram a 26/12/2026 e **ainda não estão** no
-RESUMO, no SOLUCOES nem no quiz. Contagens DV nas soluções: em rondas
+oficiais das fichas 10 e 11 chegaram a 26/12/2026 e já estão no RESUMO, no
+SOLUCOES (`F11.x`) e no quiz (H87--H90, D-F111 a D-F113). Contagens DV nas soluções: em rondas
 síncronas (todos enviam, todos recalculam).
 
 **Quiz do 3.º teste em modo história (decisão do Gonçalo, 02/12/2026).** Não

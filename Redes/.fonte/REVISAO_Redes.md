@@ -312,13 +312,15 @@ curto → batata quente (*gateway* mais próxima) → desempate; um
 fornecedor não anuncia caminhos entre quem não é seu cliente.
 **Broadcast**: inundação controlada (n.º de sequência ou RPF: aceita só
 pela interface do caminho mais curto para a origem) ou árvore de
-cobertura (zero duplicados).
+cobertura (zero duplicados). Dijkstra minimiza cada caminho; a árvore
+mínima (MST) minimiza a soma.
 
 ## Ligação de dados
 
 **CRC**: $r$ = bits de $G$ − 1; juntar $r$ zeros, divisão por XOR; resto
 = CRC; recetor: resto 0. Deteta rajadas $\le r$. **Paridade 2D**: a
-linha e a coluna que falham dão o bit a inverter.
+linha e a coluna que falham dão o bit a inverter; 2 erros: deteta, não
+corrige; 4 em retângulo: não deteta.
 
 **MAC**: partição (TDMA/FDMA), aleatório, turnos (*polling*, *token*).
 *Slotted* ALOHA $E=Np(1-p)^{N-1}$, $p^*=1/N$, $\to 1/e\approx0{,}37$;
@@ -333,6 +335,7 @@ mínimo 64 B. **Comutador**: aprende (origem, porta); destino conhecido →
 essa porta (ou descarta se for a de entrada); desconhecido → inunda.
 Colisão: 1 domínio por porta (hub = 1 para todos); difusão: até ao
 *router*. VLAN: *tag* 802.1Q (0x8100, ID de 12 bits) nos *trunks*.
-**802.11**: CSMA/CA (DIFS, *backoff* só com canal livre, ACK após SIFS),
+**802.11**: CSMA/CA (DIFS, *backoff* só com canal livre, retoma onde parou
+depois de novo DIFS, ACK após SIFS),
 sem CD (terminal escondido); RTS/CTS reserva o canal. 802.11b: $2412 +
 5(n-1)$ MHz, não sobrepostos 1, 6, 11.

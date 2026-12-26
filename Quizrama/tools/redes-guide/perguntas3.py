@@ -831,6 +831,21 @@ Porque são diferentes intra-AS e inter-AS:
 - **árvore de cobertura** (*spanning tree*): constrói-se primeiro uma árvore que liga todos os nós, e só se envia pelas suas ligações. **Ninguém recebe cópias repetidas.** O custo é construir e manter a árvore.""",
    [r"Isso é a inundação simples, que com ciclos gera uma tempestade.", r"O RPF aplica-se em todos os routers.", r"O RPF decide pela interface de chegada, não pelo TTL."],
    r"RPF: aceita só pela interface do caminho para a origem."),
+ Q("H87", "bcast", r"Queres uma árvore de cobertura e já tens o Dijkstra. Num triângulo com A--B 2, A--C 2 e B--C 1, juntas os caminhos mais curtos **a partir de A**. Ficas com a árvore de cobertura **mínima**?",
+   r"não: esta soma 4 e a mínima soma 3", [r"sim: os caminhos mais curtos dão sempre a soma mínima", r"não: os caminhos do Dijkstra a partir de A formam um ciclo", r"sim: neste triângulo as duas árvores têm custo total 4"],
+   r"""O Dijkstra a partir de A escolhe A--B (2) e A--C (2, melhor do que $2+1$ por B). É uma árvore de cobertura, com custo total $2 + 2 = 4$.
+
+A **árvore de cobertura mínima** (MST) é A--B e B--C: custo total $2 + 1 = 3$.
+
+São objetivos diferentes:
+
+- o **Dijkstra** minimiza **cada caminho** a partir da origem, e a árvore muda com a origem;
+- a **mínima** minimiza a **soma** das ligações usadas, seja qual for a origem.""",
+   [r"Cada caminho é o mais curto, mas a soma das ligações pode não ser.", r"A--B e A--C não fecham ciclo: é uma árvore.", r"A--B com B--C soma 3."],
+   r"Dijkstra: cada caminho; MST: a soma."),
+ A("D-F111", "bcast", "F11.1", ["(a)", "(b)"],
+   r"**Ficha 11, Ex. 1 — Broadcast.** (a) Na inundação, na inundação controlada e na árvore de cobertura: pode um nó receber várias cópias do mesmo pacote? E enviar várias pela mesma ligação de saída? (b) Mostra com um exemplo que a árvore dos caminhos do Dijkstra não é, em geral, a árvore de cobertura mínima, e explica porquê.",
+   r"inundação: sim/sim; controlada: sim/não; árvore: não/não."),
 ])
 
 # ═══════════════════════ 10 · Descer à ligação ═══════════════════════
@@ -873,6 +888,15 @@ Onde se faz: em **todos os nós**, na **placa de rede** (o controlador), que imp
 Um erro num bit faz falhar **a sua linha e a sua coluna**. O bit errado está no **cruzamento**: linha 2, coluna 3. Chegou `0`; invertes para `1`. A linha 2 fica `0110 0` e tudo bate.""",
    [r"Se fosse o bit de paridade da linha, só a linha falhava, não a coluna 3.", r"Uma linha e uma coluna a falhar é o sinal de UM erro, no cruzamento.", r"Trocaste linha com coluna: é a linha 2, coluna 3."],
    r"linha e coluna que falham → cruzamento."),
+ Q("H88", "erros", r"Outra trama, a mesma paridade bidimensional. Agora falham **duas linhas** (2 e 4) e **duas colunas** (2 e 4). Trocaram-se dois bits. Consegues corrigir?",
+   r"não: há dois pares de bits que dão estas falhas", [r"sim: inverto os quatro bits dos cruzamentos", r"sim: inverto o bit (2,2) e o bit (4,4), que são os da diagonal", r"não: com dois erros nem se deteta que houve erro"],
+   r"""Os dois erros podem estar em (2,2) e (4,4), **ou** em (2,4) e (4,2). As falhas são iguais, por isso não sabes qual par inverter: **deteta, mas não corrige**.
+
+É assim com quaisquer dois bits errados. Se estiverem na mesma linha, a linha bate certo e só falham as colunas: não sabes a linha.
+
+E se trocarem os **quatro** cantos do retângulo? Cada linha e cada coluna tem duas trocas, tudo bate certo, e o erro **passa sem ser detetado**.""",
+   [r"Só dois estão errados; inverter os quatro estraga os outros dois.", r"Também podiam ser (2,4) e (4,2).", r"Deteta-se: há linhas e colunas a falhar."],
+   r"2D: 1 erro corrige; 2 só deteta; 4 em retângulo passam."),
  Q("H61", "erros", r"A Ethernet não usa paridade: usa **CRC**. Com $D$ = `101110` e gerador $G$ = `1001`, quais são os bits de CRC?",
    r"`011`", [r"`110`", r"`0011`", r"`101`"],
    r"""**CRC**: emissor e recetor conhecem um gerador $G$ de $r+1$ bits. O emissor escolhe $r$ bits $R$ para que $D$ seguido de $R$ seja **divisível por $G$** (em módulo 2, onde somar e subtrair é **XOR**, sem transportes). Daí: **$R$ = resto de dividir $D$ seguido de $r$ zeros por $G$**.
@@ -899,6 +923,9 @@ Como o *hardware* o calcula **à medida que a trama sai**, só o tem pronto no f
  A("D-C51", "erros", "C5.1", ["(a)", "(b)", "(c)"],
    r"**Treino — CRC.** $D$ = `1101011011`, $G$ = `10011`. (a) Calcula o CRC pela divisão longa. (b) Que bits se enviam? Verifica que o recetor obtém resto 0. (c) O 5.º bit (da esquerda) chega trocado: o recetor deteta o erro?",
    r"r zeros, XOR com G onde houver 1; resto ≠ 0 = erro."),
+ A("D-F112", "erros", "F11.2", ["(a)", "(c)", "(d)", "(f)", "(g)", "(h)", "(i)"],
+   r"**Ficha 11, Ex. 2 — Detetar erros.** Pacote `1010101010101011`. (a) Bit de paridade par. (c) Que padrões de erro deteta um bit de paridade? (d) Bits EDC da paridade par bidimensional, com o menor EDC possível. (f) Introduz dois erros: deteta-os e mostra que não os corriges. (g) Mostra que é assim com quaisquer dois bits. (h) Introduz um erro que não se deteta. (i) CRC com o gerador $x^4+x+1$ (`10011`).",
+   r"matriz quadrada = menor EDC; CRC com r = 4."),
 ])
 
 # ═══════════════════════ 11 · Acesso múltiplo ═══════════════════════
@@ -972,6 +999,21 @@ Contas:
 A Ethernet usa **512 bits** (64 bytes), com folga.""",
    [r"Esqueceu o 2 (ida e volta).", r"Usou 4 vezes a propagação.", r"Errou uma potência de 10."],
    r"trama mínima: L/R > 2·d_prop."),
+ Q("H89", "aloha", r"E se a trama for curta demais? A e B estão nas pontas do cabo, à distância de um atraso $\tau$, e C está no meio. Os dois começam em $t=0$, com tramas que duram um pouco **menos** do que $\tau$. O que acontece?",
+   r"colidem em C, e nem A nem B dão por isso", [r"não colidem, porque as tramas são curtas demais para se cruzarem", r"colidem em C, e os dois detetam a colisão em $2\tau$", r"colidem em A e em B, mas C recebe bem as duas tramas"],
+   r"""O sinal de B chega a A em $\tau$, quando A **já acabou** de transmitir. Para A, a trama correu bem. Com B é igual. Mas em C os dois sinais sobrepõem-se: a colisão existe, e **ninguém a deteta nem retransmite**.
+
+É por isso que a trama tem de durar mais de $2\tau$.
+
+Daqui sai também a eficiência. Só os primeiros $2\tau$ de cada trama correm risco de colisão:
+
+- **tramas maiores** → parte segura maior → mais eficiência;
+- **propagação maior** → mais tempo em risco → menos eficiência.""",
+   [r"Os sinais cruzam-se no meio, onde está C.", r"Em $2\tau$ já ninguém está a transmitir.", r"É ao contrário: a colisão é em C."],
+   r"trama < 2τ: pode haver colisão invisível."),
+ A("D-F113", "aloha", "F11.3", ["(a)", "(b)", "(c)", "(d)"],
+   r"**Ficha 11, Ex. 3 — CSMA/CD.** Segmento com A numa ponta, B na outra e C no meio; o atraso entre A e B é $\tau$. (a) Dá instantes e durações em que A e B colidem em C sem se aperceberem. (b) No pior caso, quanto tempo passa desde que um nó começa a transmitir até detetar uma colisão? (c) Com mais nós em qualquer ponto do segmento, qual é a menor duração de trama que garante a deteção? (d) Porque cresce a eficiência com o tamanho das tramas e diminui com a propagação?",
+   r"pior caso 2τ; trama > 2τ."),
  Q("H69", "turnos", r"Terceira classe: **por turnos** (*polling* e passagem de testemunho). Que problema têm as duas?",
    r"overhead, latência e um ponto único de falha", [r"colisões frequentes com carga alta", r"um nó sozinho só consegue 1/N da capacidade", r"precisam de relógios sincronizados em todos os nós"],
    r"""| classe | carga alta | carga baixa |
@@ -1181,6 +1223,21 @@ Por isso o 802.11 **não deteta colisões**: seria difícil (o sinal próprio ab
 Como não deteta colisões, o ACK é a única forma de o emissor saber que correu bem. E sem fios os erros são muito mais frequentes (fiabilidade na ligação, capítulo 10).""",
    [r"O 802.11 tem CRC; o ACK é por causa das colisões e dos erros.", r"O ACK confirma a trama; não é para aprender MAC.", r"O TCP funciona sem fios; o ACK é da camada de ligação."],
    r"CSMA/CA: DIFS, backoff só com canal livre, ACK após SIFS."),
+ Q("H90", "wifi", r"Vê o contador a funcionar. DIFS = 2 e dados = 6. O canal fica livre em $t = 8$. S2 tem *backoff* 4 e S3 tem *backoff* 6. Quando transmite **S3** (sem contar os ACK)?",
+   r"em 24", [r"em 16", r"em 22", r"em 28"],
+   r"""![](assets/guia-redes/csma_ca.svg)
+
+Em cima na figura:
+
+1. S2 e S3 esperam DIFS: $8 + 2 = 10$. Começam a contar.
+2. S2 chega a 0 em $10 + 4 = 14$ e transmite até $14 + 6 = 20$. S3 gastou 4 e **pára em 2**.
+3. S3 espera **outra vez DIFS** ($20 + 2 = 22$) e conta só os **2 que faltavam**: $22 + 2 = 24$.
+
+Não há novo sorteio: quem já esperou fica mais perto da sua vez.
+
+Em baixo, com ACK: depois dos dados, o AP espera **SIFS** e responde. Os outros só começam o DIFS quando o ACK acaba.""",
+   [r"Esqueceu que S2 ocupa o canal a partir de 14.", r"Falta contar os 2 de backoff que sobraram.", r"Recomeçou o backoff do 6; só faltavam 2."],
+   r"o backoff pára com o canal ocupado e retoma onde ficou."),
  Q("H85", "wifi", r"Para tramas longas, o emissor pode **reservar o canal** com RTS/CTS. Como fica C (escondido de A) a saber que deve esperar?",
    r"ouve o CTS que o AP difunde", [r"ouve o RTS que A envia", r"recebe um ACK do AP", r"não fica a saber: RTS/CTS não ajuda com terminais escondidos"],
    r"""1. A envia um **RTS** (*request to send*) curto ao AP, com CSMA. Os RTS podem colidir, mas são curtos.
@@ -1208,7 +1265,7 @@ ids = [it["id"] for it in ITENS]
 assert len(ids) == len(set(ids)), "id repetido"
 
 # figura da Ficha 10 (as caixas pratica não entram no guia HTML, por isso o build.py não a converte)
-for stem in ["ficha10_redes", "grafo_dijkstra", "as_bgp", "lan_arp"]:
+for stem in ["ficha10_redes", "grafo_dijkstra", "as_bgp", "lan_arp", "csma_ca"]:
     pdf, svg = REDES / "figuras" / f"{stem}.pdf", FIG / f"{stem}.svg"
     if not svg.exists() or svg.stat().st_mtime < pdf.stat().st_mtime:
         subprocess.run(["pdftocairo", "-svg", str(pdf), str(svg)], check=True)

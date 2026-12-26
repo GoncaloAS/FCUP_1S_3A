@@ -3805,6 +3805,37 @@ redundantes. No RPF, as cópias que chegam pela interface errada são
 enviadas e depois ignoradas: gastam capacidade. O custo da árvore: é
 preciso **construí-la primeiro** (e mantê-la quando a topologia muda).
 
+### F11.1 --- Difusão (Ficha 11)
+
+#### (a) Cópias repetidas em cada técnica
+
+| técnica | recebe várias cópias? | envia várias pela mesma ligação? |
+|:--|:--|:--|
+| inundação | sim | sim |
+| inundação controlada | sim | não |
+| árvore de cobertura | não | não |
+
+- **Inundação:** o nó reenvia **cada** cópia que recebe. Com ciclos, recebe
+  várias e envia várias pela mesma ligação.
+- **Inundação controlada:** o nó reenvia só a primeira cópia (ou a que vem
+  pela interface do RPF), por isso envia no máximo uma por ligação. Mas pode
+  receber outras dos vizinhos, que ignora.
+- **Árvore de cobertura:** não há ciclos, por isso há um só caminho até cada
+  nó.
+
+#### (b) Árvore do Dijkstra e árvore de cobertura mínima
+
+**Exemplo.** Triângulo com A--B 2, A--C 2 e B--C 1.
+
+- Dijkstra a partir de A: B por A--B (2); C por A--C (2), porque
+  $2 < 2+1$. Árvore {A--B, A--C}, com custo total $2+2 = 4$.
+- Árvore de cobertura mínima: {A--B, B--C}, com custo total $2+1 = 3$.
+
+**Razão.** O Dijkstra minimiza, **um a um**, o custo de A a cada nó, e a
+árvore depende da origem. A mínima minimiza a **soma** das ligações usadas
+para chegar a todos, e não depende da origem. Na mínima, C fica a 3 de A em
+vez de 2: o caminho piora, mas o total melhora.
+
 ## Aula 5 --- Deteção de erros
 
 ### C5.1 --- CRC com G = 10011 (exercício inventado)
@@ -3895,6 +3926,123 @@ Um só bit de paridade diz que **algum** bit (ou um número ímpar deles)
 mudou, mas não **qual**. Para corrigir é preciso saber a posição. Na
 paridade bidimensional, a linha e a coluna que falham dão-na.
 
+### F11.2 --- Detetar erros (Ficha 11)
+
+#### (a) Bit de paridade par
+
+`1010101010101011` tem 9 uns (ímpar). O bit de paridade é **1**, para dar 10.
+
+#### (b) Um erro num bit
+
+Troca-se o 14.º bit: `1010101010101111` com paridade `1`. São 11 uns
+(ímpar): **erro detetado**. Se o erro for no próprio bit de paridade (passa a
+`0`), são 9 uns: também é detetado.
+
+#### (c) Padrões detetados
+
+Todos os que trocam um número **ímpar** de bits. Um número par de trocas
+mantém a paridade e passa.
+
+#### (d) Paridade bidimensional com o menor EDC
+
+Numa matriz $l\times c$ o EDC tem $l+c+1$ bits. Com 16 bits, o menor é o de
+$4\times4$: $4+4+1 = $ **9 bits** ($2\times8$ dava 11).
+
+```
+1010 | 0
+1010 | 0
+1010 | 0
+1011 | 1
+--------
+0001 | 1
+```
+
+Paridade das linhas `0001`, das colunas `0001`, e o canto `1`.
+
+#### (e) Um erro: detetar e corrigir
+
+Troca-se o 2.º bit da linha 2:
+
+```
+1010 | 0
+1110 | 0  <- 3 uns: falha
+1010 | 0
+1011 | 1
+--------
+0001 | 1
+ ^ coluna 2: 1 um, falha
+```
+
+Falham a linha 2 e a coluna 2. O erro está no cruzamento. Invertendo esse
+bit, a linha volta a `1010`.
+
+#### (f) Dois erros: detetar sem corrigir
+
+Trocam-se o 2.º bit da linha 2 e o 4.º da linha 4:
+
+```
+1010 | 0
+1110 | 0  <- falha
+1010 | 0
+1010 | 1  <- falha
+--------
+0001 | 1
+ ^ ^ colunas 2 e 4: falham
+```
+
+Falham as linhas 2 e 4 e as colunas 2 e 4. Os erros podem ser (2,2) e (4,4),
+ou (2,4) e (4,2): as falhas são **as mesmas**. Deteta-se, mas não se sabe
+que bits inverter.
+
+#### (g) Quaisquer dois bits errados
+
+- **Mesma linha:** a linha tem duas trocas e a paridade dela bate certo.
+  Falham as duas colunas. Deteta-se, mas não se sabe a linha.
+- **Mesma coluna:** igual, com linhas e colunas trocadas.
+- **Linhas e colunas diferentes:** falham duas linhas e duas colunas, com
+  duas combinações possíveis, como em (f).
+
+Nos três casos há falhas (deteta) e mais do que uma explicação (não corrige).
+
+#### (h) Um erro que não se deteta
+
+Quatro trocas nos cantos de um retângulo, nas linhas 2 e 4 e colunas 2 e 4:
+
+```
+1010 | 0
+1111 | 0
+1010 | 0
+1110 | 1
+--------
+0001 | 1
+```
+
+Cada linha e cada coluna tem 0 ou 2 trocas, por isso todas as paridades
+batem certo.
+
+#### (i) CRC com G = 10011
+
+$r = 4$: divide-se `1010101010101011` `0000` por `10011`. Em cada passo, XOR
+de $G$ com os 5 bits a partir do primeiro 1:
+
+| posição | 5 bits | ⊕ `10011` | dividendo depois |
+|:--:|:--|:--|:--|
+| 1 | `10101` | `00110` | `00110010101010110000` |
+| 3 | `11001` | `01010` | `00010100101010110000` |
+| 4 | `10100` | `00111` | `00000111101010110000` |
+| 6 | `11110` | `01101` | `00000011011010110000` |
+| 7 | `11011` | `01000` | `00000001000010110000` |
+| 8 | `10000` | `00011` | `00000000001110110000` |
+| 11 | `11101` | `01110` | `00000000000111010000` |
+| 12 | `11101` | `01110` | `00000000000011100000` |
+| 13 | `11100` | `01111` | `00000000000001111000` |
+| 14 | `11110` | `01101` | `00000000000000110100` |
+| 15 | `11010` | `01001` | `00000000000000010010` |
+| 16 | `10010` | `00001` | `00000000000000000001` |
+
+Os últimos 4 bits são o resto: **CRC = `0001`**. Envia-se
+`1010101010101011` `0001`.
+
 ## Aula 5 --- Acesso múltiplo
 
 ### C5.3 --- Slotted ALOHA com 4 nós (exercício inventado)
@@ -3953,6 +4101,39 @@ $1/N$, mesmo com as outras caladas.
 periférico ("escravo estúpido") se tem algo a enviar. O mestre ser um
 ponto único de falha não importa: sem ele, os periféricos não servem para
 nada.
+
+### F11.3 --- CSMA/CD (Ficha 11)
+
+#### (a) Colisão em C que os emissores não veem
+
+A e B começam os dois em $t=0$, com tramas de duração $\tau-\varepsilon$
+($\varepsilon$ pequeno). O sinal de B só chega a A em $t=\tau$, quando A já
+acabou, em $\tau-\varepsilon$. Com B é igual. Mas em C, no meio, os dois
+sinais sobrepõem-se: **há colisão e ninguém a deteta**.
+
+#### (b) Pior caso até detetar
+
+**$2\tau$.** A começa em $t=0$. O sinal chega a B em $\tau$. No pior caso, B
+começa mesmo antes, em $\tau-\varepsilon$, porque ainda vê o canal livre. O
+sinal de B demora mais $\tau$ até A, que deteta em $2\tau-\varepsilon
+\approx 2\tau$.
+
+#### (c) Menor duração de trama
+
+A trama tem de durar **mais de $2\tau$**. A e B são as pontas, por isso
+nenhum outro par de nós está mais afastado, e (b) já é o pior caso. Quem
+transmite durante mais de $2\tau$ ainda está a transmitir quando a colisão
+lhe chega.
+
+#### (d) Eficiência, tamanho da trama e propagação
+
+Só os primeiros $2\tau$ de uma trama estão sujeitos a colisão. Depois disso
+todos já ouvem o canal ocupado.
+
+- **Tramas maiores:** a parte livre de colisões é maior face aos $2\tau$. A
+  eficiência sobe (mas a latência também).
+- **Propagação maior:** o período de risco $2\tau$ cresce, e com ele a
+  probabilidade de colisão. A eficiência desce.
 
 ## Aula 5 --- Endereços MAC e ARP
 
@@ -4156,3 +4337,22 @@ canal) MHz. Para não se sobreporem, os centros têm de distar mais de 22
 MHz: diferença de pelo menos **5 canais** (25 MHz). Escolha clássica:
 **1, 6 e 11**. Na Europa (canais 1 a 13) também servem **2, 7 e 12** ou
 **3, 8 e 13**.
+
+### C5.15 --- Backoff no CSMA/CA (exercício inventado)
+
+#### (a) X transmite e Y pára
+
+O canal fica livre em 10. Os dois esperam DIFS, até 12, e começam a contar.
+X chega a 0 e transmite em $12+3 = $ **15**. Y gastou 3 e fica parado em
+$7-3 = $ **4**.
+
+#### (b) Y transmite
+
+X ocupa o canal de 15 a $15+5 = 20$. Y espera DIFS, até 22, e conta os 4 que
+faltavam: transmite em $22+4 = $ **26**.
+
+#### (c) SIFS mais curto do que DIFS
+
+Quando os dados acabam, o recetor espera SIFS e os outros esperam DIFS.
+Como SIFS < DIFS, o ACK começa primeiro. Os outros veem o canal ocupado e
+adiam, por isso **o ACK não colide** com dados novos.
