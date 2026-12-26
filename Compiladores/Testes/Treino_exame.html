@@ -104,7 +104,7 @@ registo, MIPS</td>
 <p>Isto é o que saiu, não uma garantia. O exame é sobre a matéria toda,
 e os de 2014 a 2020 também pediam LR(1), Bison, tabelas de símbolos,
 tipos, interpretadores, registos de ativação e otimizações.</p>
-<p><strong>São 36 exercícios e a simulação.</strong> Cada um traz uma
+<p><strong>São 35 exercícios e a simulação.</strong> Cada um traz uma
 ideia diferente: não há alíneas repetidas.</p>
 <p><strong>Como usar:</strong> lê o que diz “Lê antes”, resolve em
 papel, só depois abre a solução. Se saiu certo, marca “feito”. Se
@@ -146,12 +146,12 @@ frente.</p>
 </tr>
 <tr>
 <td>ter 29/12</td>
-<td>AST e Bison/Happy</td>
-<td style="text-align: center;">4</td>
+<td>AST e ações semânticas</td>
+<td style="text-align: center;">3</td>
 </tr>
 <tr>
 <td>qua 30/12</td>
-<td>LR(1) e tipos</td>
+<td>Precedências, LR(1) e tipos</td>
 <td style="text-align: center;">3</td>
 </tr>
 <tr>
@@ -895,8 +895,6 @@ esquecer
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>→</mo><mi>a</mi><mi>S</mi><mi>b</mi><mo>∣</mo><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">S\to aSb\mid ab</annotation></semantics></math>:</p>
 <ul>
 <li><strong>(a)</strong> mostra que não é LL(1);</li>
-<li><strong>(b)</strong> fatoriza-a à esquerda, mostra que o resultado é
-LL(1) e faz o <em>parsing</em> de <code>aabb</code> com a tabela.</li>
 </ul>
 <p><strong>Lê antes:</strong> <a
 href="../RESUMO_Compiladores.pdf#page=53" class="ler"
@@ -925,188 +923,6 @@ abre um
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>S</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">aSb</annotation></semantics></math>
 ou um
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">ab</annotation></semantics></math>.</p>
-</div>
-<div class="sol"
-data-titulo="(b) Fatorizar, mostrar que é LL(1) e fazer o parsing de aabb">
-<p>O prefixo comum é
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>:
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>→</mo><mi>a</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">S\to aX</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>S</mi><mi>b</mi><mo>∣</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">X\to Sb\mid b</annotation></semantics></math>
-(mesma linguagem,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>n</mi></msup><msup><mi>b</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">a^nb^n</annotation></semantics></math>
-com
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ge 1</annotation></semantics></math>).</p>
-<ul>
-<li>NULLABLE: tudo False (nenhuma produção
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>;
-cada lado direito tem um terminal ou um
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
-não anulável).</li>
-<li>FIRST(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>)
-=
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{a\}</annotation></semantics></math>;
-FIRST(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>)
-=
-FIRST(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">Sb</annotation></semantics></math>)
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∪</mi><annotation encoding="application/x-tex">\cup</annotation></semantics></math>
-FIRST(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>)
-=
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo stretchy="false" form="postfix">}</mo><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>b</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{a\}\cup\{b\}</annotation></semantics></math>
-=
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{a,b\}</annotation></semantics></math>.</li>
-<li>FOLLOW(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>)
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⊇</mo><mo stretchy="false" form="prefix">{</mo><mi>$</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\supseteq\{\$\}</annotation></semantics></math>
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mo>′</mo></msup><mo>→</mo><mi>S</mi><mi>$</mi></mrow><annotation encoding="application/x-tex">S&#39;\to S\$</annotation></semantics></math>)
-e
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>b</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{b\}</annotation></semantics></math>
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>S</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">X\to Sb</annotation></semantics></math>);
-FOLLOW(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>)
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⊇</mo><annotation encoding="application/x-tex">\supseteq</annotation></semantics></math>
-FOLLOW(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>)
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>→</mo><mi>a</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">S\to aX</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
-no fim): ambos
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>b</mi><mo>,</mo><mi>$</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{b,\$\}</annotation></semantics></math>.
-Sem produções anuláveis, não entram na tabela.</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;"></th>
-<th
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></th>
-<th
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></th>
-<th style="text-align: left;">$</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>S</mi><mo>′</mo></msup><annotation encoding="application/x-tex">S&#39;</annotation></semantics></math></td>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mo>′</mo></msup><mo>→</mo><mi>S</mi><mspace width="0.167em"></mspace><mi>$</mi></mrow><annotation encoding="application/x-tex">S&#39;\to S\,\$</annotation></semantics></math></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math></td>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>→</mo><mi>a</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">S\to aX</annotation></semantics></math></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></td>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>S</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">X\to Sb</annotation></semantics></math></td>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">X\to b</annotation></semantics></math></td>
-<td style="text-align: left;"></td>
-</tr>
-</tbody>
-</table>
-<p>FIRST(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">Sb</annotation></semantics></math>)
-=
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{a\}</annotation></semantics></math>
-e
-FIRST(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>)
-=
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>b</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{b\}</annotation></semantics></math>
-são disjuntos: no máximo uma produção por entrada, <strong>é
-LL(1)</strong>.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Pilha</th>
-<th style="text-align: right;">Entrada</th>
-<th style="text-align: left;">Ação</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>S</mi><mo>′</mo></msup><annotation encoding="application/x-tex">S&#39;</annotation></semantics></math></td>
-<td style="text-align: right;"><code>aabb$</code></td>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mo>′</mo></msup><mo>→</mo><mi>S</mi><mspace width="0.167em"></mspace><mi>$</mi></mrow><annotation encoding="application/x-tex">S&#39;\to S\,\$</annotation></semantics></math></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mspace width="0.167em"></mspace><mi>$</mi></mrow><annotation encoding="application/x-tex">S\,\$</annotation></semantics></math></td>
-<td style="text-align: right;"><code>aabb$</code></td>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>→</mo><mi>a</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">S\to aX</annotation></semantics></math></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mspace width="0.167em"></mspace><mi>X</mi><mspace width="0.167em"></mspace><mi>$</mi></mrow><annotation encoding="application/x-tex">a\,X\,\$</annotation></semantics></math></td>
-<td style="text-align: right;"><code>aabb$</code></td>
-<td style="text-align: left;">consumir
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mspace width="0.167em"></mspace><mi>$</mi></mrow><annotation encoding="application/x-tex">X\,\$</annotation></semantics></math></td>
-<td style="text-align: right;"><code>abb$</code></td>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>S</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">X\to Sb</annotation></semantics></math>
-(coluna
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>)</td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mspace width="0.167em"></mspace><mi>b</mi><mspace width="0.167em"></mspace><mi>$</mi></mrow><annotation encoding="application/x-tex">S\,b\,\$</annotation></semantics></math></td>
-<td style="text-align: right;"><code>abb$</code></td>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>→</mo><mi>a</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">S\to aX</annotation></semantics></math></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mspace width="0.167em"></mspace><mi>X</mi><mspace width="0.167em"></mspace><mi>b</mi><mspace width="0.167em"></mspace><mi>$</mi></mrow><annotation encoding="application/x-tex">a\,X\,b\,\$</annotation></semantics></math></td>
-<td style="text-align: right;"><code>abb$</code></td>
-<td style="text-align: left;">consumir
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mspace width="0.167em"></mspace><mi>b</mi><mspace width="0.167em"></mspace><mi>$</mi></mrow><annotation encoding="application/x-tex">X\,b\,\$</annotation></semantics></math></td>
-<td style="text-align: right;"><code>bb$</code></td>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">X\to b</annotation></semantics></math>
-(coluna
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>)</td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mspace width="0.167em"></mspace><mi>b</mi><mspace width="0.167em"></mspace><mi>$</mi></mrow><annotation encoding="application/x-tex">b\,b\,\$</annotation></semantics></math></td>
-<td style="text-align: right;"><code>bb$</code></td>
-<td style="text-align: left;">consumir
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mspace width="0.167em"></mspace><mi>$</mi></mrow><annotation encoding="application/x-tex">b\,\$</annotation></semantics></math></td>
-<td style="text-align: right;"><code>b$</code></td>
-<td style="text-align: left;">consumir
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></td>
-</tr>
-<tr>
-<td style="text-align: left;">$</td>
-<td style="text-align: right;"><code>$</code></td>
-<td style="text-align: left;">consumir $</td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></td>
-<td
-style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></td>
-<td style="text-align: left;">aceitação</td>
-</tr>
-</tbody>
-</table>
 </div>
 </div>
 <h2 id="análise-lr-autómatos-e-slr1">28/12 Análise LR: autómatos e
@@ -1849,22 +1665,19 @@ alguma gramática dela o for. Verificado por programa: a tabela desta
 gramática não tem conflitos e gera as mesmas frases.</p>
 </div>
 </div>
-<h2 id="ast-e-bisonhappy">29/12 AST e Bison/Happy</h2>
+<h2 id="ast-e-ações-semânticas">29/12 AST e ações semânticas</h2>
 <div class="guia">
 <p><strong>Lê primeiro:</strong> <a
 href="../RESUMO_Compiladores.pdf#page=36" class="ler"
 target="_blank">Aula 6 · Ações semânticas (p. 36-38)</a>, <a
 href="../RESUMO_Compiladores.pdf#page=38" class="ler"
 target="_blank">Aula 6 · Bison (p. 38-39)</a>, <a
-href="../RESUMO_Compiladores.pdf#page=39" class="ler"
-target="_blank">Aula 6 · Conflitos, associatividade e precedência
-(p. 39-41)</a>, <a href="../RESUMO_Compiladores.pdf#page=42" class="ler"
+href="../RESUMO_Compiladores.pdf#page=42" class="ler"
 target="_blank">Aula 6 · Representar sintaxe abstrata
 (p. 42-47)</a>.</p>
 <p><strong>Tens de saber:</strong> um tipo por categoria e uma
 alternativa por produção (Haskell, ou C com <em>tag</em> e
-<code>union</code>); ações que constroem a árvore; <code>%left</code> e
-<code>%right</code>.</p>
+<code>union</code>); ações que constroem a árvore.</p>
 </div>
 <div id="ex-e23-2" class="ex">
 <p><strong>E23.2</strong> — AST e precedências de expressões booleanas
@@ -2197,6 +2010,24 @@ aparece o <code>)</code>. Isto é o que faz os parêntesis agruparem: a
 soma de dentro é reduzida <strong>antes</strong> da de fora.</p>
 </div>
 </div>
+<h2 id="precedências-lr1-e-tipos">30/12 Precedências, LR(1) e tipos</h2>
+<div class="guia">
+<p><strong>Lê primeiro:</strong> <a
+href="../RESUMO_Compiladores.pdf#page=39" class="ler"
+target="_blank">Aula 6 · Conflitos, associatividade e precedência
+(p. 39-41)</a>, <a href="../RESUMO_Compiladores.pdf#page=34" class="ler"
+target="_blank">Aula 5 · Extras: LR(1) e LALR(1) (p. 34)</a>, <a
+href="../RESUMO_Compiladores.pdf#page=62" class="ler"
+target="_blank">Aula 9 · Expressões (p. 62-63)</a>, <a
+href="../RESUMO_Compiladores.pdf#page=63" class="ler"
+target="_blank">Aula 9 · Declarações e comandos (p. 63-64)</a>, <a
+href="../RESUMO_Compiladores.pdf#page=64" class="ler"
+target="_blank">Aula 9 · Funções (p. 64-65)</a>.</p>
+<p><strong>Tens de saber:</strong> como <code>%left</code> e
+<code>%right</code> resolvem conflitos; <code>checkExpr</code> e
+<code>checkStm</code> à mão. O E16.3 (LR(1)) é o menos importante: nas
+aulas é um extra e não saiu em 2022–2024.</p>
+</div>
 <div id="ex-ex-b" class="ex">
 <p><strong>Ex. B</strong> — Precedências no papel (inventado)</p>
 <p><strong>Ex. B</strong> Gramática ambígua
@@ -2284,20 +2115,48 @@ de chamar a <code>parseError</code>; o Bison diz
 <code>syntax error</code>.)</p>
 </div>
 </div>
-<h2 id="lr1-e-tipos">30/12 LR(1) e tipos</h2>
-<div class="guia">
-<p><strong>Lê primeiro:</strong> <a
-href="../RESUMO_Compiladores.pdf#page=34" class="ler"
-target="_blank">Aula 5 · Extras: LR(1) e LALR(1) (p. 34)</a>, <a
-href="../RESUMO_Compiladores.pdf#page=62" class="ler"
-target="_blank">Aula 9 · Expressões (p. 62-63)</a>, <a
+<div id="ex-ex-o" class="ex">
+<p><strong>Ex. O</strong> — Aplicar checkExpr e checkStm (inventado)</p>
+<p><strong>Ex. O</strong> Com <code>env = {x ↦ int, b ↦ bool}</code>,
+aplica <code>checkExpr</code>/<code>checkStm</code> passo a passo e diz
+o resultado:</p>
+<ul>
+<li><strong>(a)</strong>
+<code>Add (Var "x") (LessThan (Num 1) (Var "x"))</code>;</li>
+<li><strong>(c)</strong>
+<code>Block [("b",TyInt)] [Assign "b" (Add (Var "b") (Num 1))]</code> (o
+<code>b</code> de fora é <code>bool</code>!).</li>
+</ul>
+<p><code>env = {x ↦ int, b ↦ bool}</code>.</p>
+<p><strong>Lê antes:</strong> <a
 href="../RESUMO_Compiladores.pdf#page=63" class="ler"
-target="_blank">Aula 9 · Declarações e comandos (p. 63-64)</a>, <a
-href="../RESUMO_Compiladores.pdf#page=64" class="ler"
-target="_blank">Aula 9 · Funções (p. 64-65)</a>.</p>
-<p><strong>Tens de saber:</strong> itens LR(1) com o símbolo de avanço;
-<code>checkExpr</code> e <code>checkStm</code> à mão. O LR(1) saiu até
-2020, mas não em 2022–2024.</p>
+target="_blank">Aula 9 · Declarações e comandos (p. 63-64)</a></p>
+<div class="sol" data-titulo="(a) Soma com uma comparação">
+<p><code>checkExpr env (Add (Var "x") (LessThan (Num 1) (Var "x")))</code>:</p>
+<ol type="1">
+<li><code>t1 = checkExpr env (Var "x")</code>: <code>lookup</code> dá
+<code>Just TyInt</code> ⇒ <code>TyInt</code>.</li>
+<li><code>t2 = checkExpr env (LessThan (Num 1) (Var "x"))</code>:
+<code>Num 1</code> ⇒ <code>TyInt</code>, <code>Var "x"</code> ⇒
+<code>TyInt</code>; ambos <code>TyInt</code> ⇒ <code>TyBool</code>.</li>
+<li><code>Add</code>: <code>t2 = TyBool</code> ≠ <code>TyInt</code> ⇒
+<strong><code>type error in +</code></strong>.</li>
+</ol>
+</div>
+<div class="sol" data-titulo="(c) Bloco que redeclara b">
+<ol type="1">
+<li><code>env' = extendEnv env [("b",TyInt)] = {x ↦ int, b ↦ int}</code>:
+<code>Map.insert</code> substitui o <code>b ↦ bool</code>.</li>
+<li><code>Assign "b" (Add (Var "b") (Num 1))</code>:
+<code>lookup b</code> em <code>env'</code> = <code>TyInt</code>;
+<code>Add</code>: <code>Var "b"</code> ⇒ <code>TyInt</code>,
+<code>Num 1</code> ⇒ <code>TyInt</code> ⇒ <code>TyInt</code>; iguais ⇒
+<code>True</code>.</li>
+<li><code>all</code> de <code>[True]</code> ⇒
+<strong><code>True</code></strong>. O <code>b</code> interior esconde o
+exterior.</li>
+</ol>
+</div>
 </div>
 <div id="ex-e16-3" class="ex">
 <p><strong>E16.3</strong> — LR(1) de uma gramática de somas (Exame 2016,
@@ -2511,109 +2370,6 @@ style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998
 tem os mesmos estados).</p>
 </div>
 </div>
-<div id="ex-ex-o" class="ex">
-<p><strong>Ex. O</strong> — Aplicar checkExpr e checkStm (inventado)</p>
-<p><strong>Ex. O</strong> Com <code>env = {x ↦ int, b ↦ bool}</code>,
-aplica <code>checkExpr</code>/<code>checkStm</code> passo a passo e diz
-o resultado:</p>
-<ul>
-<li><strong>(a)</strong>
-<code>Add (Var "x") (LessThan (Num 1) (Var "x"))</code>;</li>
-<li><strong>(c)</strong>
-<code>Block [("b",TyInt)] [Assign "b" (Add (Var "b") (Num 1))]</code> (o
-<code>b</code> de fora é <code>bool</code>!).</li>
-</ul>
-<p><code>env = {x ↦ int, b ↦ bool}</code>.</p>
-<p><strong>Lê antes:</strong> <a
-href="../RESUMO_Compiladores.pdf#page=63" class="ler"
-target="_blank">Aula 9 · Declarações e comandos (p. 63-64)</a></p>
-<div class="sol" data-titulo="(a) Soma com uma comparação">
-<p><code>checkExpr env (Add (Var "x") (LessThan (Num 1) (Var "x")))</code>:</p>
-<ol type="1">
-<li><code>t1 = checkExpr env (Var "x")</code>: <code>lookup</code> dá
-<code>Just TyInt</code> ⇒ <code>TyInt</code>.</li>
-<li><code>t2 = checkExpr env (LessThan (Num 1) (Var "x"))</code>:
-<code>Num 1</code> ⇒ <code>TyInt</code>, <code>Var "x"</code> ⇒
-<code>TyInt</code>; ambos <code>TyInt</code> ⇒ <code>TyBool</code>.</li>
-<li><code>Add</code>: <code>t2 = TyBool</code> ≠ <code>TyInt</code> ⇒
-<strong><code>type error in +</code></strong>.</li>
-</ol>
-</div>
-<div class="sol" data-titulo="(c) Bloco que redeclara b">
-<ol type="1">
-<li><code>env' = extendEnv env [("b",TyInt)] = {x ↦ int, b ↦ int}</code>:
-<code>Map.insert</code> substitui o <code>b ↦ bool</code>.</li>
-<li><code>Assign "b" (Add (Var "b") (Num 1))</code>:
-<code>lookup b</code> em <code>env'</code> = <code>TyInt</code>;
-<code>Add</code>: <code>Var "b"</code> ⇒ <code>TyInt</code>,
-<code>Num 1</code> ⇒ <code>TyInt</code> ⇒ <code>TyInt</code>; iguais ⇒
-<code>True</code>.</li>
-<li><code>all</code> de <code>[True]</code> ⇒
-<strong><code>True</code></strong>. O <code>b</code> interior esconde o
-exterior.</li>
-</ol>
-</div>
-</div>
-<div id="ex-e14-3" class="ex">
-<p><strong>E14.3</strong> — Sistema de tipos com if, pred e succ (Exame
-2014, pergunta 3)</p>
-<p>Defina um sistema de tipos para uma linguagem com inteiros,
-booleanos, expressões <code>if then else</code> e as funções
-pré-definidas predecessor e sucessor (subtrair 1 e somar 1,
-respetivamente). Apresente a árvore de derivação de tipos para a
-expressão <code>if (x==2) then 3 else pred(x)</code>.</p>
-<p><strong>Lê antes:</strong> <a
-href="../RESUMO_Compiladores.pdf#page=61" class="ler"
-target="_blank">Aula 9 · Sistemas de tipos (p. 61)</a>, <a
-href="../RESUMO_Compiladores.pdf#page=62" class="ler"
-target="_blank">Aula 9 · Expressões (p. 62-63)</a>, <a
-href="../RESUMO_Compiladores.pdf#page=61" class="ler"
-target="_blank">Aula 9 · Atributos sintetizados e herdados
-(p. 61-62)</a></p>
-<div class="sol" data-titulo="Resposta">
-<p>Os exames recentes (2022–2024) não pedem sistemas de tipos.</p>
-<p><strong>Falha do enunciado:</strong> a expressão usa <code>==</code>,
-que não está na lista da linguagem. Acrescenta-se uma regra para
-<code>==</code> (entre inteiros, dá booleano).</p>
-<p>Há dois tipos,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow><annotation encoding="application/x-tex">\mathsf{int}</annotation></semantics></math>
-e
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖻</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗅</mi></mrow><annotation encoding="application/x-tex">\mathsf{bool}</annotation></semantics></math>.
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Γ</mi><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math>
-é o ambiente (tabela variável → tipo) e
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mi>e</mi><mo>:</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">\Gamma \vdash e : \tau</annotation></semantics></math>
-lê-se “com o ambiente
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Γ</mi><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
-tem tipo
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>”.
-Em cada regra, o que está por cima do traço são as condições e o que
-está por baixo é a conclusão.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow></mrow><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mi>n</mi><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow></mrow></mfrac></mstyle><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Num</mtext><mo stretchy="false" form="postfix">)</mo><mspace width="2.0em"></mspace><mstyle displaystyle="true"><mfrac><mrow></mrow><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mrow><mi mathvariant="sans-serif">𝗍</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗎</mi><mi mathvariant="sans-serif">𝖾</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖻</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗅</mi></mrow></mrow></mfrac></mstyle><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">True</mtext><mo stretchy="false" form="postfix">)</mo><mspace width="2.0em"></mspace><mstyle displaystyle="true"><mfrac><mrow></mrow><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mrow><mi mathvariant="sans-serif">𝖿</mi><mi mathvariant="sans-serif">𝖺</mi><mi mathvariant="sans-serif">𝗅</mi><mi mathvariant="sans-serif">𝗌</mi><mi mathvariant="sans-serif">𝖾</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖻</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗅</mi></mrow></mrow></mfrac></mstyle><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">False</mtext><mo stretchy="false" form="postfix">)</mo><mspace width="2.0em"></mspace><mstyle displaystyle="true"><mfrac><mrow><mi>x</mi><mo>:</mo><mi>τ</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mi>x</mi><mo>:</mo><mi>τ</mi></mrow></mfrac></mstyle><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Var</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\dfrac{}{\Gamma \vdash n : \mathsf{int}}\ (\text{Num}) \qquad \dfrac{}{\Gamma \vdash \mathsf{true} : \mathsf{bool}}\ (\text{True}) \qquad \dfrac{}{\Gamma \vdash \mathsf{false} : \mathsf{bool}}\ (\text{False}) \qquad \dfrac{x : \tau \in \Gamma}{\Gamma \vdash x : \tau}\ (\text{Var})</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mi>e</mi><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow></mrow><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mrow><mi mathvariant="sans-serif">𝗉</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝖽</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow></mrow></mfrac></mstyle><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Pred</mtext><mo stretchy="false" form="postfix">)</mo><mspace width="2.0em"></mspace><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mi>e</mi><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow></mrow><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mrow><mi mathvariant="sans-serif">𝗌</mi><mi mathvariant="sans-serif">𝗎</mi><mi mathvariant="sans-serif">𝖼</mi><mi mathvariant="sans-serif">𝖼</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow></mrow></mfrac></mstyle><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Succ</mtext><mo stretchy="false" form="postfix">)</mo><mspace width="2.0em"></mspace><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><msub><mi>e</mi><mn>1</mn></msub><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow><mspace width="1.0em"></mspace><mi mathvariant="normal">Γ</mi><mo>⊢</mo><msub><mi>e</mi><mn>2</mn></msub><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow></mrow><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><msub><mi>e</mi><mn>1</mn></msub><mo>=</mo><mo>=</mo><msub><mi>e</mi><mn>2</mn></msub><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖻</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗅</mi></mrow></mrow></mfrac></mstyle><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Eq</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\dfrac{\Gamma \vdash e : \mathsf{int}}{\Gamma \vdash \mathsf{pred}(e) : \mathsf{int}}\ (\text{Pred}) \qquad \dfrac{\Gamma \vdash e : \mathsf{int}}{\Gamma \vdash \mathsf{succ}(e) : \mathsf{int}}\ (\text{Succ}) \qquad \dfrac{\Gamma \vdash e_1 : \mathsf{int} \quad \Gamma \vdash e_2 : \mathsf{int}}{\Gamma \vdash e_1 == e_2 : \mathsf{bool}}\ (\text{Eq})</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mi>c</mi><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖻</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗅</mi></mrow><mspace width="1.0em"></mspace><mi mathvariant="normal">Γ</mi><mo>⊢</mo><msub><mi>e</mi><mn>1</mn></msub><mo>:</mo><mi>τ</mi><mspace width="1.0em"></mspace><mi mathvariant="normal">Γ</mi><mo>⊢</mo><msub><mi>e</mi><mn>2</mn></msub><mo>:</mo><mi>τ</mi></mrow><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝖿</mi></mrow><mspace width="0.222em"></mspace><mi>c</mi><mspace width="0.222em"></mspace><mrow><mi mathvariant="sans-serif">𝗍</mi><mi mathvariant="sans-serif">𝗁</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗇</mi></mrow><mspace width="0.222em"></mspace><msub><mi>e</mi><mn>1</mn></msub><mspace width="0.222em"></mspace><mrow><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗅</mi><mi mathvariant="sans-serif">𝗌</mi><mi mathvariant="sans-serif">𝖾</mi></mrow><mspace width="0.222em"></mspace><msub><mi>e</mi><mn>2</mn></msub><mo>:</mo><mi>τ</mi></mrow></mfrac></mstyle><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">If</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\dfrac{\Gamma \vdash c : \mathsf{bool} \quad \Gamma \vdash e_1 : \tau \quad \Gamma \vdash e_2 : \tau}{\Gamma \vdash \mathsf{if}\ c\ \mathsf{then}\ e_1\ \mathsf{else}\ e_2 : \tau}\ (\text{If})</annotation></semantics></math></p>
-<p>Na regra If, a condição tem de ser booleana e <strong>os dois ramos
-têm o mesmo tipo</strong>
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>:
-o tipo da expressão tem de se saber sem saber qual ramo vai correr.
-<strong>Erro típico:</strong> esquecer esta segunda condição, ou obrigar
-os ramos a serem inteiros.</p>
-<p><strong>Derivação.</strong> O <code>x</code> é livre, por isso o
-ambiente tem de o declarar. Como <code>x</code> é comparado com
-<code>2</code> e passado a <code>pred</code>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\Gamma = \{x : \mathsf{int}\}</annotation></semantics></math>.
-Constrói-se de baixo para cima: a raiz é a regra If e cada premissa abre
-com a regra da sua forma, até chegar a regras sem premissas.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mrow><mstyle displaystyle="true"><mfrac><mrow><mstyle displaystyle="true"><mfrac><mrow><mi>x</mi><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mi>x</mi><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow></mrow></mfrac></mstyle><mspace width="1.0em"></mspace><mstyle displaystyle="true"><mfrac><mrow></mrow><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mn>2</mn><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow></mrow></mfrac></mstyle></mrow><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mi>x</mi><mo>=</mo><mo>=</mo><mn>2</mn><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖻</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗅</mi></mrow></mrow></mfrac></mstyle><mspace width="1.0em"></mspace><mstyle displaystyle="true"><mfrac><mrow></mrow><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mn>3</mn><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow></mrow></mfrac></mstyle><mspace width="1.0em"></mspace><mstyle displaystyle="true"><mfrac><mstyle displaystyle="true"><mfrac><mrow><mi>x</mi><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mi>x</mi><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow></mrow></mfrac></mstyle><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mrow><mi mathvariant="sans-serif">𝗉</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝖽</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow></mrow></mfrac></mstyle></mrow><mrow><mi mathvariant="normal">Γ</mi><mo>⊢</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝖿</mi></mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>=</mo><mo>=</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mrow><mi mathvariant="sans-serif">𝗍</mi><mi mathvariant="sans-serif">𝗁</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗇</mi></mrow><mspace width="0.222em"></mspace><mn>3</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗅</mi><mi mathvariant="sans-serif">𝗌</mi><mi mathvariant="sans-serif">𝖾</mi></mrow><mspace width="0.222em"></mspace><mrow><mi mathvariant="sans-serif">𝗉</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝖽</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow></mrow></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\dfrac{\dfrac{x:\mathsf{int} \in \Gamma}{\Gamma \vdash x : \mathsf{int}} \quad \dfrac{}{\Gamma \vdash 2 : \mathsf{int}}}{\Gamma \vdash x == 2 : \mathsf{bool}} \quad \dfrac{}{\Gamma \vdash 3 : \mathsf{int}} \quad \dfrac{\dfrac{x:\mathsf{int} \in \Gamma}{\Gamma \vdash x : \mathsf{int}}}{\Gamma \vdash \mathsf{pred}(x) : \mathsf{int}}}{\Gamma \vdash \mathsf{if}\ (x==2)\ \mathsf{then}\ 3\ \mathsf{else}\ \mathsf{pred}(x) : \mathsf{int}}</annotation></semantics></math></p>
-<p>Regras usadas, de cima para baixo: Var e Num, depois Eq (condição);
-Num (ramo <code>then</code>); Var e depois Pred (ramo
-<code>else</code>); por fim If. <strong>Resultado: a expressão tem tipo
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝗂</mi><mi mathvariant="sans-serif">𝗇</mi><mi mathvariant="sans-serif">𝗍</mi></mrow><annotation encoding="application/x-tex">\mathsf{int}</annotation></semantics></math>.</strong></p>
-<p>Um verificador em Haskell com uma equação por regra (corrido) dá
-<code>TInt</code> com <code>x : int</code>; com <code>x : bool</code>
-falha em <code>==</code>.</p>
-</div>
-</div>
 <h2 id="interpretadores">31/12 Interpretadores</h2>
 <div class="guia">
 <p><strong>Lê primeiro:</strong> <a
@@ -2820,7 +2576,9 @@ href="../RESUMO_Compiladores.pdf#page=76" class="ler"
 target="_blank">Aula 11 · Representação das instruções (p. 76)</a>.</p>
 <p><strong>Tens de saber:</strong> os esquemas de <code>if</code>,
 <code>while</code> e chamada de função sem olhar; pôr sempre a tabela
-variável → temporário. É a pergunta 4 inteira (20%).</p>
+variável → temporário. É a pergunta 4 inteira (20%). No E23.4,
+<code>collatz := ...</code> define o valor que a função devolve
+(convenção do Pascal).</p>
 </div>
 <div id="ex-e23-4" class="ex">
 <p><strong>E23.4</strong> — collatz para três endereços (Exame 2023,

@@ -8,8 +8,8 @@ date: "Aulas 1--23. As receitas do resumo, sem exemplos: para rever antes do exa
 
 **Parêntesis**: $\neg$ > $\land$ > $\lor$ > $\to$; $\land$, $\lor$ à
 esquerda; $\to$ à direita ($p\to q\to r = p\to(q\to r)$). Raiz da árvore =
-conectivo de **menor** prioridade fora de parêntesis. Subfórmulas = nós da
-árvore (repetidas contam uma vez).
+conectivo de **menor** prioridade fora de parêntesis. Subfórmulas = nós
+abaixo da raiz (repetidas contam uma vez).
 
 | | $\models_v$ | $\not\models_v$ |
 |:------|:----------------------|:----------------------|

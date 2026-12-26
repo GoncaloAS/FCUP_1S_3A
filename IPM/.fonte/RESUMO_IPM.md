@@ -837,13 +837,28 @@ Exemplos de métodos, agrupados pelo tipo de resposta que dão:
 | Estudos de diário (*diary studies*) | Qualitativo, atitudinal | Comportamento ao longo do tempo, relatado pelo próprio |
 | *Card sorting* / *tree testing* | Qualitativo/quantitativo, atitudinal | Como as pessoas organizam/categorizam informação |
 | Testes de conceito | Qualitativo, atitudinal | Reação a uma ideia ainda não construída |
+| Design participativo (*participatory design*) | Qualitativo, atitudinal | O que os utilizadores desenham ou propõem com a equipa |
+| Opinião de clientes (*customer feedback*) | Qualitativo/quantitativo, atitudinal | O que os clientes dizem por iniciativa própria |
+| Estudos de desejabilidade (*desirability studies*) | Qualitativo/quantitativo, atitudinal | Que impressão causa o aspeto do produto |
 | Inquéritos (*surveys*) | Quantitativo, atitudinal | Opiniões, em escala |
 | Inquérito contextual (*contextual inquiry*) | Qualitativo, comportamental | Comportamento real, no contexto real de uso |
 | Estudos de campo (*field studies*) | Qualitativo, comportamental | Comportamento real, no ambiente natural |
 | Testes de usabilidade | Qualitativo/quantitativo, comportamental | O que as pessoas conseguem (ou não) fazer com o produto |
+| Testes remotos moderados | Qualitativo/quantitativo, comportamental | O mesmo, à distância e com um moderador |
+| Testes não moderados | Quantitativo, comportamental | O mesmo, sem moderador |
+| *Usability benchmarking* | Quantitativo, comportamental | Desempenho medido, para comparar versões ou concorrentes |
 | Testes A/B | Quantitativo, comportamental | Qual de duas versões tem melhor desempenho |
 | *Eye tracking* | Quantitativo, comportamental | Para onde vai a atenção visual |
 | Análise de *clickstream* | Quantitativo, comportamental | Padrões de uso reais, em escala |
+
+Os métodos distinguem-se também pelo **contexto de uso** do produto:
+
+- **uso natural:** estudos de campo, inquérito contextual, diário, *customer feedback*, A/B, *clickstream*;
+- **uso com guião:** testes de usabilidade (também remotos e não moderados), *benchmarking*;
+- **uso limitado** (só uma parte do produto): design participativo, testes de conceito, *card sorting*, *desirability studies*;
+- **sem usar o produto:** entrevistas, grupos de foco, inquéritos.
+
+O *eye tracking* pode ser feito em uso natural ou com guião.
 
 ### Perguntar aos utilizadores: perguntas boas e más
 

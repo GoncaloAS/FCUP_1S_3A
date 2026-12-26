@@ -115,14 +115,14 @@ variável; $\phi$, se $\psi = \neg\phi$; $\phi$ e $\psi'$, se
 $\psi = \phi \land \psi'$, $\phi \lor \psi'$ ou $\phi \to \psi'$.
 
 $\phi$ é **subfórmula** de $\psi$ se é subfórmula imediata de $\psi$, ou
-se é subfórmula de uma subfórmula de $\psi$ (fecho transitivo). Por
-convenção, $\psi$ é subfórmula de si própria.
+se é subfórmula de uma subfórmula de $\psi$ (fecho transitivo). A
+própria $\psi$ não entra na lista.
 :::
 
 **Método† para a árvore e as subfórmulas.** Primeiro repõem-se os
 parêntesis pela convenção, e só depois se desenha a árvore. O conectivo
 **principal** (a raiz) é o de **menor prioridade** entre os que estão fora
-de parêntesis. As subfórmulas leem-se nos nós da árvore (cada nó é uma;
+de parêntesis. As subfórmulas leem-se nos nós da árvore **abaixo da raiz** (cada nó é uma;
 uma fórmula repetida conta uma vez).
 
 ::: {.exemplo title="--- Exercício 1.3(a) (lab, proplogic.pdf)"}
@@ -137,7 +137,7 @@ $$\big(p \land (\neg q)\big) \to (\neg p)$$
 ![Árvore sintática de p ∧ ¬q → ¬p](figuras/arvore_1_3a.pdf){height=4.3cm}
 :::
 
-**Subfórmulas:** $p \land \neg q \to \neg p$, $p \land \neg q$, $\neg p$,
+**Subfórmulas:** $p \land \neg q$, $\neg p$,
 $p$, $\neg q$, $q$.
 :::
 
@@ -151,7 +151,7 @@ $E = \neg D$ (a fórmula toda).
 ![Árvore sintática de ¬(s → ¬(p → (q ∨ ¬s)))](figuras/arvore_1_3c.pdf){height=7.6cm}
 :::
 
-**Subfórmulas:** $E$, $D = s \to \neg(p \to (q\lor\neg s))$, $s$,
+**Subfórmulas:** $D = s \to \neg(p \to (q\lor\neg s))$, $s$,
 $C = \neg(p \to (q \lor \neg s))$, $B = p \to (q \lor \neg s)$, $p$,
 $A = q \lor \neg s$, $q$, $\neg s$. ($s$ aparece em dois nós da árvore,
 mas lista-se uma vez.)
@@ -167,7 +167,7 @@ $M_1 = \neg p \land r$.
 ![Árvore sintática de (p → q) ∧ (¬r → (q ∨ (¬p ∧ r)))](figuras/arvore_1_3e.pdf){height=6.6cm}
 :::
 
-**Subfórmulas:** a fórmula toda, $L = p \to q$, $p$, $q$,
+**Subfórmulas:** $L = p \to q$, $p$, $q$,
 $M = \neg r \to (q \lor (\neg p \land r))$, $\neg r$, $r$,
 $M_2 = q \lor (\neg p \land r)$, $M_1 = \neg p \land r$, $\neg p$.
 :::
@@ -652,6 +652,18 @@ O **máximo** é **5** (todas), em $p=V,q=V,r=F$. O mínimo é 3.
 :::
 
 ## Conjuntos completos de conectivos
+
+**Outros conectivos.** Cada função de verdade pode ter um conectivo próprio. Os
+mais comuns, além de $\to$ e $\leftrightarrow$:
+
+| Nome | Notação | Fórmula equivalente | VV | VF | FV | FF |
+|---|---|---|---|---|---|---|
+| Ou exclusivo (XOR) | $\phi\mathbin{\dot\lor}\psi$ | $(\phi\land\neg\psi)\lor(\neg\phi\land\psi)$ | F | V | V | F |
+| Não-e (NAND) | $\phi\mathbin{\tilde\land}\psi$ | $\neg(\phi\land\psi)$ | F | V | V | V |
+| Não-ou (NOR) | $\phi\mathbin{\tilde\lor}\psi$ | $\neg(\phi\lor\psi)$ | F | F | F | V |
+
+**Quantas funções de verdade há?** Com $n$ variáveis a tabela tem $2^n$ linhas, e
+cada linha pode dar V ou F: há $2^{2^n}$ funções. São 4 para $n=1$ e 16 para $n=2$.
 
 ::: {.definicao title="--- Conjunto completo de conectivos"}
 Um conjunto de conectivos $C$ é **completo** se, para qualquer função de

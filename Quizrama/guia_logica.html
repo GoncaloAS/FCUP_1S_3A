@@ -541,16 +541,16 @@ se é subfórmula imediata de
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>,
 ou se é subfórmula de uma subfórmula de
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>
-(fecho transitivo). Por convenção,
+(fecho transitivo). A própria
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>
-é subfórmula de si própria.</p>
+não entra na lista.</p>
 </div>
 <p><strong>Método† para a árvore e as subfórmulas.</strong> Primeiro
 repõem-se os parêntesis pela convenção, e só depois se desenha a árvore.
 O conectivo <strong>principal</strong> (a raiz) é o de <strong>menor
 prioridade</strong> entre os que estão fora de parêntesis. As
-subfórmulas leem-se nos nós da árvore (cada nó é uma; uma fórmula
-repetida conta uma vez).</p>
+subfórmulas leem-se nos nós da árvore <strong>abaixo da raiz</strong>
+(cada nó é uma; uma fórmula repetida conta uma vez).</p>
 <div class="exemplo" title="--- Exercício 1.3(a) (lab, proplogic.pdf)">
 <p><strong>Fórmula:</strong>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∧</mo><mo>¬</mo><mi>q</mi><mo>→</mo><mo>¬</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">p \land \neg q \to \neg p</annotation></semantics></math>.</p>
@@ -578,7 +578,6 @@ alt="Árvore sintática de p ∧ ¬q → ¬p" />
 </figure>
 </div>
 <p><strong>Subfórmulas:</strong>
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∧</mo><mo>¬</mo><mi>q</mi><mo>→</mo><mo>¬</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">p \land \neg q \to \neg p</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∧</mo><mo>¬</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p \land \neg q</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">\neg p</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>,
@@ -605,7 +604,6 @@ alt="Árvore sintática de ¬(s → ¬(p → (q ∨ ¬s)))" />
 </figure>
 </div>
 <p><strong>Subfórmulas:</strong>
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>s</mi><mo>→</mo><mo>¬</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>→</mo><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>∨</mo><mo>¬</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D = s \to \neg(p \to (q\lor\neg s))</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo>¬</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>→</mo><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>∨</mo><mo>¬</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C = \neg(p \to (q \lor \neg s))</annotation></semantics></math>,
@@ -638,7 +636,7 @@ alt="Árvore sintática de (p → q) ∧ (¬r → (q ∨ (¬p ∧ r)))" />
 (¬p ∧ r)))</figcaption>
 </figure>
 </div>
-<p><strong>Subfórmulas:</strong> a fórmula toda,
+<p><strong>Subfórmulas:</strong>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>p</mi><mo>→</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">L = p \to q</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>,
@@ -1930,6 +1928,72 @@ O mínimo é 3.</p>
 </div>
 <h2 id="conjuntos-completos-de-conectivos">Conjuntos completos de
 conectivos</h2>
+<p><strong>Outros conectivos.</strong> Cada função de verdade pode ter
+um conectivo próprio. Os mais comuns, além de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↔</mo><annotation encoding="application/x-tex">\leftrightarrow</annotation></semantics></math>:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Nome</th>
+<th>Notação</th>
+<th>Fórmula equivalente</th>
+<th>VV</th>
+<th>VF</th>
+<th>FV</th>
+<th>FF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ou exclusivo (XOR)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mover><mo>∨</mo><mo accent="true">̇</mo></mover><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\phi\mathbin{\dot\lor}\psi</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo>∧</mo><mo>¬</mo><mi>ψ</mi><mo stretchy="false" form="postfix">)</mo><mo>∨</mo><mo stretchy="false" form="prefix">(</mo><mo>¬</mo><mi>ϕ</mi><mo>∧</mo><mi>ψ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\phi\land\neg\psi)\lor(\neg\phi\land\psi)</annotation></semantics></math></td>
+<td>F</td>
+<td>V</td>
+<td>V</td>
+<td>F</td>
+</tr>
+<tr>
+<td>Não-e (NAND)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mover><mo>∧</mo><mo accent="true">̃</mo></mover><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\phi\mathbin{\tilde\land}\psi</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo>∧</mo><mi>ψ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\neg(\phi\land\psi)</annotation></semantics></math></td>
+<td>F</td>
+<td>V</td>
+<td>V</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Não-ou (NOR)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mover><mo>∨</mo><mo accent="true">̃</mo></mover><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\phi\mathbin{\tilde\lor}\psi</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo>∨</mo><mi>ψ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\neg(\phi\lor\psi)</annotation></semantics></math></td>
+<td>F</td>
+<td>F</td>
+<td>F</td>
+<td>V</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Quantas funções de verdade há?</strong> Com
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+variáveis a tabela tem
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>n</mi></msup><annotation encoding="application/x-tex">2^n</annotation></semantics></math>
+linhas, e cada linha pode dar V ou F: há
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><msup><mn>2</mn><mi>n</mi></msup></msup><annotation encoding="application/x-tex">2^{2^n}</annotation></semantics></math>
+funções. São 4 para
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>
+e 16 para
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n=2</annotation></semantics></math>.</p>
 <div class="definicao" title="--- Conjunto completo de conectivos">
 <p>Um conjunto de conectivos
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>

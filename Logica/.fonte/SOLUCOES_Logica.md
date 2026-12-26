@@ -57,12 +57,12 @@ que a raiz era o $\to$: só os parêntesis mudaram.
 
 ![Árvore de p ∧ (¬q → ¬p)](figuras/sol_arvore_1_3b.svg){width=220px}
 
-**Passo 3 --- subfórmulas** (um nó da árvore = uma subfórmula):
-$p \land (\neg q \to \neg p)$, $p$, $\neg q \to \neg p$, $\neg q$, $q$,
+**Passo 3 --- subfórmulas** (um nó abaixo da raiz = uma subfórmula):
+$p$, $\neg q \to \neg p$, $\neg q$, $q$,
 $\neg p$.
 
 O $p$ aparece duas vezes na árvore mas é a mesma fórmula, por isso só se
-lista uma vez. São **6** subfórmulas.
+lista uma vez. São **5** subfórmulas.
 
 #### (d) $p \to (\neg q \lor (q \to p))$
 
@@ -75,11 +75,11 @@ $\lor$, que junta $\neg q$ e $(q\to p)$.
 ![Árvore de p → (¬q ∨ (q → p))](figuras/sol_arvore_1_3d.svg){width=240px}
 
 **Passo 3 --- subfórmulas:**
-$p \to (\neg q \lor (q \to p))$, $p$, $\neg q \lor (q \to p)$, $\neg q$,
+$p$, $\neg q \lor (q \to p)$, $\neg q$,
 $q$, $q \to p$.
 
 $p$ e $q$ aparecem duas vezes cada na árvore e só se listam uma vez. São
-**6** subfórmulas.
+**5** subfórmulas.
 
 ## Aula 1 --- Tabelas de verdade
 

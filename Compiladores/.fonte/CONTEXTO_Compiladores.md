@@ -73,7 +73,7 @@ Nos exames de 2014--2020 também saem LR(1), Bison com ações, tabelas de
 símbolos, registos de ativação e otimizações.
 
 **Treino do exame** (26/12): `Testes/Treino_exame.html` (só local), gerado por
-`python3 Compiladores/Testes/.fonte/juntar.py`. São 36 exercícios mais o Exame de 2024:
+`python3 Compiladores/Testes/.fonte/juntar.py`. São 35 exercícios (só matéria das teóricas deste ano) mais o Exame de 2024:
 um por ideia, só com as alíneas novas (pedido do Gonçalo, como em Lógica). A escolha está
 no `plano.py`, `X(chave, alíneas, trocas)`; os outros 62 ficam na fonte, para quando ele
 pedir mais de um tema. Correr outra vez sempre que o RESUMO mudar.

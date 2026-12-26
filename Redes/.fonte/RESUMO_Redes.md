@@ -5000,8 +5000,8 @@ CSMA torna-a impossível. É melhor do que o ALOHA, e simples, barato e descentr
 por isso a Ethernet se impôs.
 
 **Normas 802.3.** Há muitas, com o protocolo MAC e o formato da trama em
-comum. Mudam a velocidade (2 Mbps, 10 Mbps, 100 Mbps, 1 Gbps, 10 Gbps;
-40 e 100 Gbps raras) e o meio físico. Ex.: 100BASE-TX, -T2 e -T4 em
+comum. Mudam a velocidade (2 Mbps, 10 Mbps, 100 Mbps, 1 Gbps, 10 Gbps,
+40 Gbps, 100 Gbps, 400 Gbps) e o meio físico. Ex.: 100BASE-TX, -T2 e -T4 em
 cobre (par entrançado); 100BASE-FX, -SX e -BX em fibra.
 
 ::: {.pratica title="Ethernet (inventado)"}
