@@ -53,7 +53,11 @@ EXCLUIR = [
 
 
 QUIZZES = {
+    "Compiladores": [
+        ("ficheiros/Compiladores/Testes/Treino_exame.html", "Treino do exame", "exercícios"),
+    ],
     "Logica": [
+        ("ficheiros/Logica/Testes/Treino_2o_teste.html", "Treino do 2.º teste", "exercícios"),
         ("quizrama/logica2.html", "Quiz do 2.º teste", "história"),
         ("ver.html?f=ficheiros/Quizrama/guia_logica_teste2.pdf&d=Logica&t=Guia%20do%202.%C2%BA%20teste", "Quiz do 2.º teste", "PDF"),
         ("quizrama/guia_logica.html", "Matéria", "guia"),

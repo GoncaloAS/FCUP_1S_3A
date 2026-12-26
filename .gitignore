@@ -21,7 +21,9 @@ IPM/Trabalho/Feedback_*
 */.fonte/moodle/registo.json
 
 # Exames antigos de Compiladores: só locais (decisão do Gonçalo, 2026-12-02)
-Compiladores/Testes/
+# (a página do treino é pública: decisão do Gonçalo, 2026-12-26)
+Compiladores/Testes/*
+!Compiladores/Testes/Treino_exame.html
 Compiladores/.fonte/testes/
 
 # Trabalho prático de Redes: código e relatório só locais (repo público, código de honra)
