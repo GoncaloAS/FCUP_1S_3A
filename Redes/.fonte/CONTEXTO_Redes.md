@@ -42,8 +42,10 @@ de Rede depois da fragmentação (`Aula_05`, slides 37--154: endereçamento,
 DHCP, NAT, ICMP, IPv6, Dijkstra, DV, RIP/OSPF/BGP, *broadcast*) e Camada
 de Ligação de Dados (Cap. 5, `Aula_06`). No RESUMO: fim da `# Aula 4`
 (depois da caixa EA) e `# Aula 5`. Fichas 9 e 10 (`F9.x`, `F10.x`; a
-F10.3, ler o RFC do OSPF, fica de fora); Cap. 5 ainda sem ficha:
-exercícios inventados `C5.x`. Contagens DV nas soluções: em rondas
+F10.3, ler o RFC do OSPF, fica de fora); Cap. 5: exercícios
+inventados `C5.x`; a Ficha 11 (difusão, paridade/CRC, CSMA/CD) e as soluções
+oficiais das fichas 10 e 11 chegaram a 26/12/2026 e **ainda não estão** no
+RESUMO, no SOLUCOES nem no quiz. Contagens DV nas soluções: em rondas
 síncronas (todos enviam, todos recalculam).
 
 **Quiz do 3.º teste em modo história (decisão do Gonçalo, 02/12/2026).** Não
