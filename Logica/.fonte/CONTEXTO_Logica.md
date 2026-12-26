@@ -70,4 +70,6 @@ gerado por `Quizrama/tools/logica-guide/perguntas.py` (o `build.py` faz o
 **Treino do 2.º teste** (26/12): `Testes/Treino_2o_teste.html`, fontes em
 `.fonte/testes/treino2/0*.md` (cartões `.ex` com `.sol` e `{{ler:Aula N/Título}}`).
 Gerar: `python3 -B _shared/template/build_treino.py Logica treino2 Treino_2o_teste.html`.
+Só entram os cartões de `treino2/escolha.txt` (36, mais o Teste 125); os outros
+ficam na fonte, para quando ele pedir mais de um tema.
 Correr outra vez sempre que o RESUMO mudar (as páginas do "Lê antes" saem do PDF).

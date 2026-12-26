@@ -229,7 +229,7 @@ Verdade com $n=3$. Vale para $s_1$ e $s_2$ (é proposição).
 :::: {.ex #ex-3-7b-cf .essencial teste="Q1b"}
 **3.7 b (c--f)** --- Universal, negação e implicação
 
-Mesma estrutura, com $a^{\mathcal{A}}=0$, $b^{\mathcal{A}}=7$, $s_1(x)=0$, $s_1(y)=7$, $s_2(x)=1$, $s_2(y)=-1$, $S^{\mathcal{A}}=\{(2,1),(3,3)\}$.
+Estrutura com domínio $\mathbb{Z}$, $a^{\mathcal{A}}=0$, $b^{\mathcal{A}}=7$, $s_1(x)=0$, $s_1(y)=7$, $s_2(x)=1$, $s_2(y)=-1$, $S^{\mathcal{A}}=\{(2,1),(3,3)\}$.
 
 (c) $\forall x\,(x=a\lor y=b)$  (d) $\forall z\,S(z,x)\to\exists x\,S(x,x)$  (e) $\neg\forall x\,(x=a\lor y=b)$  (f) $\exists z\,S(z,x)\to\exists x\,S(x,x)$
 

@@ -91,6 +91,22 @@ def paginas(md, pdf):
     return mapa
 
 
+def escolher(texto, lista):
+    """Só ficam os cartões de escolha.txt (e os do teste modelo, ex-t*); sem o ficheiro, ficam todos."""
+    if not lista.exists():
+        return texto
+    ids = set(re.findall(r"(?m)(?<!\S)ex-\S+", re.sub(r"(?m)^#.*", "", lista.read_text())))
+    vistos = set()
+
+    def um(m):
+        vistos.add(m[1])
+        return m[0] if m[1] in ids or m[1].startswith("ex-t") else ""
+
+    texto = re.sub(r"(?ms)^:::: \{\.ex #(\S+).*?^::::$", um, texto)
+    erros.extend(f"escolha.txt: {i} não existe" for i in sorted(ids - vistos))
+    return texto
+
+
 def ligar(texto, mapa, pdf_nome):
     def um(m):
         aula, titulo = m.group(1).strip(), (m.group(2) or "").strip()
@@ -218,7 +234,7 @@ function upd(){
   document.getElementById('cnt').textContent=n+' / '+exs.length+' feitos · '+exs.filter(e=>st.rever[e.id]).length+' para rever';
   document.querySelector('.bar i').style.width=(100*n/(exs.length||1))+'%';
   exs.forEach(e=>{e.classList.toggle('done',!!st.feito[e.id]);e.classList.toggle('rev',!!st.rever[e.id]);
-    e.hidden=(filtro==='essenciais'&&!e.classList.contains('essencial'))||(filtro==='por fazer'&&!!st.feito[e.id])||(filtro==='para rever'&&!st.rever[e.id]);});
+    e.hidden=(filtro==='por fazer'&&!!st.feito[e.id])||(filtro==='para rever'&&!st.rever[e.id]);});
   blocos.forEach(b=>{
     b.s.textContent=b.ex.length?b.ex.filter(e=>st.feito[e.id]).length+'/'+b.ex.length:'';
     const vazio=filtro!=='tudo'&&!b.ex.some(e=>!e.hidden);
@@ -234,14 +250,12 @@ exs.forEach(ex=>{
   const cb=el('input');cb.type='checkbox';cb.title='Marcar como feito';cb.checked=!!st.feito[ex.id];
   cb.onchange=()=>{if(cb.checked)st.feito[ex.id]=1;else delete st.feito[ex.id];save();upd();};
   const nome=el('span');while(t.firstChild)nome.appendChild(t.firstChild);t.append(cb,nome);
-  const ess=ex.classList.contains('essencial');
-  t.appendChild(el('span',ess?'essencial':'extra',ess?'tag ess':'tag'));
   if(ex.dataset.teste)t.appendChild(el('span','treina '+ex.dataset.teste,'tag'));
   const r=el('button','rever','rv');r.type='button';r.setAttribute('aria-pressed',!!st.rever[ex.id]);
   r.onclick=()=>{if(st.rever[ex.id])delete st.rever[ex.id];else st.rever[ex.id]=1;r.setAttribute('aria-pressed',!!st.rever[ex.id]);save();upd();};
   t.appendChild(r);
 });
-['tudo','essenciais','por fazer','para rever'].forEach(f=>{
+['tudo','por fazer','para rever'].forEach(f=>{
   const x=el('button',f);x.type='button';x.setAttribute('aria-pressed',f===filtro);
   x.onclick=()=>{filtro=f;document.querySelectorAll('.filtros button').forEach(y=>y.setAttribute('aria-pressed',y===x));upd();};
   document.querySelector('.filtros').appendChild(x);
@@ -267,7 +281,7 @@ def main():
         sys.exit("Não há ficheiros [0-9]*.md")
     resumo_pdf = ROOT / disc / f"RESUMO_{disc}.pdf"
     mapa = paginas(ROOT / disc / ".fonte" / f"RESUMO_{disc}.md", resumo_pdf)
-    texto = "\n\n".join(f.read_text() for f in fontes)
+    texto = escolher("\n\n".join(f.read_text() for f in fontes), fontes[0].parent / "escolha.txt")
     texto = re.sub(r"(?m)^# Bloco: *(.)", lambda m: "# " + m.group(1).upper(), texto)
     texto = ligar(texto, mapa, resumo_pdf.name)
     n = validar(json.loads(pandoc(texto, "-t", "json")))

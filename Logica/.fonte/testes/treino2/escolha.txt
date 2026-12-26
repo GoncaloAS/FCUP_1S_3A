@@ -1,0 +1,11 @@
+# Cartões que entram na página (os outros ficam só na fonte). O Teste 125 entra todo.
+ex-3-4-b ex-3-16-subst ex-3-16-livre
+ex-3-7b-cf ex-3-8-ab ex-3-9-de ex-3-13-iii ex-3-13-iv
+ex-3-11-ab ex-3-12-cd ex-3-18-b ex-3-19-a
+ex-4-1-a ex-q2-lac-c ex-q2-lac-e
+ex-4-4-a ex-4-3-g ex-4-4-c ex-4-4-e ex-4-2-c ex-4-3-c
+ex-4-6-b ex-4-6-d ex-4-6-f ex-4-6-h
+ex-5-1-d ex-5-1-g
+ex-5-3-2 ex-5-6-b ex-5-6-f
+ex-5-9 ex-5-15 ex-5-16-b ex-5-16-f
+ex-a22-universo ex-a22-tpn

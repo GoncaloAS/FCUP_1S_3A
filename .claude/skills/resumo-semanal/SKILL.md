@@ -184,6 +184,10 @@ Aplica-se a todas as disciplinas.
   Corta-se o que não serve para resolver exercícios (curiosidades,
   exemplos repetidos, notações que o exame não usa); matéria dos slides
   que não entra nos exercícios fica, numa linha, no sítio onde se usa.
+- Treino para um teste (2026-12-26, "não quero fazer alíneas quase todas iguais"):
+  30--40 exercícios mais o teste modelo. De um exercício com 10 alíneas, 2 ou 3:
+  só as que trazem uma ideia que ele não saberia sem a treinar. As outras não
+  aparecem na página, nem como "extra".
 - Guia de um teste (PDF, 2026-11-23): linguagem simples, como a skill
   `linguagem-simples` do nexus. Uma ideia por frase, até ~15 palavras, voz
   ativa, uma palavra com um só sentido (tabela das palavras no início).
