@@ -1,4 +1,4 @@
-# 2/1 Forma clausal: skolemizar
+# 6/1 Forma clausal: skolemizar
 
 ::: {.guia}
 No Teste 125 isto entra na **Q3a** (forma prenex) e na **Q6a** (escrever em notação clausal, 3 valores a Q6 toda). Método:
@@ -208,7 +208,7 @@ $$\forall x\forall t\,(Q(a,b)\land(\neg P(f(x),y,x)\lor\neg P(t)))$$
 :::
 ::::
 
-# 2/1 Substituições e unificação
+# 6/1 Substituições e unificação
 
 ::: {.guia}
 No Teste 125: **Q3b** pede $\sigma\theta$ e $\theta\sigma$ (composição). A **Q6c** pede o algoritmo de Robinson passo a passo, com $\sigma_i$ e $D_i$.
@@ -496,7 +496,7 @@ $S=\{P(z,g(x,f(x,w))),\,P(u,g(g(w),f(g(b),z)))\}$
 :::
 ::::
 
-# 3/1 Cláusulas de Horn e refutação SLD
+# 7/1 Cláusulas de Horn e refutação SLD
 
 ::: {.guia}
 É a **Q6** do Teste 125 (3 valores): (a) escrever em notação clausal e dizer o que é $P$ e o que é $G$; (b) refutação SLD com cláusulas, substituições e **resposta calculada**; (c) Robinson na primeira unificação.
@@ -1005,7 +1005,7 @@ Escreve as fórmulas e calcula uma refutação SLD com a resposta calculada.
 :::
 ::::
 
-# 3/1 Herbrand e operador TP
+# 7/1 Herbrand e operador TP
 
 ::: {.guia}
 **Não saiu no Teste 125.** É matéria das Aulas 22-23, por isso treina o básico.

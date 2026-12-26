@@ -162,7 +162,7 @@ Com a mesma $\phi=\exists x\,(P(y,z)\land\forall y\,(\neg Q(y,x)\lor P(y,z)))$: 
 :::
 ::::
 
-# 27/12 Estruturas, satisfação e escrever fórmulas
+# 28/12 Estruturas e satisfação
 
 ::: {.guia}
 No Teste 125 é a **Q1b** (escolher a relação que torna a fórmula falsa), a **Q3d** (dar uma estrutura) e a **Q3e** (escrever uma fórmula sobre um grafo). Método:
@@ -412,6 +412,8 @@ Dá uma estrutura onde é verdadeira e outra onde é falsa. (Na ficha, (d) usa $
 :::
 ::::
 
+# 29/12 Escrever fórmulas sobre grafos
+
 :::: {.ex #ex-3-13-i .essencial teste="Q3e"}
 **3.13 i** --- Grafo sem vértices isolados
 
@@ -544,7 +546,7 @@ $$\psi=\forall x\forall y\,\Big(\big(P(x,y)\to\exists z\,(Q(x,z)\land R(z,y))\bi
 :::
 ::::
 
-# 28/12 Validade, equivalências e forma prenex
+# 29/12 Validade e equivalências
 
 ::: {.guia}
 No Teste 125 é a **Q1a** (válida, satisfazível ou insatisfazível), a **Q1c** (qual não é válida) e a **Q3a** (forma prenex). Método:
@@ -771,6 +773,8 @@ Válidas ou não? Justifica.
 **(f) Não válida.** $\phi=P(y)$, $\psi=Q(y)$, $A=\{1,2\}$, $P^{\mathcal{A}}=Q^{\mathcal{A}}=\{1\}$. $\exists y\,(P(y)\land Q(y))$ verdadeira ($1$), mas $\forall y\,P(y)$ falsa ($2$).
 :::
 ::::
+
+# 30/12 Forma prenex
 
 :::: {.ex #ex-3-18-a .essencial teste="Q3a"}
 **3.18 (a)** --- Prenex com renomeação

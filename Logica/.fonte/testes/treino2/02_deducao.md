@@ -1,4 +1,4 @@
-# 28/12 Completar e verificar deduções
+# 30/12 Completar e verificar deduções
 
 ::: {.guia}
 **O que sai.** Q2 do Teste 125 (4 valores): duas deduções com buracos. Ou falta a regra (com as linhas citadas), ou falta a fórmula.
@@ -106,6 +106,8 @@ forall x P(x)
 **Não há dedução correta.** Seja $\mathcal{A}=(\{1,2\},\cdot^{\mathcal{A}})$ com $P^{\mathcal{A}}=\{1\}$. Então $\mathcal{A}\models_s\exists x\,P(x)$ (testemunha $1$) e $\mathcal{A}\not\models_s\forall x\,P(x)$ (porque $2\notin P^{\mathcal{A}}$). Logo $\exists x\,P(x)\not\models\forall x\,P(x)$ e, pela correção, $\exists x\,P(x)\not\vdash\forall x\,P(x)$.
 :::
 ::::
+
+# 31/12 Completar deduções com lacunas
 
 :::: {.ex #ex-q2-lac-a .essencial teste="Q2"}
 **Lacunas A** --- buracos: instanciar e dar testemunha
@@ -330,7 +332,7 @@ Não há dedução correta: com $\mathcal{A}=(\{1,2\},\cdot^{\mathcal{A}})$ e $R
 :::
 ::::
 
-# 29/12 Dedução natural de 1.ª ordem
+# 2/1 Dedução natural de 1.ª ordem
 
 ::: {.guia}
 **O que sai.** Q4 do Teste 125 (3 valores): uma dedução em Fitch, com todos os passos anotados. No modelo: $\vdash\forall x\exists y\,(Q(y)\to\neg P(x))\to\forall x\,(P(x)\to\neg\forall y\,Q(y))$.
@@ -803,6 +805,8 @@ exists x ~R(x) ; EE, 2, 4-15
 :::
 ::::
 
+# 3/1 Dedução natural: as mais difíceis
+
 :::: {.ex #ex-4-2-a .essencial teste="Q4"}
 **4.2 (a)** --- transitiva e irreflexiva implica assimétrica
 
@@ -1145,7 +1149,7 @@ Aqui $\psi$ pode ter $x$ livre: o $\exists$I ($t:=x$) liga-o, e $\exists x\,\psi
 :::
 ::::
 
-# 30/12 Teorema ou não
+# 4/1 Teorema ou não
 
 ::: {.guia}
 **O que sai.** Q5 do Teste 125 (4 valores): duas fórmulas com $\varphi,\psi$ genéricas. Para cada uma: dedução, ou uma estrutura onde é falsa.

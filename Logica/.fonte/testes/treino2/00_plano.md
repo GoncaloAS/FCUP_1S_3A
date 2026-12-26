@@ -18,15 +18,17 @@ Teste a **9/1/2027, 9h**, 2 horas, só a 2.ª parte (1.ª ordem e programação 
 
 | Dia | Sessão | Exercícios |
 |---|---|---|
-| dom 27/12 | Sintaxe e substituição; Estruturas | 8 |
-| seg 28/12 | Validade e prenex; Completar deduções | 7 |
-| ter 29/12 | Dedução natural de 1.ª ordem | 6 |
-| qua 30/12 | Teorema ou não | 4 |
-| qui 31/12 e sex 1/1 | Folga | --- |
-| sáb 2/1 | Forma clausal; Substituições e unificação | 5 |
-| dom 3/1 | Horn e refutação SLD; Herbrand (não sai no Teste 125) | 6 |
-| seg 4/1 e ter 5/1 | Só os "para rever" | --- |
-| qua 6/1 | **Simulação:** Teste 125 em 2 h, sem soluções; depois corrigir | 18 alíneas |
-| qui 7/1 | Repetir o que falhou na simulação | --- |
-| sex 8/1 | Leve: `REVISAO_Logica.pdf`. Dormir cedo | --- |
+| dom 27/12 | Sintaxe e substituição | 3 |
+| seg 28/12 | Estruturas e satisfação | 3 |
+| ter 29/12 | Escrever fórmulas; Validade | 4 |
+| qua 30/12 | Forma prenex; Completar deduções | 3 |
+| qui 31/12 | Completar deduções com lacunas | 2 |
+| sex 1/1 | Folga | --- |
+| sáb 2/1 | Dedução natural de 1.ª ordem | 3 |
+| dom 3/1 | Dedução natural: as mais difíceis | 3 |
+| seg 4/1 | Teorema ou não | 4 |
+| ter 5/1 | Folga de Lógica (simulação de Compiladores) | --- |
+| qua 6/1 | Depois do exame de Compiladores: Forma clausal; Substituições e unificação | 5 |
+| qui 7/1 | Horn e refutação SLD; Herbrand (não sai no Teste 125) | 6 |
+| sex 8/1 | **Manhã, simulação:** Teste 125 em 2 h, sem soluções. **Tarde:** corrigir, repetir o que falhou e ler `REVISAO_Logica.pdf`. Dormir cedo | 18 alíneas |
 :::
