@@ -130,6 +130,11 @@ frente.</p>
 <td style="text-align: center;">4</td>
 </tr>
 <tr>
+<td>dom 27/12</td>
+<td>Âmbitos e tabelas de símbolos</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
 <td>seg 28/12</td>
 <td>Gramáticas, ambiguidade e análise LL</td>
 <td style="text-align: center;">4</td>
@@ -146,8 +151,8 @@ frente.</p>
 </tr>
 <tr>
 <td>qui 31/12</td>
-<td>Âmbitos, tipos e interpretadores</td>
-<td style="text-align: center;">7</td>
+<td>Tipos e interpretadores</td>
+<td style="text-align: center;">5</td>
 </tr>
 <tr>
 <td>sex 1/1</td>
@@ -376,6 +381,218 @@ style="text-align: left;"><code>/* linha 1</code>↵<code>linha 2 */</code></td>
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+<h2 id="âmbitos-e-tabelas-de-símbolos">27/12 Âmbitos e tabelas de
+símbolos</h2>
+<div class="guia">
+<p><strong>Lê primeiro:</strong> <a
+href="../RESUMO_Compiladores.pdf#page=55" class="ler"
+target="_blank">Aula 8 · Âmbitos (p. 55-56)</a>, <a
+href="../RESUMO_Compiladores.pdf#page=56" class="ler"
+target="_blank">Aula 8 · Tabelas de símbolos (p. 56-60)</a>.</p>
+<p><strong>Tens de saber:</strong> que declaração vale em cada uso; o
+que entra e sai da tabela em cada bloco.</p>
+</div>
+<div id="ex-ex-k" class="ex">
+<p><strong>Ex. K</strong> — Âmbitos de x e y (inventado)</p>
+<p><strong>Ex. K</strong> No fragmento abaixo, diz a que declaração
+(linha e tipo) corresponde cada uso de <code>x</code> e de
+<code>y</code> nas linhas 5, 7 e 9.</p>
+<pre class="c"><code>1  int x; float y;
+2  void g(int y) {
+3    char x;
+4    { float x;
+5      x = y; }
+6    { int z;
+7      z = x + y; }
+8  }
+9  int h(void) { return x; }</code></pre>
+<p><strong>Lê antes:</strong> <a
+href="../RESUMO_Compiladores.pdf#page=55" class="ler"
+target="_blank">Aula 8 · Âmbitos (p. 55-56)</a></p>
+<div class="sol" data-titulo="Resposta">
+<p>Regra: cada uso liga-se à declaração envolvente <strong>mais
+próxima</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">Linha</th>
+<th style="text-align: left;"><code>x</code></th>
+<th style="text-align: left;"><code>y</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><code>float x</code> da linha 4 (bloco
+interior)</td>
+<td style="text-align: left;">parâmetro <code>int y</code> da linha
+2</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;"><code>char x</code> da linha 3 (o bloco da
+linha 4 já fechou)</td>
+<td style="text-align: left;">parâmetro <code>int y</code> da linha
+2</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;"><code>int x</code> global da linha 1
+(<code>h</code> não declara <code>x</code>)</td>
+<td style="text-align: left;">(não é usado; seria o <code>float y</code>
+global)</td>
+</tr>
+</tbody>
+</table>
+<p>O parâmetro <code>y</code> de <code>g</code> esconde o
+<code>float y</code> global dentro de todo o corpo de
+<code>g</code>.</p>
+</div>
+</div>
+<div id="ex-e16-7" class="ex">
+<p><strong>E16.7</strong> — Tabela de símbolos com âmbitos (Exame 2016,
+pergunta 7)</p>
+<p>Considere o excerto:</p>
+<pre class="c"><code>void scopes()
+{ int a,b,c;
+  ...
+  { int a,b;
+    ...
+  }
+  { float c,d;
+    { int m;
+      ...
+    }
+  }
+}</code></pre>
+<p>Qual a tabela de símbolos depois da última declaração (a de
+<code>m</code>)?</p>
+<p><strong>Lê antes:</strong> <a
+href="../RESUMO_Compiladores.pdf#page=55" class="ler"
+target="_blank">Aula 8 · Âmbitos (p. 55-56)</a>, <a
+href="../RESUMO_Compiladores.pdf#page=56" class="ler"
+target="_blank">Aula 8 · Tabelas de símbolos (p. 56-60)</a>, <a
+href="../RESUMO_Compiladores.pdf#page=57" class="ler"
+target="_blank">Aula 8 · Implementações simples: lista funcional e pilha
+imperativa (p. 57-58)</a></p>
+<div class="sol" data-titulo="Resposta">
+<p>Os exames recentes não pedem isto. Segue-se o texto, empilhando ao
+declarar e desempilhando ao fechar um bloco
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
+marca o início de um bloco; base à esquerda):</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Ponto</th>
+<th style="text-align: left;">Pilha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>void scopes()</code> e entrada no
+corpo</td>
+<td style="text-align: left;">(scopes, função → void)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>int a,b,c;</code></td>
+<td style="text-align: left;">(scopes)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
+(a,int) (b,int) (c,int)</td>
+</tr>
+<tr>
+<td style="text-align: left;">dentro do 1.º bloco</td>
+<td style="text-align: left;">(scopes)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
+(a,int) (b,int) (c,int)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
+(a,int) (b,int)</td>
+</tr>
+<tr>
+<td style="text-align: left;">fecha o 1.º bloco</td>
+<td style="text-align: left;">(scopes)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
+(a,int) (b,int) (c,int)</td>
+</tr>
+<tr>
+<td style="text-align: left;">2.º bloco: <code>float c,d;</code></td>
+<td style="text-align: left;">(scopes)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
+(a,int) (b,int) (c,int)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
+(c,float) (d,float)</td>
+</tr>
+<tr>
+<td style="text-align: left;">bloco interior: <code>int m;</code></td>
+<td style="text-align: left;">(scopes)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
+(a,int) (b,int) (c,int)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
+(c,float) (d,float)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
+(m,int)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tabela pedida</strong> (a última linha). O que cada nome
+significa ali:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Nome</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Declarado em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">scopes</td>
+<td style="text-align: left;">função sem argumentos, devolve void</td>
+<td style="text-align: left;">global</td>
+</tr>
+<tr>
+<td style="text-align: left;">a</td>
+<td style="text-align: left;">int</td>
+<td style="text-align: left;">corpo da função</td>
+</tr>
+<tr>
+<td style="text-align: left;">b</td>
+<td style="text-align: left;">int</td>
+<td style="text-align: left;">corpo da função</td>
+</tr>
+<tr>
+<td style="text-align: left;">c</td>
+<td style="text-align: left;"><strong>float</strong> (esconde o
+<code>int c</code>)</td>
+<td style="text-align: left;">2.º bloco</td>
+</tr>
+<tr>
+<td style="text-align: left;">d</td>
+<td style="text-align: left;">float</td>
+<td style="text-align: left;">2.º bloco</td>
+</tr>
+<tr>
+<td style="text-align: left;">m</td>
+<td style="text-align: left;">int</td>
+<td style="text-align: left;">bloco interior</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Erro típico:</strong> incluir o <code>a</code> e o
+<code>b</code> do 1.º bloco. Esse bloco já fechou; os <code>a</code> e
+<code>b</code> visíveis são os do corpo. Os tipos foram confirmados com
+<code>_Generic</code> num programa C.</p>
 </div>
 </div>
 <h2 id="gramáticas-ambiguidade-e-análise-ll">28/12 Gramáticas,
@@ -2275,14 +2492,9 @@ style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998
 tem os mesmos estados).</p>
 </div>
 </div>
-<h2 id="âmbitos-tipos-e-interpretadores">31/12 Âmbitos, tipos e
-interpretadores</h2>
+<h2 id="tipos-e-interpretadores">31/12 Tipos e interpretadores</h2>
 <div class="guia">
 <p><strong>Lê primeiro:</strong> <a
-href="../RESUMO_Compiladores.pdf#page=55" class="ler"
-target="_blank">Aula 8 · Âmbitos (p. 55-56)</a>, <a
-href="../RESUMO_Compiladores.pdf#page=56" class="ler"
-target="_blank">Aula 8 · Tabelas de símbolos (p. 56-60)</a>, <a
 href="../RESUMO_Compiladores.pdf#page=62" class="ler"
 target="_blank">Aula 9 · Expressões (p. 62-63)</a>, <a
 href="../RESUMO_Compiladores.pdf#page=63" class="ler"
@@ -2293,211 +2505,10 @@ href="../RESUMO_Compiladores.pdf#page=102" class="ler"
 target="_blank">Aula 16 · Uma linguagem funcional de 1.ª ordem
 (p. 102)</a>, <a href="../RESUMO_Compiladores.pdf#page=102" class="ler"
 target="_blank">Aula 16 · Interpretador em Haskell (p. 102-104)</a>.</p>
-<p><strong>Tens de saber:</strong> que declaração vale em cada uso;
-<code>checkExpr</code> e <code>checkStm</code> à mão; escrever o
-<code>evalExpr</code>, com os ambientes de valores e de funções. Os
-interpretadores são a aula nova.</p>
-</div>
-<div id="ex-ex-k" class="ex">
-<p><strong>Ex. K</strong> — Âmbitos de x e y (inventado)</p>
-<p><strong>Ex. K</strong> No fragmento abaixo, diz a que declaração
-(linha e tipo) corresponde cada uso de <code>x</code> e de
-<code>y</code> nas linhas 5, 7 e 9.</p>
-<pre class="c"><code>1  int x; float y;
-2  void g(int y) {
-3    char x;
-4    { float x;
-5      x = y; }
-6    { int z;
-7      z = x + y; }
-8  }
-9  int h(void) { return x; }</code></pre>
-<p><strong>Lê antes:</strong> <a
-href="../RESUMO_Compiladores.pdf#page=55" class="ler"
-target="_blank">Aula 8 · Âmbitos (p. 55-56)</a></p>
-<div class="sol" data-titulo="Resposta">
-<p>Regra: cada uso liga-se à declaração envolvente <strong>mais
-próxima</strong>.</p>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: center;">Linha</th>
-<th style="text-align: left;"><code>x</code></th>
-<th style="text-align: left;"><code>y</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">5</td>
-<td style="text-align: left;"><code>float x</code> da linha 4 (bloco
-interior)</td>
-<td style="text-align: left;">parâmetro <code>int y</code> da linha
-2</td>
-</tr>
-<tr>
-<td style="text-align: center;">7</td>
-<td style="text-align: left;"><code>char x</code> da linha 3 (o bloco da
-linha 4 já fechou)</td>
-<td style="text-align: left;">parâmetro <code>int y</code> da linha
-2</td>
-</tr>
-<tr>
-<td style="text-align: center;">9</td>
-<td style="text-align: left;"><code>int x</code> global da linha 1
-(<code>h</code> não declara <code>x</code>)</td>
-<td style="text-align: left;">(não é usado; seria o <code>float y</code>
-global)</td>
-</tr>
-</tbody>
-</table>
-<p>O parâmetro <code>y</code> de <code>g</code> esconde o
-<code>float y</code> global dentro de todo o corpo de
-<code>g</code>.</p>
-</div>
-</div>
-<div id="ex-e16-7" class="ex">
-<p><strong>E16.7</strong> — Tabela de símbolos com âmbitos (Exame 2016,
-pergunta 7)</p>
-<p>Considere o excerto:</p>
-<pre class="c"><code>void scopes()
-{ int a,b,c;
-  ...
-  { int a,b;
-    ...
-  }
-  { float c,d;
-    { int m;
-      ...
-    }
-  }
-}</code></pre>
-<p>Qual a tabela de símbolos depois da última declaração (a de
-<code>m</code>)?</p>
-<p><strong>Lê antes:</strong> <a
-href="../RESUMO_Compiladores.pdf#page=55" class="ler"
-target="_blank">Aula 8 · Âmbitos (p. 55-56)</a>, <a
-href="../RESUMO_Compiladores.pdf#page=56" class="ler"
-target="_blank">Aula 8 · Tabelas de símbolos (p. 56-60)</a>, <a
-href="../RESUMO_Compiladores.pdf#page=57" class="ler"
-target="_blank">Aula 8 · Implementações simples: lista funcional e pilha
-imperativa (p. 57-58)</a></p>
-<div class="sol" data-titulo="Resposta">
-<p>Os exames recentes não pedem isto. Segue-se o texto, empilhando ao
-declarar e desempilhando ao fechar um bloco
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
-marca o início de um bloco; base à esquerda):</p>
-<table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: left;">Ponto</th>
-<th style="text-align: left;">Pilha</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>void scopes()</code> e entrada no
-corpo</td>
-<td style="text-align: left;">(scopes, função → void)
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>int a,b,c;</code></td>
-<td style="text-align: left;">(scopes)
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
-(a,int) (b,int) (c,int)</td>
-</tr>
-<tr>
-<td style="text-align: left;">dentro do 1.º bloco</td>
-<td style="text-align: left;">(scopes)
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
-(a,int) (b,int) (c,int)
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
-(a,int) (b,int)</td>
-</tr>
-<tr>
-<td style="text-align: left;">fecha o 1.º bloco</td>
-<td style="text-align: left;">(scopes)
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
-(a,int) (b,int) (c,int)</td>
-</tr>
-<tr>
-<td style="text-align: left;">2.º bloco: <code>float c,d;</code></td>
-<td style="text-align: left;">(scopes)
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
-(a,int) (b,int) (c,int)
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
-(c,float) (d,float)</td>
-</tr>
-<tr>
-<td style="text-align: left;">bloco interior: <code>int m;</code></td>
-<td style="text-align: left;">(scopes)
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
-(a,int) (b,int) (c,int)
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
-(c,float) (d,float)
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math>
-(m,int)</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Tabela pedida</strong> (a última linha). O que cada nome
-significa ali:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Nome</th>
-<th style="text-align: left;">Tipo</th>
-<th style="text-align: left;">Declarado em</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">scopes</td>
-<td style="text-align: left;">função sem argumentos, devolve void</td>
-<td style="text-align: left;">global</td>
-</tr>
-<tr>
-<td style="text-align: left;">a</td>
-<td style="text-align: left;">int</td>
-<td style="text-align: left;">corpo da função</td>
-</tr>
-<tr>
-<td style="text-align: left;">b</td>
-<td style="text-align: left;">int</td>
-<td style="text-align: left;">corpo da função</td>
-</tr>
-<tr>
-<td style="text-align: left;">c</td>
-<td style="text-align: left;"><strong>float</strong> (esconde o
-<code>int c</code>)</td>
-<td style="text-align: left;">2.º bloco</td>
-</tr>
-<tr>
-<td style="text-align: left;">d</td>
-<td style="text-align: left;">float</td>
-<td style="text-align: left;">2.º bloco</td>
-</tr>
-<tr>
-<td style="text-align: left;">m</td>
-<td style="text-align: left;">int</td>
-<td style="text-align: left;">bloco interior</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Erro típico:</strong> incluir o <code>a</code> e o
-<code>b</code> do 1.º bloco. Esse bloco já fechou; os <code>a</code> e
-<code>b</code> visíveis são os do corpo. Os tipos foram confirmados com
-<code>_Generic</code> num programa C.</p>
-</div>
+<p><strong>Tens de saber:</strong> <code>checkExpr</code> e
+<code>checkStm</code> à mão; escrever o <code>evalExpr</code>, com os
+ambientes de valores e de funções. Os interpretadores são a aula
+nova.</p>
 </div>
 <div id="ex-ex-o" class="ex">
 <p><strong>Ex. O</strong> — Aplicar checkExpr e checkStm (inventado)</p>
