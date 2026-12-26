@@ -1,10 +1,10 @@
 ---
 title: "Compiladores (CC3001) --- Resumo Teórico"
 author: "Gonçalo Sousa"
-date: "Atualizado: Semana 12 (Aulas 1--15)"
+date: "Atualizado: Semana 14 (Aulas 1--16)"
 ---
 
-<!-- processado: Teoricas/Aula_01.pdf, Teoricas/Aula_02.pdf, Teoricas/Aula_03.pdf, Teoricas/Aula_04.pdf, Teoricas/Aula_05.pdf, Teoricas/Aula_06.pdf, Praticas/Semana_4/Abstract_Syntax_Trees, Teoricas/Aula_07.pdf, Teoricas/Aula_08.pdf, Teoricas/Aula_09.pdf, Teoricas/Aula_10.pdf, Teoricas/Aula_11.pdf, Teoricas/Aula_12.pdf, Teoricas/Aula_13.pdf, Teoricas/Aula_14.pdf, Teoricas/Aula_15.pdf -->
+<!-- processado: Teoricas/Aula_01.pdf, Teoricas/Aula_02.pdf, Teoricas/Aula_03.pdf, Teoricas/Aula_04.pdf, Teoricas/Aula_05.pdf, Teoricas/Aula_06.pdf, Praticas/Semana_4/Abstract_Syntax_Trees, Teoricas/Aula_07.pdf, Teoricas/Aula_08.pdf, Teoricas/Aula_09.pdf, Teoricas/Aula_10.pdf, Teoricas/Aula_11.pdf, Teoricas/Aula_12.pdf, Teoricas/Aula_13.pdf, Teoricas/Aula_14.pdf, Teoricas/Aula_15.pdf, Teoricas/Aula_16.pdf -->
 
 *O sinal † marca matéria que não está nos slides mas faz falta para as
 práticas.*
@@ -30,13 +30,19 @@ Um **compilador** traduz um programa de uma **linguagem fonte** para um
 programa equivalente numa **linguagem destino**, quase sempre de alto para
 baixo nível (C → código máquina, Java → *bytecode* da JVM). O destino também
 pode ser de alto nível (Elm → JavaScript). Um **interpretador** faz a mesma
-análise lexical e sintática, mas **executa logo** o programa (a partir da
-árvore ou de código intermédio) e não produz um executável.
+análise lexical e sintática, mas **executa logo** o programa e não produz um
+executável, por isso tem de estar presente durante a execução:
+
+- compilador: fonte → *programa objeto*; depois, *input* → programa objeto → *output*;
+- interpretador: fonte + *input* → *output*.
+
+O interpretador **clássico** percorre a **AST** (Aula 16). Interpretar o
+**código intermédio** é um híbrido entre compilador e interpretador.
 
 | | Vantagem |
 |:-----|:--------------------------|
-| Interpretação | Mais simples de implementar; corre em várias arquiteturas com facilidade; permite um REPL (*read-eval-print-loop*). |
-| Compilação | Código normalmente mais eficiente; o executável distribui-se sem o compilador. |
+| Interpretação | Mais simples de implementar (bom para prototipar uma linguagem nova); facilita o *debugging*; portável; permite um REPL (*read-eval-print-loop*). |
+| Compilação | Execução mais eficiente; o executável distribui-se sem o compilador. |
 
 Muitas implementações têm as duas coisas (o GHC tem `ghc` e `ghci`). Um
 compilador é **self-hosted** se está escrito na linguagem que compila (GCC
@@ -68,6 +74,7 @@ por ordem:
 | Geração de código intermédio | AST + tabela | código de três endereços | 10--11 |
 | Seleção de instruções | código intermédio | *assembly* MIPS simbólico | 12--13 |
 | Alocação de registos e otimização | código com temporários | *assembly* com registos | 14--15 |
+| Interpretação (em vez do *backend*) | AST + *input* | resultado | 16 |
 
 # Aula 2 --- Análise lexical
 
@@ -5206,4 +5213,188 @@ se podia eliminar (lê da memória), e a 1 e a 2 ficavam.
 6 t := i * 4        13 RETURN s
 7 u := M[t]
 ```
+:::
+
+# Aula 16 --- Interpretadores
+
+## Uma linguagem funcional de 1.ª ordem
+
+O interpretador da aula executa uma linguagem pequena em que tudo são
+**expressões** (não há atribuições nem ciclos; repete-se com recursão). É de
+**1.ª ordem**: as funções definem-se no início e não são valores (não se
+passam como argumento).
+
+$$\begin{aligned}
+expr &::= x \mid n \mid expr_1\ binop\ expr_2 \mid f(expr_1,\dots,expr_n)\\
+&\ \mid \texttt{if}\ expr_1\ \texttt{then}\ expr_2\ \texttt{else}\ expr_3 \mid \texttt{let}\ x = expr_1\ \texttt{in}\ expr_2\\
+fundecl &::= f(x_1,\dots,x_n) = expr\\
+prog &::= \texttt{let}\ fundecl_1;\ \dots;\ fundecl_n\ \texttt{in}\ expr
+\end{aligned}$$
+
+A sintaxe abstrata tem um construtor por alternativa (Aula 6):
+
+```haskell
+type Ident = String
+data Expr = Var Ident                 -- x, y, z
+          | Num Int                   -- 1, 2, 3
+          | Op BinOp Expr Expr        -- e1+e2, e1*e2, e1<e2, ...
+          | Fun Ident [Expr]          -- f(e1,...,en)
+          | IfElse Expr Expr Expr     -- if e1 then e2 else e3
+          | Let Ident Expr Expr       -- let x=e1 in e2
+data BinOp  = Plus | Minus | Mult | Div | Mod | Lt | Eq | Neq
+data Fundef = Fundef Ident [Ident] Expr   -- nome, parâmetros, corpo
+data Prog   = Prog [Fundef] Expr          -- funções, expressão principal
+```
+
+::: {.exemplo title="--- AST do fatorial"}
+`let fact(n) = if n<1 then 1 else n*fact(n-1) in fact(5)`
+
+```haskell
+Prog [Fundef "fact" ["n"]
+        (IfElse (Op Lt (Var "n") (Num 1))
+                (Num 1)
+                (Op Mult (Var "n")
+                         (Fun "fact" [Op Minus (Var "n") (Num 1)])))]
+     (Fun "fact" [Num 5])
+```
+:::
+
+## Interpretador em Haskell
+
+O interpretador dá o significado de cada construção da linguagem fonte
+usando a **linguagem hospedeira** (Haskell): é uma **especificação
+executável da semântica**. Tem a mesma forma que o `checkExpr` da Aula 9, mas
+devolve um **valor** em vez de um tipo.
+
+::: {.definicao title="--- Valores e ambientes"}
+- **Valor**: o resultado de avaliar uma expressão, um inteiro ou um
+  booleano.
+- **Ambiente de valores** (`vtabl`): variável → valor.
+- **Ambiente de funções** (`ftabl`): nome da função → definição.
+
+```haskell
+data Value  = IntVal Int | BoolVal Bool
+type ValEnv = Map Ident Value
+type FunEnv = Map Ident Fundef
+```
+:::
+
+A função principal tem um caso por construtor e chama-se a si própria nas
+subexpressões. O resultado é um valor ou um **erro de execução**.
+
+```haskell
+evalExpr :: ValEnv -> FunEnv -> Expr -> Value
+evalExpr vtabl ftabl (Num n) = IntVal n
+evalExpr vtabl ftabl (Var x) = case Map.lookup x vtabl of
+    Nothing  -> error "unknown variable"
+    Just val -> val
+evalExpr vtabl ftabl (Op binop e1 e2)
+  = let val1 = evalExpr vtabl ftabl e1
+        val2 = evalExpr vtabl ftabl e2
+    in evalOp binop val1 val2
+evalExpr vtabl ftabl (IfElse e1 e2 e3)
+  = case evalExpr vtabl ftabl e1 of
+      BoolVal True  -> evalExpr vtabl ftabl e2
+      BoolVal False -> evalExpr vtabl ftabl e3
+      _             -> error "type error"
+evalExpr vtabl ftabl (Let x e1 e2)
+  = let v1     = evalExpr vtabl ftabl e1
+        vtabl' = Map.insert x v1 vtabl
+    in evalExpr vtabl' ftabl e2
+evalExpr vtabl ftabl (Fun f exprs)
+  = let vals = map (evalExpr vtabl ftabl) exprs
+    in case Map.lookup f ftabl of
+         Nothing -> error "undefined function"
+         Just (Fundef _ args body) ->
+           let vtabl' = bindArgs (zip args vals) vtabl
+           in evalExpr vtabl' ftabl body
+```
+
+O que cada caso decide:
+
+| Caso | Regra |
+|:--|:--------|
+| `Num`, `Var` | a constante é o próprio valor; a variável procura-se em `vtabl` |
+| `Op` | avalia os dois lados e `evalOp` faz a conta |
+| `IfElse` | avalia a condição e **só um** dos ramos (se avaliasse os dois, a recursão nunca parava); condição inteira é erro de tipos |
+| `Let` | avalia `e1` no ambiente **de fora**; o `x` novo só existe em `e2` |
+| `Fun` | avalia os argumentos no ambiente de quem chama, liga-os aos parâmetros e avalia o corpo |
+
+O `Map` é persistente (Aula 8): `Map.insert` devolve um ambiente novo e o
+antigo não muda, por isso "fechar o âmbito" não precisa de código. As
+auxiliares e o arranque:
+
+```haskell
+evalOp :: BinOp -> Value -> Value -> Value
+evalOp Plus  (IntVal a) (IntVal b) = IntVal (a+b)
+evalOp Minus (IntVal a) (IntVal b) = IntVal (a-b)
+evalOp Mult  (IntVal a) (IntVal b) = IntVal (a*b)
+evalOp Lt    (IntVal a) (IntVal b) = BoolVal (a<b)
+...                                   -- Div, Mod, Eq, Neq: iguais
+evalOp _ _ _ = error "type error"     -- †
+
+bindArgs :: [(Ident,Value)] -> ValEnv -> ValEnv
+bindArgs []           vtabl = vtabl
+bindArgs ((x,v):rest) vtabl = bindArgs rest (Map.insert x v vtabl)
+
+evalProg :: Prog -> Value
+evalProg (Prog defs main)
+  = let ftabl = Map.fromList [(name, def) | def@(Fundef name _ _) <- defs]
+    in evalExpr Map.empty ftabl main
+```
+
+O `evalProg` põe **todas** as funções em `ftabl` antes de avaliar, por isso
+podem ser recursivas e chamar-se umas às outras. O ambiente de valores
+começa vazio.
+
+::: {.exemplo title="--- Traçar fact(2) passo a passo"}
+`ftabl = {fact ↦ Fundef "fact" ["n"] corpo}` nunca muda.
+
+1. `Fun "fact" [Num 2]`, `vtabl = {}`: argumentos `[IntVal 2]`;
+   `bindArgs [("n",IntVal 2)]` dá `{n ↦ 2}`. Avalia o corpo.
+2. `IfElse`, `{n ↦ 2}`: `Op Lt (Var "n") (Num 1)` é `2 < 1`, `BoolVal
+   False`. Avalia só o `else`: `n * fact(n-1)`.
+3. `Op Mult`: `val1` = 2; `val2` = valor de `fact(n-1)`. O argumento
+   `n-1` avalia-se em `{n ↦ 2}` e dá 1; o corpo avalia-se em `{n ↦ 1}`.
+4. `{n ↦ 1}`: `1 < 1` é `False`; `val1` = 1; `val2` = `fact(0)`, com o
+   corpo em `{n ↦ 0}`.
+5. `{n ↦ 0}`: `0 < 1` é `True`; o resultado é `IntVal 1`, sem avaliar o
+   `else`.
+6. Volta atrás: em 4, $1\times1 = 1$; em 3, $2\times1 = 2$. Resultado:
+   `IntVal 2`.
+
+O `n` de cada chamada está no seu próprio ambiente: em 3, depois de
+`fact(n-1)` acabar, `n` continua a ser 2.
+:::
+
+**Âmbito das variáveis no corpo** †. O corpo da função avalia-se em
+`bindArgs (...) vtabl`, com o ambiente **de quem chama**. Uma variável livre
+no corpo fica então com o valor que tiver no sítio da chamada: é **âmbito
+dinâmico**. Com `f(y) = x+y`, `let x = 10 in f(1)` dá 11. Para o âmbito
+**lexical** (Aula 8), o corpo só pode ver os parâmetros: usa-se
+`bindArgs (zip args vals) Map.empty`, e o mesmo programa dá o erro
+`unknown variable`. Nos programas em que o corpo só usa os seus parâmetros
+(como `fact`), as duas versões dão o mesmo.
+
+::: {.pratica title="--- Interpretadores (exercícios inventados)"}
+**Ex. AA** Programa
+`let mdc(a,b) = if b==0 then a else mdc(b, a%b) in mdc(12,8)`:
+
+- **(a)** escreve a AST (`Prog`);
+- **(b)** traça `evalProg`, com o `vtabl` de cada chamada.
+
+**Ex. AB** Diz o valor de cada programa com o `evalExpr` acima e com a
+versão de âmbito lexical:
+
+- **(a)** `let x = 2 in (let x = x*5 in x+1) + x` (sem funções);
+- **(b)** `let f(y) = x+y in let x = 10 in f(1)`.
+
+**Ex. AC** Acrescenta à linguagem `Not Expr` e `And Expr Expr`, em que o
+`And` **não** avalia o segundo operando se o primeiro for falso. Porque é
+que o `And` não pode ser mais um `BinOp` tratado pelo `evalOp`, se a
+linguagem hospedeira avaliasse sempre os argumentos?
+
+**Ex. AD** Faz com que a divisão por zero e o número errado de argumentos
+numa chamada deem mensagens de erro próprias. O que faz o código dos slides
+em `fact(5, 6)`? E em `mdc(12)`?
 :::

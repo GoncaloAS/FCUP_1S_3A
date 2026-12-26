@@ -1,7 +1,7 @@
 ---
 title: "Compiladores --- Folha de revisão"
 author: "Gonçalo Sousa"
-date: "Aulas 1--15. As receitas do resumo, sem exemplos: para rever antes do exame."
+date: "Aulas 1--16. As receitas do resumo, sem exemplos: para rever antes do exame."
 ---
 
 ## Análise lexical
@@ -51,11 +51,9 @@ direita** (LR, ao contrário). **Ambígua** = uma palavra com **duas
 
 **ER → gramática**: $rs$ → um lado direito $r\,s$; $r\mid s$ → $X\to
 r\mid s$; $r^*$ → $X\to rX\mid\varepsilon$; $r^+$ → $X\to rX\mid r$.
-
 **Desambiguar expressões**: $E\to E+T\mid T$, $T\to T*F\mid F$,
 $F\to\texttt{num}\mid(E)$. Recursão à esquerda → associatividade à
 esquerda; um nível por precedência (o mais "fundo" liga mais).
-
 **Dangling else**: o `else` liga ao `if` mais próximo. Gramática com $M$
 (*matched*) / $U$ (*unmatched*), ou deixar e fazer *shift* no conflito.
 
@@ -63,7 +61,6 @@ esquerda; um nível por precedência (o mais "fundo" liga mais).
 
 **Ações**: *shift* (empilha o terminal), *reduce* $X\to\gamma$ (tira
 $\gamma$ do topo, empilha $X$). Gramática aumentada $S'\to S\,\$$.
-
 **Tabela**: $s\,q$, $r\,k$, $g\,q$ (só em não-terminais), $a$, vazia =
 erro. **Reduce $k$** ($X\to\alpha_1..\alpha_n$): tira $n$ estados, olha
 para o estado do topo, empilha o $g$ da coluna $X$ desse estado.
@@ -96,14 +93,11 @@ NULLABLE → FIRST → FOLLOW; repetir até estabilizar.
 
 **SLR(1)**: igual à LR(0), mas o *reduce* de $A\to\gamma\bullet$ só nas
 colunas de FOLLOW($A$).
-
 **LR(1)**: items $(A\to\alpha\bullet\beta,\ a)$; a transição-$\varepsilon$
 de $(A\to\alpha\bullet B\gamma, a)$ vai para $(B\to\bullet\beta, b)$ com
 $b\in$ FIRST($\gamma a$); *reduce* só com o *look-ahead* $a$. **LALR(1)**
 = LR(1) com os estados de items LR(0) iguais fundidos (é o que os
-geradores usam).
-
-Gramática ambígua ⇒ conflitos sempre. Conflitos ⇏ ambígua.
+geradores usam). Gramática ambígua ⇒ conflitos sempre. Conflitos ⇏ ambígua.
 
 ## Geradores LR (Happy / Bison)
 
@@ -122,15 +116,13 @@ Gramática ambígua ⇒ conflitos sempre. Conflitos ⇏ ambígua.
 **Conflitos**: por omissão, **shift** (tudo associa à direita, com a mesma
 precedência). Declarações antes do `%%`, **cada linha com mais
 precedência do que as anteriores**: `%left`, `%right`, `%nonassoc`.
-
 **Regra**: a precedência da regra $R$ é a do seu **último terminal**;
 *token* $a$ com mais precedência → *shift*; menos → *reduce*; igual →
 `%left` *reduce*, `%right` *shift*, `%nonassoc` erro.
 
 ## Sintaxe abstrata
 
-**Concreta**: um nó por símbolo da derivação. **AST**: um nó por
-operação, sem parêntesis, palavras reservadas nem não-terminais de
+**AST**: um nó por operação, sem parêntesis, palavras reservadas nem não-terminais de
 desambiguação; as ações semânticas constroem-na logo.
 
 | | Representação | Distinguir casos |
@@ -139,15 +131,12 @@ desambiguação; as ações semânticas constroem-na logo.
 | C | `struct` com *tag* (`enum`) + `union`; funções `mk_...` | `switch` na *tag* |
 | Java | classe abstrata + uma subclasse por alternativa | `instanceof` + *cast* (ou *visitor*) |
 
-Preferir a abordagem funcional: o compilador avisa se faltar um caso.
-
 **Receita em C/Flex/Bison** (lab. ASTs): um `struct` com *tag* por
 categoria (`Expr`, `BoolExpr`, `Cmd`); um campo por tipo no `%union` e
 `%type <campo>` por não-terminal; a ação chama o construtor; a raiz vai
 para uma global (`root`), **definida** num `.c`; as funções sobre a AST
 (`eval`, `print...`) são recursivas, com um `switch` na *tag*.
-Identificadores: `yylval.s = strdup(yytext)` **no Flex**. Palavras
-reservadas antes do `ID` (*first match*). `c1 ; c2`, `if` e `else`
+Identificadores: `yylval.s = strdup(yytext)` **no Flex**. `c1 ; c2`, `if` e `else`
 pendente resolvem-se com `%left SEMI` < `%nonassoc THEN WHILE` <
 `%nonassoc ELSE`.
 
@@ -165,11 +154,9 @@ $E'\to +TE'\mid -TE'\mid\varepsilon$, $T\to FT'$,
 $T'\to *FT'\mid /FT'\mid\varepsilon$, $F\to\texttt{num}\mid(E)$.
 **Fatorização**: $A\to\alpha\beta_1\mid\alpha\beta_2$ ⇒ $A\to\alpha A'$,
 $A'\to\beta_1\mid\beta_2$. Recursão à esquerda ⇒ não é LL(1).
-
 **Tabela LL(1)**: $X\to\gamma$ na linha $X$, colunas FIRST($\gamma$); se
 N($\gamma$), também colunas FOLLOW($X$). LL(1) ⇔ no máximo uma produção
 por entrada; vazia = erro.
-
 **Pilha explícita**: começa com $S'$. Topo terminal → tem de ser igual ao
 próximo: consumir e tirar. Topo não-terminal $X$ → produção de
 table[$X$, próximo]: tira $X$, empilha o lado direito (1.º símbolo no
@@ -177,12 +164,9 @@ topo). Pilha e entrada vazias → aceita.
 
 ## Âmbitos e tabelas de símbolos
 
-**Análise semântica**: verificações dependentes do contexto (declarado
-antes de usar, tipos compatíveis, nº e tipos dos argumentos), numa
-passagem sobre a AST; sai AST + tabela de símbolos. **Âmbito lexical**:
+**Âmbito lexical**:
 cada uso liga-se à declaração envolvente **mais próxima** na AST; a
 interior esconde a exterior.
-
 **Operações**: inicializar, inserir, procurar (falha se não existe),
 **abrir** âmbito, **fechar** âmbito (repor as associações de antes, não
 só apagar). **Persistente** (Haskell): abrir = guardar a tabela, fechar =
@@ -222,6 +206,7 @@ bem tipados; bloco = `extendEnv` com as declarações e `all`; `return e`
 `t := a`, `t := t binop a`, `LABEL l`, `JUMP l`, `COND t relop a lt lf`,
 `t := M[a]`, `M[a] := t`, `t := CALL f(ts)`, `RETURN t` (`a` = temporário
 ou número). `newTemp`/`newLabel` **antes** das chamadas recursivas.
+Parâmetros em `t0, t1, ...`, depois locais, depois intermédios.
 
 | Fonte | Código |
 |:--|:--------|
@@ -238,17 +223,13 @@ ou número). `newTemp`/`newLabel` **antes** das chamadas recursivas.
 | `f(e1..en)` → `d` | `t1..tn`; `ei→ti`; `d := CALL f(t1..tn)`; `return e`: `t`; `e→t`; `RETURN t` |
 | `a[e]` | `addr`; `e→addr`; `addr := addr*4`; `addr := addr+base`; ler `d := M[addr]` |
 
-Parâmetros em `t0, t1, ...`, depois locais, depois intermédios.
-Haskell: `State (Int,Int)` com `get`/`put`, `do`, `evalState m (0,0)`.
-
 ## MIPS e funções
 
 Padrões: `COND` + `LABEL lt` → *branch* com a condição **negada** para
 `lf` (`<` → `bge`, `<=` → `bgt`, `=` → `bne`); sem etiqueta a seguir:
 *branch* para `lt` + `j lf`. `d := s op t` → `add/sub/mul`; `d := k` →
 `li`; `d := s` → `move`; `M[s]` → `lw/sw r, 0(s)`; `*2^k` → `sll`.
-Guloso: o maior padrão primeiro. `popTemp(2)` depois dos filhos ⇒
-temporários = profundidade da expressão.
+Guloso: o maior padrão primeiro.
 
 **Frame**: `arg i` em `4(i-1)($fp)`; `-4($fp)` = `$fp` antigo,
 `-8($fp)` = `$ra`; locais/guardados abaixo. **Chamada**: guardar os
@@ -262,7 +243,7 @@ temporários = profundidade da expressão.
 ## Liveness, registos e otimização
 
 | Análise | Dir. | Equações | Início |
-|:--|:-:|:--|:--|
+|:-------|:--:|:------------------|:----------|
 | *liveness* | ← | $in = gen \cup (out \setminus kill)$, $out = \bigcup_{succ} in$ | $\emptyset$ |
 | *reaching defs* | → | $in = \bigcup_{pred} out$, $out = gen \cup (in \setminus kill)$ | $\emptyset$ |
 | *available assg.* | → | $in = \bigcap_{pred} out$, $out = gen \cup (in \setminus kill)$ | $in[1]=\emptyset$, resto $A$ |
@@ -283,3 +264,13 @@ $M[addr_x] := x_i$ depois de escrever; refazer tudo.
 *folding*); `y := e` disponível em `x := e` ⇒ `x := y` (CSE);
 $x \notin out[i]$ em `x := e` sem efeitos (não lê memória nem chama) ⇒
 eliminar; repetir.
+
+## Interpretadores
+
+Mais simples e portável, mas mais lento. `evalExpr :: ValEnv -> FunEnv -> Expr -> Value`, um caso
+por construtor: `Var` = `lookup`; `Op` = avaliar os dois e `evalOp`;
+`IfElse` = condição e **um só** ramo; `Let x e1 e2` = `e1` no ambiente de
+fora, `e2` com `x` inserido; `Fun` = argumentos no ambiente de quem chama,
+`bindArgs`, corpo. `evalProg`: `ftabl` com todas as funções, `vtabl` vazio.
+Corpo avaliado em `vtabl` de quem chama = âmbito dinâmico; em `Map.empty` =
+lexical.

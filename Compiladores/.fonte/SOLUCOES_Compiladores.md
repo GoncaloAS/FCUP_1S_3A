@@ -1,6 +1,6 @@
 ---
 title: "Compiladores --- Soluções dos exercícios \"Pratica agora\""
-subtitle: "Folha laboratorial 2 (Praticas/Semana_1/scanner-c), Folha laboratorial 3 (Praticas/Semana_2/gramatica) Folha laboratorial 4 (Praticas/Semana_3/Parsing) lab. ASTs (Praticas/Semana_4/Abstract_Syntax_Trees), Folha laboratorial 5 e Ficha 5 (Praticas/Semana_5) exercícios das Aulas 7 a 15 (slides e inventados) e perguntas de desenvolvimento dos exames de 2022 a 2024 (E22, E23, E23R, E24). Tenta primeiro sozinho; abre uma alínea só depois de a teres feito."
+subtitle: "Folha laboratorial 2 (Praticas/Semana_1/scanner-c), Folha laboratorial 3 (Praticas/Semana_2/gramatica) Folha laboratorial 4 (Praticas/Semana_3/Parsing) lab. ASTs (Praticas/Semana_4/Abstract_Syntax_Trees), Folha laboratorial 5 e Ficha 5 (Praticas/Semana_5) exercícios das Aulas 7 a 16 (slides e inventados) e perguntas de desenvolvimento dos exames de 2022 a 2024 (E22, E23, E23R, E24). Tenta primeiro sozinho; abre uma alínea só depois de a teres feito."
 ---
 
 ## Aula 2 --- Expressões regulares
@@ -3846,3 +3846,139 @@ Sem ela, repetir a análise não muda nada (`v` não era usada por
 ninguém), por isso acaba aqui. A 7 fica porque ler da memória conta como
 efeito colateral (e, como fica, `t` continua viva). (Verificado por
 programa.)
+
+## Aula 16 --- Interpretadores
+
+### Ex. AA --- `mdc` no interpretador (inventado)
+
+`let mdc(a,b) = if b==0 then a else mdc(b, a%b) in mdc(12,8)`
+
+#### (a) AST
+
+Um `Fundef` com dois parâmetros; `==` é `Eq` e `%` é `Mod`:
+
+```haskell
+Prog [Fundef "mdc" ["a","b"]
+        (IfElse (Op Eq (Var "b") (Num 0))
+                (Var "a")
+                (Fun "mdc" [Var "b", Op Mod (Var "a") (Var "b")]))]
+     (Fun "mdc" [Num 12, Num 8])
+```
+
+O `let` do programa não é o construtor `Let` das expressões: as funções vão
+para a lista do `Prog`.
+
+#### (b) Traço de `evalProg`
+
+`evalProg` constrói `ftabl = {mdc ↦ Fundef "mdc" ["a","b"] corpo}` e avalia
+`Fun "mdc" [Num 12, Num 8]` com `vtabl = {}`.
+
+| Chamada | Argumentos avaliados em | `vtabl` do corpo | `b==0`? | O que faz |
+|:--|:--|:--|:-:|:--|
+| `mdc(12,8)` | `{}` | `{a ↦ 12, b ↦ 8}` | `False` | avalia `mdc(b, a%b)` |
+| `mdc(8,4)` | `{a ↦ 12, b ↦ 8}`: $b=8$, $12 \bmod 8=4$ | `{a ↦ 8, b ↦ 4}` | `False` | avalia `mdc(b, a%b)` |
+| `mdc(4,0)` | `{a ↦ 8, b ↦ 4}`: $b=4$, $8 \bmod 4=0$ | `{a ↦ 4, b ↦ 0}` | `True` | devolve `a` = `IntVal 4` |
+
+A chamada é a última coisa que cada corpo faz, por isso o valor 4 volta
+sem mais contas. **Resultado: `IntVal 4`** (corrido com `runghc`).
+
+Erro típico: ligar `a` primeiro e calcular `a%b` já com o `a` novo. Os
+argumentos avaliam-se **todos** no ambiente de quem chama e só depois se
+ligam aos parâmetros.
+
+### Ex. AB --- Âmbitos no interpretador (inventado)
+
+#### (a) `let x = 2 in (let x = x*5 in x+1) + x`
+
+1. `Let "x" (Num 2) ...`: `vtabl = {x ↦ 2}`.
+2. `Op Plus`: avalia os dois lados em `{x ↦ 2}`.
+3. Lado esquerdo, `Let "x" (x*5) (x+1)`: `x*5` avalia-se no ambiente **de
+   fora**, `{x ↦ 2}`, e dá 10. O corpo `x+1` avalia-se em `{x ↦ 10}` e dá
+   11.
+4. Lado direito, `x`: continua em `{x ↦ 2}`, porque o `Map.insert` do passo
+   3 criou outro ambiente. Dá 2.
+5. $11 + 2 = 13$.
+
+**`IntVal 13` nas duas versões**: não há funções, e as versões só diferem na
+chamada de funções.
+
+#### (b) `let f(y) = x+y in let x = 10 in f(1)`
+
+No corpo de `f`, `y` é o parâmetro e `x` é uma variável **livre**.
+
+- **`evalExpr` dos slides:** `f(1)` avalia-se em `{x ↦ 10}`. O corpo
+  avalia-se em `bindArgs [("y",1)] {x ↦ 10}` = `{x ↦ 10, y ↦ 1}`, e `x+y`
+  dá **`IntVal 11`** (âmbito dinâmico: vale o `x` de quem chama).
+- **Âmbito lexical:** o corpo avalia-se em `bindArgs [("y",1)] Map.empty` =
+  `{y ↦ 1}`. `Map.lookup "x"` dá `Nothing`: **erro `unknown variable`**. É
+  o resultado certo, porque onde `f` está definida não há nenhum `x`.
+
+### Ex. AC --- `Not` e `And` (inventado)
+
+#### Resposta
+
+```haskell
+data Expr = ...
+          | Not Expr
+          | And Expr Expr
+
+evalExpr vtabl ftabl (Not e)
+  = case evalExpr vtabl ftabl e of
+      BoolVal b -> BoolVal (not b)
+      _         -> error "type error"
+evalExpr vtabl ftabl (And e1 e2)
+  = case evalExpr vtabl ftabl e1 of
+      BoolVal False -> BoolVal False          -- não avalia e2
+      BoolVal True  -> case evalExpr vtabl ftabl e2 of
+                         BoolVal b -> BoolVal b
+                         _         -> error "type error"
+      _             -> error "type error"
+```
+
+O `And` tem a forma do `IfElse`: decide pelo primeiro operando se avalia o
+segundo. É o mesmo que `if e1 then e2 else false`.
+
+**Porque não um `BinOp`.** O caso `Op` calcula `val1` **e** `val2` e só
+depois chama `evalOp`. Numa linguagem hospedeira que avalie sempre os
+argumentos (C, Java), o segundo operando já foi avaliado quando `evalOp`
+começa: `b != 0 && a/b > 1` com `b = 0` dava divisão por zero. Em Haskell
+funcionava, porque a avaliação é preguiçosa (`val2` só se calcula se for
+preciso), mas aí a semântica da nossa linguagem dependia da hospedeira sem
+isso estar escrito.
+
+### Ex. AD --- Erros de execução (inventado)
+
+#### Resposta
+
+**O que faz o código dos slides.** `zip args vals` para na lista mais
+curta:
+
+- `fact(5, 6)`: `zip ["n"] [5,6]` = `[("n",5)]`. O 6 é ignorado e o
+  resultado é 120, **sem erro**.
+- `mdc(12)`: `zip ["a","b"] [12]` = `[("a",12)]`. O `b` fica sem valor e o
+  corpo falha em `b==0` com `unknown variable`, que não diz qual foi o
+  problema.
+
+**Correção**: comparar os comprimentos antes de ligar os argumentos, e dois
+casos no `evalOp` **antes** dos casos gerais (o Haskell usa o primeiro
+padrão que encaixa):
+
+```haskell
+evalExpr vtabl ftabl (Fun f exprs)
+  = case Map.lookup f ftabl of
+      Nothing -> error ("undefined function " ++ f)
+      Just (Fundef _ args body)
+        | length args /= length exprs ->
+            error ("wrong number of arguments in " ++ f)
+        | otherwise ->
+            let vals = map (evalExpr vtabl ftabl) exprs
+            in evalExpr (bindArgs (zip args vals) vtabl) ftabl body
+
+evalOp Div (IntVal _) (IntVal 0) = error "division by zero"
+evalOp Div (IntVal a) (IntVal b) = IntVal (a `div` b)
+evalOp Mod (IntVal _) (IntVal 0) = error "division by zero"
+evalOp Mod (IntVal a) (IntVal b) = IntVal (a `mod` b)
+```
+
+Num compilador, o número de argumentos verifica-se na análise de tipos
+(Aula 9), antes de executar. A divisão por zero só se descobre em execução.

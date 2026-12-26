@@ -22,6 +22,7 @@ IPM/Trabalho/Feedback_*
 
 # Exames antigos de Compiladores: só locais (decisão do Gonçalo, 2026-12-02)
 Compiladores/Testes/
+Compiladores/.fonte/testes/
 
 # Trabalho prático de Redes: código e relatório só locais (repo público, código de honra)
 Redes/Trabalho/codigo/
