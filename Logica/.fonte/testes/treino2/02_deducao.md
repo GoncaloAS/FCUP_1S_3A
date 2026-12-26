@@ -1,4 +1,4 @@
-# Bloco: Completar e verificar deduções
+# 28/12 Completar e verificar deduções
 
 ::: {.guia}
 **O que sai.** Q2 do Teste 125 (4 valores): duas deduções com buracos. Ou falta a regra (com as linhas citadas), ou falta a fórmula.
@@ -330,7 +330,7 @@ Não há dedução correta: com $\mathcal{A}=(\{1,2\},\cdot^{\mathcal{A}})$ e $R
 :::
 ::::
 
-# Bloco: Dedução natural de 1.ª ordem
+# 29/12 Dedução natural de 1.ª ordem
 
 ::: {.guia}
 **O que sai.** Q4 do Teste 125 (3 valores): uma dedução em Fitch, com todos os passos anotados. No modelo: $\vdash\forall x\exists y\,(Q(y)\to\neg P(x))\to\forall x\,(P(x)\to\neg\forall y\,Q(y))$.
@@ -1145,7 +1145,7 @@ Aqui $\psi$ pode ter $x$ livre: o $\exists$I ($t:=x$) liga-o, e $\exists x\,\psi
 :::
 ::::
 
-# Bloco: Teorema ou não
+# 30/12 Teorema ou não
 
 ::: {.guia}
 **O que sai.** Q5 do Teste 125 (4 valores): duas fórmulas com $\varphi,\psi$ genéricas. Para cada uma: dedução, ou uma estrutura onde é falsa.

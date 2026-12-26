@@ -1,4 +1,4 @@
-# Sintaxe, variáveis livres e substituição
+# 27/12 Sintaxe, variáveis livres e substituição
 
 ::: {.guia}
 No Teste 125 isto é a **Q1e** (está bem formado?), a **Q1d** (termo livre para uma variável) e ajuda na **Q3** (substituição). Método:
@@ -162,7 +162,7 @@ Com a mesma $\phi=\exists x\,(P(y,z)\land\forall y\,(\neg Q(y,x)\lor P(y,z)))$: 
 :::
 ::::
 
-# Estruturas, satisfação e escrever fórmulas
+# 27/12 Estruturas, satisfação e escrever fórmulas
 
 ::: {.guia}
 No Teste 125 é a **Q1b** (escolher a relação que torna a fórmula falsa), a **Q3d** (dar uma estrutura) e a **Q3e** (escrever uma fórmula sobre um grafo). Método:
@@ -544,7 +544,7 @@ $$\psi=\forall x\forall y\,\Big(\big(P(x,y)\to\exists z\,(Q(x,z)\land R(z,y))\bi
 :::
 ::::
 
-# Validade, equivalências e forma prenex
+# 28/12 Validade, equivalências e forma prenex
 
 ::: {.guia}
 No Teste 125 é a **Q1a** (válida, satisfazível ou insatisfazível), a **Q1c** (qual não é válida) e a **Q3a** (forma prenex). Método:
