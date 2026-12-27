@@ -2363,34 +2363,56 @@ $F\to(E)$.
 
 #### (b) *Parser* por descida recursiva
 
-Uma função por não-terminal: recebe a lista de *tokens*, consome o
-início que corresponde ao não-terminal e devolve o resto. A produção
-escolhe-se pelo próximo *token* (a gramática é LL(1)); em $E'$ e $T'$, um
-*token* que não seja `+`/`*` escolhe a produção vazia.
+Uma função por não-terminal, que consome os *tokens* desse não-terminal.
+Traduz-se o lado direito por ordem: terminal → `consume`, não-terminal →
+chamar a sua função. A produção escolhe-se pelo próximo *token* (a gramática
+é LL(1)); em $E'$ e $T'$, um *token* que não seja `+`/`*` escolhe a produção
+vazia. Em C (o enunciado aceita C ou Haskell):
 
-```haskell
-data Token = NUM Int | PLUS | TIMES | LPAREN | RPAREN
-  deriving (Eq, Show)
+```c
+typedef enum { NUM, PLUS, TIMES, LPAR, RPAR, END } Token;   // END = fim ($)
 
-parseE, parseE', parseT, parseT', parseF :: [Token] -> [Token]
-parseE  ts = parseE' (parseT ts)               -- E  -> T E'
-parseE' (PLUS : ts) = parseE' (parseT ts)      -- E' -> + T E'
-parseE' ts          = ts                       -- E' -> (vazio)
-parseT  ts = parseT' (parseF ts)               -- T  -> F T'
-parseT' (TIMES : ts) = parseT' (parseF ts)     -- T' -> * F T'
-parseT' ts           = ts                      -- T' -> (vazio)
-parseF (NUM _ : ts)  = ts                      -- F  -> num
-parseF (LPAREN : ts) = case parseE ts of       -- F  -> ( E )
-                         (RPAREN : rest) -> rest
-                         _ -> error "esperava )"
-parseF _ = error "esperava num ou ("
+Token next;                                 // próximo token (global)
+void advance(void) { next = getToken(); }   // getToken: o analisador lexical
+void consume(Token t) {                     // aqui tem de estar o token t
+  if (next == t) advance(); else error("erro de sintaxe");
+}
 
-accept :: [Token] -> Bool
-accept ts = null (parseE ts)   -- aceita se consumiu tudo
+void parse_E(void); void parse_E1(void);    // E1 é o E', T1 é o T'
+void parse_T(void); void parse_T1(void); void parse_F(void);
+
+void parse_E(void) { parse_T(); parse_E1(); }   // E  -> T E'
+void parse_E1(void) {
+  if (next == PLUS) {                       // E' -> + T E'
+    consume(PLUS); parse_T(); parse_E1();
+  }                                         // E' -> (vazio): não faz nada
+}
+void parse_T(void) { parse_F(); parse_T1(); }   // T  -> F T'
+void parse_T1(void) {
+  if (next == TIMES) {                      // T' -> * F T'
+    consume(TIMES); parse_F(); parse_T1();
+  }                                         // T' -> (vazio): não faz nada
+}
+void parse_F(void) {
+  if (next == NUM) {                        // F  -> num
+    consume(NUM);
+  } else if (next == LPAR) {                // F  -> ( E )
+    consume(LPAR); parse_E(); consume(RPAR);
+  } else error("esperava num ou (");
+}
+
+int main(void) {
+  advance();                                // carrega o 1.º token
+  parse_E();
+  consume(END);                             // não pode sobrar nada
+  printf("aceite\n");
+  return 0;
+}
 ```
 
-Corrido com `runghc`: `1+2*3` e `(3+4)*5` dão `True`; `1+2)` dá `False`
-(sobra o `)`).
+O `getToken` é o analisador lexical e o `error` escreve a mensagem e termina.
+Compilado e corrido: `1+2*3` e `(3+4)*5` são aceites; `1+2)` dá
+`erro de sintaxe` no `consume(END)` (sobra o `)`).
 
 ### E22.2 --- FIRST/FOLLOW e descida recursiva (Exame 2022, pergunta 2)
 
@@ -2418,30 +2440,49 @@ $R\to\varepsilon$, mais $S\to E\,\$$.
 
 #### (b) *Parser* por descida recursiva
 
-```haskell
-data Token = ID String | NUM Int | LPAR | RPAR | SEMI
-  deriving (Eq, Show)
+Uma função por não-terminal. Traduz-se o lado direito por ordem: terminal →
+`consume`, não-terminal → chamar a sua função. Em C (o enunciado aceita C ou
+Haskell):
 
-consume :: Token -> [Token] -> [Token]       -- tira um token esperado
-consume t (t' : ts) | t == t' = ts
-consume t _ = error ("esperava " ++ show t)
+```c
+typedef enum { ID, NUM, LPAR, RPAR, SEMI, END } Token;   // END = fim ($)
 
-parseE, parseL, parseR :: [Token] -> [Token]
-parseE (ID _ : ts) = consume RPAR (parseL (consume LPAR ts))  -- E -> id ( L )
-parseE (NUM _ : ts) = ts                                      -- E -> num
-parseE _ = error "esperava id ou num"
-parseL ts = parseR (parseE ts)                                -- L -> E R
-parseR (SEMI : ts) = parseL ts                                -- R -> ; L
-parseR ts = ts                                                -- R -> (vazio)
+Token next;                                 // próximo token (global)
+void advance(void) { next = getToken(); }   // getToken: o analisador lexical
+void consume(Token t) {                     // aqui tem de estar o token t
+  if (next == t) advance(); else error("erro de sintaxe");
+}
 
-accept :: [Token] -> Bool
-accept ts = null (parseE ts)
+void parse_E(void); void parse_L(void); void parse_R(void);
+
+void parse_E(void) {
+  if (next == ID) {                         // E -> id ( L )
+    consume(ID); consume(LPAR); parse_L(); consume(RPAR);
+  } else if (next == NUM) {                 // E -> num
+    consume(NUM);
+  } else error("esperava id ou num");
+}
+void parse_L(void) { parse_E(); parse_R(); }   // L -> E R
+void parse_R(void) {
+  if (next == SEMI) {                       // R -> ; L
+    consume(SEMI); parse_L();
+  }                                         // R -> (vazio): não faz nada
+}
+
+int main(void) {
+  advance();                                // carrega o 1.º token
+  parse_E();
+  consume(END);                             // não pode sobrar nada
+  printf("aceite\n");
+  return 0;
+}
 ```
 
-Em `parseR`, o *token* `;` escolhe $R\to\,;L$ e qualquer outro escolhe a
-produção vazia. É o FOLLOW($R$) = {`)`} da alínea (a): o `)` é depois
-consumido por `parseE`. Corrido com `runghc`: `f(1;g(2;3))` e `7` são
-aceites; `f(1;)` dá o erro `esperava id ou num`.
+O `getToken` é o analisador lexical (o enunciado dispensa-o) e o `error`
+escreve a mensagem e termina. Em `parse_R`, o *token* `;` escolhe $R\to\,;L$ e
+qualquer outro escolhe a produção vazia. É o FOLLOW($R$) = {`)`} da alínea
+(a): o `)` é depois consumido por `parse_E`. Compilado e corrido: `7` e
+`f(1;g(2;3))` são aceites; `f(1;)` dá o erro `esperava id ou num`.
 
 ## Aula 8 --- Âmbitos
 

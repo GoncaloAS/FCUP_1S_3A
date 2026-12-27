@@ -5054,36 +5054,58 @@ precedência certa. Em <code>(3+4)*5</code>, a soma está dentro de
 <details class="sol" id="Compiladores-E23R.2-b"><summary><span class="enun">
 (b) <em>Parser</em> por descida recursiva
 </span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
-<p>Uma função por não-terminal: recebe a lista de <em>tokens</em>,
-consome o início que corresponde ao não-terminal e devolve o resto. A
-produção escolhe-se pelo próximo <em>token</em> (a gramática é LL(1));
-em
+<p>Uma função por não-terminal, que consome os <em>tokens</em> desse
+não-terminal. Traduz-se o lado direito por ordem: terminal →
+<code>consume</code>, não-terminal → chamar a sua função. A produção
+escolhe-se pelo próximo <em>token</em> (a gramática é LL(1)); em
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>E</mi><mo>′</mo></msup><annotation encoding="application/x-tex">E&#39;</annotation></semantics></math>
 e
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mo>′</mo></msup><annotation encoding="application/x-tex">T&#39;</annotation></semantics></math>,
 um <em>token</em> que não seja <code>+</code>/<code>*</code> escolhe a
-produção vazia.</p>
-<div class="sourceCode" id="Compiladores-cb57"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="Compiladores-cb57-1"><a href="#Compiladores-cb57-1" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> <span class="dt">Token</span> <span class="ot">=</span> <span class="dt">NUM</span> <span class="dt">Int</span> <span class="op">|</span> <span class="dt">PLUS</span> <span class="op">|</span> <span class="dt">TIMES</span> <span class="op">|</span> <span class="dt">LPAREN</span> <span class="op">|</span> <span class="dt">RPAREN</span></span>
-<span id="Compiladores-cb57-2"><a href="#Compiladores-cb57-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">deriving</span> (<span class="dt">Eq</span>, <span class="dt">Show</span>)</span>
-<span id="Compiladores-cb57-3"><a href="#Compiladores-cb57-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="Compiladores-cb57-4"><a href="#Compiladores-cb57-4" aria-hidden="true" tabindex="-1"></a>parseE, parseE&#39;, parseT, parseT&#39;,<span class="ot"> parseF ::</span> [<span class="dt">Token</span>] <span class="ot">-&gt;</span> [<span class="dt">Token</span>]</span>
-<span id="Compiladores-cb57-5"><a href="#Compiladores-cb57-5" aria-hidden="true" tabindex="-1"></a>parseE  ts <span class="ot">=</span> parseE&#39; (parseT ts)               <span class="co">-- E  -&gt; T E&#39;</span></span>
-<span id="Compiladores-cb57-6"><a href="#Compiladores-cb57-6" aria-hidden="true" tabindex="-1"></a>parseE&#39; (<span class="dt">PLUS</span> <span class="op">:</span> ts) <span class="ot">=</span> parseE&#39; (parseT ts)      <span class="co">-- E&#39; -&gt; + T E&#39;</span></span>
-<span id="Compiladores-cb57-7"><a href="#Compiladores-cb57-7" aria-hidden="true" tabindex="-1"></a>parseE&#39; ts          <span class="ot">=</span> ts                       <span class="co">-- E&#39; -&gt; (vazio)</span></span>
-<span id="Compiladores-cb57-8"><a href="#Compiladores-cb57-8" aria-hidden="true" tabindex="-1"></a>parseT  ts <span class="ot">=</span> parseT&#39; (parseF ts)               <span class="co">-- T  -&gt; F T&#39;</span></span>
-<span id="Compiladores-cb57-9"><a href="#Compiladores-cb57-9" aria-hidden="true" tabindex="-1"></a>parseT&#39; (<span class="dt">TIMES</span> <span class="op">:</span> ts) <span class="ot">=</span> parseT&#39; (parseF ts)     <span class="co">-- T&#39; -&gt; * F T&#39;</span></span>
-<span id="Compiladores-cb57-10"><a href="#Compiladores-cb57-10" aria-hidden="true" tabindex="-1"></a>parseT&#39; ts           <span class="ot">=</span> ts                      <span class="co">-- T&#39; -&gt; (vazio)</span></span>
-<span id="Compiladores-cb57-11"><a href="#Compiladores-cb57-11" aria-hidden="true" tabindex="-1"></a>parseF (<span class="dt">NUM</span> _ <span class="op">:</span> ts)  <span class="ot">=</span> ts                      <span class="co">-- F  -&gt; num</span></span>
-<span id="Compiladores-cb57-12"><a href="#Compiladores-cb57-12" aria-hidden="true" tabindex="-1"></a>parseF (<span class="dt">LPAREN</span> <span class="op">:</span> ts) <span class="ot">=</span> <span class="kw">case</span> parseE ts <span class="kw">of</span>       <span class="co">-- F  -&gt; ( E )</span></span>
-<span id="Compiladores-cb57-13"><a href="#Compiladores-cb57-13" aria-hidden="true" tabindex="-1"></a>                         (<span class="dt">RPAREN</span> <span class="op">:</span> rest) <span class="ot">-&gt;</span> rest</span>
-<span id="Compiladores-cb57-14"><a href="#Compiladores-cb57-14" aria-hidden="true" tabindex="-1"></a>                         _ <span class="ot">-&gt;</span> <span class="fu">error</span> <span class="st">&quot;esperava )&quot;</span></span>
-<span id="Compiladores-cb57-15"><a href="#Compiladores-cb57-15" aria-hidden="true" tabindex="-1"></a>parseF _ <span class="ot">=</span> <span class="fu">error</span> <span class="st">&quot;esperava num ou (&quot;</span></span>
-<span id="Compiladores-cb57-16"><a href="#Compiladores-cb57-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="Compiladores-cb57-17"><a href="#Compiladores-cb57-17" aria-hidden="true" tabindex="-1"></a><span class="ot">accept ::</span> [<span class="dt">Token</span>] <span class="ot">-&gt;</span> <span class="dt">Bool</span></span>
-<span id="Compiladores-cb57-18"><a href="#Compiladores-cb57-18" aria-hidden="true" tabindex="-1"></a>accept ts <span class="ot">=</span> <span class="fu">null</span> (parseE ts)   <span class="co">-- aceita se consumiu tudo</span></span></code></pre></div>
-<p>Corrido com <code>runghc</code>: <code>1+2*3</code> e
-<code>(3+4)*5</code> dão <code>True</code>; <code>1+2)</code> dá
-<code>False</code> (sobra o <code>)</code>).</p>
+produção vazia. Em C (o enunciado aceita C ou Haskell):</p>
+<div class="sourceCode" id="Compiladores-cb57"><pre class="sourceCode c"><code class="sourceCode c"><span id="Compiladores-cb57-1"><a href="#Compiladores-cb57-1" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">enum</span> <span class="op">{</span> NUM<span class="op">,</span> PLUS<span class="op">,</span> TIMES<span class="op">,</span> LPAR<span class="op">,</span> RPAR<span class="op">,</span> END <span class="op">}</span> Token<span class="op">;</span>   <span class="co">// </span><span class="re">END</span><span class="co"> = fim ($)</span></span>
+<span id="Compiladores-cb57-2"><a href="#Compiladores-cb57-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="Compiladores-cb57-3"><a href="#Compiladores-cb57-3" aria-hidden="true" tabindex="-1"></a>Token next<span class="op">;</span>                                 <span class="co">// próximo token (global)</span></span>
+<span id="Compiladores-cb57-4"><a href="#Compiladores-cb57-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> advance<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span> next <span class="op">=</span> getToken<span class="op">();</span> <span class="op">}</span>   <span class="co">// getToken: o analisador lexical</span></span>
+<span id="Compiladores-cb57-5"><a href="#Compiladores-cb57-5" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> consume<span class="op">(</span>Token t<span class="op">)</span> <span class="op">{</span>                     <span class="co">// aqui tem de estar o token t</span></span>
+<span id="Compiladores-cb57-6"><a href="#Compiladores-cb57-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>next <span class="op">==</span> t<span class="op">)</span> advance<span class="op">();</span> <span class="cf">else</span> error<span class="op">(</span><span class="st">&quot;erro de sintaxe&quot;</span><span class="op">);</span></span>
+<span id="Compiladores-cb57-7"><a href="#Compiladores-cb57-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="Compiladores-cb57-8"><a href="#Compiladores-cb57-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="Compiladores-cb57-9"><a href="#Compiladores-cb57-9" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> parse_E<span class="op">(</span><span class="dt">void</span><span class="op">);</span> <span class="dt">void</span> parse_E1<span class="op">(</span><span class="dt">void</span><span class="op">);</span>    <span class="co">// E1 é o E&#39;, T1 é o T&#39;</span></span>
+<span id="Compiladores-cb57-10"><a href="#Compiladores-cb57-10" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> parse_T<span class="op">(</span><span class="dt">void</span><span class="op">);</span> <span class="dt">void</span> parse_T1<span class="op">(</span><span class="dt">void</span><span class="op">);</span> <span class="dt">void</span> parse_F<span class="op">(</span><span class="dt">void</span><span class="op">);</span></span>
+<span id="Compiladores-cb57-11"><a href="#Compiladores-cb57-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="Compiladores-cb57-12"><a href="#Compiladores-cb57-12" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> parse_E<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span> parse_T<span class="op">();</span> parse_E1<span class="op">();</span> <span class="op">}</span>   <span class="co">// E  -&gt; T E&#39;</span></span>
+<span id="Compiladores-cb57-13"><a href="#Compiladores-cb57-13" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> parse_E1<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="Compiladores-cb57-14"><a href="#Compiladores-cb57-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>next <span class="op">==</span> PLUS<span class="op">)</span> <span class="op">{</span>                       <span class="co">// E&#39; -&gt; + T E&#39;</span></span>
+<span id="Compiladores-cb57-15"><a href="#Compiladores-cb57-15" aria-hidden="true" tabindex="-1"></a>    consume<span class="op">(</span>PLUS<span class="op">);</span> parse_T<span class="op">();</span> parse_E1<span class="op">();</span></span>
+<span id="Compiladores-cb57-16"><a href="#Compiladores-cb57-16" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span>                                         <span class="co">// E&#39; -&gt; (vazio): não faz nada</span></span>
+<span id="Compiladores-cb57-17"><a href="#Compiladores-cb57-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="Compiladores-cb57-18"><a href="#Compiladores-cb57-18" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> parse_T<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span> parse_F<span class="op">();</span> parse_T1<span class="op">();</span> <span class="op">}</span>   <span class="co">// T  -&gt; F T&#39;</span></span>
+<span id="Compiladores-cb57-19"><a href="#Compiladores-cb57-19" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> parse_T1<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="Compiladores-cb57-20"><a href="#Compiladores-cb57-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>next <span class="op">==</span> TIMES<span class="op">)</span> <span class="op">{</span>                      <span class="co">// T&#39; -&gt; * F T&#39;</span></span>
+<span id="Compiladores-cb57-21"><a href="#Compiladores-cb57-21" aria-hidden="true" tabindex="-1"></a>    consume<span class="op">(</span>TIMES<span class="op">);</span> parse_F<span class="op">();</span> parse_T1<span class="op">();</span></span>
+<span id="Compiladores-cb57-22"><a href="#Compiladores-cb57-22" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span>                                         <span class="co">// T&#39; -&gt; (vazio): não faz nada</span></span>
+<span id="Compiladores-cb57-23"><a href="#Compiladores-cb57-23" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="Compiladores-cb57-24"><a href="#Compiladores-cb57-24" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> parse_F<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="Compiladores-cb57-25"><a href="#Compiladores-cb57-25" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>next <span class="op">==</span> NUM<span class="op">)</span> <span class="op">{</span>                        <span class="co">// F  -&gt; num</span></span>
+<span id="Compiladores-cb57-26"><a href="#Compiladores-cb57-26" aria-hidden="true" tabindex="-1"></a>    consume<span class="op">(</span>NUM<span class="op">);</span></span>
+<span id="Compiladores-cb57-27"><a href="#Compiladores-cb57-27" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>next <span class="op">==</span> LPAR<span class="op">)</span> <span class="op">{</span>                <span class="co">// F  -&gt; ( E )</span></span>
+<span id="Compiladores-cb57-28"><a href="#Compiladores-cb57-28" aria-hidden="true" tabindex="-1"></a>    consume<span class="op">(</span>LPAR<span class="op">);</span> parse_E<span class="op">();</span> consume<span class="op">(</span>RPAR<span class="op">);</span></span>
+<span id="Compiladores-cb57-29"><a href="#Compiladores-cb57-29" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span> <span class="cf">else</span> error<span class="op">(</span><span class="st">&quot;esperava num ou (&quot;</span><span class="op">);</span></span>
+<span id="Compiladores-cb57-30"><a href="#Compiladores-cb57-30" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="Compiladores-cb57-31"><a href="#Compiladores-cb57-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="Compiladores-cb57-32"><a href="#Compiladores-cb57-32" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="Compiladores-cb57-33"><a href="#Compiladores-cb57-33" aria-hidden="true" tabindex="-1"></a>  advance<span class="op">();</span>                                <span class="co">// carrega o 1.º token</span></span>
+<span id="Compiladores-cb57-34"><a href="#Compiladores-cb57-34" aria-hidden="true" tabindex="-1"></a>  parse_E<span class="op">();</span></span>
+<span id="Compiladores-cb57-35"><a href="#Compiladores-cb57-35" aria-hidden="true" tabindex="-1"></a>  consume<span class="op">(</span>END<span class="op">);</span>                             <span class="co">// não pode sobrar nada</span></span>
+<span id="Compiladores-cb57-36"><a href="#Compiladores-cb57-36" aria-hidden="true" tabindex="-1"></a>  printf<span class="op">(</span><span class="st">&quot;aceite</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="Compiladores-cb57-37"><a href="#Compiladores-cb57-37" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="Compiladores-cb57-38"><a href="#Compiladores-cb57-38" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>O <code>getToken</code> é o analisador lexical e o <code>error</code>
+escreve a mensagem e termina. Compilado e corrido: <code>1+2*3</code> e
+<code>(3+4)*5</code> são aceites; <code>1+2)</code> dá
+<code>erro de sintaxe</code> no <code>consume(END)</code> (sobra o
+<code>)</code>).</p>
 </div></details>
 </section>
 <section id="Compiladores-e22.2-firstfollow-e-descida-recursiva-exame-2022-pergunta-2" class="level3">
@@ -5193,31 +5215,50 @@ FOLLOW(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semant
 <details class="sol" id="Compiladores-E22.2-b"><summary><span class="enun">
 (b) <em>Parser</em> por descida recursiva
 </span><span class="estado" aria-hidden="true"></span></summary><div class="corpo">
-<div class="sourceCode" id="Compiladores-cb58"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="Compiladores-cb58-1"><a href="#Compiladores-cb58-1" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> <span class="dt">Token</span> <span class="ot">=</span> <span class="dt">ID</span> <span class="dt">String</span> <span class="op">|</span> <span class="dt">NUM</span> <span class="dt">Int</span> <span class="op">|</span> <span class="dt">LPAR</span> <span class="op">|</span> <span class="dt">RPAR</span> <span class="op">|</span> <span class="dt">SEMI</span></span>
-<span id="Compiladores-cb58-2"><a href="#Compiladores-cb58-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">deriving</span> (<span class="dt">Eq</span>, <span class="dt">Show</span>)</span>
-<span id="Compiladores-cb58-3"><a href="#Compiladores-cb58-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="Compiladores-cb58-4"><a href="#Compiladores-cb58-4" aria-hidden="true" tabindex="-1"></a><span class="ot">consume ::</span> <span class="dt">Token</span> <span class="ot">-&gt;</span> [<span class="dt">Token</span>] <span class="ot">-&gt;</span> [<span class="dt">Token</span>]       <span class="co">-- tira um token esperado</span></span>
-<span id="Compiladores-cb58-5"><a href="#Compiladores-cb58-5" aria-hidden="true" tabindex="-1"></a>consume t (t&#39; <span class="op">:</span> ts) <span class="op">|</span> t <span class="op">==</span> t&#39; <span class="ot">=</span> ts</span>
-<span id="Compiladores-cb58-6"><a href="#Compiladores-cb58-6" aria-hidden="true" tabindex="-1"></a>consume t _ <span class="ot">=</span> <span class="fu">error</span> (<span class="st">&quot;esperava &quot;</span> <span class="op">++</span> <span class="fu">show</span> t)</span>
-<span id="Compiladores-cb58-7"><a href="#Compiladores-cb58-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="Compiladores-cb58-8"><a href="#Compiladores-cb58-8" aria-hidden="true" tabindex="-1"></a>parseE, parseL,<span class="ot"> parseR ::</span> [<span class="dt">Token</span>] <span class="ot">-&gt;</span> [<span class="dt">Token</span>]</span>
-<span id="Compiladores-cb58-9"><a href="#Compiladores-cb58-9" aria-hidden="true" tabindex="-1"></a>parseE (<span class="dt">ID</span> _ <span class="op">:</span> ts) <span class="ot">=</span> consume <span class="dt">RPAR</span> (parseL (consume <span class="dt">LPAR</span> ts))  <span class="co">-- E -&gt; id ( L )</span></span>
-<span id="Compiladores-cb58-10"><a href="#Compiladores-cb58-10" aria-hidden="true" tabindex="-1"></a>parseE (<span class="dt">NUM</span> _ <span class="op">:</span> ts) <span class="ot">=</span> ts                                      <span class="co">-- E -&gt; num</span></span>
-<span id="Compiladores-cb58-11"><a href="#Compiladores-cb58-11" aria-hidden="true" tabindex="-1"></a>parseE _ <span class="ot">=</span> <span class="fu">error</span> <span class="st">&quot;esperava id ou num&quot;</span></span>
-<span id="Compiladores-cb58-12"><a href="#Compiladores-cb58-12" aria-hidden="true" tabindex="-1"></a>parseL ts <span class="ot">=</span> parseR (parseE ts)                                <span class="co">-- L -&gt; E R</span></span>
-<span id="Compiladores-cb58-13"><a href="#Compiladores-cb58-13" aria-hidden="true" tabindex="-1"></a>parseR (<span class="dt">SEMI</span> <span class="op">:</span> ts) <span class="ot">=</span> parseL ts                                <span class="co">-- R -&gt; ; L</span></span>
-<span id="Compiladores-cb58-14"><a href="#Compiladores-cb58-14" aria-hidden="true" tabindex="-1"></a>parseR ts <span class="ot">=</span> ts                                                <span class="co">-- R -&gt; (vazio)</span></span>
-<span id="Compiladores-cb58-15"><a href="#Compiladores-cb58-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="Compiladores-cb58-16"><a href="#Compiladores-cb58-16" aria-hidden="true" tabindex="-1"></a><span class="ot">accept ::</span> [<span class="dt">Token</span>] <span class="ot">-&gt;</span> <span class="dt">Bool</span></span>
-<span id="Compiladores-cb58-17"><a href="#Compiladores-cb58-17" aria-hidden="true" tabindex="-1"></a>accept ts <span class="ot">=</span> <span class="fu">null</span> (parseE ts)</span></code></pre></div>
-<p>Em <code>parseR</code>, o <em>token</em> <code>;</code> escolhe
+<p>Uma função por não-terminal. Traduz-se o lado direito por ordem:
+terminal → <code>consume</code>, não-terminal → chamar a sua função. Em
+C (o enunciado aceita C ou Haskell):</p>
+<div class="sourceCode" id="Compiladores-cb58"><pre class="sourceCode c"><code class="sourceCode c"><span id="Compiladores-cb58-1"><a href="#Compiladores-cb58-1" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">enum</span> <span class="op">{</span> ID<span class="op">,</span> NUM<span class="op">,</span> LPAR<span class="op">,</span> RPAR<span class="op">,</span> SEMI<span class="op">,</span> END <span class="op">}</span> Token<span class="op">;</span>   <span class="co">// </span><span class="re">END</span><span class="co"> = fim ($)</span></span>
+<span id="Compiladores-cb58-2"><a href="#Compiladores-cb58-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="Compiladores-cb58-3"><a href="#Compiladores-cb58-3" aria-hidden="true" tabindex="-1"></a>Token next<span class="op">;</span>                                 <span class="co">// próximo token (global)</span></span>
+<span id="Compiladores-cb58-4"><a href="#Compiladores-cb58-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> advance<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span> next <span class="op">=</span> getToken<span class="op">();</span> <span class="op">}</span>   <span class="co">// getToken: o analisador lexical</span></span>
+<span id="Compiladores-cb58-5"><a href="#Compiladores-cb58-5" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> consume<span class="op">(</span>Token t<span class="op">)</span> <span class="op">{</span>                     <span class="co">// aqui tem de estar o token t</span></span>
+<span id="Compiladores-cb58-6"><a href="#Compiladores-cb58-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>next <span class="op">==</span> t<span class="op">)</span> advance<span class="op">();</span> <span class="cf">else</span> error<span class="op">(</span><span class="st">&quot;erro de sintaxe&quot;</span><span class="op">);</span></span>
+<span id="Compiladores-cb58-7"><a href="#Compiladores-cb58-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="Compiladores-cb58-8"><a href="#Compiladores-cb58-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="Compiladores-cb58-9"><a href="#Compiladores-cb58-9" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> parse_E<span class="op">(</span><span class="dt">void</span><span class="op">);</span> <span class="dt">void</span> parse_L<span class="op">(</span><span class="dt">void</span><span class="op">);</span> <span class="dt">void</span> parse_R<span class="op">(</span><span class="dt">void</span><span class="op">);</span></span>
+<span id="Compiladores-cb58-10"><a href="#Compiladores-cb58-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="Compiladores-cb58-11"><a href="#Compiladores-cb58-11" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> parse_E<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="Compiladores-cb58-12"><a href="#Compiladores-cb58-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>next <span class="op">==</span> ID<span class="op">)</span> <span class="op">{</span>                         <span class="co">// E -&gt; id ( L )</span></span>
+<span id="Compiladores-cb58-13"><a href="#Compiladores-cb58-13" aria-hidden="true" tabindex="-1"></a>    consume<span class="op">(</span>ID<span class="op">);</span> consume<span class="op">(</span>LPAR<span class="op">);</span> parse_L<span class="op">();</span> consume<span class="op">(</span>RPAR<span class="op">);</span></span>
+<span id="Compiladores-cb58-14"><a href="#Compiladores-cb58-14" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>next <span class="op">==</span> NUM<span class="op">)</span> <span class="op">{</span>                 <span class="co">// E -&gt; num</span></span>
+<span id="Compiladores-cb58-15"><a href="#Compiladores-cb58-15" aria-hidden="true" tabindex="-1"></a>    consume<span class="op">(</span>NUM<span class="op">);</span></span>
+<span id="Compiladores-cb58-16"><a href="#Compiladores-cb58-16" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span> <span class="cf">else</span> error<span class="op">(</span><span class="st">&quot;esperava id ou num&quot;</span><span class="op">);</span></span>
+<span id="Compiladores-cb58-17"><a href="#Compiladores-cb58-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="Compiladores-cb58-18"><a href="#Compiladores-cb58-18" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> parse_L<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span> parse_E<span class="op">();</span> parse_R<span class="op">();</span> <span class="op">}</span>   <span class="co">// L -&gt; E R</span></span>
+<span id="Compiladores-cb58-19"><a href="#Compiladores-cb58-19" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> parse_R<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="Compiladores-cb58-20"><a href="#Compiladores-cb58-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>next <span class="op">==</span> SEMI<span class="op">)</span> <span class="op">{</span>                       <span class="co">// R -&gt; ; L</span></span>
+<span id="Compiladores-cb58-21"><a href="#Compiladores-cb58-21" aria-hidden="true" tabindex="-1"></a>    consume<span class="op">(</span>SEMI<span class="op">);</span> parse_L<span class="op">();</span></span>
+<span id="Compiladores-cb58-22"><a href="#Compiladores-cb58-22" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span>                                         <span class="co">// R -&gt; (vazio): não faz nada</span></span>
+<span id="Compiladores-cb58-23"><a href="#Compiladores-cb58-23" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="Compiladores-cb58-24"><a href="#Compiladores-cb58-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="Compiladores-cb58-25"><a href="#Compiladores-cb58-25" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="Compiladores-cb58-26"><a href="#Compiladores-cb58-26" aria-hidden="true" tabindex="-1"></a>  advance<span class="op">();</span>                                <span class="co">// carrega o 1.º token</span></span>
+<span id="Compiladores-cb58-27"><a href="#Compiladores-cb58-27" aria-hidden="true" tabindex="-1"></a>  parse_E<span class="op">();</span></span>
+<span id="Compiladores-cb58-28"><a href="#Compiladores-cb58-28" aria-hidden="true" tabindex="-1"></a>  consume<span class="op">(</span>END<span class="op">);</span>                             <span class="co">// não pode sobrar nada</span></span>
+<span id="Compiladores-cb58-29"><a href="#Compiladores-cb58-29" aria-hidden="true" tabindex="-1"></a>  printf<span class="op">(</span><span class="st">&quot;aceite</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="Compiladores-cb58-30"><a href="#Compiladores-cb58-30" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="Compiladores-cb58-31"><a href="#Compiladores-cb58-31" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>O <code>getToken</code> é o analisador lexical (o enunciado
+dispensa-o) e o <code>error</code> escreve a mensagem e termina. Em
+<code>parse_R</code>, o <em>token</em> <code>;</code> escolhe
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>→</mo><mspace width="0.167em"></mspace><mo>;</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">R\to\,;L</annotation></semantics></math>
 e qualquer outro escolhe a produção vazia. É o
 FOLLOW(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>)
 = {<code>)</code>} da alínea (a): o <code>)</code> é depois consumido
-por <code>parseE</code>. Corrido com <code>runghc</code>:
-<code>f(1;g(2;3))</code> e <code>7</code> são aceites;
-<code>f(1;)</code> dá o erro <code>esperava id ou num</code>.</p>
+por <code>parse_E</code>. Compilado e corrido: <code>7</code> e
+<code>f(1;g(2;3))</code> são aceites; <code>f(1;)</code> dá o erro
+<code>esperava id ou num</code>.</p>
 </div></details>
 </section>
 </section>

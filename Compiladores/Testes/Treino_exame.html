@@ -806,31 +806,50 @@ FOLLOW(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semant
 </ul>
 </div>
 <div class="sol" data-titulo="(b) Parser por descida recursiva">
-<pre class="haskell"><code>data Token = ID String | NUM Int | LPAR | RPAR | SEMI
-  deriving (Eq, Show)
+<p>Uma função por não-terminal. Traduz-se o lado direito por ordem:
+terminal → <code>consume</code>, não-terminal → chamar a sua função. Em
+C (o enunciado aceita C ou Haskell):</p>
+<pre class="c"><code>typedef enum { ID, NUM, LPAR, RPAR, SEMI, END } Token;   // END = fim ($)
 
-consume :: Token -&gt; [Token] -&gt; [Token]       -- tira um token esperado
-consume t (t&#39; : ts) | t == t&#39; = ts
-consume t _ = error (&quot;esperava &quot; ++ show t)
+Token next;                                 // próximo token (global)
+void advance(void) { next = getToken(); }   // getToken: o analisador lexical
+void consume(Token t) {                     // aqui tem de estar o token t
+  if (next == t) advance(); else error(&quot;erro de sintaxe&quot;);
+}
 
-parseE, parseL, parseR :: [Token] -&gt; [Token]
-parseE (ID _ : ts) = consume RPAR (parseL (consume LPAR ts))  -- E -&gt; id ( L )
-parseE (NUM _ : ts) = ts                                      -- E -&gt; num
-parseE _ = error &quot;esperava id ou num&quot;
-parseL ts = parseR (parseE ts)                                -- L -&gt; E R
-parseR (SEMI : ts) = parseL ts                                -- R -&gt; ; L
-parseR ts = ts                                                -- R -&gt; (vazio)
+void parse_E(void); void parse_L(void); void parse_R(void);
 
-accept :: [Token] -&gt; Bool
-accept ts = null (parseE ts)</code></pre>
-<p>Em <code>parseR</code>, o <em>token</em> <code>;</code> escolhe
+void parse_E(void) {
+  if (next == ID) {                         // E -&gt; id ( L )
+    consume(ID); consume(LPAR); parse_L(); consume(RPAR);
+  } else if (next == NUM) {                 // E -&gt; num
+    consume(NUM);
+  } else error(&quot;esperava id ou num&quot;);
+}
+void parse_L(void) { parse_E(); parse_R(); }   // L -&gt; E R
+void parse_R(void) {
+  if (next == SEMI) {                       // R -&gt; ; L
+    consume(SEMI); parse_L();
+  }                                         // R -&gt; (vazio): não faz nada
+}
+
+int main(void) {
+  advance();                                // carrega o 1.º token
+  parse_E();
+  consume(END);                             // não pode sobrar nada
+  printf(&quot;aceite\n&quot;);
+  return 0;
+}</code></pre>
+<p>O <code>getToken</code> é o analisador lexical (o enunciado
+dispensa-o) e o <code>error</code> escreve a mensagem e termina. Em
+<code>parse_R</code>, o <em>token</em> <code>;</code> escolhe
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>→</mo><mspace width="0.167em"></mspace><mo>;</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">R\to\,;L</annotation></semantics></math>
 e qualquer outro escolhe a produção vazia. É o
 FOLLOW(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>)
 = {<code>)</code>} da alínea (a): o <code>)</code> é depois consumido
-por <code>parseE</code>. Corrido com <code>runghc</code>:
-<code>f(1;g(2;3))</code> e <code>7</code> são aceites;
-<code>f(1;)</code> dá o erro <code>esperava id ou num</code>.</p>
+por <code>parse_E</code>. Compilado e corrido: <code>7</code> e
+<code>f(1;g(2;3))</code> são aceites; <code>f(1;)</code> dá o erro
+<code>esperava id ou num</code>.</p>
 </div>
 </div>
 <div id="ex-e16r-2" class="ex">
