@@ -102,6 +102,8 @@ hexadecimal: o `+` exclui `0x` sozinho. A classe `[0-9a-fA-F]` aceita as
 duas caixas. Aceita `0x00`, `0x1faa99`, `0x7FF`; rejeita `0x`, `0X12` e
 `0xg`.
 
+**Escreves no exame:** só a expressão, `0x[0-9a-fA-F]+`.
+
 #### (b) Número par de uns
 
 ```
@@ -118,6 +120,8 @@ Ideia: ler os uns **aos pares**.
 
 `101` = `ε` + (`1` `0` `1` ε). `1111` = duas repetições. Verificado por
 força bruta com todas as sequências até 8 símbolos.
+
+**Escreves no exame:** só a expressão, `0*(10*10*)*`.
 
 ### E23.1 --- Expressões regulares (Exame 2023, pergunta 1)
 
@@ -577,11 +581,13 @@ Uma gramática é ambígua se **uma** frase tem **duas** árvores de derivação
 2. $E \Rightarrow E*E \Rightarrow E+E*E \Rightarrow 1+E*E \Rightarrow
    1+2*E \Rightarrow 1+2*3$.
 
-![As duas árvores de 1+2*3: à esquerda 1+(2*3), à direita (1+2)*3](figuras/sol_arv_amb_exame2024.svg){width=80%}
+![As duas árvores de 1+2\*3: à esquerda 1+(2\*3), à direita (1+2)\*3](figuras/sol_arv_amb_exame2024.svg){width=80%}
 
 A primeira começa por $E\to E+E$ e lê `1+(2*3)` = 7; a segunda começa por
 $E\to E*E$ e lê `(1+2)*3` = 9. Duas árvores para a mesma frase: **a
 gramática é ambígua.**
+
+**Escreves no exame:** as duas árvores de `1+2*3` e "a mesma frase tem duas árvores, logo a gramática é ambígua".
 
 #### (b) Gramática não ambígua
 
@@ -600,6 +606,8 @@ $$E\to E+T \mid T \qquad T\to T*F \mid F \qquad F\to (E)\mid\texttt{num}$$
 À direita seria $E\to T+E\mid T$ e $T\to F*T\mid F$. Verificado por força
 bruta: as duas gramáticas geram as mesmas frases até 7 *tokens*, e a nova
 dá no máximo uma árvore a cada uma.
+
+**Escreves no exame:** as três linhas da gramática e "associatividade à esquerda".
 
 ## Aula 5 --- Autómato e tabela LR(0)
 
@@ -895,6 +903,8 @@ conta FIRST($B$), porque $B$ não é anulável.
 - FOLLOW($T$) = $\{\$\}$; FOLLOW($B$) = $\{\texttt{->}\}\cup$ FOLLOW($T$)
   = $\{\texttt{->},\$\}$.
 
+**Escreves no exame:** a tabela das equações e os três resultados.
+
 #### (b) Autómatos e tabela SLR(1)
 
 **NFA:** um estado por item. Arco $X$ de $A\to\alpha\bullet X\beta$ para
@@ -933,6 +943,8 @@ FOLLOW($B$) = {`->`, \$}, r1 em {\$}.
 | 5 | | s3 | s4 | | g6 | g2 |
 | 6 | | | | r1 | | |
 
+**Escreves no exame:** as produções numeradas de (0) a (4), o NFA, o DFA e a tabela. Podes numerar os estados por outra ordem.
+
 #### (c) LR(0)? SLR(1)?
 
 - **Não é LR(0).** Na tabela LR(0) o *reduce* vai para **todas** as
@@ -942,9 +954,15 @@ FOLLOW($B$) = {`->`, \$}, r1 em {\$}.
 - **É SLR(1).** Com FOLLOW, r2 só fica em \$, porque `->` ∉ FOLLOW($T$).
   A tabela acima não tem nenhuma célula com duas ações.
 
+**Gramática ou linguagem?** A resposta esperada é a de cima. Em rigor, a
+tabela só fala desta **gramática**: a mesma linguagem tem a gramática
+$S\to T\,\$$, $T\to T\,\texttt{->}\,B\mid B$, que é LR(0).
+
+**Escreves no exame:** "Não é LR(0): no estado 2, com `->`, há *shift* (s5) e *reduce* (r2). É SLR(1): `->` não está em FOLLOW($T$), por isso r2 fica só na coluna \$ e nenhuma célula tem duas ações."
+
 ### E23.3 --- SLR(1) de listas de números (Exame 2023, pergunta 3)
 
-(0) $S\to T\,\$$, (1) $T\to\texttt{num}$, (2) $T\to(L)$, (3) $L\to LT$,
+Produções: (0) $S\to T\,\$$, (1) $T\to\texttt{num}$, (2) $T\to(L)$, (3) $L\to LT$,
 (4) $L\to\varepsilon$.
 
 #### (a) NULLABLE, FIRST e FOLLOW
@@ -1047,7 +1065,7 @@ também é SLR(1): a tabela tem no máximo uma ação por célula."
 
 ### E23R.3 --- Uma gramática que não é SLR(1) (Exame 2023, recurso, pergunta 3)
 
-(0) $S\to T\,\$$, (1) $T\to R$, (2) $T\to aTb$, (3) $R\to bR$,
+Produções: (0) $S\to T\,\$$, (1) $T\to R$, (2) $T\to aTb$, (3) $R\to bR$,
 (4) $R\to\varepsilon$.
 
 #### (a) NULLABLE, FIRST e FOLLOW
@@ -1143,7 +1161,7 @@ $B\to Bb\mid\varepsilon$.)"
 
 ### E22.3 --- SLR(1) de uma gramática ambígua (Exame 2022, pergunta 3)
 
-(0) $S\to E\,\$$, (1) $E\to\texttt{num}$, (2) $E\to E+E$.
+Produções: (0) $S\to E\,\$$, (1) $E\to\texttt{num}$, (2) $E\to E+E$.
 
 #### (a) DFA e tabela SLR(1)
 **Passo 1: DFA.** Cada estado é um conjunto de itens (produções com um ponto,
@@ -1261,6 +1279,8 @@ espera: o `2` já foi reduzido até `Exp` nos passos 2 e 3. Em contraste, no
 passo 12 a soma `3+4` só é fechada quando aparece o `)`. Isto é o que faz
 os parêntesis agruparem: a soma de dentro é reduzida **antes** da de fora.
 
+**Escreves no exame:** a tabela, com o valor de cada símbolo na pilha, e o resultado, 9.
+
 #### (b) Valor de `parser` com as ações que constroem a árvore
 
 Ações: `{ $1 }`, `{ Add $1 $3 }`, `{ Num $1 }`, `{ $2 }`. Os
@@ -1285,13 +1305,8 @@ impuseram fica na forma da árvore.
 ### Ex. B --- Precedências no papel (inventado)
 
 Gramática ambígua `Exp : num | Exp '+' Exp | Exp '-' Exp | Exp '*' Exp
-| Exp '<' Exp`. Regra a aplicar em cada conflito: a regra $R$ a reduzir
-tem a precedência do seu último terminal (o operador); compara-se com a
-do *token* da entrada. Maior → *shift*; menor → *reduce*; igual →
-`%left` *reduce*, `%right` *shift*, `%nonassoc` erro.
-
-(Confirmado com o Happy: geradas as gramáticas com estas declarações e
-corridas as entradas.)
+| Exp '<' Exp`. (Confirmado com o Happy: geradas as gramáticas com estas
+declarações e corridas as entradas.)
 
 #### (a) `8-4-2` com `%right '-'`
 
@@ -1309,19 +1324,30 @@ corridas as entradas.)
 
 #### (b) `1+2*3` com `%nonassoc '<'`, `%left '*'`, `%left '+' '-'` (por esta ordem)
 
-A ordem das linhas dá as precedências: `<` a mais baixa, depois `*`,
-e **`+` e `-` a mais alta**. É a ordem ao contrário da habitual.
+**Passo 1: ler as precedências.** Cada linha tem mais do que as anteriores:
+`<` é a mais baixa, depois `*`, e **`+` e `-` são a mais alta**. É a ordem ao
+contrário da habitual.
 
-1. Lê `1`, reduz; *shift* `+`; lê `2`, reduz. Pilha: `Exp + Exp`.
-   Próximo: `*`.
-2. Conflito: reduzir `Exp + Exp` (precedência do `+`, a mais alta) ou
-   *shift* do `*` (precedência menor). O *token* tem **menos**
-   precedência do que a regra → ***reduce***: $1+2 = 3$.
-3. Pilha `Exp` (3); *shift* `*`; lê `3`, reduz; fim da entrada → reduz
-   `Exp * Exp`: $3 \times 3 = 9$.
+**Passo 2: chegar ao conflito.** Lê `1`, reduz; *shift* `+`; lê `2`, reduz.
+Pilha: `Exp + Exp`. Próximo: `*`.
 
-**Árvore: $(1+2)\times3$. Valor: 9** (e não 7). É o erro de pôr as
-declarações pela ordem errada: a última linha é a que "agarra" primeiro.
+**Passo 3: decidir.** A regra a reduzir tem a precedência do seu operador.
+Compara-se com a do próximo *token*:
+
+- *token* com mais → *shift*; com menos → *reduce*;
+- igual → `%left` *reduce*, `%right` *shift*, `%nonassoc` erro.
+
+Aqui a regra tem a do `+` (a mais alta) e o *token* é `*`, com **menos** →
+***reduce***: $1+2 = 3$.
+
+**Passo 4: acabar.** Pilha `Exp` (3); *shift* `*`; lê `3`, reduz; fim da
+entrada → reduz `Exp * Exp`: $3 \times 3 = 9$.
+
+**Escreves no exame:** "Com `Exp + Exp` na pilha e `*` a seguir, a regra tem
+mais precedência do que o *token*: *reduce*. Árvore $(1+2)\times3$, valor 9."
+
+É o erro de pôr as declarações pela ordem errada: com `%left '+' '-'` antes de
+`%left '*'` dava 7.
 
 #### (c) `1<2+3` e `1<2<3`, com as declarações da (b)
 
@@ -1329,24 +1355,25 @@ declarações pela ordem errada: a última linha é a que "agarra" primeiro.
 
 1. Lê `1`, reduz; *shift* `<`; lê `2`, reduz. Pilha: `Exp < Exp`.
    Próximo: `+`.
-2. Conflito: reduzir `Exp < Exp` (precedência do `<`, a mais baixa) ou
-   *shift* do `+` (mais alta). O *token* tem **mais** precedência →
-   ***shift***.
+2. A regra tem a precedência do `<` (a mais baixa) e o *token* `+` tem
+   **mais** → ***shift***.
 3. Lê `3`, reduz. Pilha `Exp < Exp + Exp`, fim da entrada: reduz
    $2+3 = 5$, depois `Exp < Exp`: $1 < 5$ é verdadeiro.
 
-**Árvore: $1 < (2+3)$. Valor: 1.** É o que se quer: os operadores
-aritméticos ligam mais do que as comparações.
+É o que se quer: os operadores aritméticos ligam mais do que as comparações.
 
 **`1<2<3`.**
 
 1. Pilha `Exp < Exp` (1 e 2), próximo `<`.
-2. Conflito: regra com a precedência do `<`, *token* `<`: **mesma
-   precedência**, e o `<` é `%nonassoc` → **erro sintático**.
+2. Regra com a precedência do `<`, *token* `<`: **mesma precedência**, e o
+   `<` é `%nonassoc` → **erro sintático**.
 
-**`1<2<3` é rejeitado.** (Com o Happy 2.2 o erro aparece como `Internal
-Happy parser panic` em vez de chamar a `parseError`; o Bison diz `syntax
-error`.)
+(Com o Happy 2.2 o erro aparece como `Internal Happy parser panic` em vez de
+chamar a `parseError`; o Bison diz `syntax error`.)
+
+**Escreves no exame:** "`1<2+3`: *shift*, porque `+` tem mais precedência do
+que `<`; árvore $1<(2+3)$, valor 1. `1<2<3`: erro sintático, porque a
+precedência é a mesma e o `<` é `%nonassoc`."
 
 ## Aula 6 --- Calculadora com geradores
 
@@ -2076,8 +2103,22 @@ $E\to\texttt{id}\mid E\,\texttt{\&\&}\,E\mid E\,\texttt{||}\,E\mid\texttt{!}E\mi
 
 #### (a) Tipos para a AST
 
-Um construtor por forma de expressão. Os **parênteses não entram** na
-AST: só servem para agrupar, e a forma da árvore já guarda o agrupamento.
+**Passo 1: um construtor por produção.** Os campos são as subexpressões e o
+que o *token* traz (o nome, no `id`). Os operadores não são campos: já se
+sabem pelo construtor.
+
+| Produção | Construtor | Campos |
+|:--|:--|:--|
+| $E\to\texttt{id}$ | `Id` | o nome |
+| $E\to E\,\texttt{\&\&}\,E$ | `And` | as duas expressões |
+| $E\to E\,\texttt{||}\,E$ | `Or` | as duas expressões |
+| $E\to\texttt{!}E$ | `Not` | uma expressão |
+| $E\to(E)$ | nenhum | --- |
+
+Os **parênteses não entram** na AST: só servem para agrupar, e a forma da
+árvore já guarda o agrupamento.
+
+**Passo 2, em Haskell** (o mais curto):
 
 ```haskell
 data BExp = Id String       -- identificador
@@ -2086,10 +2127,11 @@ data BExp = Id String       -- identificador
           | Not BExp        -- !e
 ```
 
-`!x||(y&&z)` fica `Or (Not (Id "x")) (And (Id "y") (Id "z"))`.
+Confirmar com o exemplo: `!x||(y&&z)` fica
+`Or (Not (Id "x")) (And (Id "y") (Id "z"))`.
 
-Em C: uma etiqueta (`kind`), uma `union` com os campos de cada caso e uma
-construtora por caso.
+**Passo 2, em C:** uma etiqueta (`kind`) diz que nó é, uma `union` guarda os
+campos de cada caso, e há uma função construtora por caso.
 
 ```c
 typedef enum { ID, AND, OR, NOT } Kind;
@@ -2126,25 +2168,39 @@ Compilado com `gcc -Wall`. Com uma função de impressão,
 `mk_or(mk_not(mk_id("x")), mk_and(mk_id("y"), mk_id("z")))` escreve
 `(!x || (y && z))`.
 
+**Escreves no exame:** só uma das versões. Em Haskell bastam as quatro linhas
+do `data`; em C são precisas a `struct` **e** as funções construtoras.
+
 #### (b) Gramática não ambígua
 
-Um não-terminal por nível, do mais fraco (`||`, o inicial) para o mais
-forte (`!`), com recursão à esquerda (associatividade à esquerda):
+**Passo 1: um não-terminal por nível**, do mais fraco (o inicial) para o
+mais forte: $E$ para `||`, $A$ para `&&`, $N$ para `!`, `id` e parênteses.
+
+**Passo 2: escolher a associatividade.** À esquerda, o não-terminal repete-se
+do lado **esquerdo** do operador; do outro lado fica o nível seguinte.
 
 $$E\to E\,\texttt{||}\,A\mid A \qquad A\to A\,\texttt{\&\&}\,N\mid N
 \qquad N\to\texttt{!}N\mid\texttt{id}\mid(E)$$
 
-- O `||` só aparece em $E$, o `&&` só em $A$, e um `!` aplica-se a um $N$.
-  Assim `!` prende mais do que `&&`, e `&&` mais do que `||`.
-- `!x||y&&z`: $E\Rightarrow E\,\texttt{||}\,A$. À esquerda,
-  $E\Rightarrow A\Rightarrow N\Rightarrow\texttt{!}N\Rightarrow\texttt{!x}$.
-  À direita, $A\Rightarrow A\,\texttt{\&\&}\,N\Rightarrow
-  \texttt{y\&\&z}$. A raiz é o `||`: `(!x)||(y&&z)`.
-- `!` com $N\to\texttt{!}N$ (e não `!E`): `!x||y` não se pode ler
-  `!(x||y)` sem parênteses.
+- Cada nível tem a alternativa "passar ao seguinte" ($E\to A$, $A\to N$);
+  sem ela, `x` sozinho não se derivava.
+- É $N\to\texttt{!}N$ e não $\texttt{!}E$: com $\texttt{!}E$, `!x||y` também
+  se lia `!(x||y)`.
+- Os parênteses voltam ao início ($E$), por isso lá dentro cabe tudo.
 
-Verificado por força bruta: mesmas frases que a gramática original até 7
-*tokens*, e no máximo uma árvore por frase.
+**Passo 3: confirmar com o exemplo** `!x||y&&z`. O `||` só pode vir de
+$E\to E\,\texttt{||}\,A$, que fica na raiz:
+
+- à esquerda, $E\Rightarrow A\Rightarrow N\Rightarrow\texttt{!}N\Rightarrow
+  \texttt{!x}$;
+- à direita, $A\Rightarrow A\,\texttt{\&\&}\,N$, que dá `y&&z`.
+
+Fica `(!x)||(y&&z)`, como se pede. Verificado por força bruta: mesmas frases
+que a gramática original até 7 *tokens*, e no máximo uma árvore por frase.
+
+**Escreves no exame:** as três linhas da gramática e "associatividade à
+esquerda". À direita também valia: $E\to A\,\texttt{||}\,E\mid A$ e
+$A\to N\,\texttt{\&\&}\,A\mid N$, com o mesmo $N$.
 
 ## Aula 7 --- Descida recursiva
 
@@ -2708,6 +2764,8 @@ Saída (GHC): `("double","int")`. O `Map.insert` do bloco 1 não mexeu em
    `Var "x"` ⇒ `TyInt`; ambos `TyInt` ⇒ `TyBool`.
 3. `Add`: `t2 = TyBool` ≠ `TyInt` ⇒ **`type error in +`**.
 
+**Escreves no exame:** "`Var "x"` é `TyInt`; `LessThan (Num 1) (Var "x")` é `TyBool`; o `Add` exige dois `TyInt`, logo dá `type error in +`."
+
 #### (b) if-then
 
 `checkStm env (IfThen (Var "b") (Assign "b" (LessThan (Var "x") (Num 0))))`:
@@ -2725,6 +2783,8 @@ Saída (GHC): `("double","int")`. O `Map.insert` do bloco 1 não mexeu em
    `TyInt`; `Add`: `Var "b"` ⇒ `TyInt`, `Num 1` ⇒ `TyInt` ⇒ `TyInt`;
    iguais ⇒ `True`.
 3. `all` de `[True]` ⇒ **`True`**. O `b` interior esconde o exterior.
+
+**Escreves no exame:** "Dentro do bloco, `env' = {x ↦ int, b ↦ int}`. `Add (Var "b") (Num 1)` é `TyInt`, o mesmo tipo de `b` em `env'`: `True`."
 
 ### Ex. P --- Mul, And, Not e IfThen (inventado)
 
@@ -2955,6 +3015,8 @@ fact(t0) [
 O `JUMP L3` a seguir a `RETURN t3` nunca executa: o esquema gera-o
 porque não sabe que o ramo acaba num `return`.
 
+**Escreves no exame:** "`n ↦ t0`" e o bloco de código.
+
 ## Aula 10 --- Funções nos exames
 
 ### E24.4 --- power para três endereços (Exame 2024, pergunta 4)
@@ -3001,11 +3063,32 @@ Sem as cópias de variáveis, como nos slides, ficava por exemplo
 são corretas. Verificado com um interpretador de código de três
 endereços: dá $x^n$ para $x$ de −3 a 4 e $n$ de 0 a 7.
 
+**Escreves no exame:** a tabela e o código. Confirma o `JUMP L1` no fim do corpo e que o `if` sem `else` só tem duas etiquetas.
+
 ### E23.4 --- collatz para três endereços (Exame 2023, pergunta 4)
 
 #### Resposta
 
-**Tabela:** `n ↦ t0`; a variável de resultado `collatz ↦ t1`.
+**Passo 1: tabela.** O parâmetro primeiro, depois as variáveis: `n ↦ t0`;
+`collatz ↦ t1`. Em Pascal, atribuir ao nome da função define o valor que ela
+devolve, por isso `collatz` é tratada como uma variável local e no fim há
+`RETURN t1`.
+
+**Passo 2: esqueleto.** Antes das contas, escreve os esquemas do `while` e do
+`if-then-else` com as etiquetas:
+
+```
+  LABEL L1                      COND ... L4 L5     # if
+  COND ... L2 L3   # while      LABEL L4
+  LABEL L2                        ... then ...
+    ... corpo ...                 JUMP L6
+  JUMP L1                       LABEL L5
+  LABEL L3                        ... else ...
+                                LABEL L6
+```
+
+**Passo 3: preencher**, com um temporário novo para cada operando. O `=` de
+Pascal é o `==` do código intermédio e o `<>` é o `!=`.
 
 ```
 collatz(t0):
@@ -3040,7 +3123,14 @@ collatz(t0):
   RETURN t1               # resultado da função
 ```
 
-O `=` de Pascal é o `==` do código intermédio e o `<>` é o `!=`.
+**Passo 4: confirmar o que se costuma esquecer:** o `JUMP L6` no fim do
+`then` (sem ele, corria também o `else`), o `JUMP L1` no fim do corpo e o
+`RETURN t1`.
+
+**Escreves no exame:** a tabela e o código do passo 3. A numeração dos
+temporários pode ser outra, e podes usar as variáveis diretamente
+(`COND t0 != t2 L2 L3`, com `t2 := 1`).
+
 Verificado: dá o número de passos de Collatz para $n$ de 1 a 59.
 
 ### E23R.4 --- is_prime para três endereços (Exame 2023, recurso, pergunta 4)
@@ -3148,6 +3238,8 @@ COND t5 == t6 L1 L2
 Com `x = 1`, o primeiro `COND` salta logo para `L1` (`y = 1`), sem
 testar `x == 2`.
 
+**Escreves no exame:** o bloco de código. O essencial é o fim: `t1 := 1`, `JUMP L3`, `LABEL L2`, `t1 := 0`, `LABEL L3`.
+
 #### (e) `if (x<=y && !(x==y || x==1)) x=3; else x=5;`
 
 1. `if/else`: `L1`, `L2`, `L3`; `transCond(c, L1, L2)`.
@@ -3175,6 +3267,8 @@ LABEL L5                  t0 := 5
 
 Se `x == y` é verdade, a disjunção é verdade e a negação é falsa: salta
 para `L2` (o `else`), como deve.
+
+**Escreves no exame:** o bloco de código. Confirma a troca de etiquetas na negação: os dois `COND` de dentro do `!` saltam para `L2` quando são verdade.
 
 ### Ex. 3 --- De Morgan com `transCond` (Folha lab. 5)
 
@@ -3243,6 +3337,8 @@ t8 := t1                  t6 := t2
 t9 := 1                   t4 := t5 + t6
 t7 := t8 + t9             M[t3] := t4
 ```
+
+**Escreves no exame:** o bloco de código. Confirma os dois `* 4` (4 bytes por inteiro) e que a leitura é `t5 := M[t7]` e a escrita `M[t3] := t4`.
 
 ## Aula 11 --- Gerador de código intermédio
 
@@ -3565,6 +3661,8 @@ Corrido num simulador (com um `main` que empilha os 3 argumentos):
 volta ao valor inicial. **Sem** guardar `$t0`, `max3(9,3,4)` dá **4**: o
 primeiro `max(3,4)` deixa `$t0 = 3` e a segunda chamada compara 3 com 4.
 
+**Escreves no exame:** o código e "guarda-se `$t0` (`x`), porque é *caller-saved*, o `max` escreve nele, e ainda faz falta na segunda chamada".
+
 ## Aula 14 --- Liveness
 
 ### Ex. U --- Liveness do `fact` iterativo (inventado)
@@ -3656,6 +3754,8 @@ Instruções numeradas de 1 a 10 pela ordem do código.
 | 9 | `LABEL end` | ∅ | ∅ | {10} |
 | 10 | `RETURN i` | {i} | ∅ | ∅ |
 
+**Escreves no exame:** a tabela.
+
 #### (b) Grafo de fluxo com liveness
 
 $in[k] = gen[k]\cup(out[k]\setminus kill[k])$ e $out[k]$ = união dos $in$
@@ -3669,6 +3769,8 @@ Ideias-chave: `n` está viva em todo o ciclo (o `COND` lê-a sempre); `j`
 também, porque o arco de volta leva a `i := i+j`; `k` só está viva até
 `j := k`.
 
+**Escreves no exame:** só o grafo com os conjuntos nos arcos.
+
 #### (c) j e k podem partilhar um registo?
 
 **Sim.** $x$ interfere com $y$ se alguma instrução define $x$ ($x\in
@@ -3681,6 +3783,8 @@ kill$) com $y$ viva à saída ($y\in out$), exceto numa cópia `x := y`.
 
 Logo `j` e `k` não interferem e podem ficar no mesmo registo (a cópia
 `j := k` até desaparece).
+
+**Escreves no exame:** "Sim. Duas variáveis interferem se uma é escrita com a outra viva à saída. `j` só é escrita em `j := k`, com {i, j, n} vivas à saída, sem `k`; `k` nunca é escrita. Não interferem."
 
 #### (d) MIPS
 
@@ -3704,11 +3808,21 @@ O `COND` é seguido de `LABEL end`, por isso basta o salto para `loop`. O
 MARS não está instalado; corrido num simulador próprio, coincide com o
 código intermédio para $n$ de 0 a 39 e $k$ de 1 a 4 (`fun(10, 2)` = 4).
 
+**Escreves no exame:** a linha com os registos e o código.
+
 ### E23.5 --- Liveness, interferência e MIPS do mdc (Exame 2023, pergunta 5)
 
 Instruções numeradas de 1 (`LABEL loop`) a 12 (`RETURN a`).
 
-#### (b) Grafo de fluxo com liveness
+#### (a) Grafo de fluxo com liveness
+
+**Passo 1: os nós e os arcos.** Os `LABEL` omitem-se. Há dois `COND`: o
+primeiro (2) vai para `next` (8) ou `swap` (4); o segundo (10) volta a `loop`
+(2) ou vai para `end` (12).
+
+**Passo 2: *gen* e *kill***, só para rascunho (este exame não os pede), e
+depois, de trás para a frente, vivas antes = *gen* ∪ (vivas depois −
+*kill*), até nada mudar.
 
 | | Instrução | *gen* | *kill* | *out* |
 |--:|:--|:--|:--|:--|
@@ -3721,18 +3835,37 @@ Instruções numeradas de 1 (`LABEL loop`) a 12 (`RETURN a`).
 | 10 | `COND b!=z loop end` | {b, z} | ∅ | {a, b} |
 | 12 | `RETURN a` | {a} | ∅ | ∅ |
 
+**Passo 3: escrever nos arcos.** O arco da 10 para `loop` leva {a, b} (a volta
+seguinte compara-as); o da 10 para `end` leva só {a}.
+
 ![Grafo de fluxo do E23.5 com as variáveis vivas em cada arco](figuras/sol_cfg_exame2023.svg){width=45%}
 
-#### (c) t e z podem partilhar um registo?
+**Escreves no exame:** só o grafo com os conjuntos nos arcos.
 
-**Sim.** `t` só é definida em 4, com $out[4]$ = {b, t}: não tem `z`. `z`
-só é definida em 8, com $out[8]$ = {a, b, z}: não tem `t`. Nenhuma
-definição de uma encontra a outra viva, por isso não interferem. Faz
-sentido: `t` morre em `b := t`, antes de `z` nascer.
+#### (b) t e z podem partilhar um registo?
 
-#### (d) MIPS
+**Passo 1: a definição.** $x$ interfere com $y$ se alguma instrução escreve
+$x$ e $y$ está viva à saída dela (exceto na cópia `x := y`). Só podem
+partilhar um registo se não interferirem.
 
-`a ↦ $t0`, `b ↦ $t1`, e `t` e `z` partilham `$t2` (alínea c).
+**Passo 2: ver as escritas de cada uma.**
+
+- `t` só é escrita em 4, e $out[4]$ = {b, t} não tem `z`.
+- `z` só é escrita em 8, e $out[8]$ = {a, b, z} não tem `t`.
+
+**Escreves no exame:** "Sim. Duas variáveis interferem se uma é escrita com a
+outra viva à saída. `t` é escrita com {b, t} vivas à saída e `z` com {a, b, z}:
+nenhuma tem a outra, por isso não interferem." Faz sentido: `t` morre em
+`b := t`, antes de `z` nascer.
+
+#### (c) MIPS
+
+**Passo 1: registos.** `a ↦ $t0`, `b ↦ $t1`, e `t` e `z` partilham `$t2`
+(alínea b).
+
+**Passo 2: cada `COND`.** Se a seguir vem a etiqueta do caso falso, salta-se
+só no caso verdadeiro. Em `COND a<b next swap` vem `swap`: `blt` para `next`.
+Em `COND b!=z loop end` vem `end`: `bne` para `loop`.
 
 ```
 mdc:  move $t0, $a0         # a
@@ -3747,6 +3880,9 @@ next: li   $t2, 0           # z := 0
 end:  move $v0, $t0         # RETURN a
       jr   $ra
 ```
+
+**Escreves no exame:** a linha com os registos e o código. Não te esqueças de
+copiar os argumentos de `$a0` e `$a1` no início e de pôr o resultado em `$v0`.
 
 Corrido no simulador: dá o máximo divisor comum para $a, b$ de 1 a 24
 (`mdc(12, 18)` = 6).
@@ -3794,7 +3930,18 @@ Corrido no simulador: devolve o menor $i$ com $i^2\ge n$ ($n$ de 0 a 49;
 
 Instruções numeradas de 1 (`i := n`) a 12 (`RETURN r`).
 
-#### (b) Grafo de fluxo com liveness
+#### (a) Grafo de fluxo com liveness
+
+**Passo 1: os nós e os arcos.** Um nó por instrução; os `LABEL` e o `JUMP`
+podem omitir-se, porque não leem nem escrevem nada. O `COND` tem dois arcos:
+para `loop` (instrução 7) e para `end` (12). O `JUMP cond` leva da 4 à 10.
+
+**Passo 2: *gen* e *kill***, só para rascunho (este exame não os pede):
+*gen* são as variáveis lidas, *kill* a que é escrita.
+
+**Passo 3: de trás para a frente.** Vivas antes = *gen* ∪ (vivas depois −
+*kill*). No `COND`, vivas depois é a união dos dois arcos. Começa em
+`RETURN r`, com {r} antes dele, e dá a volta ao ciclo até nada mudar.
 
 | | Instrução | *gen* | *kill* | *out* |
 |--:|:--|:--|:--|:--|
@@ -3807,15 +3954,28 @@ Instruções numeradas de 1 (`i := n`) a 12 (`RETURN r`).
 | 10 | `COND i > z loop end` | {i, z} | ∅ | {i, j, r, z} |
 | 12 | `RETURN r` | {r} | ∅ | ∅ |
 
+**Passo 4: escrever nos arcos.** O arco que entra na 1 leva {n}; o do `COND`
+para `loop` leva {i, j, r, z} e o do `COND` para `end` só {r}.
+
 ![Grafo de fluxo do E22.5](figuras/sol_cfg_exame2022.svg){width=40%}
 
-#### (c) i e n podem partilhar um registo?
+**Escreves no exame:** só o grafo com os conjuntos nos arcos. O que mais
+falha: `j` e `z` estão vivas em todo o ciclo, porque a volta seguinte ainda
+as lê.
 
-**Sim.** `i` é definida em 1 e em 8. Em 1, $out[1]$ = {i} não tem `n` (e
-é a cópia `i := n`); em 8, $out[8]$ = {i, j, r, z} também não. `n` não é
-definida no corpo. Não interferem: `n` morre exatamente onde `i` nasce.
+#### (b) i e n podem partilhar um registo?
 
-#### (d) MIPS
+**Passo 1: onde está `n` viva?** Só à entrada, até à instrução 1, que é a
+última (e única) que a lê.
+
+**Passo 2: onde é escrita `i`?** Em 1 e em 8. Em 1, $out[1]$ = {i} não tem
+`n`; em 8, $out[8]$ = {i, j, r, z} também não. E `n` nunca é escrita no corpo.
+
+**Escreves no exame:** "Sim. `n` só está viva até `i := n`, e `i` só fica viva
+a partir daí. Nunca há uma escrita de uma com a outra viva à saída, por isso
+não interferem."
+
+#### (c) MIPS
 
 `n` em `$a0`; `i ↦ $t0`, `r ↦ $t1`, `j ↦ $t2`, `z ↦ $t3`.
 
@@ -3832,8 +3992,11 @@ end:  move $v0, $t1         # RETURN r
       jr   $ra
 ```
 
-Pela alínea (c), `i` podia usar o próprio `$a0` e o `move` desaparecia.
+O `COND` é seguido de `LABEL end`, por isso basta o salto para `loop`. Pela
+alínea (b), `i` podia usar o próprio `$a0` e o `move` desaparecia.
 Corrido no simulador: é o fatorial ($n$ de 0 a 9; `fun(5)` = 120).
+
+**Escreves no exame:** a linha com os registos e o código.
 
 ## Aula 14 --- Coloração e spilling
 
@@ -3856,6 +4019,8 @@ confirma.
 
 Arestas: `a`–`b`, `a`–`c`, `b`–`c`, `a`–`d`; `e` fica sozinho.
 
+**Escreves no exame:** a tabela e as arestas. Numa só iteração, porque não há saltos.
+
 #### (b) K = 3
 
 Têm < 3 vizinhos `b` (2), `c` (2), `d` (1), `e` (0). Empilha `e`, `d`
@@ -3872,6 +4037,8 @@ Três cores chegam.
 
 Seleção: `c` = 1; `b` = 2 (c = 1); `a`: vizinhos `b` = 2, `c` = 1, sem
 cor livre ⇒ **spill**; `d` = 1 (o vizinho `a` não tem cor); `e` = 1.
+
+**Escreves no exame:** "Saem `e` e `d`; `a`, `b` e `c` têm 2 vizinhos cada; sai `a`, candidato a *spill*; saem `b` e `c`. Cores: `c` = 1, `b` = 2, `a` sem cor (*spill*), `d` = 1, `e` = 1."
 
 #### (d) Spill de `a` e nova coloração
 
@@ -3894,6 +4061,8 @@ Nova liveness: `a1` só vive até ao `M[...] :=`, `a2` até 2, `a5` até 5.
 Interferências: `c`–`b` (em 3) e `a5`–`d` (no `a5 := M[...]`, com `d`
 viva). Com 2 cores: `b` = 1, `c` = 2, `d` = 1, `a5` = 2, e `a1`, `a2`,
 `e` (sem vizinhos) = 1. **Duas cores chegam.** (Verificado por programa.)
+
+**Escreves no exame:** o programa novo e as cores.
 
 ## Aula 15 --- Reaching definitions
 
@@ -3936,6 +4105,8 @@ igual: parou.
 7 e 10, por isso `y` nunca se troca, e `z` (em 7) vem de uma conta. Não
 há *folding*: `2 * y` ainda tem uma variável. (Verificado por programa.)
 
+**Escreves no exame:** as duas tabelas e "`z := x * y` passa a `z := 2 * y`, porque só chega a definição `x := 2`; `y` não se troca, porque chegam duas definições (2 e 7)".
+
 ## Aula 15 --- Available assignments
 
 ### Ex. Y --- CSE num programa sem saltos (inventado)
@@ -3967,6 +4138,8 @@ Sem saltos, cada $in[i]$ é o $out[i-1]$: a 1.ª iteração já dá isto (a
 matou as leituras. A 7 (`g := x+y`) também não: `x` mudou em 6, que
 matou a 1 e a 3.
 
+**Escreves no exame:** a tabela, "a 3 passa a `c := a`" e os dois motivos: a escrita `M[c] := e` matou as leituras da memória, e `x := c + 1` matou `x + y`.
+
 ## Aula 15 --- Código morto
 
 ### Ex. Z --- Código morto num ciclo (inventado)
@@ -3991,6 +4164,8 @@ ninguém), por isso acaba aqui. A 7 fica porque ler da memória conta como
 efeito colateral (e, como fica, `t` continua viva). (Verificado por
 programa.)
 
+**Escreves no exame:** a tabela e "elimina-se só a 8: `v` não está viva à saída e a instrução não tem efeitos. A 7 também escreve uma variável morta, mas lê da memória, por isso fica".
+
 ## Aula 16 --- Interpretadores
 
 ### Ex. AA --- `mdc` no interpretador (inventado)
@@ -4012,6 +4187,8 @@ Prog [Fundef "mdc" ["a","b"]
 O `let` do programa não é o construtor `Let` das expressões: as funções vão
 para a lista do `Prog`.
 
+**Escreves no exame:** o valor `Prog [...] (...)` acima.
+
 #### (b) Traço de `evalProg`
 
 `evalProg` constrói `ftabl = {mdc ↦ Fundef "mdc" ["a","b"] corpo}` e avalia
@@ -4029,6 +4206,8 @@ sem mais contas. **Resultado: `IntVal 4`** (corrido com `runghc`).
 Erro típico: ligar `a` primeiro e calcular `a%b` já com o `a` novo. Os
 argumentos avaliam-se **todos** no ambiente de quem chama e só depois se
 ligam aos parâmetros.
+
+**Escreves no exame:** a tabela e "resultado: `IntVal 4`".
 
 ### Ex. AB --- Âmbitos no interpretador (inventado)
 
@@ -4056,6 +4235,8 @@ No corpo de `f`, `y` é o parâmetro e `x` é uma variável **livre**.
 - **Âmbito lexical:** o corpo avalia-se em `bindArgs [("y",1)] Map.empty` =
   `{y ↦ 1}`. `Map.lookup "x"` dá `Nothing`: **erro `unknown variable`**. É
   o resultado certo, porque onde `f` está definida não há nenhum `x`.
+
+**Escreves no exame:** "Slides: corpo em `{x ↦ 10, y ↦ 1}`, `IntVal 11` (âmbito dinâmico). Lexical: corpo em `{y ↦ 1}`, erro `unknown variable`."
 
 ### Ex. AC --- `Not` e `And` (inventado)
 

@@ -1550,11 +1550,11 @@ justificado com a tabela.
   e `)`: $S\to T\,\$$, $T\to\texttt{num}$, $T\to(L)$, $L\to LT$,
   $L\to\varepsilon$. Alíneas **(a)** e **(b)**.
 - **E23R.3** (Exame 2023, recurso) $S\to T\,\$$, $T\to R$, $T\to aTb$,
-  $R\to bR$, $R\to\varepsilon$. Alíneas **(a)**, **(b)** e **(c)**; em
-  (c), diz também se a **linguagem** é SLR(1). Compara com o Ex. 3, alínea b (o mesmo, com `c` no
+  $R\to bR$, $R\to\varepsilon$. **(a)** conjuntos; **(b)** autómatos,
+  tabela e "a **linguagem** é SLR(1)?". Compara com o Ex. 3, alínea b (o mesmo, com `c` no
   lugar do último `b`).
 - **E22.3** (Exame 2022) $S\to E\,\$$, $E\to\texttt{num}$,
-  $E\to E+E$. Só **(b)** e **(c)** (aqui sem NULLABLE).
+  $E\to E+E$. Sem NULLABLE: **(a)** DFA e tabela, **(b)** é SLR(1)?
 :::
 
 ## Conflitos e como resolvê-los
@@ -4761,8 +4761,8 @@ fun(n, k):
   RETURN i
 ```
 
-**E23.5** (Exame 2023) Argumentos em `$a0` e `$a1`. Só **(b)**,
-**(c)** (com `t` e `z`) e **(d)**.
+**E23.5** (Exame 2023) Argumentos em `$a0` e `$a1`. Sem *gen*/*kill*, as
+letras são outras: **(a)** grafo, **(b)** `t` e `z`, **(c)** MIPS.
 
 ```
 mdc(a, b):
@@ -4784,8 +4784,8 @@ mdc(a, b):
 de `j := k` e só o argumento `n`, em `$a0`. Alíneas **(a)** a **(d)**,
 com `t` e `j` em (c).
 
-**E22.5** (Exame 2022) Argumento `n` em `$a0`. Só **(b)**, **(c)** (com
-`i` e `n`) e **(d)**.
+**E22.5** (Exame 2022) Argumento `n` em `$a0`. Letras como no E23.5:
+**(a)** grafo, **(b)** `i` e `n`, **(c)** MIPS.
 
 ```
 fun(n):
