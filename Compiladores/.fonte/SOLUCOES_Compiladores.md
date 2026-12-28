@@ -1160,7 +1160,7 @@ produções de $E$ com o ponto no início: é o fecho.
   volta a 2.
 - De 4, com `+`: volta a 3.
 
-![DFA LR(0) do E22.3; a rosa, o estado com conflito](figuras/sol_lr0_dfa_exame2022.svg){width=90%}
+![DFA LR(0) do E22.3; o conflito está no estado 4](figuras/sol_lr0_dfa_exame2022.svg){width=90%}
 
 **Passo 2: FOLLOW($E$)**, para saber onde pôr os *reduce*.
 
