@@ -10,12 +10,10 @@
 
 - 31/12 a 7/1: todos (lacunas, 4.2 a 4.6, 5.1 a 5.16, slides das Aulas 22-23), conferidos por programa e com as oficiais
 
+- 8/1: os 18 ex-t125-* (Teste 125), conferidos por programa (não há oficial)
+
 ## Falta
-- 8/1: os 18 ex-t125-* (`04_teste_125.md`; enunciado em `Testes/Teste_125.pdf`, tem texto). As respostas atuais foram lidas e não se viram erros.
-  - Q1: entrega-se só a letra; Q3: só a resposta (o "Escreves no teste" é curto; a justificação fica nos passos). Manter "Se falhaste, lê".
-  - Gralhas a dizer no enunciado: 2 esquerda, linhas 2 e 10 têm Q(x) e R(x) em vez de w; 2 direita, linha 7 devia citar 4 e 6 e linha 9 devia citar 2-8; 3 (a) usa P com 1 e com 3 argumentos.
-  - 6 (a): pôr a resposta em notação clausal com setas, como na ficha 5.1 (agora está em conjuntos). 6 (b) e 6 (c): repetir o conjunto de cláusulas no cartão.
-- Títulos sem dar a resposta (já feito nos outros dias).
+Nada nos cartões. Só o push, se ainda não foi feito (perguntar antes).
 
 ## Formato de cada cartão (copiar o de ex-3-8-ab ou ex-3-12-cd)
 - A linha `:::: {.ex #id ...}` não muda. A seguir, o título em negrito (1.º parágrafo).
