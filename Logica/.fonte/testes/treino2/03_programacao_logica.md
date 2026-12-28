@@ -100,57 +100,106 @@ $(\neg P(a)\lor Q(b))\land\forall z\,\neg P(z)\land\forall z\,Q(z)$.
 ::::
 
 :::: {.ex #ex-5-1-d .essencial teste="Q6a"}
-**5.1 (d)** --- Duas funções de Skolem
+**5.1 (d)** --- forma clausal
 
-**Ficha 5.1.** Acha uma fórmula em forma clausal: prenex, Skolemização, FNC da matriz, distribuição dos $\forall$, notação clausal.
+For each of the following formulas, find a formula in clausal form. To do so:
 
-$\exists y\forall x\,P(x,y)\to\forall x\exists y\,P(x,y)$
+1. Convert to an equivalent formula in prenex normal form.
+2. Eliminate existential quantifiers by introducing new functional symbols (*Skolemization*).
+3. Convert the resulting formula matrix to conjunctive normal form.
+4. Distribute the universal quantifiers across the conjunctions, applying the rule: $\forall x\,(\phi\land\psi)\to\forall x\,\phi\land\forall x\,\psi$.
+5. Write the resulting formula in clausal notation.
+
+*(Aqui treinas só a alínea (d).)*
+
+**(d)** $\exists y\forall x\,P(x,y)\to\forall x\exists y\,P(x,y)$
+
+*Tens de entregar:* a fórmula a que chegas em cada um dos 5 passos. A resposta final é a do passo 5.
 
 **Lê antes:** {{ler:Aulas 18-19/Forma clausal (skolemização)}}, {{ler:Aula 13/Forma normal prenex}}
 
 ::: {.sol}
-**Como pensar:** renomeia o lado direito. Ao negar o lado esquerdo, os quantificadores trocam.
+**(d)**
 
-**1. Prenex.**
+**Passo 1: prenex.** Três coisas, por esta ordem:
+
+- tira o $\to$: $\phi\to\psi$ é $\neg\phi\lor\psi$;
+- o $x$ e o $y$ aparecem ligados dos dois lados: muda os da direita para $u$ e $w$;
+- mete a negação para dentro (cada quantificador troca) e puxa os quatro para a frente, pela ordem em que estão.
+
+**Passo 2: skolemizar.** Cada $\exists$ passa a uma função nova de **todos** os $\forall$ que estão à sua esquerda:
+
+- $\exists x$ só tem $\forall y$ antes: $x\mapsto f(y)$;
+- $\exists w$ tem $\forall y$ e $\forall u$ antes: $w\mapsto g(y,u)$. Não basta $g(u)$.
+
+**Passos 3 e 4: FNC e distribuir.** A matriz não tem $\land$: já é uma só cláusula. Não há nada a fazer.
+
+**Passo 5: notação clausal.** Os literais positivos ficam à esquerda da seta e os negados à direita, sem o $\neg$.
+
+::: {.guia}
+**Escreves no teste:**
+
+1. Prenex:
 $$\begin{aligned}
-&\neg\exists y\forall x\,P(x,y)\lor\forall u\exists w\,P(u,w) && \text{elimina} \to,\ \text{renomeia}\\
-&\forall y\exists x\,\neg P(x,y)\lor\forall u\exists w\,P(u,w) && \neg\exists\to\forall\neg,\ \neg\forall\to\exists\neg\\
-&\forall y\exists x\forall u\exists w\,(\neg P(x,y)\lor P(u,w)) && \text{puxa por ordem}
+&\exists y\forall x\,P(x,y)\to\forall x\exists y\,P(x,y)\\
+\Leftrightarrow\;&\neg\exists y\forall x\,P(x,y)\lor\forall u\exists w\,P(u,w)\\
+\Leftrightarrow\;&\forall y\exists x\,\neg P(x,y)\lor\forall u\exists w\,P(u,w)\\
+\Leftrightarrow\;&\forall y\exists x\forall u\exists w\,(\neg P(x,y)\lor P(u,w))
 \end{aligned}$$
-
-**2. Skolemiza.** $\exists x$ tem antes $\forall y$: $x\mapsto f(y)$. $\exists w$ tem antes $\forall y,\forall u$: $w\mapsto g(y,u)$.
-$$\forall y\forall u\,(\neg P(f(y),y)\lor P(u,g(y,u)))$$
-
-**3--4.** Uma só cláusula.
-
-**5.** $P(u,g(y,u))\leftarrow P(f(y),y)$
-
-**Erro típico:** dar a $w$ só $u$ como argumento. Contam **todos** os $\forall$ à esquerda.
+2. Skolemização, com $x\mapsto f(y)$ e $w\mapsto g(y,u)$: $\;\forall y\forall u\,(\neg P(f(y),y)\lor P(u,g(y,u)))$.
+3. A matriz já está em FNC.
+4. Há uma só cláusula: não há nada a distribuir.
+5. $P(u,g(y,u))\leftarrow P(f(y),y)$
+:::
 :::
 ::::
 
 :::: {.ex #ex-5-1-g .extra teste="Q6a"}
-**5.1 (g)** --- Precisa de distributividade
+**5.1 (g)** --- forma clausal
 
-**Ficha 5.1.** Acha uma fórmula em forma clausal: prenex, Skolemização, FNC da matriz, distribuição dos $\forall$, notação clausal.
+For each of the following formulas, find a formula in clausal form. To do so:
 
-$\exists x\,S(x,x)\lor\exists z\,(P(z)\land\forall x\,R(x,z))$
+1. Convert to an equivalent formula in prenex normal form.
+2. Eliminate existential quantifiers by introducing new functional symbols (*Skolemization*).
+3. Convert the resulting formula matrix to conjunctive normal form.
+4. Distribute the universal quantifiers across the conjunctions, applying the rule: $\forall x\,(\phi\land\psi)\to\forall x\,\phi\land\forall x\,\psi$.
+5. Write the resulting formula in clausal notation.
+
+*(Aqui treinas só a alínea (g).)*
+
+**(g)** $\exists x\,S(x,x)\lor\exists z\,(P(z)\land\forall x\,R(x,z))$
+
+*Tens de entregar:* a fórmula a que chegas em cada um dos 5 passos. A resposta final é a do passo 5.
 
 **Lê antes:** {{ler:Aulas 18-19/Forma clausal (skolemização)}}
 
 ::: {.sol}
-**Como pensar:** há um $\land$ dentro de um $\lor$: no passo 3 distribui.
+**(g)**
 
-**1. Prenex** (o $x$ de dentro passa a $y$):
-$$\exists x\exists z\forall y\,(S(x,x)\lor(P(z)\land R(y,z)))$$
+**Passo 1: prenex.** O $x$ está ligado duas vezes: muda o de dentro para $y$. Não há $\to$ nem negações, por isso basta puxar $\exists x$, $\exists z$ e $\forall y$.
 
-**2. Skolemiza.** $x\mapsto a$, $z\mapsto b$: $\forall y\,(S(a,a)\lor(P(b)\land R(y,b)))$.
+**Passo 2: skolemizar.** Antes de $\exists x$ e de $\exists z$ não há nenhum $\forall$. Cada um passa a uma constante nova: $x\mapsto a$, $z\mapsto b$.
 
-**3. FNC.** $\forall y\,((S(a,a)\lor P(b))\land(S(a,a)\lor R(y,b)))$.
+**Passo 3: FNC.** Ficou um $\land$ dentro de um $\lor$. Distribui: $\alpha\lor(\beta\land\gamma)$ é $(\alpha\lor\beta)\land(\alpha\lor\gamma)$.
 
-**4.** $(S(a,a)\lor P(b))\land\forall y\,(S(a,a)\lor R(y,b))$.
+**Passo 4: distribuir o $\forall y$.** Vai para cada parte do $\land$. Na primeira não há $y$, e o $\forall y$ cai.
 
-**5.** $S(a,a),P(b)\leftarrow$ $\quad$ e $\quad$ $S(a,a),R(y,b)\leftarrow$
+**Passo 5: notação clausal.** Duas cláusulas. Não há literais negados: o lado direito da seta fica vazio.
+
+::: {.guia}
+**Escreves no teste:**
+
+1. Prenex:
+$$\begin{aligned}
+&\exists x\,S(x,x)\lor\exists z\,(P(z)\land\forall x\,R(x,z))\\
+\Leftrightarrow\;&\exists x\,S(x,x)\lor\exists z\,(P(z)\land\forall y\,R(y,z))\\
+\Leftrightarrow\;&\exists x\exists z\forall y\,(S(x,x)\lor(P(z)\land R(y,z)))
+\end{aligned}$$
+2. Skolemização, com $x\mapsto a$ e $z\mapsto b$: $\;\forall y\,(S(a,a)\lor(P(b)\land R(y,b)))$.
+3. FNC: $\;\forall y\,((S(a,a)\lor P(b))\land(S(a,a)\lor R(y,b)))$.
+4. Distribuir: $\;(S(a,a)\lor P(b))\land\forall y\,(S(a,a)\lor R(y,b))$.
+5. $S(a,a),P(b)\leftarrow$ $\quad$ e $\quad$ $S(a,a),R(y,b)\leftarrow$
+:::
 :::
 ::::
 
@@ -241,20 +290,40 @@ $$\theta\sigma=[f(c)/y,\ b/z,\ c/x]$$
 ::::
 
 :::: {.ex #ex-5-3-2 .essencial teste="Q3b"}
-**5.3 (2)** --- Composição em que um par desaparece
+**5.3 (2.º par)** --- composição de substituições
 
-**Ficha 5.3.** Determina $\theta\sigma$, com $\theta=[c/x,\ f(z)/y,\ u/v]$ e $\sigma=[v/u,\ x/z]$.
+For the substitutions $\theta$ and $\sigma$ described below, determine the composition $\theta\sigma$.
+
+*(Aqui treinas só o segundo par. A ficha não numera os pares.)*
+
+$\theta=[c/x,\ f(z)/y,\ u/v]$ and $\sigma=[v/u,\ x/z]$
+
+*Tens de entregar:* a substituição $\theta\sigma$, com as contas.
 
 **Lê antes:** {{ler:Aulas 18-19/Substituições}}
 
 ::: {.sol}
-1. $\sigma$ nos termos de $\theta$: $c\sigma=c$, $f(z)\sigma=f(x)$, $u\sigma=v$. Dá $[c/x,\ f(x)/y,\ v/v]$.
-2. O par $v/v$ sai.
-3. $u$ e $z$ não são do domínio de $\theta$: entram $v/u$ e $x/z$.
+$\theta\sigma$ é "primeiro $\theta$, depois $\sigma$".
 
-$$\theta\sigma=[c/x,\ f(x)/y,\ v/u,\ x/z]$$
+**Passo 1: aplicar $\sigma$ aos termos de $\theta$.** $\sigma$ troca $u$ por $v$ e $z$ por $x$:
 
-**Erro típico:** trocar $x$ por $c$ dentro de $f(x)$. Aplica-se $\sigma$ uma só vez; não se volta a aplicar $\theta$.
+- $c\sigma=c$, dá $c/x$;
+- $f(z)\sigma=f(x)$, dá $f(x)/y$. Para aqui: não se volta a aplicar $\theta$ a esse $x$;
+- $u\sigma=v$, dá $v/v$.
+
+**Passo 2: tirar os pares iguais.** $v/v$ não muda nada: sai.
+
+**Passo 3: juntar os pares de $\sigma$ que faltam.** Só entram as variáveis que $\theta$ não trata. $\theta$ trata $x$, $y$ e $v$. As de $\sigma$ são $u$ e $z$: entram as duas.
+
+::: {.guia}
+**Escreves no teste:**
+
+$$\begin{aligned}
+\theta\sigma&=[c\sigma/x,\ f(z)\sigma/y,\ u\sigma/v,\ v/u,\ x/z]\\
+&=[c/x,\ f(x)/y,\ v/v,\ v/u,\ x/z]\\
+&=[c/x,\ f(x)/y,\ v/u,\ x/z]
+\end{aligned}$$
+:::
 :::
 ::::
 
@@ -418,41 +487,76 @@ $S=\{R(f(x,g(u))),\,R(f(g(u),g(z)))\}$
 ::::
 
 :::: {.ex #ex-5-6-b .essencial teste="Q6c"}
-**5.6 (b)** --- A composição muda pares antigos
+**5.6 (b)** --- algoritmo de Robinson
 
-**Ficha 5.6.** Aplica o algoritmo de Robinson a $S$. Indica a resposta e, em cada iteração, $\sigma_i$, $D_i$ e $S\sigma_i$.
+Apply the Robinson unification algorithm to each of the sets $S$ of simple expressions below, indicating the algorithm's response and also for each iteration carried out the corresponding substitution $\sigma_i$ and the sets $D_i$ and $S\sigma_i$.
 
-$S=\{P(a,x,h(g(z))),\,P(z,h(y),h(y))\}$
+*(Aqui treinas só a alínea (b).)*
+
+**(b)** $S=\{P(a,x,h(g(z))),\ P(z,h(y),h(y))\}$
+
+*Tens de entregar:* $\sigma_i$, $S\sigma_i$ e $D_i$ de cada iteração e, no fim, "unificável" com o umg ou "não unificável" com o motivo.
 
 **Lê antes:** {{ler:Aulas 18-19/Unificação (algoritmo de Robinson)}}
 
 ::: {.sol}
-- $\sigma_0=\iota$, $S\sigma_0=S$, $D_0=\{a,z\}$: $\sigma_1=[a/z]$.
-- $S\sigma_1=\{P(a,x,h(g(a))),\,P(a,h(y),h(y))\}$, $D_1=\{x,h(y)\}$: $\sigma_2=[a/z,\ h(y)/x]$.
-- $S\sigma_2=\{P(a,h(y),h(g(a))),\,P(a,h(y),h(y))\}$, $D_2=\{g(a),y\}$: $\sigma_3=\sigma_2[g(a)/y]=[a/z,\ h(g(a))/x,\ g(a)/y]$.
-- $S\sigma_3=\{P(a,h(g(a)),h(g(a)))\}$: um só elemento.
+**(b)**
 
-**Resposta: unificável, umg $[a/z,\ h(g(a))/x,\ g(a)/y]$.**
+Em cada iteração lês as expressões da esquerda para a direita e paras na primeira diferença: é $D_i$. Se há lá uma variável que não ocorre no outro termo, trocas a variável por esse termo.
 
-**Erro típico:** deixar $h(y)/x$ em $\sigma_3$. O $y$ dentro dele também passa a $g(a)$.
+**Passo 1: primeira diferença.** No 1.º argumento: $a$ e $z$. A variável é $z$: $a/z$. O $z$ de $h(g(z))$ também muda.
+
+**Passo 2: segunda diferença.** No 2.º argumento: $x$ e $h(y)$. $x$ não ocorre em $h(y)$: $h(y)/x$.
+
+**Passo 3: terceira diferença.** No 3.º argumento, dentro do $h$: $g(a)$ e $y$. $y$ não ocorre em $g(a)$: $g(a)/y$. Compor muda também os pares antigos: $h(y)/x$ passa a $h(g(a))/x$.
+
+**Passo 4: parar.** As duas expressões ficaram iguais.
+
+::: {.guia}
+**Escreves no teste:**
+
+- $\sigma_0=\iota$; $\;S\sigma_0=S$; $\;D_0=\{a,z\}$.
+- $\sigma_1=\sigma_0[a/z]=[a/z]$; $\;S\sigma_1=\{P(a,x,h(g(a))),\ P(a,h(y),h(y))\}$; $\;D_1=\{x,h(y)\}$.
+- $\sigma_2=\sigma_1[h(y)/x]=[a/z,\ h(y)/x]$; $\;S\sigma_2=\{P(a,h(y),h(g(a))),\ P(a,h(y),h(y))\}$; $\;D_2=\{g(a),y\}$.
+- $\sigma_3=\sigma_2[g(a)/y]=[a/z,\ h(g(a))/x,\ g(a)/y]$; $\;S\sigma_3=\{P(a,h(g(a)),h(g(a)))\}$, um só elemento.
+
+$S$ é unificável e o umg é $[a/z,\ h(g(a))/x,\ g(a)/y]$.
+:::
 :::
 ::::
 
 :::: {.ex #ex-5-6-f .essencial teste="Q6c"}
-**5.6 (f)** --- Três expressões e *occurs check*
+**5.6 (f)** --- algoritmo de Robinson, três expressões
 
-**Ficha 5.6.** Aplica o algoritmo de Robinson a $S$. Indica a resposta e, em cada iteração, $\sigma_i$, $D_i$ e $S\sigma_i$.
+Apply the Robinson unification algorithm to each of the sets $S$ of simple expressions below, indicating the algorithm's response and also for each iteration carried out the corresponding substitution $\sigma_i$ and the sets $D_i$ and $S\sigma_i$.
 
-$S=\{P(x,f(z)),\,P(f(z),y),\,P(y,z)\}$
+*(Aqui treinas só a alínea (f).)*
+
+**(f)** $S=\{P(x,f(z)),\ P(f(z),y),\ P(y,z)\}$
+
+*Tens de entregar:* $\sigma_i$, $S\sigma_i$ e $D_i$ de cada iteração e, no fim, "unificável" com o umg ou "não unificável" com o motivo.
 
 **Lê antes:** {{ler:Aulas 18-19/Unificação (algoritmo de Robinson)}}
 
 ::: {.sol}
-- $\sigma_0=\iota$, $S\sigma_0=S$, $D_0=\{x,f(z),y\}$: $\sigma_1=[f(z)/x]$.
-- $S\sigma_1=\{P(f(z),f(z)),\,P(f(z),y),\,P(y,z)\}$, $D_1=\{f(z),y\}$: $\sigma_2=[f(z)/x,\ f(z)/y]$.
-- $S\sigma_2=\{P(f(z),f(z)),\,P(f(z),z)\}$, $D_2=\{f(z),z\}$: $z$ ocorre em $f(z)$.
+**(f)**
 
-**Resposta: não unificável** (*occurs check*).
+**Passo 1: primeira diferença.** Com três expressões, $D_0$ tem os três termos do 1.º argumento: $x$, $f(z)$ e $y$. Escolhe uma variável e um termo onde ela não ocorra: $f(z)/x$.
+
+**Passo 2: segunda diferença.** Ainda no 1.º argumento: $f(z)$ e $y$. Faz $f(z)/y$. As duas primeiras expressões ficam iguais, e o conjunto passa a ter só duas.
+
+**Passo 3: terceira diferença.** No 2.º argumento: $f(z)$ e $z$. A única variável é $z$, e $z$ ocorre em $f(z)$. Trocar $z$ por $f(z)$ nunca acabaria: o algoritmo para e responde que não (*occurs check*).
+
+::: {.guia}
+**Escreves no teste:**
+
+- $\sigma_0=\iota$; $\;S\sigma_0=S$; $\;D_0=\{x,f(z),y\}$.
+- $\sigma_1=\sigma_0[f(z)/x]=[f(z)/x]$; $\;S\sigma_1=\{P(f(z),f(z)),\ P(f(z),y),\ P(y,z)\}$; $\;D_1=\{f(z),y\}$.
+- $\sigma_2=\sigma_1[f(z)/y]=[f(z)/x,\ f(z)/y]$; $\;S\sigma_2=\{P(f(z),f(z)),\ P(f(z),z)\}$; $\;D_2=\{f(z),z\}$.
+- A única variável de $D_2$ é $z$, e $z$ ocorre em $f(z)$.
+
+$S$ não é unificável.
+:::
 :::
 ::::
 
@@ -512,22 +616,40 @@ $S=\{P(z,g(x,f(x,w))),\,P(u,g(g(w),f(g(b),z)))\}$
 :::
 
 :::: {.ex #ex-5-9 .essencial teste="Q6a"}
-**5.9** --- Sair da notação clausal
+**5.9** --- sair da notação clausal
 
-**Ficha 5.9.** Escreve cada fórmula do programa $P$ sem notação clausal (com quantificadores e conectivos):
+Consider the following program $P$:
 
-$$S(f(x))\leftarrow S(x),R(y)\qquad R(b)\leftarrow\qquad R(f(x))\leftarrow R(x)$$
+$$\begin{aligned}
+&S(f(x))\leftarrow S(x),R(y)\\
+&R(b)\leftarrow\\
+&R(f(x))\leftarrow R(x)
+\end{aligned}$$
+
+Write each formula of the program without using the clausal notation (i.e., with the quantifiers and usual logic operators).
+
+*Tens de entregar:* três fórmulas, uma por cláusula.
 
 **Lê antes:** {{ler:Aulas 18-19/Cláusulas de primeira ordem}}, {{ler:Aulas 20-21/Cláusulas de Horn}}
 
 ::: {.sol}
-**Como pensar:** corpo é conjunção, vai para o antecedente; todas as variáveis ficam com $\forall$.
+**Passo 1: ler a seta.** $\alpha\leftarrow\beta_1,\beta_2$ quer dizer "se $\beta_1$ e $\beta_2$, então $\alpha$": as vírgulas da direita são $\land$ e a seta é um $\to$ ao contrário.
 
-- $\forall x\forall y\,((S(x)\land R(y))\to S(f(x)))$
-- $R(b)$
-- $\forall x\,(R(x)\to R(f(x)))$
+**Passo 2: pôr os quantificadores.** Todas as variáveis da cláusula ficam com $\forall$ à frente, mesmo as que só aparecem à direita (o $y$ da primeira).
 
-Na forma de disjunção: $\forall x\forall y\,(S(f(x))\lor\neg S(x)\lor\neg R(y))$, $R(b)$, $\forall x\,(R(f(x))\lor\neg R(x))$.
+**Passo 3: o facto.** $R(b)\leftarrow$ não tem corpo nem variáveis: é só $R(b)$. O $b$ é uma constante.
+
+::: {.guia}
+**Escreves no teste:**
+
+1. $\forall x\forall y\,(S(x)\land R(y)\to S(f(x)))$
+2. $R(b)$
+3. $\forall x\,(R(x)\to R(f(x)))$
+:::
+
+**Extra (não era pedido)**
+
+Com $\lor$, que também está certo: $\forall x\forall y\,(S(f(x))\lor\neg S(x)\lor\neg R(y))$, $R(b)$ e $\forall x\,(R(f(x))\lor\neg R(x))$.
 :::
 ::::
 
@@ -836,16 +958,37 @@ Usando antes C2 chega-se a outra refutação, com a resposta identidade.
 ::::
 
 :::: {.ex #ex-5-15 .essencial teste="Q6b"}
-**5.15** --- Simetria e transitividade
+**5.15** --- refutação SLD
 
-**Ficha 5.15.** $P$: $P(a,b)\leftarrow$; $\;P(x,z)\leftarrow P(x,y),P(y,z)$; $\;P(x,y)\leftarrow P(y,x)$. $\;G$: $\leftarrow P(x,x)$.
+Consider $G$ the objective $\leftarrow P(x,x)$ and the following program $P$:
 
-Calcula uma refutação SLD de $P\cup\{G\}$ e a resposta.
+$$\begin{aligned}
+&P(a,b)\leftarrow\\
+&P(x,z)\leftarrow P(x,y),P(y,z)\\
+&P(x,y)\leftarrow P(y,x)
+\end{aligned}$$
+
+Calculate an SLD-refutation for $P\cup\{G\}$ and the corresponding answer.
+
+*Tens de entregar:* a refutação, com o objetivo, a cláusula (com variáveis novas) e a substituição de cada passo, e a resposta calculada.
 
 **Lê antes:** {{ler:Aulas 20-21/Resolução SLD}}, {{ler:Aulas 20-21/Árvore SLD}}
 
 ::: {.sol}
-**Como pensar:** de $P(a,b)$ e simetria sai $P(b,a)$; por transitividade $P(a,a)$.
+Chama C1, C2 e C3 às cláusulas, pela ordem do enunciado.
+
+**Passo 1: fazer o plano.** O único facto é $P(a,b)$. Pela simetria (C3) há $P(b,a)$. Pela transitividade (C2), $P(a,b)$ e $P(b,a)$ dão $P(a,a)$, que é da forma $P(x,x)$. Começa-se então por C2.
+
+**Passo 2: usar C2.** Renomeia-a com índice 1 e unifica a cabeça $P(x_1,z_1)$ com $P(x,x)$. Sobram dois átomos: $P(x,y_1)$ e $P(y_1,x)$.
+
+**Passo 3: usar C1 no primeiro átomo.** $P(x,y_1)$ com $P(a,b)$ dá $a/x$ e $b/y_1$. A substituição aplica-se também ao átomo que sobra: $P(y_1,x)$ passa a $P(b,a)$.
+
+**Passo 4: virar com C3 e acabar com C1.** $P(b,a)$ passa a $P(a,b)$, que é o facto. Objetivo vazio.
+
+**Passo 5: a resposta.** É a composição das substituições, só para as variáveis do objetivo inicial. Aqui só há $x$, e $x$ passou a $a$ no passo 3.
+
+::: {.guia}
+**Escreves no teste:**
 
 ```
 ← P(x, x)
@@ -864,28 +1007,53 @@ Calcula uma refutação SLD de $P\cup\{G\}$ e a resposta.
 │  C1: P(a, b) ←
 │  θ4 = ι
 ↓
-[ ]
+□
 ```
 
-**Resposta calculada:** $\theta_1\theta_2\theta_3\theta_4$ restrita a $x$: $[a/x]$.
-
-**Erro típico:** esperar que o Prolog a encontre: com esta ordem de cláusulas pode ficar em ciclo. No papel escolhes a cláusula.
+Resposta calculada: $\theta_1\theta_2\theta_3\theta_4$ restrita a $x$, que é $[a/x]$.
+:::
 :::
 ::::
 
 :::: {.ex #ex-5-16-b .essencial teste="Q6b"}
-**5.16 (b)** --- Lista de um certo tamanho
+**5.16 (b)** --- refutação SLD: tamanho de uma lista
 
-**Ficha 5.16.** $P$: $\mathit{Length}(\mathit{nil},0)\leftarrow$; $\;\mathit{Length}(\mathit{cons}(x,y),s(z))\leftarrow\mathit{Length}(y,z)$. $\;G$: $\leftarrow\mathit{Length}(x,s(s(y)))$.
+For the defined program $P$ and objective $G$ (of the form $\leftarrow\beta$) described below:
 
-Escreve as fórmulas e calcula uma refutação SLD com a resposta calculada. (A folha escreve "Lenght" na 2.ª cláusula; é gralha, é o mesmo predicado.)
+- Write each formula of the program and objective without using clausal notation (i.e. with quantifiers and logical operations).
+- Calculate an SLD-refutation for $P\cup\{G\}$, indicating the substitutions in each step and the calculated answer, in the end. Represent the SLD-refutation by a derivation tree.
+
+*(Aqui treinas só estes dois pontos da alínea (b). A ficha tem um terceiro: correr em Prolog.)*
+
+**(b)**
+
+$$\begin{aligned}
+P:\quad&\mathit{Length}(\mathit{nil},0)\leftarrow\\
+&\mathit{Length}(\mathit{cons}(x,y),s(z))\leftarrow\mathit{Length}(y,z)\\
+G:\quad&\leftarrow\mathit{Length}(x,s(s(y)))
+\end{aligned}$$
+
+(A ficha escreve "Lenght" na segunda cláusula. É gralha: é o mesmo predicado.)
+
+*Tens de entregar:* três fórmulas (duas do programa e a do objetivo); a refutação, com a cláusula e a substituição de cada passo; e a resposta calculada.
 
 **Lê antes:** {{ler:Aulas 20-21/Resolução SLD}}, {{ler:Aulas 20-21/Árvore SLD}}
 
 ::: {.sol}
-**Fórmulas:** $\mathit{Length}(\mathit{nil},0)$; $\forall x\forall y\forall z\,(\mathit{Length}(y,z)\to\mathit{Length}(\mathit{cons}(x,y),s(z)))$; $\forall x\forall y\,\neg\mathit{Length}(x,s(s(y)))$.
+**(b)**
 
-**Como pensar:** cada passo da regra põe um elemento na lista. Renomeia de novo em cada uso.
+**Passo 1: as fórmulas.** No programa: corpo $\to$ cabeça, com $\forall$ em todas as variáveis. O objetivo $\leftarrow\beta$ não tem cabeça: é $\forall$ da negação de $\beta$.
+
+**Passo 2: a refutação.** Chama C1 ao facto e C2 à regra. O 2.º argumento do objetivo é $s(s(y))$: só unifica com a cabeça de C2. Cada uso de C2 tira um $s$ e põe um elemento na lista. Ao fim de dois usos o 2.º argumento é $y$, que já unifica com o $0$ de C1.
+
+**Passo 3: variáveis novas.** C2 usa-se duas vezes: índice 1 na primeira e índice 2 na segunda. Com o mesmo índice, tinhas de unificar $y_1$ com $\mathit{cons}(x_1,y_1)$, e isso falha (*occurs check*).
+
+**Passo 4: a resposta.** Segue $x$ e $y$ pelas substituições: $x\mapsto\mathit{cons}(x_1,y_1)\mapsto\mathit{cons}(x_1,\mathit{cons}(x_2,y_2))\mapsto\mathit{cons}(x_1,\mathit{cons}(x_2,\mathit{nil}))$ e $y\mapsto0$.
+
+::: {.guia}
+**Escreves no teste:**
+
+Fórmulas do programa: $\mathit{Length}(\mathit{nil},0)$ e $\forall x\forall y\forall z\,(\mathit{Length}(y,z)\to\mathit{Length}(\mathit{cons}(x,y),s(z)))$. Objetivo: $\forall x\forall y\,\neg\mathit{Length}(x,s(s(y)))$.
 
 ```
 ← Length(x, s(s(y)))
@@ -900,26 +1068,70 @@ Escreve as fórmulas e calcula uma refutação SLD com a resposta calculada. (A 
 │  C1: Length(nil, 0) ←
 │  θ3 = [nil/y2, 0/y]
 ↓
-[ ]
+□
 ```
 
-**Resposta calculada:** $[\mathit{cons}(x_1,\mathit{cons}(x_2,\mathit{nil}))/x,\ 0/y]$: uma lista qualquer com 2 elementos.
+Resposta calculada: $\theta_1\theta_2\theta_3$ restrita a $x$ e $y$, que é $[\mathit{cons}(x_1,\mathit{cons}(x_2,\mathit{nil}))/x,\ 0/y]$.
+:::
+
+**Extra (não era pedido)**
+
+A resposta diz que $x$ é uma lista qualquer com dois elementos.
 :::
 ::::
 
 :::: {.ex #ex-5-16-f .essencial teste="Q6b"}
-**5.16 (f)** --- Dois literais no corpo
+**5.16 (f)** --- refutação SLD: dois átomos no corpo
 
-**Ficha 5.16.** $P$: $P(s(x),y)\leftarrow I(y,z),P(x,z)$; $\;P(\mathit{nil},y)\leftarrow \mathit{Fi}(y)$; $\;I(a,b)\leftarrow$; $\;I(b,c)\leftarrow$; $\;I(c,b)\leftarrow$; $\;\mathit{Fi}(b)\leftarrow$. $\;G$: $\leftarrow P(s(x),a)$.
+For the defined program $P$ and objective $G$ (of the form $\leftarrow\beta$) described below:
 
-Escreve as fórmulas e calcula uma refutação SLD com a resposta calculada.
+- Write each formula of the program and objective without using clausal notation (i.e. with quantifiers and logical operations).
+- Calculate an SLD-refutation for $P\cup\{G\}$, indicating the substitutions in each step and the calculated answer, in the end. Represent the SLD-refutation by a derivation tree.
+
+*(Aqui treinas só estes dois pontos da alínea (f). A ficha tem um terceiro: correr em Prolog.)*
+
+**(f)**
+
+$$\begin{aligned}
+P:\quad&P(s(x),y)\leftarrow I(y,z),P(x,z)\\
+&P(\mathit{nil},y)\leftarrow\mathit{Fi}(y)\\
+&I(a,b)\leftarrow\\
+&I(b,c)\leftarrow\\
+&I(c,b)\leftarrow\\
+&\mathit{Fi}(b)\leftarrow\\
+G:\quad&\leftarrow P(s(x),a)
+\end{aligned}$$
+
+*Tens de entregar:* sete fórmulas (seis do programa e a do objetivo); a refutação, com a cláusula e a substituição de cada passo; e a resposta calculada.
 
 **Lê antes:** {{ler:Aulas 20-21/Resolução SLD}}, {{ler:Aulas 20-21/Árvore SLD}}
 
 ::: {.sol}
-**Fórmulas:** $\forall x\forall y\forall z\,((I(y,z)\land P(x,z))\to P(s(x),y))$; $\forall y\,(\mathit{Fi}(y)\to P(\mathit{nil},y))$; $I(a,b)$; $I(b,c)$; $I(c,b)$; $\mathit{Fi}(b)$; $\forall x\,\neg P(s(x),a)$.
+**(f)**
 
-**Como pensar:** é um autómato: $I$ são as transições e $\mathit{Fi}$ os estados finais. Resolve sempre o literal da esquerda.
+Chama C1 a C6 às cláusulas, pela ordem do enunciado.
+
+**Passo 1: as fórmulas.** Corpo $\to$ cabeça, com $\forall$ em todas as variáveis. Em C1 a vírgula do corpo é um $\land$, e o $z$, que só aparece no corpo, também leva $\forall$. O objetivo é $\forall$ da negação.
+
+**Passo 2: começar a refutação.** $P(s(x),a)$ só unifica com a cabeça de C1. Ficam dois átomos: $I(a,z_1)$ e $P(x,z_1)$.
+
+**Passo 3: resolver o átomo da esquerda.** $I(a,z_1)$ só unifica com o facto C3, $I(a,b)$: $b/z_1$. O outro átomo passa a $P(x,b)$.
+
+**Passo 4: acabar depressa.** $P(x,b)$ unifica com C1 e com C2. C2 dá $\mathit{Fi}(b)$, que é o facto C6: acaba logo. Pede-se uma refutação, basta esta.
+
+::: {.guia}
+**Escreves no teste:**
+
+Fórmulas do programa:
+
+1. $\forall x\forall y\forall z\,(I(y,z)\land P(x,z)\to P(s(x),y))$
+2. $\forall y\,(\mathit{Fi}(y)\to P(\mathit{nil},y))$
+3. $I(a,b)$
+4. $I(b,c)$
+5. $I(c,b)$
+6. $\mathit{Fi}(b)$
+
+Objetivo: $\forall x\,\neg P(s(x),a)$.
 
 ```
 ← P(s(x), a)
@@ -938,10 +1150,11 @@ Escreve as fórmulas e calcula uma refutação SLD com a resposta calculada.
 │  C6: Fi(b) ←
 │  θ4 = ι
 ↓
-[ ]
+□
 ```
 
-**Resposta calculada:** $[\mathit{nil}/x]$.
+Resposta calculada: $\theta_1\theta_2\theta_3\theta_4$ restrita a $x$, que é $[\mathit{nil}/x]$.
+:::
 :::
 ::::
 
@@ -1036,19 +1249,65 @@ Escreve as fórmulas e calcula uma refutação SLD com a resposta calculada.
 ::::
 
 :::: {.ex #ex-a22-universo .essencial}
-**Slide 14** --- Universo, base e uma estrutura
+**Aulas 22-23, slide 14** --- universo, base e modelo mínimo
 
-**Aulas 22-23.** $P$: $\;p(x)\leftarrow q(f(x),g(x))$; $\;r(x)\leftarrow$. (a) Dá $U_P$ e $B_P$. (b) A estrutura de Herbrand com $p=r=\{c,f(c),g(c)\}$ e $q=\emptyset$ é modelo de $P$? (c) Dá $M_P$.
+(É um exemplo dos slides, sem enunciado. As perguntas são minhas.)
+
+Seja $P$ o programa
+
+$$\begin{aligned}
+&p(x)\leftarrow q(f(x),g(x))\\
+&r(x)\leftarrow
+\end{aligned}$$
+
+A linguagem $\mathcal{L}_P$ tem $\mathcal{F}_0=\{c\}$, $\mathcal{F}_1=\{f,g\}$, $\mathcal{R}_1=\{p,r\}$ e $\mathcal{R}_2=\{q\}$. O programa não tem constantes: o $c$ foi acrescentado.
+
+**(a)** Indica o universo de Herbrand $U_P$ e a base de Herbrand $B_P$.
+
+*Tens de entregar:* os dois conjuntos.
+
+**(b)** Seja $\mathcal{A}$ a estrutura de Herbrand com $p^{\mathcal{A}}=r^{\mathcal{A}}=\{c,f(c),g(c)\}$ e $q^{\mathcal{A}}=\emptyset$. Indica $I_{\mathcal{A}}$ e diz se $\mathcal{A}\models P$.
+
+*Tens de entregar:* o conjunto $I_{\mathcal{A}}$ e "é modelo" ou "não é modelo", com o motivo.
+
+**(c)** Indica o modelo mínimo de Herbrand $M_P$.
+
+*Tens de entregar:* o conjunto $M_P$, com a justificação.
 
 **Lê antes:** {{ler:Aulas 22-23/Estruturas de Herbrand}}, {{ler:Aulas 22-23/Modelo mínimo de Herbrand}}
 
 ::: {.sol}
-**(a)** Não há constantes: junta-se $c$. $U_P=\{c,f(c),g(c),f(f(c)),f(g(c)),g(f(c)),\dots\}$.
-$B_P=\{p(t),\ r(t),\ q(t,t')\mid t,t'\in U_P\}$.
+**(a)**
 
-**(b)** $I=\{p(c),p(f(c)),p(g(c)),r(c),r(f(c)),r(g(c))\}$. **Não é modelo:** $r(f(f(c)))\leftarrow$ é instância fechada de $r(x)\leftarrow$ e $r(f(f(c)))\notin I$.
+**Passo 1: $U_P$, os termos fechados.** Começa em $c$ e aplica $f$ e $g$ quantas vezes quiseres. São infinitos.
 
-**(c)** $T_P\uparrow1=\{r(t)\mid t\in U_P\}$. Como não há átomos $q$, a regra de $p$ nunca dispara: $T_P\uparrow2=T_P\uparrow1$. Logo $M_P=\{r(t)\mid t\in U_P\}$.
+**Passo 2: $B_P$, os átomos fechados.** Cada predicado aplicado a termos de $U_P$, sejam verdadeiros ou não. $p$ e $r$ têm um argumento; $q$ tem dois.
+
+::: {.guia}
+**Escreves no teste:** $U_P=\{c,\ f(c),\ g(c),\ f(f(c)),\ f(g(c)),\ g(f(c)),\ g(g(c)),\dots\}$ e $B_P=\{p(t),\ r(t),\ q(t,t')\mid t,t'\in U_P\}$.
+:::
+
+**(b)**
+
+**Passo 1: $I_{\mathcal{A}}$, os átomos fechados verdadeiros em $\mathcal{A}$.** Três de $p$, três de $r$ e nenhum de $q$.
+
+**Passo 2: ver cláusula a cláusula.** A segunda diz que $r$ vale para **todos** os termos. Em $\mathcal{A}$ só vale para três: falha, por exemplo, em $f(f(c))$. Chega uma instância falsa. (A primeira cláusula não falha: o corpo é sempre falso.)
+
+::: {.guia}
+**Escreves no teste:** $I_{\mathcal{A}}=\{p(c),\ p(f(c)),\ p(g(c)),\ r(c),\ r(f(c)),\ r(g(c))\}$.
+
+Não é modelo: $r(f(f(c)))\leftarrow$ é uma instância fechada de $r(x)\leftarrow$ e $r(f(f(c)))\notin I_{\mathcal{A}}$. Logo $\mathcal{A}\not\models P$.
+:::
+
+**(c)**
+
+**Passo 1: o que entra à força.** O facto $r(x)\leftarrow$ mete $r(t)$ para todos os termos $t$.
+
+**Passo 2: entra mais alguma coisa?** $p(t)$ só entra se $q(f(t),g(t))$ já lá estiver. Nenhuma cláusula tem $q$ na cabeça, logo nunca entra nenhum $q$, nem nenhum $p$.
+
+::: {.guia}
+**Escreves no teste:** $T_P\uparrow1=\{r(t)\mid t\in U_P\}$. Como não há átomos com $q$, a primeira cláusula não acrescenta nada: $T_P\uparrow2=T_P\uparrow1$. Logo $M_P=\{r(t)\mid t\in U_P\}$.
+:::
 :::
 ::::
 
@@ -1073,20 +1332,49 @@ $$T_P(I)=\{P(a,g(a)),P(b,g(b)),Q(a),Q(c),P(g(b),b),S(f(a))\}$$
 ::::
 
 :::: {.ex #ex-a22-tpn .essencial}
-**Slide 17** --- Iterar até ao ponto fixo
+**Aulas 22-23, slides 16 e 17** --- iterar $T_P$
 
-**Aulas 22-23.** $P$: $\;S(f(x))\leftarrow P(x,y),Q(y)$; $\;P(a,g(a))\leftarrow$; $\;P(b,g(b))\leftarrow$; $\;P(g(x),x)\leftarrow Q(x)$; $\;Q(a)\leftarrow$; $\;Q(c)\leftarrow$. Calcula $T_P\uparrow n$ até estabilizar e dá $M_P$.
+(É um exemplo dos slides, sem enunciado. A pergunta é minha.)
+
+Seja $P$ o programa
+
+$$\begin{aligned}
+&S(f(x))\leftarrow P(x,y),Q(y)\\
+&P(a,g(a))\leftarrow\\
+&P(b,g(b))\leftarrow\\
+&P(g(x),x)\leftarrow Q(x)\\
+&Q(a)\leftarrow\\
+&Q(c)\leftarrow
+\end{aligned}$$
+
+Calcula $T_P\uparrow n$, a partir de $n=0$, até deixar de mudar, e indica $M_P$.
+
+*Tens de entregar:* o conjunto $T_P\uparrow n$ para cada $n$ e o conjunto $M_P$.
 
 **Lê antes:** {{ler:Aulas 22-23/Operador TP}}, {{ler:Aulas 22-23/Modelo mínimo de Herbrand}}
 
 ::: {.sol}
+$T_P(I)$ tem as cabeças das instâncias fechadas cujo corpo está todo em $I$. Os factos não têm corpo: entram sempre.
+
+**Passo 1: $T_P\uparrow1$.** Com $I=\emptyset$ só entram os quatro factos.
+
+**Passo 2: $T_P\uparrow2$.** Já há $Q(a)$ e $Q(c)$: a regra $P(g(x),x)\leftarrow Q(x)$ dá $P(g(a),a)$ e $P(g(c),c)$. A regra de $S$ ainda não dá nada: com $P(a,g(a))$ precisava de $Q(g(a))$, e com $P(b,g(b))$ precisava de $Q(g(b))$.
+
+**Passo 3: $T_P\uparrow3$.** Agora $P(g(a),a)$ e $Q(a)$ dão $S(f(g(a)))$. $P(g(c),c)$ e $Q(c)$ dão $S(f(g(c)))$.
+
+**Passo 4: $T_P\uparrow4$.** Os átomos novos são de $S$, e $S$ não aparece em nenhum corpo. Não entra mais nada: é o ponto fixo.
+
+::: {.guia}
+**Escreves no teste:**
+
 - $T_P\uparrow0=\emptyset$
-- $T_P\uparrow1=\{Q(a),Q(c),P(a,g(a)),P(b,g(b))\}$ (só factos).
-- $T_P\uparrow2=T_P\uparrow1\cup\{P(g(a),a),P(g(c),c)\}$. $S$ ainda não: não há $Q(g(a))$ nem $Q(g(b))$.
-- $T_P\uparrow3=T_P\uparrow2\cup\{S(f(g(a))),S(f(g(c)))\}$: de $P(g(a),a),Q(a)$ e $P(g(c),c),Q(c)$.
-- $T_P\uparrow4=T_P\uparrow3$. Ponto fixo.
+- $T_P\uparrow1=\{Q(a),\ Q(c),\ P(a,g(a)),\ P(b,g(b))\}$
+- $T_P\uparrow2=T_P\uparrow1\cup\{P(g(a),a),\ P(g(c),c)\}$
+- $T_P\uparrow3=T_P\uparrow2\cup\{S(f(g(a))),\ S(f(g(c)))\}$
+- $T_P\uparrow4=T_P\uparrow3$, logo $T_P\uparrow\omega=T_P\uparrow3$
 
 $$M_P=\{Q(a),Q(c),P(a,g(a)),P(b,g(b)),P(g(a),a),P(g(c),c),S(f(g(a))),S(f(g(c)))\}$$
+:::
 :::
 ::::
 

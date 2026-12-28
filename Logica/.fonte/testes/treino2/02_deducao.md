@@ -202,7 +202,7 @@ exists x (Q(x) /\ R(x)) ; EE, 1, 3-9
 :::: {.ex #ex-q2-lac-c .essencial teste="Q2"}
 **Lacunas C** --- buracos: igualdade
 
-Completa a dedução: cada `?` é uma regra (com as linhas) ou uma fórmula.
+Completa a dedução. Cada `?` é uma regra (com as linhas que usa) ou uma fórmula.
 
 ```{.fitch .nocheck}
 P(b)
@@ -216,12 +216,23 @@ P(b)
 forall x (x = b -> P(x)) ; ?
 ```
 
+*Tens de entregar:* a regra das linhas 3, 5, 6 e 7 e a fórmula da linha 4.
+
 **Lê antes:** {{ler:Aula 14/Igualdade}}, {{ler:Aula 14/Quantificador universal}}
 
 ::: {.sol}
-**Como pensar.** Tens $v=b$ e queres trocar $b$ por $v$ em $P(b)$. Para isso vira primeiro a igualdade: $b=v$.
+**Passo 1: linha 3.** $v=v$ não vem de nenhuma linha: um termo é sempre igual a si próprio. É $=$I, sem linhas citadas.
 
-Linha 3: $=$I (sem linhas). Linha 4: $b=v$. Linha 5: $=$E, 4, 1. Linha 6: $\to$I, 2--5. Linha 7: $\forall$I, 2--6.
+**Passo 2: linhas 4 e 5, lidas de baixo para cima.** A linha 5 é $P(v)$ e a premissa é $P(b)$: é preciso trocar $b$ por $v$. A regra $=$E troca o lado **esquerdo** da igualdade pelo direito, logo precisa de $b=v$. A linha 2 é ao contrário ($v=b$). Então a linha 4 tem de ser $b=v$.
+
+Confirma a linha 4: com $v=b$ (linha 2), troca o primeiro $v$ de $v=v$ (linha 3) por $b$. Dá $b=v$.
+
+**Passo 3: linha 5.** Com $b=v$ (linha 4), troca $b$ por $v$ em $P(b)$ (linha 1): $=$E, 4, 1.
+
+**Passo 4: fechar as caixas.** A linha 6 é uma implicação: fecha a hipótese $v=b$, com $\to$I, 2--5. A linha 7 é um $\forall$: fecha a caixa de $v$, que vai da linha 2 à 6, com $\forall$I, 2--6.
+
+::: {.guia}
+**Escreves no teste:** o que faltava nas linhas 3 a 7.
 
 ```{.fitch seq="P(b) |- forall x (x = b -> P(x))"}
 P(b)
@@ -234,8 +245,7 @@ P(b)
 |  v = b -> P(v) ; ->I, 2-5
 forall x (x = b -> P(x)) ; AI, 2-6
 ```
-
-**Erro típico.** Pôr linhas citadas no $=$I.
+:::
 :::
 ::::
 
@@ -278,7 +288,7 @@ forall x ~P(x) ; AI, 2-5
 :::: {.ex #ex-q2-lac-e .essencial teste="Q2"}
 **Lacunas E** --- buracos: a sério, como no teste
 
-Completa a dedução: cada `?` é uma regra (com as linhas) ou uma fórmula.
+Completa a dedução. Cada `?` é uma regra (com as linhas que usa) ou uma fórmula.
 
 ```{.fitch .nocheck}
 forall x (Q(x) -> R(x))
@@ -294,12 +304,23 @@ forall x (Q(x) -> R(x))
 ~exists w (Q(w) /\ ~R(w)) ; ?
 ```
 
+*Tens de entregar:* as fórmulas das linhas 3 e 6 e a regra das linhas 5, 7, 8, 9 e 10.
+
 **Lê antes:** {{ler:Aula 14/Quantificador existencial}}, {{ler:Aulas 5-7/As regras todas}}, {{ler:Aulas 5-7/Estratégias}}
 
 ::: {.sol}
-**Como pensar.** Por fora é um $\neg$I (supõe, chega a $\mathbf{F}$). Por dentro é um $\exists$E cuja conclusão é $\mathbf{F}$.
+**Passo 1: linha 3.** Abre uma caixa com a variável nova $v$ logo a seguir a um $\exists w$: é o início de um $\exists$E. A hipótese é o corpo do $\exists$ com $v$ no lugar de $w$: $Q(v)\land\neg R(v)$.
 
-Linha 3: $Q(v)\land\neg R(v)$. Linha 5: $\forall$E, 1. Linha 6: $R(v)$. Linha 7: $\land$E, 3. Linha 8: $\mathbf{F}$I, 6, 7. Linha 9: $\exists$E, 2, 3--8. Linha 10: $\neg$I, 2--9.
+**Passo 2: linhas 5 e 6.** A linha 5 é a premissa com $v$ no lugar de $x$: $\forall$E, 1. A linha 6 usa $\to$E com $Q(v)\to R(v)$ (linha 5) e $Q(v)$ (linha 4): dá $R(v)$.
+
+**Passo 3: linhas 7 e 8.** $\neg R(v)$ é a outra metade da linha 3: $\land$E, 3. As linhas 6 e 7 contradizem-se: $\mathbf{F}$I, 6, 7.
+
+**Passo 4: linha 9.** Repete o $\mathbf{F}$, mas já fora da caixa de $v$. É o $\exists$E que o tira de lá: $\exists$E, 2, 3--8. Pode sair porque $\mathbf{F}$ não tem $v$. Sem esta linha não podias fechar a hipótese 2.
+
+**Passo 5: linha 10.** A hipótese da linha 2 deu $\mathbf{F}$: $\neg$I, 2--9.
+
+::: {.guia}
+**Escreves no teste:** o que faltava nas linhas 3 e 5 a 10.
 
 ```{.fitch seq="forall x (Q(x) -> R(x)) |- ~exists w (Q(w) /\ ~R(w))"}
 forall x (Q(x) -> R(x))
@@ -314,8 +335,7 @@ forall x (Q(x) -> R(x))
 |  F ; EE, 2, 3-8
 ~exists w (Q(w) /\ ~R(w)) ; ~I, 2-9
 ```
-
-**Erro típico.** Fazer $\neg$I direto da caixa do $v$. Falta o passo $\exists$E.
+:::
 :::
 ::::
 
@@ -485,12 +505,27 @@ forall x ~R(x,x) ; AI, 2-7
 :::: {.ex #ex-4-4-a .essencial teste="Q4"}
 **4.4 (a)** --- ∃ e ∧
 
-Mostra por dedução natural: $\exists x\,(R(x)\land S(x))\vdash\exists x\,R(x)\land\exists x\,S(x)$.
+Using the natural deduction system for 1st order logic and without using completeness, show using Fitch notation:
+
+*(Aqui treinas só a alínea (a).)*
+
+**(a)** $\exists x\,(R(x)\land S(x))\vdash\exists x\,R(x)\land\exists x\,S(x)$
+
+*Tens de entregar:* a dedução em notação de Fitch, com a regra e as linhas usadas em cada passo. Não vale argumentar com estruturas.
 
 **Lê antes:** {{ler:Aula 14/Quantificador existencial}}
 
 ::: {.sol}
-**Como pensar.** $\exists$E logo; dentro da caixa faz os dois $\exists$I.
+**(a)**
+
+**Passo 1: abrir a premissa.** A premissa é um $\exists$. Só se usa com $\exists$E: abre-se uma caixa com uma variável nova $u$ e a hipótese $R(u)\land S(u)$ (linha 2).
+
+**Passo 2: ver o que se quer dentro da caixa.** A conclusão $\exists x\,R(x)\land\exists x\,S(x)$ não tem $u$, logo pode sair da caixa. Faz-se toda lá dentro: cada metade é um $\exists$I (linhas 4 e 6) a partir de $R(u)$ e de $S(u)$, que se tiram da linha 2 com $\land$E.
+
+**Passo 3: juntar e sair.** $\land$I na linha 7. A linha 8 repete a mesma fórmula fora da caixa: é o $\exists$E, que cita a premissa (1) e a caixa toda (2--7).
+
+::: {.guia}
+**Escreves no teste:**
 
 ```{.fitch seq="exists x (R(x) /\ S(x)) |- exists x R(x) /\ exists x S(x)"}
 exists x (R(x) /\ S(x))
@@ -503,6 +538,7 @@ exists x (R(x) /\ S(x))
 |  exists x R(x) /\ exists x S(x) ; &I, 4, 6
 exists x R(x) /\ exists x S(x) ; EE, 1, 2-7
 ```
+:::
 :::
 ::::
 
@@ -612,12 +648,32 @@ exists x exists y P(x,y) ; EE, 1, 2-11
 :::: {.ex #ex-4-4-e .essencial teste="Q4"}
 **4.4 (e)** --- funções e igualdade
 
-Mostra por dedução natural: $\vdash\forall x\forall y\,(\neg(f(x)=f(y))\to\neg(x=y))$.
+Using the natural deduction system for 1st order logic and without using completeness, show using Fitch notation:
+
+*(Aqui treinas só a alínea (e).)*
+
+**(e)** $\vdash\forall x\forall y\,(\neg(f(x)=f(y))\to\neg(x=y))$
+
+*Tens de entregar:* a dedução em notação de Fitch, com a regra e as linhas usadas em cada passo. Não há premissas. Não vale argumentar com estruturas.
 
 **Lê antes:** {{ler:Aula 14/Igualdade}}, {{ler:Aulas 5-7/As regras todas}}
 
 ::: {.sol}
-**Como pensar.** Supõe $u=v$; com $=$I e $=$E obténs $f(u)=f(v)$, que contradiz a hipótese.
+**(e)**
+
+**Passo 1: abrir de fora para dentro.** Sem premissas, segue-se a forma da conclusão: $\forall x$ e $\forall y$ são duas caixas, com $u$ e $v$ novas. Depois vem $\to$: supõe $\neg(f(u)=f(v))$ (linha 1). Depois vem $\neg$: supõe $u=v$ (linha 2). Falta chegar a $\mathbf{F}$.
+
+**Passo 2: chegar a $\mathbf{F}$.** A hipótese 1 pede $f(u)=f(v)$. Constrói-se em dois passos:
+
+- $f(u)=f(u)$ é sempre verdade: $=$I (linha 3);
+- com $u=v$, troca-se o segundo $u$ por $v$: $f(u)=f(v)$, com $=$E, 2, 3 (linha 4).
+
+As linhas 4 e 1 contradizem-se (linha 5).
+
+**Passo 3: fechar de dentro para fora.** $\neg$I (6), $\to$I (7), $\forall$I da caixa de $v$ (8), $\forall$I da caixa de $u$ (9).
+
+::: {.guia}
+**Escreves no teste:**
 
 ```{.fitch seq="|- forall x forall y (~(f(x) = f(y)) -> ~(x = y))"}
 |> [u]
@@ -632,6 +688,7 @@ Mostra por dedução natural: $\vdash\forall x\forall y\,(\neg(f(x)=f(y))\to\neg
 |  forall y (~(f(u) = f(y)) -> ~(u = y)) ; AI, 1-7
 forall x forall y (~(f(x) = f(y)) -> ~(x = y)) ; AI, 1-8
 ```
+:::
 :::
 ::::
 
@@ -788,14 +845,36 @@ forall x (P(x) -> Q(x)) ; AI, 3-14
 ::::
 
 :::: {.ex #ex-4-4-c .essencial teste="Q4"}
-**4.4 (c)** --- ∃¬ e ∨E
+**4.4 (c)** --- três premissas
 
-Mostra por dedução natural: $\forall x\,(P(x)\lor Q(x)),\ \exists x\,\neg Q(x),\ \forall x\,(R(x)\to\neg P(x))\vdash\exists x\,\neg R(x)$.
+Using the natural deduction system for 1st order logic and without using completeness, show using Fitch notation:
+
+*(Aqui treinas só a alínea (c).)*
+
+**(c)** $\forall x\,(P(x)\lor Q(x)),\ \exists x\,\neg Q(x),\ \forall x\,(R(x)\to\neg P(x))\vdash\exists x\,\neg R(x)$
+
+*Tens de entregar:* a dedução em notação de Fitch, com a regra e as linhas usadas em cada passo. Não vale argumentar com estruturas.
 
 **Lê antes:** {{ler:Aula 14/Quantificador existencial}}, {{ler:Aulas 5-7/As regras todas}}, {{ler:Aulas 5-7/Estratégias}}
 
 ::: {.sol}
-**Como pensar.** $\exists$E na premissa 2. Para $\neg R(v)$: supõe $R(v)$ e faz $\lor$E sobre $P(v)\lor Q(v)$; os dois casos dão $\mathbf{F}$.
+**(c)**
+
+**Passo 1: abrir primeiro o $\exists$.** Das três premissas, só a 2 dá um elemento concreto. Abre a caixa com $v$ nova e $\neg Q(v)$ (linha 4). As outras são $\forall$: usam-se depois, com esse $v$.
+
+**Passo 2: ver o que falta.** Queres $\exists x\,\neg R(x)$. Chega ter $\neg R(v)$. É uma negação: supõe $R(v)$ (linha 5) e procura $\mathbf{F}$.
+
+**Passo 3: chegar a $\mathbf{F}$.** A premissa 1 dá $P(v)\lor Q(v)$ (linha 6). Com um $\lor$ fazem-se dois casos, e os dois têm de dar $\mathbf{F}$:
+
+- caso $P(v)$: de $R(v)$ e da premissa 3 sai $\neg P(v)$. Contradição (linhas 7--10);
+- caso $Q(v)$: contradiz a linha 4 (linhas 11--12).
+
+O $\lor$E junta os dois casos (linha 13).
+
+**Passo 4: sair.** $\neg$I dá $\neg R(v)$ (linha 14), $\exists$I tira o $v$ (linha 15) e o $\exists$E sai da caixa (linha 16).
+
+::: {.guia}
+**Escreves no teste:**
 
 ```{.fitch seq="forall x (P(x) \/ Q(x)), exists x ~Q(x), forall x (R(x) -> ~P(x)) |- exists x ~R(x)"}
 forall x (P(x) \/ Q(x))
@@ -816,6 +895,7 @@ forall x (R(x) -> ~P(x))
 |  exists x ~R(x) ; EI, 14
 exists x ~R(x) ; EE, 2, 4-15
 ```
+:::
 :::
 ::::
 
@@ -859,12 +939,33 @@ forall x forall y (R(x,y) -> ~R(y,x)) ; AI, 3-14
 :::: {.ex #ex-4-2-c .essencial teste="Q4"}
 **4.2 (c)** --- antissimetria
 
-Mostra por dedução natural: de $\forall x\forall y\,((R(x,y)\land x\neq y)\to\neg R(y,x))$ conclui $\forall x\forall y\,((R(x,y)\land R(y,x))\to x=y)$.
+Construct proofs for the following arguments:
+
+*(Aqui treinas só a alínea (c).)*
+
+**(c)** From $\forall x\,\forall y\,(R(x,y)\land x\neq y\to\neg R(y,x))$ conclude $\forall x\,\forall y\,(R(x,y)\land R(y,x)\to x=y)$.
+
+O $\land$ liga mais do que o $\to$, e $x\neq y$ é uma abreviatura de $\neg(x=y)$.
+
+*Tens de entregar:* a dedução em notação de Fitch, com a regra e as linhas usadas em cada passo.
 
 **Lê antes:** {{ler:Aula 14/Igualdade}}, {{ler:Aulas 5-7/As regras todas}}, {{ler:Aulas 5-7/Estratégias}}
 
 ::: {.sol}
-**Como pensar.** Queres $u=v$: supõe $\neg(u=v)$, chega a $\mathbf{F}$ e tira a dupla negação.
+**(c)**
+
+**Passo 1: abrir de fora para dentro.** A conclusão tem $\forall x$, $\forall y$ e $\to$: duas caixas, com $u$ e $v$ novas, e a hipótese $R(u,v)\land R(v,u)$ (linha 2). Falta chegar a $u=v$.
+
+**Passo 2: como se prova $u=v$?** Nenhuma linha dá uma igualdade. Então vai-se por absurdo: supõe $\neg(u=v)$ (linha 3) e chega a $\mathbf{F}$.
+
+**Passo 3: chegar a $\mathbf{F}$.** Usa a premissa com $x=u$ e $y=v$. São dois $\forall$, logo dois $\forall$E (linhas 4 e 5). O antecedente é $R(u,v)\land\neg(u=v)$: tens as duas partes, nas linhas 6 e 3 (linha 7). Sai $\neg R(v,u)$ (linha 8), que contradiz a outra metade da linha 2 (linhas 9 e 10).
+
+**Passo 4: tirar a dupla negação.** O $\neg$I dá $\neg\neg(u=v)$ (linha 11), não $u=v$. Falta a linha do $\neg$E (linha 12).
+
+**Passo 5: fechar.** $\to$I (13) e dois $\forall$I (14 e 15).
+
+::: {.guia}
+**Escreves no teste:**
 
 ```{.fitch seq="forall x forall y ((R(x,y) /\ ~(x = y)) -> ~R(y,x)) |- forall x forall y ((R(x,y) /\ R(y,x)) -> x = y)"}
 forall x forall y ((R(x,y) /\ ~(x = y)) -> ~R(y,x))
@@ -886,20 +987,45 @@ forall x forall y ((R(x,y) /\ ~(x = y)) -> ~R(y,x))
 |  forall y ((R(u,y) /\ R(y,u)) -> u = y) ; AI, 2-13
 forall x forall y ((R(x,y) /\ R(y,x)) -> x = y) ; AI, 2-14
 ```
+:::
 
-(a folha oficial escreve $\neg(u=y)$ e $u=y$ em duas linhas onde deve ser $v$; é gralha)
+**Extra (não era pedido)**
+
+Se comparares com a resolução oficial: nas linhas 5 e 7 ela tem $y$ onde deve estar $v$. É gralha.
 :::
 ::::
 
 :::: {.ex #ex-4-3-c .essencial teste="Q4"}
 **4.3 (c)** --- existem dois diferentes
 
-Mostra por dedução natural: $\exists x\exists y\,(H(x,y)\lor H(y,x)),\ \neg\exists x\,H(x,x)\vdash\exists x\exists y\,\neg(x=y)$.
+Using the natural deduction system for 1st order logic and without using completeness, show using Fitch notation:
+
+*(Aqui treinas só a alínea (c).)*
+
+**(c)** $\exists x\exists y\,(H(x,y)\lor H(y,x)),\ \neg\exists x\,H(x,x)\vdash\exists x\exists y\,\neg(x=y)$
+
+*Tens de entregar:* a dedução em notação de Fitch, com a regra e as linhas usadas em cada passo. Não vale argumentar com estruturas.
 
 **Lê antes:** {{ler:Aula 14/Quantificador existencial}}, {{ler:Aula 14/Igualdade}}
 
 ::: {.sol}
-**Como pensar.** Abre os dois $\exists$E. Supõe $u=v$: nos dois casos aparece $H(v,v)$, proibido.
+**(c)**
+
+**Passo 1: abrir os dois $\exists$ da premissa 1.** São dois $\exists$E, um dentro do outro: a caixa de $u$ (linha 3) e, lá dentro, a de $v$ (linha 4). Ficas com $H(u,v)\lor H(v,u)$.
+
+**Passo 2: ver o que falta.** Queres dois elementos diferentes. Os candidatos são $u$ e $v$: falta $\neg(u=v)$. É uma negação: supõe $u=v$ (linha 5) e procura $\mathbf{F}$.
+
+**Passo 3: chegar a $\mathbf{F}$.** A premissa 2 proíbe $H(x,x)$. Com $u=v$, troca-se $u$ por $v$. Dois casos, por causa do $\lor$:
+
+- caso $H(u,v)$: dá $H(v,v)$, com $=$E, 5, 6 (linhas 6--9);
+- caso $H(v,u)$: também dá $H(v,v)$, com $=$E, 5, 10 (linhas 10--13).
+
+Em cada caso, $\exists$I dá $\exists x\,H(x,x)$, que contradiz a premissa 2. O $\lor$E junta os dois (linha 14).
+
+**Passo 4: sair.** $\neg$I (15). Depois dois $\exists$I, primeiro o de $y$ (16) e depois o de $x$ (17): a fórmula já não tem $u$ nem $v$. Por fim um $\exists$E por cada caixa (18 e 19).
+
+::: {.guia}
+**Escreves no teste:**
 
 ```{.fitch seq="exists x exists y (H(x,y) \/ H(y,x)), ~exists x H(x,x) |- exists x exists y ~(x = y)"}
 exists x exists y (H(x,y) \/ H(y,x))
@@ -924,17 +1050,35 @@ exists x exists y (H(x,y) \/ H(y,x))
 exists x exists y ~(x = y) ; EE, 1, 3-18
 ```
 :::
+:::
 ::::
 
 :::: {.ex #ex-4-3-g .essencial teste="Q4"}
-**4.3 (g)** --- ∃∀ dá ∀∃
+**4.3 (g)** --- ∃∀ e ∀∃
 
-Mostra por dedução natural: $\exists x\forall y\,P(x,y)\vdash\forall y\exists x\,P(x,y)$.
+Using the natural deduction system for 1st order logic and without using completeness, show using Fitch notation:
+
+*(Aqui treinas só a alínea (g).)*
+
+**(g)** $\exists x\forall y\,P(x,y)\vdash\forall y\exists x\,P(x,y)$
+
+*Tens de entregar:* a dedução em notação de Fitch, com a regra e as linhas usadas em cada passo. Não vale argumentar com estruturas.
 
 **Lê antes:** {{ler:Aula 14/Quantificador universal}}, {{ler:Aula 14/Quantificador existencial}}
 
 ::: {.sol}
-**Como pensar.** Primeiro a caixa de $u$ ($\forall y$), depois o $\exists$E ($v$) e o $\exists$I lá dentro.
+**(g)**
+
+**Passo 1: começar pela conclusão.** Queres $\forall y\,\dots$: é um $\forall$I. Abre uma caixa com uma variável nova $u$; lá dentro tens de chegar a $\exists x\,P(x,u)$.
+
+**Passo 2: usar a premissa.** É um $\exists$: abre uma segunda caixa, com $v$ nova e a hipótese $\forall y\,P(v,y)$ (linha 2). Como vale para todo o $y$, vale para $u$: $P(v,u)$, com $\forall$E (linha 3).
+
+**Passo 3: esconder o $v$ antes de sair.** O $\exists$E não deixa sair uma fórmula com $v$. Por isso o $\exists$I faz-se ainda lá dentro (linha 4). A linha 5 já não tem $v$ e pode sair.
+
+**Passo 4: fechar a caixa de $u$.** $\forall$I, 2--5.
+
+::: {.guia}
+**Escreves no teste:**
 
 ```{.fitch seq="exists x forall y P(x,y) |- forall y exists x P(x,y)"}
 exists x forall y P(x,y)
@@ -946,8 +1090,11 @@ exists x forall y P(x,y)
 |  exists x P(x,u) ; EE, 1, 2-4
 forall y exists x P(x,y) ; AI, 2-5
 ```
+:::
 
-O contrário não se deduz: ver a 4.6 (h).
+**Extra (não era pedido)**
+
+O contrário não se deduz: é a 4.6 (h).
 :::
 ::::
 
@@ -1207,23 +1354,38 @@ forall x (phi -> psi) -> (forall x phi -> forall x psi) ; ->I, 1-7
 ::::
 
 :::: {.ex #ex-4-6-b .essencial teste="Q5"}
-**4.6 (b)** --- a recíproca da (a) falha
+**4.6 (b)** --- teorema ou não?
 
-Teorema ou não (quaisquer $\varphi,\psi$)? Justifica.
+For each of the following formulas, indicate whether or not it is a 1st order logic theorem, whatever the formulas $\varphi$ and $\psi$. Justify, in the first case, showing that there is a natural deduction of the respective formula or, in the second case, indicating a language $\mathcal{L}$, formulas $\psi$ and $\varphi$ from $\mathcal{L}$ and a structure $\mathcal{A}=(A,\cdot^{\mathcal{A}})$ of $\mathcal{L}$, such that $\mathcal{A}$ is not a model of the corresponding formula.
 
-$$(\forall x\,\varphi\to\forall x\,\psi)\to\forall x\,(\varphi\to\psi)$$
+*(Aqui treinas só a alínea (b).)*
+
+**(b)** $(\forall x\,\varphi\to\forall x\,\psi)\to\forall x\,(\varphi\to\psi)$
+
+*Tens de entregar:* "é teorema", com a dedução em notação de Fitch; ou "não é teorema", com a linguagem, as fórmulas, a estrutura e a prova de que a fórmula é falsa nela.
 
 **Lê antes:** {{ler:Aulas 16-17/Correção (integridade) de DN}}, {{ler:Aula 12/Relação de satisfação}}
 
 ::: {.sol}
-**Como pensar.** Faz o antecedente verdadeiro «de graça»: $\forall x\,\varphi$ falso.
+**(b)**
 
-**Não é teorema.** $\mathcal{L}$ com $\mathcal{R}_1=\{P,Q\}$, $\varphi=P(x)$, $\psi=Q(x)$, $\mathcal{A}=(\{1,2\},\cdot^{\mathcal{A}})$ com $P^{\mathcal{A}}=\{1\}$, $Q^{\mathcal{A}}=\emptyset$.
+**Passo 1: ver o que a tornaria falsa.** Antecedente verdadeiro e consequente falso:
 
-- $2\notin P^{\mathcal{A}}$, logo $\mathcal{A}\not\models_s\forall x\,P(x)$; a implicação $\forall x\,P(x)\to\forall x\,Q(x)$ é verdadeira.
-- Com $a=1$: $1\in P^{\mathcal{A}}$ e $1\notin Q^{\mathcal{A}}$, logo $\mathcal{A}\not\models_s\forall x\,(P(x)\to Q(x))$.
+- $\forall x\,(\varphi\to\psi)$ falsa: alguém tem $\varphi$ e não tem $\psi$;
+- $\forall x\,\varphi\to\forall x\,\psi$ verdadeira. O caminho mais fácil é ter $\forall x\,\varphi$ falsa: alguém não tem $\varphi$.
 
-A fórmula é falsa em $\mathcal{A}$, logo não é válida; pela correção, não é teorema.
+**Passo 2: dá para ter as duas coisas?** Sim, com dois elementos: 1 tem $P$ e não tem $Q$; 2 não tem $P$. Logo não é teorema.
+
+**Passo 3: ligar a estrutura à dedução.** A estrutura mostra que a fórmula não é válida. É a correção (o que se deduz é válido) que permite concluir que não há dedução.
+
+::: {.guia}
+**Escreves no teste:** Não é teorema. $\mathcal{L}$ com $\mathcal{R}_1=\{P,Q\}$, $\varphi=P(x)$, $\psi=Q(x)$; $\mathcal{A}$ com $A=\{1,2\}$, $P^{\mathcal{A}}=\{1\}$, $Q^{\mathcal{A}}=\emptyset$; $s$ qualquer.
+
+- $2\notin P^{\mathcal{A}}$, logo $\mathcal{A}\not\models_s\forall x\,P(x)$ e $\mathcal{A}\models_s\forall x\,P(x)\to\forall x\,Q(x)$.
+- $1\in P^{\mathcal{A}}$ e $1\notin Q^{\mathcal{A}}$, logo $\mathcal{A}\not\models_{s[1/x]}P(x)\to Q(x)$ e $\mathcal{A}\not\models_s\forall x\,(P(x)\to Q(x))$.
+
+O antecedente é verdadeiro e o consequente é falso: $\mathcal{A}$ não é modelo da fórmula. Logo a fórmula não é válida e, pela correção, não é teorema.
+:::
 :::
 ::::
 
@@ -1256,18 +1418,31 @@ forall x (phi -> psi) -> (exists x phi -> exists x psi) ; ->I, 1-8
 ::::
 
 :::: {.ex #ex-4-6-d .essencial teste="Q5b"}
-**4.6 (d)** --- ∃ → ∀ dá ∀(→)
+**4.6 (d)** --- teorema ou não?
 
-Teorema ou não (quaisquer $\varphi,\psi$)? Justifica.
+For each of the following formulas, indicate whether or not it is a 1st order logic theorem, whatever the formulas $\varphi$ and $\psi$. Justify, in the first case, showing that there is a natural deduction of the respective formula or, in the second case, indicating a language $\mathcal{L}$, formulas $\psi$ and $\varphi$ from $\mathcal{L}$ and a structure $\mathcal{A}=(A,\cdot^{\mathcal{A}})$ of $\mathcal{L}$, such that $\mathcal{A}$ is not a model of the corresponding formula.
 
-$$(\exists x\,\varphi\to\forall x\,\psi)\to\forall x\,(\varphi\to\psi)$$
+*(Aqui treinas só a alínea (d).)*
+
+**(d)** $(\exists x\,\varphi\to\forall x\,\psi)\to\forall x\,(\varphi\to\psi)$
+
+*Tens de entregar:* "é teorema", com a dedução em notação de Fitch; ou "não é teorema", com a linguagem, as fórmulas, a estrutura e a prova de que a fórmula é falsa nela.
 
 **Lê antes:** {{ler:Aulas 16-17/Correção (integridade) de DN}}, {{ler:Aula 14/Quantificador universal}}, {{ler:Aula 14/Quantificador existencial}}
 
 ::: {.sol}
-**Como pensar.** Para cada $v$: de $\varphi[v/x]$ sai $\exists x\,\varphi$.
+**(d)**
 
-**É teorema.**
+**Passo 1: decidir.** Tenta torná-la falsa. Era preciso alguém com $\varphi$ e sem $\psi$. Mas se alguém tem $\varphi$, então $\exists x\,\varphi$ é verdadeira e o antecedente obriga todos a ter $\psi$. Não dá: é teorema. Este raciocínio já é a dedução.
+
+**Passo 2: abrir de fora para dentro.** $\to$: supõe o antecedente (linha 1). $\forall$: caixa com $v$ nova. $\to$: supõe $\varphi[v/x]$ (linha 2). Falta chegar a $\psi[v/x]$.
+
+**Passo 3: o meio.** De $\varphi[v/x]$ sai $\exists x\,\varphi$ (linha 3). Com a linha 1 sai $\forall x\,\psi$ (linha 4). Em particular, $\psi[v/x]$ (linha 5).
+
+**Passo 4: fechar.** $\to$I (6), $\forall$I (7), $\to$I (8).
+
+::: {.guia}
+**Escreves no teste:** É teorema.
 
 ```{.fitch seq="|- (exists x phi -> forall x psi) -> forall x (phi -> psi)"}
 |> exists x phi -> forall x psi
@@ -1280,8 +1455,11 @@ $$(\exists x\,\varphi\to\forall x\,\psi)\to\forall x\,(\varphi\to\psi)$$
 |  forall x (phi -> psi) ; AI, 2-6
 (exists x phi -> forall x psi) -> forall x (phi -> psi) ; ->I, 1-7
 ```
+:::
 
-(a folha oficial anota a linha 7 como «$\forall$E»; é $\forall$I; é gralha)
+**Extra (não era pedido)**
+
+Se comparares com a resolução oficial: a linha 7 tem lá $\forall$E, mas é $\forall$I. É gralha.
 :::
 ::::
 
@@ -1307,18 +1485,33 @@ A fórmula é falsa em $\mathcal{A}$, logo não é válida; pela correção, nã
 ::::
 
 :::: {.ex #ex-4-6-f .essencial teste="Q5"}
-**4.6 (f)** --- ∀(∨) dá ¬∃(¬∧¬)
+**4.6 (f)** --- teorema ou não?
 
-Teorema ou não (quaisquer $\varphi,\psi$)? Justifica.
+For each of the following formulas, indicate whether or not it is a 1st order logic theorem, whatever the formulas $\varphi$ and $\psi$. Justify, in the first case, showing that there is a natural deduction of the respective formula or, in the second case, indicating a language $\mathcal{L}$, formulas $\psi$ and $\varphi$ from $\mathcal{L}$ and a structure $\mathcal{A}=(A,\cdot^{\mathcal{A}})$ of $\mathcal{L}$, such that $\mathcal{A}$ is not a model of the corresponding formula.
 
-$$\forall x\,(\psi\lor\varphi)\to\neg\exists x\,(\neg\psi\land\neg\varphi)$$
+*(Aqui treinas só a alínea (f).)*
+
+**(f)** $\forall x\,(\psi\lor\varphi)\to\neg\exists x\,(\neg\psi\land\neg\varphi)$
+
+*Tens de entregar:* "é teorema", com a dedução em notação de Fitch; ou "não é teorema", com a linguagem, as fórmulas, a estrutura e a prova de que a fórmula é falsa nela.
 
 **Lê antes:** {{ler:Aulas 16-17/Correção (integridade) de DN}}, {{ler:Aula 14/Quantificador universal}}, {{ler:Aula 14/Quantificador existencial}}
 
 ::: {.sol}
-**Como pensar.** $\neg$I sobre o $\exists$; lá dentro $\exists$E e $\lor$E.
+**(f)**
 
-**É teorema.**
+**Passo 1: decidir.** Tenta torná-la falsa. Era preciso todos terem $\psi$ ou $\varphi$ e, ao mesmo tempo, alguém não ter nenhuma. Não dá: é teorema.
+
+**Passo 2: abrir de fora para dentro.** $\to$: supõe $\forall x\,(\psi\lor\varphi)$ (linha 1). $\neg$: supõe $\exists x\,(\neg\psi\land\neg\varphi)$ (linha 2) e procura $\mathbf{F}$.
+
+**Passo 3: usar o $\exists$ antes do $\forall$.** Abre a caixa com $u$ nova e $\neg\psi[u/x]\land\neg\varphi[u/x]$ (linha 3). Só agora se usa a linha 1, com esse $u$ (linha 4).
+
+**Passo 4: dois casos.** De $\psi[u/x]\lor\varphi[u/x]$, cada caso contradiz uma metade da linha 3 (linhas 5--7 e 8--10). O $\lor$E junta-os (linha 11).
+
+**Passo 5: sair.** $\mathbf{F}$ não tem $u$: sai com $\exists$E (12). Depois $\neg$I (13) e $\to$I (14).
+
+::: {.guia}
+**Escreves no teste:** É teorema.
 
 ```{.fitch seq="|- forall x (psi \/ phi) -> ~exists x (~psi /\ ~phi)"}
 |> forall x (psi \/ phi)
@@ -1336,6 +1529,7 @@ $$\forall x\,(\psi\lor\varphi)\to\neg\exists x\,(\neg\psi\land\neg\varphi)$$
 |  ~exists x (~psi /\ ~phi) ; ~I, 2-12
 forall x (psi \/ phi) -> ~exists x (~psi /\ ~phi) ; ->I, 1-13
 ```
+:::
 :::
 ::::
 
@@ -1372,25 +1566,42 @@ $$(\forall x\,\psi\lor\forall x\,\varphi)\to\exists x\,(\psi\lor\varphi)$$
 ::::
 
 :::: {.ex #ex-4-6-h .essencial teste="Q5"}
-**4.6 (h)** --- trocar ∀∃ por ∃∀
+**4.6 (h)** --- teorema ou não?
 
-Teorema ou não (quaisquer $\varphi,\psi$)? Justifica.
+For each of the following formulas, indicate whether or not it is a 1st order logic theorem, whatever the formulas $\varphi$ and $\psi$. Justify, in the first case, showing that there is a natural deduction of the respective formula or, in the second case, indicating a language $\mathcal{L}$, formulas $\psi$ and $\varphi$ from $\mathcal{L}$ and a structure $\mathcal{A}=(A,\cdot^{\mathcal{A}})$ of $\mathcal{L}$, such that $\mathcal{A}$ is not a model of the corresponding formula.
 
-$$\forall x\exists y\,\psi\to\exists y\forall x\,\psi$$
+*(Aqui treinas só a alínea (h).)*
+
+**(h)** $\forall x\exists y\,\psi\to\exists y\forall x\,\psi$
+
+*Tens de entregar:* "é teorema", com a dedução em notação de Fitch; ou "não é teorema", com a linguagem, as fórmulas, a estrutura e a prova de que a fórmula é falsa nela.
 
 **Lê antes:** {{ler:Aulas 16-17/Correção (integridade) de DN}}, {{ler:Aula 12/Relação de satisfação}}
 
 ::: {.sol}
-**Como pensar.** Uma relação em que cada um tem o seu par, mas ninguém serve a todos.
+**(h)**
 
-**Não é teorema.** $\mathcal{L}$ com igualdade, $\psi$ é $x=y$, $\mathcal{A}=(\{1,2\},\cdot^{\mathcal{A}})$.
+**Passo 1: ver o que a tornaria falsa.** Antecedente verdadeiro e consequente falso:
 
-- Para todo $a$ há $b=a$. Logo $\mathcal{A}\models_s\forall x\exists y\,x=y$.
-- Nenhum $b$ é igual a $1$ e a $2$. Logo $\mathcal{A}\not\models_s\exists y\forall x\,x=y$.
+- $\forall x\exists y\,\psi$ verdadeira: cada $x$ tem o seu $y$, que pode mudar com o $x$;
+- $\exists y\forall x\,\psi$ falsa: não há um $y$ que sirva para todos os $x$ ao mesmo tempo.
 
-A fórmula é falsa em $\mathcal{A}$, logo não é válida; pela correção, não é teorema.
+**Passo 2: dá para ter as duas coisas?** Sim: basta que o par de cada um seja ele próprio. Com $\psi$ igual a $x=y$ e dois elementos, 1 só serve para 1 e 2 só serve para 2. Logo não é teorema.
 
-(na folha oficial a conclusão diz $\mathcal{A}\not\models\forall x\exists y\,\psi$; o que falha é $\exists y\forall x\,\psi$; é gralha)
+**Passo 3: ligar a estrutura à dedução.** Como na (b): não é válida, logo, pela correção, não há dedução.
+
+::: {.guia}
+**Escreves no teste:** Não é teorema. $\mathcal{L}$ uma linguagem com igualdade, sem outros símbolos; $\psi$ é a fórmula $x=y$ ($\varphi$ não aparece na fórmula); $\mathcal{A}$ com $A=\{1,2\}$; $s$ qualquer.
+
+- Para todo $a\in A$ existe $b\in A$ com $a=b$: é $b=a$. Logo $\mathcal{A}\models_s\forall x\exists y\,x=y$.
+- Nenhum $b\in A$ é igual a todos os $a\in A$: se $b=1$, falha $a=2$; se $b=2$, falha $a=1$. Logo $\mathcal{A}\not\models_s\exists y\forall x\,x=y$.
+
+O antecedente é verdadeiro e o consequente é falso: $\mathcal{A}$ não é modelo da fórmula. Logo a fórmula não é válida e, pela correção, não é teorema.
+:::
+
+**Extra (não era pedido)**
+
+A resolução oficial usa $P^{\mathcal{A}}=\{(1,2),(2,1)\}$, que também serve. No fim diz que $\forall x\exists y\,\psi$ falha; o que falha é $\exists y\forall x\,\psi$. É gralha.
 :::
 ::::
 

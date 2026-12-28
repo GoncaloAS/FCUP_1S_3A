@@ -8,13 +8,14 @@
 - 29/12: ex-3-13-iii, ex-3-13-iv, ex-3-11-ab, ex-3-12-cd
 - 30/12: ex-3-18-b, ex-3-19-a, ex-4-1-a
 
-## Falta (por esta ordem)
-- 31/12: ex-q2-lac-c, ex-q2-lac-e (inventados: pergunta direta, sem original)
-- 2/1 e 3/1: ex-4-4-a, ex-4-3-g, ex-4-4-c, ex-4-4-e, ex-4-2-c, ex-4-3-c (`folproofs.pdf`; oficial `folproofs_resolv.pdf`)
-- 4/1: ex-4-6-b, ex-4-6-d, ex-4-6-f, ex-4-6-h
-- 6/1: ex-5-1-d, ex-5-1-g, ex-5-3-2, ex-5-6-b, ex-5-6-f (`logicprog.pdf`; oficial `logicprog_resolv.pdf`)
-- 7/1: ex-5-9, ex-5-15, ex-5-16-b, ex-5-16-f, ex-a22-universo, ex-a22-tpn
-- 8/1: os 18 ex-t125-* (`Testes/Teste_125.pdf`, tem texto)
+- 31/12 a 7/1: todos (lacunas, 4.2 a 4.6, 5.1 a 5.16, slides das Aulas 22-23), conferidos por programa e com as oficiais
+
+## Falta
+- 8/1: os 18 ex-t125-* (`04_teste_125.md`; enunciado em `Testes/Teste_125.pdf`, tem texto). As respostas atuais foram lidas e não se viram erros.
+  - Q1: entrega-se só a letra; Q3: só a resposta (o "Escreves no teste" é curto; a justificação fica nos passos). Manter "Se falhaste, lê".
+  - Gralhas a dizer no enunciado: 2 esquerda, linhas 2 e 10 têm Q(x) e R(x) em vez de w; 2 direita, linha 7 devia citar 4 e 6 e linha 9 devia citar 2-8; 3 (a) usa P com 1 e com 3 argumentos.
+  - 6 (a): pôr a resposta em notação clausal com setas, como na ficha 5.1 (agora está em conjuntos). 6 (b) e 6 (c): repetir o conjunto de cláusulas no cartão.
+- Títulos sem dar a resposta (já feito nos outros dias).
 
 ## Formato de cada cartão (copiar o de ex-3-8-ab ou ex-3-12-cd)
 - A linha `:::: {.ex #id ...}` não muda. A seguir, o título em negrito (1.º parágrafo).
