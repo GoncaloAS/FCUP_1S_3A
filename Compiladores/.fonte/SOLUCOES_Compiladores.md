@@ -948,48 +948,81 @@ FOLLOW($B$) = {`->`, \$}, r1 em {\$}.
 (4) $L\to\varepsilon$.
 
 #### (a) NULLABLE, FIRST e FOLLOW
+**Passo 1: NULLABLE** (quem pode dar a sequência vazia). Um terminal nunca
+é anulável; ε é sempre.
 
-| Produção | NULLABLE | FIRST | FOLLOW |
+- NULLABLE($S$) = NULLABLE($T$) ∧ NULLABLE(\$) = **False**, porque \$ é terminal.
+- NULLABLE($T$) = NULLABLE(`num`) ∨ NULLABLE($(L)$) = **False**: as duas
+  produções têm terminais.
+- NULLABLE($L$) = NULLABLE($LT$) ∨ NULLABLE(ε) = **True**, por causa de $L\to\varepsilon$.
+
+**Passo 2: FIRST** (por que terminais pode começar). Olha-se para o primeiro
+símbolo; se for anulável, junta-se também o seguinte.
+
+- FIRST($S$) = FIRST($T$).
+- FIRST($T$) = {`num`} ∪ {`(`}.
+- FIRST($L$) = FIRST($L$) ∪ FIRST($T$). O FIRST($T$) entra porque $L$ é
+  anulável: a lista pode começar logo pelo $T$.
+
+Solução mínima: FIRST($S$) = FIRST($T$) = FIRST($L$) = {`num`, `(`}.
+
+**Passo 3: FOLLOW** (o que pode vir a seguir). Procura-se cada não-terminal
+nos lados direitos.
+
+| Produção | Equação | Porquê |
+|:--|:--|:--|
+| $S\to T\,\$$ | FOLLOW($T$) ⊇ {\$} | a seguir a $T$ vem \$ |
+| $T\to(L)$ | FOLLOW($L$) ⊇ {`)`} | a seguir a $L$ vem `)` |
+| $L\to LT$ | FOLLOW($L$) ⊇ FIRST($T$) | a seguir a $L$ vem $T$ |
+| $L\to LT$ | FOLLOW($T$) ⊇ FOLLOW($L$) | $T$ está no fim de $L$ |
+
+$T\to\texttt{num}$ e $L\to\varepsilon$ não têm não-terminais à direita: não dão equações.
+
+Solução mínima: FOLLOW($L$) = {`)`, `num`, `(`} e
+FOLLOW($T$) = {\$} ∪ FOLLOW($L$) = {\$, `)`, `num`, `(`}. $S$ não aparece em
+nenhum lado direito: FOLLOW($S$) = ∅.
+
+**Escreves no exame:** as equações dos três passos e esta tabela.
+
+| | NULLABLE | FIRST | FOLLOW |
 |:--|:--|:--|:--|
-| $S\to T\,\$$ | $N(S)\supseteq N(T)\wedge\text{falso}$ | $F(S)\supseteq F(T)$ | $\$\in FW(T)$ |
-| $T\to\texttt{num}$ | falso | $\texttt{num}\in F(T)$ | |
-| $T\to(L)$ | falso | $\texttt{(}\in F(T)$ | $\texttt{)}\in FW(L)$ |
-| $L\to LT$ | $N(L)\supseteq N(L)\wedge N(T)$ | $F(L)\supseteq F(L)$; $F(L)\supseteq F(T)$ (porque $L$ é anulável) | $F(T)\subseteq FW(L)$; $FW(L)\subseteq FW(T)$ |
-| $L\to\varepsilon$ | $N(L)$ = verdadeiro | | |
+| $S$ | False | `num`, `(` | ∅ |
+| $T$ | False | `num`, `(` | \$, `)`, `num`, `(` |
+| $L$ | True | `num`, `(` | `)`, `num`, `(` |
 
-Em $L\to LT$: o que vem a seguir a $L$ é $T$, por isso FIRST($T$) entra
-em FOLLOW($L$); $T$ está no fim, por isso FOLLOW($L$) entra em
-FOLLOW($T$).
+#### (b) NFA, DFA e tabela SLR(1)
+**Passo 1: NFA.** Um estado por item (produção com um ponto). Há dois tipos
+de arco:
 
-**Solução mínima:**
-
-- NULLABLE($L$) = verdadeiro; NULLABLE($T$) = NULLABLE($S$) = falso.
-- FIRST($T$) = FIRST($L$) = FIRST($S$) = {`num`, `(`}.
-- FOLLOW($L$) = {`)`} ∪ FIRST($T$) = {`)`, `num`, `(`}.
-- FOLLOW($T$) = {\$} ∪ FOLLOW($L$) = {\$, `)`, `num`, `(`}.
-
-#### (b) Autómatos e tabela SLR(1)
+- com um símbolo: o ponto passa por cima desse símbolo;
+- com ε: se o ponto está antes de um não-terminal, vai para as produções
+  dele com o ponto no início.
 
 ![NFA LR(0) do E23.3](figuras/sol_lr0_nfa_exame2023n.svg){width=100%}
 
-**DFA:**
+**Passo 2: DFA.** Juntam-se num só estado os itens ligados por ε (o fecho).
+Depois faz-se um arco por cada símbolo a seguir ao ponto.
 
 - **0** = $\{S\to\bullet T\$,\ T\to\bullet\texttt{num},\ T\to\bullet(L)\}$.
-- goto(0, $T$) = **1** $\{S\to T\bullet\$\}$; goto(0, `num`) = **2**
-  $\{T\to\texttt{num}\bullet\}$; goto(0, `(`) = **3**.
-- **3** = fecho($T\to(\bullet L)$): ponto antes de $L$, entram
-  $L\to\bullet LT$ e $L\to\bullet$; em $L\to\bullet LT$ o ponto está
-  outra vez antes de $L$ (nada de novo). $3=\{T\to(\bullet L),\
-  L\to\bullet LT,\ L\to\bullet\}$.
-- goto(3, $L$) = **4** = fecho($\{T\to(L\bullet),\ L\to L\bullet T\}$):
-  ponto antes de $T$, entram $T\to\bullet\texttt{num}$ e $T\to\bullet(L)$.
-- goto(4, `)`) = **5** $\{T\to(L)\bullet\}$; goto(4, $T$) = **6**
-  $\{L\to LT\bullet\}$; goto(4, `num`) = 2; goto(4, `(`) = 3.
+  O ponto está antes de $T$, por isso entram as produções de $T$.
+- De 0, com $T$: **1** = $\{S\to T\bullet\$\}$. Com `num`: **2** =
+  $\{T\to\texttt{num}\bullet\}$. Com `(`: **3**.
+- **3** = $\{T\to(\bullet L),\ L\to\bullet LT,\ L\to\bullet\}$. O ponto está
+  antes de $L$, por isso entram as produções de $L$. Em $L\to\varepsilon$ não
+  há nada para ler: o item já está completo.
+- De 3, com $L$: **4** = $\{T\to(L\bullet),\ L\to L\bullet T,\
+  T\to\bullet\texttt{num},\ T\to\bullet(L)\}$.
+- De 4, com `)`: **5** = $\{T\to(L)\bullet\}$. Com $T$: **6** =
+  $\{L\to LT\bullet\}$. Com `num` volta a 2, com `(` volta a 3.
 
 ![DFA LR(0) do E23.3](figuras/sol_lr0_dfa_exame2023n.svg){width=100%}
 
-**Tabela SLR(1):** r1 e r2 em FOLLOW($T$) = {`num`, `(`, `)`, \$}; r3 e
-r4 em FOLLOW($L$) = {`num`, `(`, `)`}.
+**Passo 3: tabela.** Arco com terminal → *shift* (s). Arco com não-terminal →
+*goto* (g). Estado 1 com \$ → *accept* (a). Item completo → *reduce* (r) com o
+número da produção, só nas colunas do FOLLOW do lado esquerdo:
+
+- estado 2 (r1) e estado 5 (r2): FOLLOW($T$) = {`num`, `(`, `)`, \$};
+- estado 6 (r3) e estado 3 (r4): FOLLOW($L$) = {`num`, `(`, `)`}.
 
 | | `num` | `(` | `)` | \$ | $T$ | $L$ |
 |---|---|---|---|---|---|---|
@@ -1001,8 +1034,16 @@ r4 em FOLLOW($L$) = {`num`, `(`, `)`}.
 | 5 | r2 | r2 | r2 | r2 | | |
 | 6 | r3 | r3 | r3 | | | |
 
-Sem conflitos: **é SLR(1)**. Também é LR(0): nenhum estado junta um item
-completo com outro item (o 3 só tem um *reduce* e um *goto*).
+**Escreves no exame:** as produções numeradas de (0) a (4), o NFA, o DFA e a tabela.
+
+#### Extra (não era pedido): é LR(0)? É SLR(1)?
+- **É SLR(1)**, porque nenhuma célula da tabela tem duas ações.
+- **É LR(0)**, porque nenhum estado mistura um item completo com um *shift*
+  ou com outro item completo. O estado 3 parece um problema, mas só tem um
+  *reduce* ($L\to\bullet$): o outro arco é com $L$, um *goto*, e não um *shift*.
+
+**Escreves no exame:** "É LR(0), porque nenhum estado do DFA tem conflitos. Logo
+também é SLR(1): a tabela tem no máximo uma ação por célula."
 
 ### E23R.3 --- Uma gramática que não é SLR(1) (Exame 2023, recurso, pergunta 3)
 
@@ -1010,42 +1051,64 @@ completo com outro item (o 3 só tem um *reduce* e um *goto*).
 (4) $R\to\varepsilon$.
 
 #### (a) NULLABLE, FIRST e FOLLOW
+**Passo 1: NULLABLE** (quem pode dar a sequência vazia).
 
-| Produção | NULLABLE | FIRST | FOLLOW |
+- NULLABLE($R$) = NULLABLE($bR$) ∨ NULLABLE(ε) = **True**, por causa de $R\to\varepsilon$.
+- NULLABLE($T$) = NULLABLE($R$) ∨ NULLABLE($aTb$) = **True**, porque $R$ é anulável.
+- NULLABLE($S$) = NULLABLE($T$) ∧ NULLABLE(\$) = **False**, porque \$ é terminal.
+
+**Passo 2: FIRST** (por que terminais pode começar).
+
+- FIRST($R$) = FIRST($bR$) ∪ FIRST(ε) = {$b$}.
+- FIRST($T$) = FIRST($R$) ∪ FIRST($aTb$) = {$b$} ∪ {$a$} = {$a$, $b$}.
+- FIRST($S$) = FIRST($T$) ∪ {\$} = {$a$, $b$, \$}. O \$ entra porque $T$ é anulável.
+
+**Passo 3: FOLLOW** (o que pode vir a seguir).
+
+| Produção | Equação | Porquê |
+|:--|:--|:--|
+| $S\to T\,\$$ | FOLLOW($T$) ⊇ {\$} | a seguir a $T$ vem \$ |
+| $T\to R$ | FOLLOW($R$) ⊇ FOLLOW($T$) | $R$ está no fim de $T$ |
+| $T\to aTb$ | FOLLOW($T$) ⊇ {$b$} | a seguir a $T$ vem $b$ |
+| $R\to bR$ | FOLLOW($R$) ⊇ FOLLOW($R$) | $R$ no fim de $R$: não traz nada novo |
+
+$R\to\varepsilon$ não dá equações. Solução mínima: FOLLOW($T$) = {\$, $b$} e
+FOLLOW($R$) = FOLLOW($T$) = {\$, $b$}. $S$ não aparece à direita: FOLLOW($S$) = ∅.
+
+**Escreves no exame:** as equações dos três passos e esta tabela.
+
+| | NULLABLE | FIRST | FOLLOW |
 |:--|:--|:--|:--|
-| $S\to T\,\$$ | $N(S)\supseteq N(T)\wedge\text{falso}$ | $F(S)\supseteq F(T)\cup\{\$\}$ (porque $T$ é anulável) | $\$\in FW(T)$ |
-| $T\to R$ | $N(T)\supseteq N(R)$ | $F(T)\supseteq F(R)$ | $FW(T)\subseteq FW(R)$ |
-| $T\to aTb$ | falso | $a\in F(T)$ | $b\in FW(T)$ |
-| $R\to bR$ | falso | $b\in F(R)$ | $FW(R)\subseteq FW(R)$ |
-| $R\to\varepsilon$ | $N(R)$ = verdadeiro | | |
+| $S$ | False | $a$, $b$, \$ | ∅ |
+| $T$ | True | $a$, $b$ | \$, $b$ |
+| $R$ | True | $b$ | \$, $b$ |
 
-**Solução mínima:** NULLABLE($R$) = NULLABLE($T$) = verdadeiro;
-FIRST($R$) = {$b$}, FIRST($T$) = {$a$, $b$}, FIRST($S$) = {$a$, $b$, \$}; FOLLOW($T$) = {\$, $b$} e
-FOLLOW($R$) = FOLLOW($T$) = {\$, $b$}.
-
-#### (b) Autómatos e tabela SLR(1)
+#### (b) NFA, DFA e tabela SLR(1). A linguagem é SLR(1)?
+**Passo 1: NFA.** Um estado por item. Arco com símbolo: o ponto passa por cima
+dele. Arco ε: o ponto está antes de um não-terminal, vai para as produções dele.
 
 ![NFA LR(0) do E23R.3](figuras/sol_lr0_nfa_exame2023r.svg){width=100%}
 
-**DFA** (o do Ex. 3, alínea b, com $b$ no lugar de $c$ e outra numeração):
+**Passo 2: DFA.** Cada estado junta os itens ligados por ε (o fecho).
 
 - **0** = $\{S\to\bullet T\$,\ T\to\bullet R,\ T\to\bullet aTb,\
-  R\to\bullet bR,\ R\to\bullet\}$.
-- goto(0, $T$) = **1** $\{S\to T\bullet\$\}$; goto(0, $R$) = **2**
-  $\{T\to R\bullet\}$; goto(0, $a$) = **3**; goto(0, $b$) = **4**.
-- **3** = fecho($T\to a\bullet Tb$) = $\{T\to a\bullet Tb,\ T\to\bullet R,\
-  T\to\bullet aTb,\ R\to\bullet bR,\ R\to\bullet\}$.
-- **4** = fecho($R\to b\bullet R$) = $\{R\to b\bullet R,\ R\to\bullet bR,\
-  R\to\bullet\}$.
-- goto(3, $T$) = **5** $\{T\to aT\bullet b\}$; goto(3, $R$) = 2;
-  goto(3, $a$) = 3; goto(3, $b$) = 4.
-- goto(4, $R$) = **6** $\{R\to bR\bullet\}$; goto(4, $b$) = 4.
-- goto(5, $b$) = **7** $\{T\to aTb\bullet\}$.
+  R\to\bullet bR,\ R\to\bullet\}$. Antes de $T$ entram as produções de $T$;
+  em $T\to\bullet R$ o ponto está antes de $R$, por isso entram também as de $R$.
+- De 0, com $T$: **1** = $\{S\to T\bullet\$\}$. Com $R$: **2** =
+  $\{T\to R\bullet\}$. Com $a$: **3**. Com $b$: **4**.
+- **3** = $\{T\to a\bullet Tb,\ T\to\bullet R,\ T\to\bullet aTb,\
+  R\to\bullet bR,\ R\to\bullet\}$, pela mesma razão do estado 0.
+- **4** = $\{R\to b\bullet R,\ R\to\bullet bR,\ R\to\bullet\}$.
+- De 3, com $T$: **5** = $\{T\to aT\bullet b\}$. Com $R$ vai a 2, com $a$
+  volta a 3, com $b$ vai a 4.
+- De 4, com $R$: **6** = $\{R\to bR\bullet\}$. Com $b$ volta a 4.
+- De 5, com $b$: **7** = $\{T\to aTb\bullet\}$.
 
-![DFA LR(0) do E23R.3; a rosa, os estados com conflitos SLR(1)](figuras/sol_lr0_dfa_exame2023r.svg){width=100%}
+![DFA LR(0) do E23R.3; a rosa, os estados com conflito](figuras/sol_lr0_dfa_exame2023r.svg){width=100%}
 
-**Tabela SLR(1):** r1 e r2 em FOLLOW($T$) = {$b$, \$}; r3 e r4 em
-FOLLOW($R$) = {$b$, \$}.
+**Passo 3: tabela.** Cada *reduce* só vai para as colunas do FOLLOW do lado
+esquerdo. Aqui FOLLOW($T$) = FOLLOW($R$) = {$b$, \$}, por isso todos os
+*reduce* ficam nas colunas $b$ e \$.
 
 | | $a$ | $b$ | \$ | $T$ | $R$ |
 |---|---|---|---|---|---|
@@ -1058,46 +1121,56 @@ FOLLOW($R$) = {$b$, \$}.
 | 6 | | r3 | r3 | | |
 | 7 | | r2 | r2 | | |
 
-#### (c) É SLR(1)? E a linguagem?
+**Passo 4: é SLR(1)?** Procuram-se células com duas ações. Há três: (0, $b$),
+(3, $b$) e (4, $b$), todas com s4 e r4. É um conflito *shift/reduce*. Por
+exemplo, no estado 3 já se leu um $a$ e vem um $b$. Esse $b$ pode:
 
-**A gramática não é SLR(1):** há três conflitos shift/reduce, nas
-células (0, $b$), (3, $b$) e (4, $b$). Por exemplo, no estado 3 (depois
-de um $a$) com $b$ à entrada: o $b$ pode começar um $R\to bR$ (*shift*)
-ou fechar o $aTb$ com $R$ vazio (*reduce* r4). O r4 aparece na coluna
-$b$ porque $b\in$ FOLLOW($R$), que vem de $T\to aTb$ e $T\to R$. No
-Ex. 3, alínea b, o último símbolo era $c\notin$ FOLLOW($R$) e não havia
-conflito.
+- começar um $R\to bR$: faz-se *shift*;
+- ser o $b$ que fecha $aTb$, com $R$ vazio: faz-se *reduce* de $R\to\varepsilon$.
 
-**A linguagem é SLR(1)** †. A gramática gera $a^nb^m$ com $m\ge n$: $R$
-dá $b^k$ e cada $aTb$ junta um $a$ e um $b$. A mesma linguagem tem uma
-gramática SLR(1): $S\to XB\,\$$, $X\to aXb\mid\varepsilon$,
-$B\to Bb\mid\varepsilon$. Primeiro os $a^nb^n$, depois os $b$ que sobram;
-a recursão à esquerda em $B$ evita decidir cedo onde acaba o $X$. Ser
-SLR(1) é uma propriedade da gramática; uma linguagem é SLR(1) se alguma
-gramática dela o for. Verificado por programa: a tabela desta gramática
-não tem conflitos e gera as mesmas frases.
+Com um só símbolo à vista não se consegue escolher. **A gramática não é SLR(1).**
+
+**E a linguagem?** Em rigor, a tabela só prova que **esta gramática** não é
+SLR(1). A linguagem ($a^nb^m$ com $m\ge n$) tem outra gramática que é SLR(1):
+$S\to XB\,\$$, $X\to aXb\mid\varepsilon$, $B\to Bb\mid\varepsilon$ (a tabela
+dela não tem conflitos; confirmado por programa).
+
+**Escreves no exame:** as produções numeradas, o NFA, o DFA, a tabela, e:
+"Não. A tabela tem conflitos *shift/reduce* em (0, $b$), (3, $b$) e (4, $b$),
+por isso a gramática dada não é SLR(1). (Em rigor, a linguagem tem outra
+gramática que é SLR(1): $S\to XB\,\$$, $X\to aXb\mid\varepsilon$,
+$B\to Bb\mid\varepsilon$.)"
 
 ### E22.3 --- SLR(1) de uma gramática ambígua (Exame 2022, pergunta 3)
 
-(0) $S\to E\,\$$, (1) $E\to\texttt{num}$, (2) $E\to E+E$. FOLLOW($E$) =
-{`+`, \$}: $\$$ por (0) e `+` por (2), porque o primeiro $E$ de $E+E$ é
-seguido de `+`.
+(0) $S\to E\,\$$, (1) $E\to\texttt{num}$, (2) $E\to E+E$.
 
-#### (b) Autómatos e tabela SLR(1)
-
-![NFA LR(0) do E22.3](figuras/sol_lr0_nfa_exame2022.svg){width=90%}
-
-**DFA:**
+#### (a) DFA e tabela SLR(1)
+**Passo 1: DFA.** Cada estado é um conjunto de itens (produções com um ponto,
+que marca até onde já se leu). Se o ponto está antes de $E$, juntam-se as
+produções de $E$ com o ponto no início: é o fecho.
 
 - **0** = $\{S\to\bullet E\$,\ E\to\bullet\texttt{num},\ E\to\bullet E+E\}$.
-- goto(0, $E$) = **1** $\{S\to E\bullet\$,\ E\to E\bullet+E\}$; goto(0,
-  `num`) = **2** $\{E\to\texttt{num}\bullet\}$.
-- goto(1, `+`) = **3** = fecho($E\to E+\bullet E$) = $\{E\to E+\bullet E,\
-  E\to\bullet\texttt{num},\ E\to\bullet E+E\}$.
-- goto(3, $E$) = **4** $\{E\to E+E\bullet,\ E\to E\bullet+E\}$;
-  goto(3, `num`) = 2; goto(4, `+`) = 3.
+- De 0, com $E$: **1** = $\{S\to E\bullet\$,\ E\to E\bullet+E\}$. Com `num`:
+  **2** = $\{E\to\texttt{num}\bullet\}$.
+- De 1, com `+`: **3** = $\{E\to E+\bullet E,\ E\to\bullet\texttt{num},\
+  E\to\bullet E+E\}$. O ponto está antes de $E$, por isso entram outra vez as
+  produções de $E$.
+- De 3, com $E$: **4** = $\{E\to E+E\bullet,\ E\to E\bullet+E\}$. Com `num`
+  volta a 2.
+- De 4, com `+`: volta a 3.
 
 ![DFA LR(0) do E22.3; a rosa, o estado com conflito](figuras/sol_lr0_dfa_exame2022.svg){width=90%}
+
+**Passo 2: FOLLOW($E$)**, para saber onde pôr os *reduce*.
+
+- $S\to E\,\$$: a seguir a $E$ vem \$, logo FOLLOW($E$) ⊇ {\$}.
+- $E\to E+E$: a seguir ao primeiro $E$ vem `+`, logo FOLLOW($E$) ⊇ {`+`}.
+- Solução mínima: FOLLOW($E$) = {`+`, \$}.
+
+**Passo 3: tabela.** Arco com terminal → *shift* (s). Arco com $E$ → *goto*
+(g). Estado 1 com \$ → *accept* (a). Os itens completos dão *reduce* nas
+colunas `+` e \$: r1 no estado 2 e r2 no estado 4.
 
 | | `num` | `+` | \$ | $E$ |
 |---|---|---|---|---|
@@ -1107,13 +1180,43 @@ seguido de `+`.
 | 3 | s2 | | | g4 |
 | 4 | | **s3, r2** | r2 | |
 
-#### (c) É SLR(1)?
+**Escreves no exame:** as produções numeradas de (0) a (2), o DFA,
+FOLLOW($E$) = {`+`, \$} e a tabela. Podes numerar os estados por outra ordem.
 
-**Não.** A célula (4, `+`) tem s3 e r2: conflito shift/reduce. No estado
-4 já se leu $E+E$ e vem outro `+`. Reduzir agrupa `(1+2)+3`; fazer
-*shift* agrupa `1+(2+3)`. O conflito vem de a gramática ser **ambígua**
-(`1+2+3` tem duas árvores), e uma gramática ambígua nunca é SLR(1). Em
-Bison, `%left '+'` resolve-o a favor do *reduce*.
+#### (b) A linguagem é SLR(1)?
+**Passo 1: procurar células com duas ações.** A célula (4, `+`) tem s3 e r2:
+é um conflito *shift/reduce*.
+
+**Passo 2: explicar o conflito.** No estado 4 já se leu $E+E$ e vem outro `+`:
+
+- *reduce* agrupa à esquerda, `(1+2)+3`;
+- *shift* agrupa à direita, `1+(2+3)`.
+
+As duas árvores são possíveis para `1+2+3`: a gramática é **ambígua**, e uma
+gramática ambígua nunca é SLR(1).
+
+**Passo 3: gramática ou linguagem?** A resposta esperada é "não". Em rigor, a
+tabela só o prova para **esta gramática**. A mesma linguagem tem outra
+gramática que é SLR(1): $S\to E\,\$$, $E\to E+\texttt{num}\mid\texttt{num}$
+(a tabela dela não tem conflitos; confirmado por programa).
+
+**Escreves no exame:** "Não. A tabela tem um conflito *shift/reduce* no estado
+4 com o símbolo `+` (s3 e r2). Acontece porque a gramática é ambígua: `1+2+3`
+tem duas árvores. (Em rigor, isto prova que a gramática não é SLR(1); a
+linguagem tem outra gramática que é: $E\to E+\texttt{num}\mid\texttt{num}$.)"
+
+#### Extra (não era pedido): NFA
+Um estado por item, em vez de um conjunto de itens. Há dois tipos de arco:
+
+- com um símbolo: o ponto passa por cima desse símbolo;
+- com ε: se o ponto está antes de $E$, vai para $E\to\bullet\texttt{num}$ e
+  para $E\to\bullet E+E$.
+
+Se juntares os itens ligados por ε, obténs os estados do DFA da (a).
+
+![NFA LR(0) do E22.3](figuras/sol_lr0_nfa_exame2022.svg){width=90%}
+
+**Escreves no exame** (se for pedido): só o desenho.
 
 ## Aula 6 --- Ações semânticas
 
