@@ -16,7 +16,11 @@
 :::: {.ex #ex-4-1-a .essencial teste="Q2"}
 **4.1 (a)** --- dedução válida ou não (disjunção)
 
-Esta dedução é válida? Se sim, indica as regras. Se não, diz que passo falha e se há uma dedução correta com as mesmas premissa e conclusão.
+Indicate whether the following deductions are valid. If so, indicate the rules used in each step. If not valid, indicate which step it is not correct and if there is a correct deduction with the same premises and conclusion.
+
+*(Aqui treinas só a dedução (a).)*
+
+**(a)**
 
 ```{.fitch .nocheck}
 forall x (P(x) \/ Q(x))
@@ -27,21 +31,31 @@ forall x P(x)
 forall x P(x) \/ forall x Q(x)
 ```
 
+*Tens de entregar:* "válida", com a regra e as linhas de cada passo; ou "não válida", com o passo errado e o motivo, e ainda se existe outra dedução correta (escreve-a) ou não (dá uma estrutura que o prove).
+
 **Lê antes:** {{ler:Aula 14/Quantificador universal}}, {{ler:Aulas 16-17/Correção (integridade) de DN}}
 
 ::: {.sol}
-**Como pensar.** De $P(u)\lor Q(u)$ não sai $P(u)$. Se o passo é impossível, procura um contramodelo.
+**(a)**
 
-**Não é válida.** A linha 2 é $\forall$E sobre 1 (certa). A **linha 3** está errada: nenhuma regra tira $P(u)$ de $P(u)\lor Q(u)$. A $\lor$E pede duas sub-deduções, uma para cada caso.
+**Passo 1: procurar a regra de cada linha.**
 
-**Não há dedução correta.** Seja $\mathcal{A}=(\{1,2\},\cdot^{\mathcal{A}})$ com $P^{\mathcal{A}}=\{1\}$, $Q^{\mathcal{A}}=\{2\}$.
+- Linha 2: $\forall$E sobre a 1, com $u$ no lugar de $x$. Certa.
+- Linha 3: tira $P(u)$ de $P(u)\lor Q(u)$. **Errada:** saber "um ou outro" não diz qual. A $\lor$E pede duas subdeduções, uma a partir de $P(u)$ e outra a partir de $Q(u)$, com a mesma conclusão.
+- Linha 4 ($\forall$I, 2--3) e linha 5 ($\lor$I, 4): a regra está bem usada, mas dependem da linha 3.
+
+**Passo 2: há outra dedução correta?** Pela correção, se houvesse, a conclusão seria verdadeira em todas as estruturas onde a premissa é verdadeira. Procura uma estrutura com a premissa verdadeira e a conclusão falsa. Serve a da 3.11 (a): 1 só tem $P$ e 2 só tem $Q$.
+
+::: {.guia}
+**Escreves no teste:** Não é válida. O passo 3 está errado: nenhuma regra deduz $P(u)$ de $P(u)\lor Q(u)$.
+
+Também não existe outra dedução correta. Seja $\mathcal{A}=(\{1,2\},\cdot^{\mathcal{A}})$ com $P^{\mathcal{A}}=\{1\}$, $Q^{\mathcal{A}}=\{2\}$, e $s$ qualquer.
 
 - Para todo $a\in\{1,2\}$, $a\in P^{\mathcal{A}}$ ou $a\in Q^{\mathcal{A}}$. Logo $\mathcal{A}\models_s\forall x\,(P(x)\lor Q(x))$.
-- $2\notin P^{\mathcal{A}}$, logo $\mathcal{A}\not\models_s\forall x\,P(x)$. $1\notin Q^{\mathcal{A}}$, logo $\mathcal{A}\not\models_s\forall x\,Q(x)$.
+- $2\notin P^{\mathcal{A}}$, logo $\mathcal{A}\not\models_s\forall x\,P(x)$. $1\notin Q^{\mathcal{A}}$, logo $\mathcal{A}\not\models_s\forall x\,Q(x)$. Logo $\mathcal{A}\not\models_s\forall x\,P(x)\lor\forall x\,Q(x)$.
 
-Assim $\forall x\,(P(x)\lor Q(x))\not\models\forall x\,P(x)\lor\forall x\,Q(x)$. Pela correção, não há dedução.
-
-**Erro típico.** Distribuir $\forall$ sobre $\lor$. Só vale sobre $\land$.
+Assim $\forall x\,(P(x)\lor Q(x))\not\models\forall x\,P(x)\lor\forall x\,Q(x)$. Pela correção, $\forall x\,(P(x)\lor Q(x))\not\vdash\forall x\,P(x)\lor\forall x\,Q(x)$.
+:::
 :::
 ::::
 
